@@ -508,6 +508,12 @@ class MainWindow(QMainWindow):
         content_layout.setContentsMargins(0, 0, 0, 0)
         content_layout.setSpacing(0)
         self.today_learning_time_bar = TodayLearningTimeBar()
+        tools_row = QHBoxLayout()
+        tools_row.addStretch()
+        self.dictionary_mode_button = QPushButton("随手词典")
+        self.dictionary_mode_button.clicked.connect(self._open_dictionary_card)
+        tools_row.addWidget(self.dictionary_mode_button)
+        content_layout.addLayout(tools_row)
         content_layout.addWidget(self.today_learning_time_bar)
         content_layout.addWidget(self.stack)
 
@@ -2834,11 +2840,47 @@ class MainWindow(QMainWindow):
         self._refresh_history()
         self._refresh_statistics()
 
+    def _open_dictionary_card(self) -> None:
+        if not self._confirm_leave_practice():
+            return
+        from english_typing_trainer.ui.dictionary_card import DictionaryCard
+        if self.stack.currentWidget() in (self.practice_view, self.sentence_practice_view):
+            self._leave_practice_view()
+        if not hasattr(self, "dictionary_card"):
+            self.dictionary_card = DictionaryCard(self.context, self._thread_pool, self)
+            self.dictionary_card.return_requested.connect(self._return_from_dictionary)
+            self.dictionary_card.speech_requested.connect(
+                lambda text, speed, controls: self._request_speech_internal(text, speed, controls, None)
+            )
+            self.dictionary_card.stop_speech_requested.connect(self._stop_dictionary_speech)
+        self._handle_learning_update(self.context.learning_time_tracker.stop())
+        self.audio_playback.stop()
+        self.dictionary_card.setStyleSheet(self.styleSheet())
+        self.dictionary_card.show()
+        self.dictionary_card.raise_()
+        self.dictionary_card.activateWindow()
+        self.dictionary_card.input.setFocus()
+        self.hide()
+
+    def _return_from_dictionary(self) -> None:
+        self._active_speech_text = ""
+        self.show()
+        self.raise_()
+        self.activateWindow()
+
+    def _stop_dictionary_speech(self) -> None:
+        self._active_speech_text = ""
+        self._active_speech_ref = None
+        self._active_speech_control = None
+        self.audio_playback.stop()
+
     def closeEvent(self, event: QCloseEvent) -> None:
         if not self._confirm_leave_practice():
             event.ignore()
             return
         self.audio_playback.stop()
+        if hasattr(self, "dictionary_card"):
+            self.dictionary_card.hide()
         self.reading_controller.shutdown()
         self._handle_learning_update(self.context.learning_time_tracker.stop())
         for worker in self._tts_workers:

@@ -14,9 +14,11 @@
 - PySide6 6.11.1
 - SQLite（标准库 `sqlite3`），schema version 13
 - pytest 9.1.1；PyInstaller 6.21.0
-- 当前源码版本 `2.3.0`，最近发布的 Windows 安装器和便携版为 `2.0.0`；Windows 构建使用 `scripts/package.ps1`，Apple Silicon Mac 测试版见 [Mac 构建与安装](docs/macos-build.md)
+- 当前源码版本 `2.4.0`，最近发布的 Windows 安装器和便携版为 `2.0.0`；Windows 构建使用 `scripts/package.ps1`，Apple Silicon Mac `2.3.0` 测试版见 [Mac 构建与安装](docs/macos-build.md)
 
 ## 功能
+
+- 随手词典：主窗口右上角切换为独立小卡片，可置顶、返回主窗口；粘贴单词/句子后 Enter 查询中文意思、查看音标并朗读，或切换段落/文章模式后用 Ctrl+Enter（Mac 亦可 Command+Enter）分块翻译全文、复制译文。只主动提交时联网，复用 DeepSeek 翻译缓存和 MiniMax 语音缓存；不监听剪贴板，不自动收藏词汇或导入文章。长文本一次最多 20,000 字符，朗读入口面向不超过 600 字符的单词/句子。
 
 - 英文精读：首页和“学习内容”提供独立入口，粘贴标题、正文和可选来源网址，整理预览后自动拆句；逐句显示中文意思与重点表达，支持朗读、收藏单词、上一句/下一句和可选打字练习。翻译复用现有缓存，阅读位置独立于打字进度保存，无需新增数据库迁移。
 
