@@ -47,6 +47,7 @@ def main():
             assert card.grab().save(str(output / f"card-{theme}.png"))
             card.pin_button.setChecked(True)
             settle()
+            assert card.grab().save(str(output / f"card-pinned-{theme}.png"))
             card.back_button.click()
             assert window.isVisible()
         print("Visible offline smoke passed; screenshots:", output)

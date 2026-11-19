@@ -121,8 +121,20 @@ def test_enter_and_article_shortcut(card):
 
 def test_pin_copy_speech_and_return(card):
     widget, _, _, _ = card
+    assert widget.pin_button.text() == ""
+    assert not widget.pin_button.icon().isNull()
+    assert widget.pin_button.toolTip() == "置顶窗口"
+    inactive_icon = widget.pin_button.icon().cacheKey()
     widget.pin_button.click()
     assert widget.windowFlags() & Qt.WindowType.WindowStaysOnTopHint
+    assert widget.pin_button.isChecked()
+    assert widget.pin_button.toolTip() == "取消置顶"
+    assert widget.pin_button.accessibleName() == "取消置顶"
+    assert widget.pin_button.icon().cacheKey() != inactive_icon
+    widget.pin_button.click()
+    assert not widget.windowFlags() & Qt.WindowType.WindowStaysOnTopHint
+    assert not widget.pin_button.isChecked()
+    assert widget.pin_button.toolTip() == "置顶窗口"
     widget.output.setPlainText("中文意思")
     widget.copy_button.click()
     assert QApplication.clipboard().text() == "中文意思"

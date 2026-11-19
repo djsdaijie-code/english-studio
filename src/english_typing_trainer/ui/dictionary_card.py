@@ -3,10 +3,11 @@ from __future__ import annotations
 import hashlib
 import re
 
-from PySide6.QtCore import QEvent, Qt, Signal
+from PySide6.QtCore import QEvent, QSize, Qt, Signal
+from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (
     QApplication, QComboBox, QHBoxLayout, QLabel, QPlainTextEdit,
-    QPushButton, QTextBrowser, QVBoxLayout, QWidget,
+    QPushButton, QTextBrowser, QToolButton, QVBoxLayout, QWidget,
 )
 
 from english_typing_trainer.models.sentence import ArticleSentence
@@ -15,6 +16,7 @@ from english_typing_trainer.services.dictionary_provider import FreeDictionaryPr
 from english_typing_trainer.ui.translation_tasks import TranslationWorker
 from english_typing_trainer.ui.vocabulary_tasks import VocabularyTask
 from english_typing_trainer.ui.speech_controls import SpeechControls
+from english_typing_trainer.ui.theme import resource_root
 
 
 def lookup_segments(text: str) -> list[ArticleSentence]:
@@ -66,7 +68,19 @@ class DictionaryCard(QWidget):
         title.setStyleSheet("font-size: 18px; font-weight: 650;")
         header.addWidget(title)
         header.addStretch()
-        self.pin_button = QPushButton("置顶")
+        self.pin_button = QToolButton()
+        self.pin_button.setObjectName("DictionaryPinButton")
+        self.pin_button.setFixedSize(36, 36)
+        self.pin_button.setIconSize(QSize(22, 22))
+        self.pin_button.setIcon(QIcon(str(resource_root() / "icons" / "pin.svg")))
+        self.pin_button.setToolTip("置顶窗口")
+        self.pin_button.setAccessibleName("置顶窗口")
+        self.pin_button.setStyleSheet("""
+            QToolButton { border: 1px solid transparent; border-radius: 9px; padding: 0; }
+            QToolButton:hover { background: rgba(100, 140, 190, 22); }
+            QToolButton:checked { background: rgba(85, 148, 245, 30); border-color: rgba(85, 148, 245, 90); }
+            QToolButton:focus { border-color: #5594f5; }
+        """)
         self.pin_button.setCheckable(True)
         self.pin_button.toggled.connect(self._pin)
         header.addWidget(self.pin_button)
@@ -120,6 +134,11 @@ class DictionaryCard(QWidget):
         return super().eventFilter(watched, event)
 
     def _pin(self, enabled):
+        icon = "pin-active.svg" if enabled else "pin.svg"
+        self.pin_button.setIcon(QIcon(str(resource_root() / "icons" / icon)))
+        label = "取消置顶" if enabled else "置顶窗口"
+        self.pin_button.setToolTip(label)
+        self.pin_button.setAccessibleName(label)
         self.setWindowFlag(Qt.WindowType.WindowStaysOnTopHint, enabled)
         self.show()
         self.input.setFocus()
