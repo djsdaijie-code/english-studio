@@ -22,8 +22,27 @@ class TranslationService:
         self._inflight: set[str] = set()
         self._lock = Lock()
 
+    def plan_article(self, sentences: list[ArticleSentence]) -> list[ArticleSentence]:
+        """Preserve first occurrence order and leave completed or active requests alone."""
+        unique = {}
+        for sentence in sentences:
+            unique.setdefault(sentence.sentence_hash, sentence)
+        cached = self._cache.completed_hashes(list(unique))
+        with self._lock:
+            return [item for key, item in unique.items() if key not in cached and key not in self._inflight]
+
+    def prepare_article_sentence(self, sentence: ArticleSentence, *, provider: str, model: str,
+                                 prompt_version: str = PROMPT_VERSION) -> TranslationDecision:
+        # A manual edit may have arrived while an earlier sentence was translating.
+        cached = self.get(sentence.sentence_hash)
+        retry = bool(cached and cached.status in {"failed", "pending"} and not cached.is_user_edited)
+        return self.prepare(sentence, provider=provider, model=model, prompt_version=prompt_version, retry=retry)
+
     def prepare(self, sentence: ArticleSentence, *, provider: str, model: str, prompt_version: str = PROMPT_VERSION, retry: bool = False) -> TranslationDecision:
         cached = self._cache.get(sentence.sentence_hash)
+        if cached and cached.status == "pending":
+            self.recover_interrupted(sentence.sentence_hash)
+            cached = self._cache.get(sentence.sentence_hash)
         if cached and (cached.status == "completed" or cached.is_user_edited) and not retry:
             return TranslationDecision(cached, False)
         with self._lock:
@@ -74,3 +93,11 @@ class TranslationService:
 
     def get(self, sentence_hash: str) -> SentenceTranslation | None:
         return self._cache.get(sentence_hash)
+
+    def recover_interrupted(self, sentence_hash: str) -> None:
+        # A persisted pending row can survive an interrupted run without a worker.
+        with self._lock:
+            cached = self._cache.get(sentence_hash)
+            if cached and cached.status == "pending" and sentence_hash not in self._inflight:
+                with self._database.transaction() as connection:
+                    self._cache.fail(connection, sentence_hash, "interrupted")

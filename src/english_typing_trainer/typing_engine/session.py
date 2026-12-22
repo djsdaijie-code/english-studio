@@ -10,6 +10,7 @@ from english_typing_trainer.statistics.metrics import (
     calculate_wpm,
 )
 from english_typing_trainer.typing_engine.text_analysis import classify_error, extract_target_word
+from english_typing_trainer.typing_engine.language import is_cjk_character
 
 
 @dataclass(slots=True)
@@ -37,6 +38,7 @@ class SessionSnapshot:
     correct_keystrokes: int
     error_keystrokes: int
     correct_characters: int
+    speed_characters: int
     current_streak: int
     best_streak: int
     elapsed_active_seconds: float
@@ -49,15 +51,24 @@ class SessionSnapshot:
 
 
 class TypingSession:
-    def __init__(self, content: str, *, case_sensitive: bool = True, start_position: int = 0) -> None:
+    def __init__(
+        self,
+        content: str,
+        *,
+        case_sensitive: bool = True,
+        start_position: int = 0,
+        speed_mode: str = "english",
+    ) -> None:
         self.content = content
         self.case_sensitive = case_sensitive
+        self.speed_mode = speed_mode if speed_mode in {"english", "chinese"} else "english"
         self.start_position = max(0, min(start_position, len(content)))
         self.position = self.start_position
         self.total_keystrokes = 0
         self.correct_keystrokes = 0
         self.error_keystrokes = 0
         self.correct_characters = 0
+        self._correct_hanzi = 0
         self.current_streak = 0
         self.best_streak = 0
         self.started_at: datetime | None = None
@@ -67,6 +78,7 @@ class TypingSession:
         self._active_seconds_accumulator = 0.0
         self._paused_seconds_accumulator = 0.0
         self._paused_monotonic: float | None = None
+        self.timing_breakdown: dict[str, float] = {}
         self._is_paused = False
         self._persisted = False
         self._persisted_session_id: int | None = None
@@ -112,19 +124,21 @@ class TypingSession:
     def pause(self) -> None:
         if not self.started_at or self._is_paused or self.completed_at:
             return
+        now = monotonic()
         if self._last_resumed_monotonic is not None:
-            self._active_seconds_accumulator += monotonic() - self._last_resumed_monotonic
-        self._paused_monotonic = monotonic()
+            self._active_seconds_accumulator += now - self._last_resumed_monotonic
+        self._paused_monotonic = now
         self._last_resumed_monotonic = None
         self._is_paused = True
 
     def resume(self) -> None:
         if not self.started_at or not self._is_paused or self.completed_at:
             return
+        now = monotonic()
         if self._paused_monotonic is not None:
-            self._paused_seconds_accumulator += monotonic() - self._paused_monotonic
+            self._paused_seconds_accumulator += now - self._paused_monotonic
         self._paused_monotonic = None
-        self._last_resumed_monotonic = monotonic()
+        self._last_resumed_monotonic = now
         self._is_paused = False
 
     def handle_character(self, actual_char: str) -> bool:
@@ -146,6 +160,8 @@ class TypingSession:
         if is_correct:
             self.correct_keystrokes += 1
             self.correct_characters += 1
+            if self.speed_mode == "chinese" and is_cjk_character(expected_char):
+                self._correct_hanzi += 1
             self.current_streak += 1
             self.best_streak = max(self.best_streak, self.current_streak)
             self.last_error = None
@@ -180,12 +196,16 @@ class TypingSession:
         if self._is_paused or self.completed_at is not None or not self.typed_characters:
             return False
         last_typed = self.typed_characters[-1]
-        if last_typed.position < self.start_position or self.position <= self.start_position:
+        if last_typed.position < self.start_position or last_typed.position != self.position - 1:
             return False
         self.typed_characters.pop()
         self.position -= 1
         self.current_streak = 0
-        # Historical key and error counters intentionally remain unchanged.
+        # Speed counts retained characters. Accuracy still includes all attempts.
+        if last_typed.is_correct:
+            self.correct_characters -= 1
+            if self.speed_mode == "chinese" and is_cjk_character(last_typed.target_char):
+                self._correct_hanzi -= 1
         return True
 
     def skip_whitespace_to(self, position: int) -> None:
@@ -206,18 +226,25 @@ class TypingSession:
         return actual_char.casefold() == expected_char.casefold()
 
     def snapshot(self) -> SessionSnapshot:
+        speed_characters = self._correct_hanzi if self.speed_mode == "chinese" else self.correct_characters
+        elapsed = self.elapsed_active_seconds
         return SessionSnapshot(
             position=self.position,
             total_keystrokes=self.total_keystrokes,
             correct_keystrokes=self.correct_keystrokes,
             error_keystrokes=self.error_keystrokes,
             correct_characters=self.correct_characters,
+            speed_characters=speed_characters,
             current_streak=self.current_streak,
             best_streak=self.best_streak,
-            elapsed_active_seconds=self.elapsed_active_seconds,
+            elapsed_active_seconds=elapsed,
             paused_seconds=self.paused_seconds,
-            wpm=calculate_wpm(self.correct_characters, self.elapsed_active_seconds),
-            cpm=calculate_cpm(self.correct_characters, self.elapsed_active_seconds),
+            wpm=(
+                0.0
+                if self.speed_mode == "chinese"
+                else calculate_wpm(self.correct_characters, elapsed)
+            ),
+            cpm=calculate_cpm(speed_characters, elapsed),
             accuracy=calculate_accuracy(self.correct_keystrokes, self.total_keystrokes),
             is_complete=self.is_complete,
             last_error=self.last_error,

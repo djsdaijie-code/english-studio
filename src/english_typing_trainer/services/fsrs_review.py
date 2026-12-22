@@ -1,9 +1,8 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import replace
-from datetime import datetime, timedelta, timezone
-from zoneinfo import ZoneInfo
+from dataclasses import dataclass, replace
+from datetime import datetime, time, timedelta, timezone, tzinfo
 
 from fsrs import Card, Rating, Scheduler
 
@@ -17,14 +16,23 @@ RATINGS = {"again": Rating.Again, "hard": Rating.Hard, "good": Rating.Good, "eas
 RATING_LABELS = {"again": "忘记了", "hard": "困难", "good": "记得", "easy": "很熟"}
 
 
+@dataclass(slots=True)
+class _QueuePlan:
+    card_ids: list[int]
+    new_entries: list[tuple[int, int | None, datetime]]
+    size: int
+    new_count: int
+
+
 class FsrsReviewService:
     """Keeps all FSRS state in UTC while allowing deterministic clocks in tests."""
 
-    def __init__(self, database: DatabaseManager, *, now_provider=None, local_timezone: ZoneInfo | None = None) -> None:
+    def __init__(self, database: DatabaseManager, *, now_provider=None, local_timezone: tzinfo | None = None) -> None:
         self.database = database
         self.repository = FsrsReviewRepository(database.connect)
         self._now_provider = now_provider or (lambda: datetime.now(timezone.utc))
-        self.local_timezone = local_timezone or datetime.now().astimezone().tzinfo or timezone.utc
+        # None lets the OS resolve local offsets at each midnight, including DST changes.
+        self.local_timezone = local_timezone
         self._context_resolver: Callable[[VocabularyContext], str] | None = None
 
     def set_context_resolver(
@@ -58,18 +66,60 @@ class FsrsReviewService:
             self.repository.save_profile(connection, profile, self.now())
         return profile
 
+    def preview_today_count(self, *, new_limit: int = 20, soft_limit: int = 100) -> int:
+        """Count cards available this round without creating cards or loading dictionary data."""
+        return self._plan_today_queue(self.now(), new_limit, soft_limit).size
+
+    def _plan_today_queue(self, now: datetime, new_limit: int, soft_limit: int) -> _QueuePlan:
+        if soft_limit <= 0:
+            return _QueuePlan([], [], 0, 0)
+        day_start, day_end = self._utc_day_bounds(now)
+        used = self.repository.count_reviewed_new_for_day(day_start, day_end)
+        remaining = max(0, new_limit - used)
+        card_ids = []
+        started_count = 0
+        # Unrated cards may already exist after opening a queue or collecting a course word.
+        # They share the same new-word quota as words without any cards.
+        selected_words: set[int] = set()
+        for card_id, entry_id, started in self.repository.list_due_candidates(now, soft_limit):
+            if started:
+                started_count += 1
+            elif entry_id not in selected_words:
+                if not remaining:
+                    break
+                selected_words.add(entry_id)
+                remaining -= 1
+            card_ids.append(card_id)
+
+        new_entries = []
+        size = len(card_ids)
+        if remaining and size < soft_limit:
+            for entry_id, context_id, legacy_due in self.repository.iter_new_entries():
+                due = self._legacy_due(legacy_due, now)
+                if due > now:
+                    continue
+                new_entries.append((entry_id, context_id, due))
+                size = min(soft_limit, size + 2)
+                remaining -= 1
+                if not remaining or size == soft_limit:
+                    break
+        return _QueuePlan(card_ids, new_entries, size, size - started_count)
+
     def build_today_queue(self, *, new_limit: int = 20, soft_limit: int = 100) -> ReviewQueue:
         now = self.now()
+        plan = self._plan_today_queue(now, new_limit, soft_limit)
+        if plan.new_entries:
+            with self.database.transaction() as connection:
+                for entry_id, context_id, initial_due in plan.new_entries:
+                    for card_type in ("spelling", "meaning"):
+                        card = self._initial_card(entry_id, context_id, card_type, initial_due)
+                        self.repository.create_card(connection, card, now)
+                        assert card.id is not None
+                        plan.card_ids.append(card.id)
         overdue, due, learning = self.repository.count_due(now)
-        due_rows = self.repository.list_due(now, max(0, soft_limit))
-        items = [ReviewQueueItem(card, entry, self._resolve_context(context)) for card, entry, context in due_rows]
-        if len(items) < soft_limit:
-            day_start, day_end = self._utc_day_bounds(now)
-            used_new = self.repository.count_reviewed_new_for_day(day_start, day_end)
-            new_entries = self.repository.list_new_entries(max(0, min(new_limit - used_new, soft_limit - len(items))))
-            for entry, context, legacy_due in new_entries:
-                items.extend(item for item in self._create_initial_cards(entry.id, context.id if context else None, legacy_due, now) if item.card.due_at_utc <= now)
-        return ReviewQueue(items[:soft_limit], overdue, due, learning, max(0, len(items) - len(due_rows)))
+        rows = self.repository.load_cards(plan.card_ids[:plan.size])
+        items = [ReviewQueueItem(card, entry, self._resolve_context(context)) for card, entry, context in rows]
+        return ReviewQueue(items, overdue, due, learning, plan.new_count)
 
     def rate(self, card_id: int, rating: str) -> VocabularyReviewCard:
         if rating not in RATINGS:
@@ -118,12 +168,12 @@ class FsrsReviewService:
 
     def suspend_entry(self, entry_id: int, suspended: bool = True) -> None:
         now = self.now()
-        for card_type in ("spelling", "meaning"):
-            card = self.repository.get_card_for_entry(entry_id, card_type)
-            if card is None:
-                continue
-            card.is_suspended = suspended
-            with self.database.transaction() as connection:
+        with self.database.transaction() as connection:
+            for card_type in ("spelling", "meaning"):
+                card = self.repository.get_card_for_entry(entry_id, card_type)
+                if card is None:
+                    continue
+                card.is_suspended = suspended
                 self.repository.update_card(connection, card, now)
 
     def _create_initial_cards(self, entry_id: int, context_id: int | None, legacy_due: str | None, now: datetime) -> list[ReviewQueueItem]:
@@ -140,12 +190,17 @@ class FsrsReviewService:
                 if existing is not None:
                     created.append(ReviewQueueItem(existing, entry, context))
                     continue
-                fsrs_card = Card()
-                fsrs_card.due = initial_due
-                card = VocabularyReviewCard(entry_id, card_type, fsrs_card.to_json(), fsrs_card.due, context.id if context else None, state=fsrs_card.state.name.lower())
+                card = self._initial_card(entry_id, context.id if context else None, card_type, initial_due)
                 self.repository.create_card(connection, card, now)
                 created.append(ReviewQueueItem(card, entry, context))
         return created
+
+    @staticmethod
+    def _initial_card(entry_id: int, context_id: int | None, card_type: str, due: datetime) -> VocabularyReviewCard:
+        fsrs_card = Card(due=due)
+        return VocabularyReviewCard(
+            entry_id, card_type, fsrs_card.to_json(), due, context_id, state=fsrs_card.state.name.lower()
+        )
 
     def _entry_detail(self, entry_id: int):
         from english_typing_trainer.database.vocabulary_learning_repository import VocabularyLearningRepository
@@ -164,8 +219,8 @@ class FsrsReviewService:
             return now
 
     def _utc_day_bounds(self, now: datetime) -> tuple[datetime, datetime]:
-        local = now.astimezone(self.local_timezone)
-        start = local.replace(hour=0, minute=0, second=0, microsecond=0)
+        local_date = now.astimezone(self.local_timezone).date()
+        start = datetime.combine(local_date, time.min, self.local_timezone)
         return start.astimezone(timezone.utc), (start + timedelta(days=1)).astimezone(timezone.utc)
 
     def _resolve_context(

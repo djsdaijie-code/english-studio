@@ -288,5 +288,28 @@ def test_typing_session_can_skip_untyped_boundary_whitespace_without_counting_it
     session.skip_whitespace_to(len("First. \t\n "))
     assert session.position == len("First. \t\n ")
     assert session.total_keystrokes == total_before
+    assert session.handle_backspace() is False
+    assert session.position == len("First. \t\n ")
     with pytest.raises(ValueError):
         session.skip_whitespace_to(len(session.content))
+
+
+def test_backspace_keeps_historical_accuracy_but_speed_only_counts_retained_text(monkeypatch) -> None:
+    now = 0.0
+    monkeypatch.setattr("english_typing_trainer.typing_engine.session.monotonic", lambda: now)
+    session = TypingSession("abc")
+    session.handle_character("a")
+    session.handle_character("b")
+    assert session.handle_backspace()
+    session.handle_character("x")
+    assert session.handle_backspace()
+    session.handle_character("b")
+    now = 6.0
+    session.handle_character("c")
+    result = session.snapshot()
+    assert result.correct_keystrokes == 4
+    assert result.total_keystrokes == 5
+    assert result.accuracy == 80
+    assert result.correct_characters == result.speed_characters == 3
+    assert result.wpm == pytest.approx(6)
+    assert result.cpm == 30

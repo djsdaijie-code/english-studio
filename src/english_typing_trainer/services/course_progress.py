@@ -414,6 +414,28 @@ class CourseProgressService:
             self._required_activities_for_lesson(unit, lesson),
         )
 
+    def get_lesson_states(self, course_id: str) -> dict[str, CourseActivityStatus]:
+        """Resolve all timeline nodes from one snapshot, including legacy typing records."""
+        course = self._require_course(course_id)
+        statuses = self.progress.activity_statuses(course.stable_key)
+        result: dict[str, CourseActivityStatus] = {}
+        for _, unit, lesson in self._ordered_lessons(course):
+            states = {
+                statuses.get((sentence.stable_key, kind), "not_started")
+                for sentence, kind in self._required_activities_for_lesson(unit, lesson)
+            }
+            if states == {"completed"}:
+                result[lesson.lesson_id] = "completed"
+            elif "failed" in states:
+                result[lesson.lesson_id] = "failed"
+            elif "skipped" in states and states <= {"skipped", "completed"}:
+                result[lesson.lesson_id] = "skipped"
+            elif states & {"completed", "in_progress", "skipped"}:
+                result[lesson.lesson_id] = "in_progress"
+            else:
+                result[lesson.lesson_id] = "not_started"
+        return result
+
     def get_unit_progress(self, course_id: str, unit_id: str) -> CourseProgressSummary:
         course = self._require_course(course_id)
         unit = self._require_unit(course, unit_id)
@@ -443,11 +465,12 @@ class CourseProgressService:
         enrollment = self.progress.get_enrollment(course.stable_key)
         if enrollment is not None and enrollment.status in {"paused", "archived"}:
             return None
+        statuses = self.progress.activity_statuses(course.stable_key)
         for _level, unit, lesson in self._ordered_lessons(course):
             for item, activity_type in self._required_activities_for_lesson(
                 unit, lesson
             ):
-                if not self._activity_is_settled(course, item, activity_type):
+                if statuses.get((item.stable_key, activity_type)) not in {"completed", "skipped"}:
                     return item
         return None
 
@@ -495,10 +518,11 @@ class CourseProgressService:
     ) -> CourseLesson | None:
         if enrollment is not None and enrollment.status in {"paused", "archived"}:
             return None
+        statuses = self.progress.activity_statuses(course.stable_key)
         for _level, unit, lesson in self._ordered_lessons(course):
             required = self._required_activities_for_lesson(unit, lesson)
             if any(
-                not self._activity_is_settled(course, item, activity_type)
+                statuses.get((item.stable_key, activity_type)) not in {"completed", "skipped"}
                 for item, activity_type in required
             ):
                 return lesson
@@ -536,16 +560,10 @@ class CourseProgressService:
         stable_key: str,
         activities: Iterable[tuple[CourseSentence, CourseActivityType]],
     ) -> CourseProgressSummary:
-        unique_activities = {
-            (item.stable_key, activity_type): (item, activity_type)
-            for item, activity_type in activities
-        }
-        total = len(unique_activities)
-        completed = sum(
-            1
-            for item, activity_type in unique_activities.values()
-            if self._activity_is_completed(course, item, activity_type)
-        )
+        required = {(item.stable_key, kind) for item, kind in activities}
+        statuses = self.progress.activity_statuses(course.stable_key)
+        total = len(required)
+        completed = sum(statuses.get(key) == "completed" for key in required)
         is_completed = total > 0 and completed == total
         percentage = round((completed / total) * 100, 2) if total else 0.0
         return CourseProgressSummary(
@@ -691,38 +709,6 @@ class CourseProgressService:
             existing=existing,
         )
         return self.progress.save_activity_progress(progress, now)
-
-    def _activity_is_completed(
-        self,
-        course: Course,
-        item: CourseSentence,
-        activity_type: CourseActivityType,
-    ) -> bool:
-        state = self.progress.get_activity_progress(
-            course.stable_key, item.stable_key, activity_type
-        )
-        if state is not None:
-            return state.status == "completed"
-        if activity_type == "typing":
-            legacy = self.progress.get_item_progress(course.stable_key, item.stable_key)
-            return legacy is not None and legacy.status == "completed"
-        return False
-
-    def _activity_is_settled(
-        self,
-        course: Course,
-        item: CourseSentence,
-        activity_type: CourseActivityType,
-    ) -> bool:
-        state = self.progress.get_activity_progress(
-            course.stable_key, item.stable_key, activity_type
-        )
-        if state is not None:
-            return state.status in {"completed", "skipped"}
-        if activity_type == "typing":
-            legacy = self.progress.get_item_progress(course.stable_key, item.stable_key)
-            return legacy is not None and legacy.status in {"completed", "skipped"}
-        return False
 
     @staticmethod
     def _progress_activity_type(activity_type: str) -> CourseActivityType:

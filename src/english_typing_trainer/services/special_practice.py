@@ -288,6 +288,9 @@ class SpecialPracticeService:
         )
         return self._persist_generated_set(practice_set, practice_items, message=f"已选择 {len(practice_items)} 个生词。")
 
+    def recent_error_count(self, days: int = 7) -> int:
+        return self._practice_repo.recent_error_count(days)
+
     def due_summary(self) -> dict[str, int]:
         return self._vocabulary_repo.due_summary(date.today())
 

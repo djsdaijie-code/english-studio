@@ -236,6 +236,28 @@ class CourseProgressRepository:
         assert row is not None
         return self._map_item_progress(row)
 
+    def activity_statuses(self, course_stable_key: str) -> dict[tuple[str, str], str]:
+        """Load sparse progress once. An explicit activity supersedes legacy typing state."""
+        connection = self.database.connect()
+        statuses = {
+            (key, "typing"): status
+            for key, status in connection.execute(
+                "SELECT item_stable_key, status FROM course_item_progress WHERE course_stable_key = ?",
+                (course_stable_key,),
+            )
+        }
+        for key, kind, status in connection.execute(
+            """
+            SELECT p.item_stable_key, p.activity_type, p.status
+            FROM course_activity_progress p
+            JOIN course_enrollments e ON e.id = p.enrollment_id
+            WHERE e.course_stable_key = ?
+            """,
+            (course_stable_key,),
+        ):
+            statuses[key, kind] = status
+        return statuses
+
     def get_activity_progress(
         self,
         course_stable_key: str,
@@ -393,7 +415,7 @@ class CourseProgressRepository:
 
     @staticmethod
     def _serialize_datetime(value: datetime) -> str:
-        return value.isoformat(timespec="seconds")
+        return value.isoformat()
 
     @classmethod
     def _serialize_optional_datetime(cls, value: datetime | None) -> str | None:

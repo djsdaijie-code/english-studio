@@ -133,6 +133,12 @@ class LearningRepository:
         return {"total_xp": total_xp, "total_checkin_days": len(dates), "current_streak": current,
                 "longest_streak": longest, "current_rank": rank}
 
+    def effective_seconds(self, day: date) -> float:
+        row = self.database.connect().execute(
+            "SELECT effective_seconds FROM daily_learning_stats WHERE date=?", (day.isoformat(),)
+        ).fetchone()
+        return float(row[0]) if row else 0.0
+
     def dashboard(self, today: date | None = None) -> LearningDashboard:
         today = today or date.today()
         day = today.isoformat()

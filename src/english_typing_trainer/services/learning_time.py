@@ -29,8 +29,11 @@ class LearningTimeTracker:
     def activity(self,event_type:str,*,related_article_id:int|None=None,related_sentence_id:int|None=None,
                  related_vocabulary_id:int|None=None,metadata:dict[str,object]|None=None) -> LearningUpdate:
         now_mono=self.monotonic_clock(); now_wall=self.wall_clock()
-        if self.active:self._accrue(now_mono)
-        else:self.last_monotonic=now_mono; self.last_wall=now_wall
+        if self.active:
+            self._accrue(now_mono)
+        # Re-anchor after sleep or a delayed timer, so new activity belongs to today's date.
+        self.last_monotonic = now_mono
+        self.last_wall = now_wall
         self.active=True; self.last_activity_monotonic=now_mono; self.current_event_type=event_type
         self.related_article_id=related_article_id; self.related_sentence_id=related_sentence_id; self.related_vocabulary_id=related_vocabulary_id
         if metadata or event_type not in {"typing_activity","source_changed","course_typing_activity"}:
@@ -66,18 +69,25 @@ class LearningTimeTracker:
 
     def flush(self) -> LearningUpdate:
         if not self.pending:return LearningUpdate()
-        update=self.repository.save_events(self.pending); update.achievements=self.progress.evaluate_achievements(self.wall_clock().date())
-        dashboard=self.repository.dashboard(self.wall_clock().date())
+        update = self.repository.save_events(self.pending)
+        self.pending = []
+        self.pending_seconds = 0.0
+        today = self.wall_clock().date()
+        update.achievements = self.progress.evaluate_achievements(today)
         if self.health_reminders_enabled:
-            for minutes in (120,180,240):
-                if dashboard.effective_seconds>=minutes*60 and self.repository.mark_reminder(dashboard.date,minutes):update.reminders.append(minutes)
-        self.pending=[]; self.pending_seconds=0.0; self.last_update=update; return update
+            elapsed = self.repository.effective_seconds(today)
+            for minutes in (120, 180, 240):
+                if elapsed >= minutes * 60 and self.repository.mark_reminder(today.isoformat(), minutes):
+                    update.reminders.append(minutes)
+        self.last_update = update
+        return update
 
     def _accrue(self, now_mono: float) -> None:
         if not self.active or self.last_wall is None:return
-        raw=now_mono-self.last_monotonic
-        if raw<=0:return
-        seconds=min(raw,float(self.idle_timeout_seconds))
+        deadline = self.last_activity_monotonic + self.idle_timeout_seconds
+        seconds = min(now_mono, deadline) - self.last_monotonic
+        if seconds <= 0:
+            return
         start=self.last_wall; remaining=seconds
         while remaining>0:
             midnight=datetime.combine(start.date()+timedelta(days=1),time.min)

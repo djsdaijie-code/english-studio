@@ -1,7 +1,7 @@
 QWidget {
     background: #f5f7fa;
     color: #111827;
-    font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI";
+    font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Helvetica Neue", "Segoe UI";
     font-size: 14px;
 }
 
@@ -111,8 +111,8 @@ QLabel#WordSourceSentence {
 }
 
 QFrame#TodayLearningTimeBar {
-    min-height: 34px;
-    max-height: 34px;
+    min-height: 46px;
+    max-height: 46px;
     background: #fbfcfe;
     border-bottom: 1px solid #e5eaf1;
 }
@@ -240,15 +240,8 @@ QLabel#HomeTaskBadge[tone="cyan"] { background: #e8f8fa; color: #168b9b; }
 QLabel#HomeTaskBadge[tone="amber"] { background: #fff5e5; color: #d48118; }
 
 QFrame#HomeQuickCard {
-    background: #f7f9fc;
-    border: 1px solid #e8edf4;
-    border-radius: 10px;
-}
-
-QLabel[role="home-quick-title"] {
-    color: #1e293b;
-    font-size: 13px;
-    font-weight: 600;
+    background: transparent;
+    border: none;
 }
 
 QPushButton[variant="home-outline"] {
@@ -260,11 +253,18 @@ QPushButton[variant="home-outline"] {
 }
 
 QPushButton[variant="home-quick"] {
-    min-height: 28px;
+    min-height: 44px;
+    font-weight: 600;
     padding: 0 8px;
     color: #2563eb;
     border: 1px solid #d4e0f5;
     background: #ffffff;
+}
+
+QPushButton[variant="home-quick"]:hover, QPushButton[variant="home-outline"]:hover,
+QPushButton[variant="home-quick"]:focus, QPushButton[variant="home-outline"]:focus {
+    background: #eaf2ff;
+    border-color: #8cb0ef;
 }
 
 QProgressBar#HomeCourseProgress, QProgressBar#HomeRecentProgress {
@@ -294,41 +294,193 @@ QLabel[role="subtitle"], QLabel[role="muted"] {
     color: #6b7280;
 }
 
-QLabel[role="course-page-subtitle"] {
-    color: #7b8494;
-    font-size: 13px;
+QFrame#CoursePanel {
+    background: #ffffff;
+    border: 1px solid #dfe5ee;
+    border-radius: 14px;
 }
 
-QListWidget#CourseList {
-    padding: 6px;
+QWidget#CourseDetail, QScrollArea#CourseOutline, QWidget#CourseUnits,
+QWidget#CourseUnitBody, QWidget#CourseNode {
     background: transparent;
     border: none;
 }
 
-QListWidget#CourseList::item {
+QLabel[role="course-index-title"] {
+    color: #0d1b35;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+QLabel#CourseCount {
+    color: #586982;
+    background: #f5f8fc;
+    border-radius: 11px;
+    min-width: 26px;
+    min-height: 22px;
+    max-height: 22px;
+    padding: 0 3px;
+    font-weight: 600;
+}
+
+QLabel[role="course-heading"] {
+    color: #0d1b35;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+QLabel[role="course-meta"] {
+    color: #586982;
+    font-size: 14px;
+}
+
+QLabel[role="course-warning"] {
+    color: #a25509;
+}
+
+QListWidget#CourseList, QListWidget#CourseList::item, QListWidget#CourseList::item:selected {
     background: transparent;
     border: none;
+    padding: 0;
+    outline: none;
 }
 
 QFrame#CourseListCard {
     background: #ffffff;
-    border: 1px solid #e5eaf1;
-    border-radius: 12px;
+    border: 1px solid #dfe5ee;
+    border-radius: 10px;
 }
 
 QFrame#CourseListCard[selected="true"] {
-    background: #f4f8ff;
-    border-color: #b9cdf1;
+    background: #eaf2ff;
+    border-color: #eaf2ff;
+    border-left: 4px solid #387bf2;
+    padding-right: 3px;
 }
 
-QFrame#CourseListSelectionBar {
+QLabel[role="course-card-title"] {
+    color: #0d1b35;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+QLabel[role="course-card-statistics"] {
+    color: #586982;
+    font-size: 13px;
+}
+
+QProgressBar#CourseCardProgress {
+    background: #e4eaf3;
+    border: none;
+    border-radius: 3px;
+}
+
+QProgressBar#CourseCardProgress::chunk {
+    background: #3478f5;
+    border-radius: 3px;
+}
+
+QLineEdit#CourseSearch, QComboBox#CourseStage {
+    color: #24344d;
+    background: #ffffff;
+    border: 1px solid #dfe5ee;
+    border-radius: 8px;
+    min-height: 36px;
+}
+
+QLineEdit#CourseSearch:focus, QComboBox#CourseStage:focus,
+QComboBox#CourseStage:hover {
+    border-color: #6497f8;
+}
+
+QComboBox#CourseStage {
+    padding-right: 30px;
+}
+
+QComboBox#CourseStage::drop-down {
+    border: none;
+    width: 0;
+}
+
+QComboBox#CourseStage:disabled {
+    color: #24344d;
+    background: #f5f8fc;
+}
+
+QFrame#CourseUnit {
+    background: #ffffff;
+    border: 1px solid #dfe5ee;
+    border-radius: 10px;
+}
+
+QToolButton#CourseUnitHeader, QToolButton#CourseLesson {
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 0;
     background: transparent;
-    border-top-left-radius: 10px;
-    border-bottom-left-radius: 10px;
 }
 
-QFrame#CourseListCard[selected="true"] QFrame#CourseListSelectionBar {
-    background: #4b78b8;
+QToolButton#CourseUnitHeader {
+    background: #f5f8fc;
+}
+
+QToolButton#CourseLesson[current="true"], QToolButton#CourseUnitHeader:hover {
+    background: #eaf2ff;
+}
+
+QToolButton#CourseLesson:hover {
+    background: #f3f7ff;
+}
+
+QToolButton#CourseLesson:focus, QToolButton#CourseUnitHeader:focus {
+    border-color: #6397ec;
+}
+
+QLabel[role="course-unit-title"] {
+    color: #0d1b35;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+QLabel[role="course-day"], QLabel[role="course-lesson-title"] {
+    color: #24344d;
+    font-size: 15px;
+}
+
+QLabel[role="course-day"] {
+    font-weight: 600;
+}
+
+QPushButton#CourseReload, QPushButton#CourseLink {
+    color: #195adf;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    min-height: 28px;
+    padding: 0 7px;
+    font-weight: 600;
+}
+
+QPushButton#CourseReload:hover, QPushButton#CourseLink:hover {
+    background: #eaf2ff;
+}
+
+QPushButton#CourseStart {
+    background: #215fea;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    min-height: 32px;
+    padding: 0 17px;
+    font-weight: 600;
+}
+
+QPushButton#CourseStart:hover {
+    background: #164cca;
+}
+
+QPushButton#CourseStart:focus, QPushButton#CourseLink:focus, QPushButton#CourseReload:focus {
+    border: 1px solid #79a4ff;
 }
 
 QPushButton#CourseBackButton {
@@ -348,139 +500,6 @@ QPushButton#CourseBackButton:hover {
 
 QPushButton#CourseBackButton:pressed {
     background: #dfeafb;
-}
-
-QFrame#CourseProgressCard {
-    background: #ffffff;
-    border: 1px solid #e1e7ef;
-    border-radius: 12px;
-}
-
-QLabel[role="course-progress-title"] {
-    color: #334155;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-QLabel[role="course-progress-value"] {
-    color: #245fbe;
-    font-size: 18px;
-    font-weight: 700;
-}
-
-QLabel[role="course-progress-detail"], QLabel[role="course-progress-status"] {
-    color: #64748b;
-    font-size: 13px;
-}
-
-QProgressBar#CourseOverallProgress {
-    min-height: 10px;
-    max-height: 10px;
-    background: #e7edf5;
-    border: none;
-    border-radius: 5px;
-}
-
-QProgressBar#CourseOverallProgress::chunk {
-    background: #3974d8;
-    border-radius: 5px;
-}
-
-QTreeWidget#CourseHierarchy {
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    outline: none;
-}
-
-QTreeWidget#CourseHierarchy::item {
-    background: transparent;
-    border: none;
-    padding: 3px 0;
-}
-
-QTreeWidget#CourseHierarchy::item:selected {
-    background: #eaf2ff;
-    color: #111827;
-}
-
-QFrame#CourseStructureRow {
-    border: none;
-    border-radius: 10px;
-}
-
-QFrame#CourseStructureRow[kind="level"] {
-    background: #eef4fc;
-    border: 1px solid #d7e3f2;
-}
-
-QFrame#CourseStructureRow[kind="unit"] {
-    background: #ffffff;
-    border: 1px solid #e3e8ef;
-}
-
-QFrame#CourseStructureRow[kind="lesson"] {
-    background: #fbfcfe;
-    border: 1px solid #edf0f4;
-}
-
-QLabel[role="course-structure-level-title"] {
-    color: #172033;
-    font-size: 16px;
-    font-weight: 700;
-}
-
-QLabel[role="course-structure-unit-title"] {
-    color: #243149;
-    font-size: 15px;
-    font-weight: 600;
-}
-
-QLabel[role="course-structure-lesson-title"] {
-    color: #334155;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-QLabel[role="course-structure-metadata"], QLabel[role="course-structure-status"] {
-    color: #718096;
-    font-size: 12px;
-}
-
-QLabel[role="course-structure-percentage"] {
-    color: #3970be;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-QProgressBar#CourseStructureProgress {
-    min-height: 7px;
-    max-height: 7px;
-    background: #e3e9f1;
-    border: none;
-    border-radius: 3px;
-}
-
-QProgressBar#CourseStructureProgress::chunk {
-    background: #4d7fd1;
-    border-radius: 3px;
-}
-
-QLabel[role="course-card-title"] {
-    color: #111827;
-    font-size: 18px;
-    font-weight: 600;
-}
-
-QLabel[role="course-card-description"] {
-    color: #64748b;
-    font-size: 14px;
-    font-weight: 400;
-}
-
-QLabel[role="course-card-statistics"] {
-    color: #94a3b8;
-    font-size: 12px;
 }
 
 QLabel[role="metric-title"] {

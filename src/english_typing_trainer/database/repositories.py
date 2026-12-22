@@ -11,7 +11,7 @@ from english_typing_trainer.models.section import ArticleSection
 from english_typing_trainer.models.vocabulary import PracticeSet, PracticeSetItem, VocabularyItem
 from english_typing_trainer.statistics.metrics import MIN_EFFECTIVE_CHARACTERS, MIN_EFFECTIVE_SECONDS
 
-ARTICLE_PRACTICE_TYPES = ("article", "article_section")
+ARTICLE_PRACTICE_TYPES = ("article", "article_section", "chinese_article")
 SPECIAL_PRACTICE_TYPES = (
     "error_words",
     "error_characters",
@@ -68,6 +68,22 @@ class ArticleRepository:
         query += " ORDER BY a.imported_at DESC"
         rows = self._connection_provider().execute(query, params).fetchall()
         return [self._row_to_article(row) for row in rows]
+
+    def recent_typing_progress(self):
+        """Yield compact progress rows independent of the article library's search filter."""
+        return self._connection_provider().execute(
+            """
+            SELECT a.id, a.title, a.character_count, a.section_count, a.last_practiced_at,
+                   p.completed_section_count, p.current_section_index,
+                   sec.start_offset + p.current_character_index AS position
+            FROM articles a
+            JOIN article_progress p ON p.article_id = a.id
+            JOIN article_sections sec ON sec.article_id = a.id
+                AND sec.section_index = p.current_section_index AND sec.is_active = 1
+            WHERE a.is_deleted = 0 AND a.last_practiced_at IS NOT NULL AND a.character_count > 0
+            ORDER BY a.last_practiced_at DESC, a.id DESC
+            """
+        )
 
     def get_article(self, article_id: int, include_deleted: bool = False) -> Article | None:
         query = """
@@ -237,7 +253,7 @@ class ArticleRepository:
     def update_last_practiced(self, connection: sqlite3.Connection, article_id: int) -> None:
         connection.execute(
             "UPDATE articles SET last_practiced_at = ? WHERE id = ?",
-            (now_iso(), article_id),
+            (datetime.now().isoformat(), article_id),
         )
 
     def update_progress(
@@ -647,6 +663,15 @@ class PracticeRepository:
             "types": types,
         }
 
+    def recent_error_count(self, days: int) -> int:
+        start = (date.today() - timedelta(days=days - 1)).isoformat()
+        return self._connection_provider().execute(
+            f"""SELECT COUNT(*) FROM typing_errors te
+                JOIN practice_sessions ps ON ps.id = te.session_id
+                WHERE date(te.occurred_at) >= date(?) AND NOT ({self._automated_sql('ps')})""",
+            (start,),
+        ).fetchone()[0]
+
     def list_error_events(self, days: int | None = None) -> list[sqlite3.Row]:
         sql = f"""
             SELECT
@@ -720,7 +745,7 @@ class PracticeRepository:
         practice_scope = (
             f"{alias}.practice_type IN ('article', 'article_section') AND "
             if article_only
-            else ""
+            else f"{alias}.practice_type != 'chinese_article' AND "
         )
         return (
             f"{practice_scope}{alias}.completed = 1"
@@ -1098,6 +1123,12 @@ class SettingsRepository:
     def __init__(self, connection_provider) -> None:
         self._connection_provider = connection_provider
 
+    def get(self, key: str) -> str | None:
+        row = self._connection_provider().execute(
+            "SELECT value FROM settings WHERE key = ?", (key,)
+        ).fetchone()
+        return row[0] if row else None
+
     def get_all(self) -> dict[str, str]:
         rows = self._connection_provider().execute("SELECT key, value FROM settings").fetchall()
         return {row["key"]: row["value"] for row in rows}
@@ -1111,5 +1142,5 @@ class SettingsRepository:
                 value = excluded.value,
                 updated_at = excluded.updated_at
             """,
-            [(key, value, now_iso()) for key, value in values.items()],
+            [(key, value, datetime.now().isoformat()) for key, value in values.items()],
         )

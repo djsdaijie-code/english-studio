@@ -175,6 +175,24 @@ def test_today_learning_time_includes_unflushed_active_seconds(tmp_path: Path) -
         context.database.close()
 
 
+@pytest.mark.parametrize("finish", ["stop", "resume"])
+def test_late_event_cannot_count_idle_time_twice_or_backdate_new_input(tmp_path: Path, finish: str) -> None:
+    context, clock, tracker = _tracker(tmp_path, datetime(2026, 7, 13, 23, 58))
+    try:
+        tracker.activity("typing_activity")
+        clock.advance(65)
+        tracker.tick()
+        clock.advance(600)
+        if finish == "resume":
+            tracker.activity("typing_activity")
+            clock.advance(12)
+        tracker.stop()
+        assert context.learning_repository.effective_seconds(date(2026, 7, 13)) == 90
+        assert context.learning_repository.effective_seconds(date(2026, 7, 14)) == (12 if finish == "resume" else 0)
+    finally:
+        context.database.close()
+
+
 def test_today_learning_time_bar_formats_and_temporarily_hides() -> None:
     _app()
     bar = TodayLearningTimeBar()

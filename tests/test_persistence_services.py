@@ -134,6 +134,33 @@ def test_progress_and_sessions_are_saved_for_complete_and_incomplete_runs(tmp_pa
         rows = practice_repo.list_sessions_for_article(imported.article.id)
         assert len(rows) == 2
         assert {int(row["completed"]) for row in rows} == {0, 1}
+
+        # Opening a completed article is playable, and simply opening it preserves progress.
+        replay = context.practice_service.load_practice_material(imported.article.id, mode="resume")
+        assert replay.resume_character_index == 0
+        assert replay.completed_section_count == 0
+        assert context.article_library.get_article(imported.article.id).completed_section_count == 1
+    finally:
+        context.database.close()
+
+
+def test_resume_at_an_old_section_end_advances_without_rewriting_progress(tmp_path: Path) -> None:
+    context = build_app_context(data_dir=tmp_path / "data")
+    try:
+        path = tmp_path / "sections.txt"
+        path.write_text("First. Second. Third. Fourth.", encoding="utf-8")
+        article = context.article_library.import_txt_file(path, 300).article
+        context.article_library.resegment_article(article.id, 8)
+        first, second, *_ = context.article_library.get_sections(article.id)
+        with context.database.transaction() as connection:
+            ArticleRepository(context.database.connect).update_progress(
+                connection, article.id, 0, len(first.text), 0
+            )
+        resumed = context.practice_service.load_practice_material(article.id)
+        assert resumed.section_id == second.id
+        assert resumed.resume_character_index == 0
+        assert resumed.completed_section_count == 1
+        assert context.article_library.get_article(article.id).current_section_index == 0
     finally:
         context.database.close()
 

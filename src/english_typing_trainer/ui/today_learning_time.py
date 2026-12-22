@@ -51,7 +51,8 @@ class TodayLearningTimeBar(QFrame):
 
     def set_seconds(self, seconds: float) -> None:
         self._seconds = max(0.0, float(seconds))
-        self._refresh_display()
+        if not self._time_hidden:
+            self.value_label.setText(format_learning_duration(self._seconds))
 
     def set_hide_control_visible(self, visible: bool) -> None:
         self.visibility_button.setVisible(visible)

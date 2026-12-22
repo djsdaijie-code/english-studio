@@ -3,6 +3,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+from PySide6.QtCore import Qt
 from PySide6.QtGui import QFont, QFontDatabase
 from PySide6.QtWidgets import QApplication, QWidget
 
@@ -19,6 +20,9 @@ def style_root() -> Path:
 
 def resolve_theme(theme_name: str) -> str:
     if theme_name == "system":
+        app = QApplication.instance()
+        if app and app.styleHints().colorScheme() == Qt.ColorScheme.Dark:
+            return "dark"
         return "light"
     return theme_name if theme_name in {"light", "dark"} else "light"
 
@@ -30,6 +34,8 @@ def load_stylesheet(theme_name: str) -> str:
 
 
 def build_app_font(font_size: int = 14) -> QFont:
+    if sys.platform == "darwin":
+        return QFont("PingFang SC", font_size)
     for font_path in (
         Path(r"C:\Windows\Fonts\msyh.ttc"),
         Path(r"C:\Windows\Fonts\msyhbd.ttc"),

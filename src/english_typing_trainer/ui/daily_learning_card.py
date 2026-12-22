@@ -153,15 +153,22 @@ class DailyLearningCard(QFrame):
 
         elapsed = int(data.effective_seconds)
         self.goal_label[1].setText(f"{goal_minutes} 分钟")
-        self.time_label[1].setText(f"{elapsed // 60} 分钟")
+        self.time_label[1].setText(f"{elapsed} 秒" if 0 < elapsed < 60 else f"{elapsed // 60} 分钟")
         self.streak_label[1].setText(f"{data.current_streak} 天")
         self.rank_value[1].setText(data.current_rank)
-        self.heading.setText("今日已完成，坚持得很好" if data.checked_in else "继续一点，进步看得见")
+        if elapsed >= goal_seconds:
+            self.heading.setText("今日学习目标已完成")
+        else:
+            minutes, seconds = divmod(goal_seconds - elapsed, 60)
+            duration = f"{minutes} 分 {seconds} 秒" if minutes and seconds else f"{minutes} 分钟" if minutes else f"{seconds} 秒"
+            self.heading.setText(f"距离今日目标还有 {duration}")
         if data.next_tier_minutes is None:
             self.tier_label.setText("已达到今日最高经验档位，继续学习仍会记录有效时间")
         else:
-            remaining = max(0, data.next_tier_minutes * 60 - data.effective_seconds)
-            self.tier_label.setText(f"距离 {data.next_tier_minutes} 分钟档位还差 {int(remaining) // 60} 分钟")
+            self.tier_label.setText(
+                f"今日已打卡  ·  下一经验档位 {data.next_tier_minutes} 分钟"
+                if data.checked_in else "累计学习 15 分钟后自动打卡"
+            )
 
         self.checkin_label.setText("今日已自动打卡" if data.checked_in else "达到 15 分钟自动打卡")
         self.total_label.setText(f"累计有效打卡 {data.total_checkin_days} 天 · 本月 {data.month_completed} 天")
