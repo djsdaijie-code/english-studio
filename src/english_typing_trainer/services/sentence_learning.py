@@ -69,6 +69,7 @@ class SentenceLearningSession:
         self.current_session = self._new_typing_session(start_character_index)
         self.attempts: list[SentenceAttemptResult] = []
         self._total_started: float | None = None
+        self._total_finished: float | None = None
         self._sentence_total_started: float | None = None
         self._active_started: float | None = None
         self._last_input_at: float | None = None
@@ -94,7 +95,6 @@ class SentenceLearningSession:
         now = self._clock()
         self._resume_for_input(now)
         result = self.current_session.handle_character(character)
-        self._last_input_at = now
         if self.current_session.is_complete:
             self._finish_sentence(now)
         return result
@@ -102,12 +102,18 @@ class SentenceLearningSession:
     def handle_backspace(self) -> bool:
         if self.state in {SentenceLearningState.MANUAL_PAUSED, SentenceLearningState.LEARNING_PAUSED, SentenceLearningState.COMPLETED}:
             return False
-        return self.current_session.handle_backspace()
+        if not self.current_session.handle_backspace():
+            return False
+        self._resume_for_input(self._clock())
+        return True
 
     def check_idle(self) -> bool:
+        return self._check_idle_at(self._clock())
+
+    def _check_idle_at(self, now: float) -> bool:
+        # Input can arrive before a delayed UI timer, e.g. after waking from sleep.
         if self.idle_pause_seconds <= 0 or self.state != SentenceLearningState.TYPING or self._last_input_at is None:
             return False
-        now = self._clock()
         deadline = self._last_input_at + self.idle_pause_seconds
         if now < deadline:
             return False
@@ -133,9 +139,10 @@ class SentenceLearningSession:
             return
         if self.state == SentenceLearningState.COMPLETED:
             return
+        self._check_idle_at(now)
         self._resume_state = self.state
         self._stop_current_interval(now)
-        self._manual_started = now
+        self._manual_started = now if self._total_started is not None else None
         self.state = SentenceLearningState.MANUAL_PAUSED
 
     def focus_lost(self) -> None:
@@ -150,6 +157,7 @@ class SentenceLearningSession:
             self._learning += now - self._learning_started
         self._learning_started = None
         if self.current_index + 1 >= len(self.sentences):
+            self._total_finished = now
             self.state = SentenceLearningState.COMPLETED
             return False
         self.current_index += 1
@@ -160,7 +168,8 @@ class SentenceLearningSession:
         return True
 
     def timing_snapshot(self) -> LearningTimingSnapshot:
-        now = self._clock()
+        now = self._total_finished if self._total_finished is not None else self._clock()
+        self._check_idle_at(now)
         active = self._active + ((now - self._active_started) if self._active_started is not None else 0.0)
         learning = self._learning + ((now - self._learning_started) if self._learning_started is not None else 0.0)
         idle = self._idle + ((now - self._idle_started) if self._idle_started is not None else 0.0)
@@ -169,6 +178,8 @@ class SentenceLearningSession:
         return LearningTimingSnapshot(max(active, 0.0), max(total, 0.0), max(learning, 0.0), max(idle, 0.0), max(manual, 0.0))
 
     def _resume_for_input(self, now: float) -> None:
+        self._check_idle_at(now)
+        self._last_input_at = now
         if self._total_started is None:
             self._total_started = now
             self._sentence_total_started = now

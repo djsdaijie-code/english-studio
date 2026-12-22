@@ -25,11 +25,20 @@ from english_typing_trainer.models.settings import AppSettings
 from english_typing_trainer.courses.models import CourseVisualPrompt
 from english_typing_trainer.services.sentence_learning import SentenceLearningSession, SentenceLearningState
 from english_typing_trainer.statistics.metrics import calculate_cpm, calculate_wpm
-from english_typing_trainer.typing_engine.session import TypingSession
+from english_typing_trainer.typing_engine.session import SessionSnapshot, TypingSession
 from english_typing_trainer.ui.practice_view import FocusTextBrowser, PracticeInputEdit
 
 
 class SentencePracticeView(QWidget):
+    _STATE_HINTS = {
+        SentenceLearningState.WAITING_FIRST_INPUT: "输入第一个字符后开始计时",
+        SentenceLearningState.TYPING: "正在计时，按 Esc 暂停",
+        SentenceLearningState.IDLE_PAUSED: "计时已暂停，继续输入即可恢复",
+        SentenceLearningState.MANUAL_PAUSED: "练习已暂停，按 Esc 继续",
+        SentenceLearningState.LEARNING_PAUSED: "有效计时已暂停，请阅读翻译；按 Space 重听，按 Enter 进入下一句",
+        SentenceLearningState.COMPLETED: "本段练习已完成",
+    }
+
     back_requested = Signal()
     session_completed = Signal(object)
     attempt_completed = Signal(object)
@@ -41,6 +50,7 @@ class SentencePracticeView(QWidget):
     content_preparation_requested = Signal(object, float)
     word_collection_requested = Signal(str, int, int)
     learning_activity = Signal(str)
+    learning_paused = Signal()
     course_words_requested = Signal()
 
     def __init__(self, parent: QWidget | None = None) -> None:
@@ -48,6 +58,7 @@ class SentencePracticeView(QWidget):
         self.material: PracticeMaterial | None = None
         self.sentences: list[ArticleSentence] = []
         self.learning: SentenceLearningSession | None = None
+        self._displayed_state: SentenceLearningState | None = None
         self.session: TypingSession | None = None
         self._font_size = 22
         self._emitted_attempts = 0
@@ -63,7 +74,7 @@ class SentencePracticeView(QWidget):
         self._section_start_offset = 0
         self._timer = QTimer(self)
         self._timer.setInterval(250)
-        self._timer.timeout.connect(self._tick)
+        self._timer.timeout.connect(self._update_stats)
         self._build_ui()
         for widget in self.findChildren(QWidget):
             widget.installEventFilter(self)
@@ -84,15 +95,16 @@ class SentencePracticeView(QWidget):
             top.addWidget(widget, stretch=stretch)
         layout.addLayout(top)
 
-        stats = QFrame(); stats.setObjectName("Card")
-        row = QHBoxLayout(stats); row.setContentsMargins(16, 8, 16, 8); row.setSpacing(28)
+        self.stats_frame = QFrame()
+        self.stats_frame.setObjectName("Card")
+        row = QHBoxLayout(self.stats_frame); row.setContentsMargins(16, 8, 16, 8); row.setSpacing(28)
         self.wpm_value = self._stat(row, "WPM")
         self.cpm_value = self._stat(row, "CPM")
         self.accuracy_value = self._stat(row, "正确率")
         self.errors_value = self._stat(row, "错误数")
         self.active_value = self._stat(row, "有效输入")
-        row.addStretch(1); layout.addWidget(stats)
-        self.state_label = QLabel("输入第一个字符后开始计时"); self.state_label.setProperty("role", "subtitle"); layout.addWidget(self.state_label)
+        row.addStretch(1); layout.addWidget(self.stats_frame)
+        self.state_label = QLabel(); self.state_label.setProperty("role", "subtitle"); layout.addWidget(self.state_label)
 
         self.course_actions = QWidget()
         course_actions_layout = QHBoxLayout(self.course_actions)
@@ -241,11 +253,18 @@ class SentencePracticeView(QWidget):
                 sentence_index = index; local_position = max(0, min(absolute - sentence.start_offset, len(sentence.text))); break
         self.learning = SentenceLearningSession(sentences, case_sensitive=settings.case_sensitive, idle_pause_seconds=settings.idle_pause_seconds, start_sentence_index=sentence_index, start_character_index=local_position)
         self.session = TypingSession(material.section_text, case_sensitive=settings.case_sensitive, start_position=material.resume_character_index)
-        self.title_label.setText(material.article_title); self.pause_button.setText("暂停")
+        self._displayed_state = None
+        self.stats_frame.setVisible(settings.show_live_stats)
+        self.title_label.setText(material.article_title)
         self._show_translation = settings.show_translation_after_sentence
         self._auto_translate = settings.translation_auto_on_demand
         self.speech_controls.set_speed(settings.tts_speed)
-        self._font_size = max(18, min(26, settings.font_size + 4)); self._apply_font(); self._show_sentence(); self._timer.start(); QTimer.singleShot(0, self._restore_focus)
+        self._font_size = max(18, min(26, settings.font_size + 4))
+        self._apply_font()
+        self._show_sentence()
+        if self.isVisible():
+            self._timer.start()
+        QTimer.singleShot(0, self._restore_focus)
 
     def _handle_key(self, event: QKeyEvent) -> None:
         if not self.learning or not self.session: return
@@ -268,13 +287,16 @@ class SentencePracticeView(QWidget):
         if result is None: return
         self._prepare_current_sentence_content()
         self.session.handle_character(character)
+        if (
+            self.learning.state == SentenceLearningState.LEARNING_PAUSED
+            and self.learning.current_index == len(self.sentences) - 1
+        ):
+            self.session.skip_whitespace_to(len(self.session.content))
         self.learning_activity.emit("typing_activity")
         self.input_feedback.setText("输入正确" if result else "输入错误，已继续前进")
         self._emit_new_attempts(); self._refresh()
         if self.learning.state == SentenceLearningState.LEARNING_PAUSED:
             self.learning_activity.emit("sentence_completed")
-            self._set_input_active(False)
-            self.state_label.setText("有效计时已暂停，请阅读翻译；按 Space 重听，按 Enter 进入下一句")
             if self._course_mode:
                 self._show_course_translation()
             elif self._show_translation and self._auto_translate:
@@ -289,28 +311,40 @@ class SentencePracticeView(QWidget):
         if event.key() == Qt.Key.Key_Tab: return "\t"
         text = event.text(); return text if len(text) == 1 and text.isprintable() else ""
 
-    def _tick(self) -> None:
-        if not self.learning: return
-        if self.learning.check_idle(): self.state_label.setText("计时已暂停，继续输入即可恢复")
-        self._update_stats()
+    def _sync_timing_state(self) -> None:
+        if not self.learning or self.learning.state == self._displayed_state:
+            return
+        state = self.learning.state
+        self._displayed_state = state
+        self.state_label.setText(self._STATE_HINTS.get(state, ""))
+        self.pause_button.setText("继续" if state == SentenceLearningState.MANUAL_PAUSED else "暂停")
+        self._set_input_active(state in {
+            SentenceLearningState.WAITING_FIRST_INPUT,
+            SentenceLearningState.TYPING,
+            SentenceLearningState.IDLE_PAUSED,
+        })
 
     def _toggle_pause(self) -> None:
         if not self.learning: return
         self.learning.toggle_manual_pause()
-        paused = self.learning.state == SentenceLearningState.MANUAL_PAUSED
-        self.pause_button.setText("继续" if paused else "暂停")
-        self.state_label.setText("练习已手动暂停" if paused else "练习已继续")
-        self._set_input_active(not paused)
-        if not paused: self._restore_focus()
+        self._update_stats()
+        if self.learning.state == SentenceLearningState.MANUAL_PAUSED:
+            self.learning_paused.emit()
+        elif self.learning.state == SentenceLearningState.LEARNING_PAUSED:
+            self.input_edit.setFocus(Qt.FocusReason.OtherFocusReason)
+        else:
+            self._restore_focus()
 
     def _next_sentence(self) -> None:
         if not self.learning or self.learning.state != SentenceLearningState.LEARNING_PAUSED: return
         self.learning_activity.emit("next_item")
         if self.learning.next_sentence():
-            self._show_sentence(); self.state_label.setText("输入第一个字符后开始计时"); self._set_input_active(True); self._restore_focus()
+            self._show_sentence()
+            self._restore_focus()
         else:
-            self.session.skip_whitespace_to(len(self.session.content))
-            self._timer.stop(); self._prepare_aggregate_snapshot(); self.session_completed.emit(self._aggregate_snapshot())
+            self._timer.stop()
+            self._sync_timing_state()
+            self.session_completed.emit(self.current_snapshot())
 
     def _show_sentence(self) -> None:
         sentence = self.current_sentence
@@ -318,6 +352,7 @@ class SentencePracticeView(QWidget):
         if self.session:
             local_start = sentence.start_offset - self._section_start_offset
             self.session.skip_whitespace_to(local_start)
+        self.input_feedback.setText("等待输入")
         self.sentence_label.setText(f"第 {self.learning.current_index + 1} / {len(self.sentences)} 句")
         prompt = self._current_visual_prompt()
         self._set_visual_prompt(prompt)
@@ -418,6 +453,10 @@ class SentencePracticeView(QWidget):
         self._request_speech(float(self.speech_controls.speed_combo.currentData()))
 
     def eventFilter(self, watched, event) -> bool:  # type: ignore[override]
+        if event.type() == QEvent.Type.KeyPress and event.key() == Qt.Key.Key_Escape:
+            if not event.isAutoRepeat():
+                self._toggle_pause()
+            return True
         should_repeat = (
             event.type() == QEvent.Type.KeyPress
             and event.key() == Qt.Key.Key_Space
@@ -534,17 +573,31 @@ class SentencePracticeView(QWidget):
 
     def _update_stats(self) -> None:
         if not self.learning or not self.session: return
-        timing=self.learning.timing_snapshot(); snap=self.session.snapshot(); self.wpm_value.setText(f"{calculate_wpm(snap.correct_characters,timing.active_seconds):.1f}"); self.cpm_value.setText(f"{calculate_cpm(snap.correct_characters,timing.active_seconds):.1f}")
-        self.accuracy_value.setText(f"{snap.accuracy:.1f}%"); self.errors_value.setText(str(snap.error_keystrokes)); self.active_value.setText(f"{timing.active_seconds:.1f} 秒")
+        snap = self.current_snapshot()
+        self._sync_timing_state()
+        self.wpm_value.setText(f"{snap.wpm:.1f}")
+        self.cpm_value.setText(f"{snap.cpm:.1f}")
+        self.accuracy_value.setText(f"{snap.accuracy:.1f}%")
+        self.errors_value.setText(str(snap.error_keystrokes))
+        self.active_value.setText(f"{snap.elapsed_active_seconds:.1f} 秒")
 
-    def _aggregate_snapshot(self):
-        snap=self.session.snapshot(); timing=self.learning.timing_snapshot(); return replace(snap,elapsed_active_seconds=timing.active_seconds,paused_seconds=timing.learning_seconds+timing.idle_seconds+timing.manual_paused_seconds,wpm=calculate_wpm(snap.correct_characters,timing.active_seconds),cpm=calculate_cpm(snap.correct_characters,timing.active_seconds))
-
-    def current_snapshot(self):
-        self._prepare_aggregate_snapshot(); return self._aggregate_snapshot()
-
-    def _prepare_aggregate_snapshot(self) -> None:
-        timing=self.learning.timing_snapshot(); self.session.timing_breakdown={"total_elapsed_seconds":timing.total_elapsed_seconds,"learning_seconds":timing.learning_seconds,"idle_seconds":timing.idle_seconds,"manual_paused_seconds":timing.manual_paused_seconds}
+    def current_snapshot(self) -> SessionSnapshot:
+        assert self.session is not None and self.learning is not None
+        timing = self.learning.timing_snapshot()
+        snap = self.session.snapshot()
+        self.session.timing_breakdown = {
+            "total_elapsed_seconds": timing.total_elapsed_seconds,
+            "learning_seconds": timing.learning_seconds,
+            "idle_seconds": timing.idle_seconds,
+            "manual_paused_seconds": timing.manual_paused_seconds,
+        }
+        return replace(
+            snap,
+            elapsed_active_seconds=timing.active_seconds,
+            paused_seconds=timing.learning_seconds + timing.idle_seconds + timing.manual_paused_seconds,
+            wpm=calculate_wpm(snap.correct_characters, timing.active_seconds),
+            cpm=calculate_cpm(snap.correct_characters, timing.active_seconds),
+        )
 
     def _stat(self,row,title):
         box=QVBoxLayout(); label=QLabel(title); label.setProperty("role","metric-title"); value=QLabel("-"); value.setProperty("role","metric-value"); box.addWidget(label); box.addWidget(value); row.addLayout(box); return value
@@ -555,9 +608,19 @@ class SentencePracticeView(QWidget):
     def resizeEvent(self,event) -> None:
         super().resizeEvent(event); self.main_splitter.setOrientation(Qt.Orientation.Vertical if self.width()<1100 else Qt.Orientation.Horizontal)
 
-    def focusOutEvent(self,event) -> None:
-        if self.learning and not self.isActiveWindow(): self.learning.focus_lost(); self.pause_button.setText("继续"); self.state_label.setText("窗口失去焦点，练习已暂停")
-        super().focusOutEvent(event)
+    def event(self, event: QEvent) -> bool:
+        if event.type() == QEvent.Type.Hide:
+            self._timer.stop()
+        elif event.type() == QEvent.Type.Show and self.learning and self.learning.state != SentenceLearningState.COMPLETED:
+            self._timer.start()
+        elif event.type() == QEvent.Type.WindowDeactivate and self.isVisible() and self.learning:
+            state = self.learning.state
+            if state in {SentenceLearningState.TYPING, SentenceLearningState.IDLE_PAUSED}:
+                self.learning.focus_lost()
+                self._update_stats()
+            if state != SentenceLearningState.MANUAL_PAUSED:
+                self.learning_paused.emit()
+        return super().event(event)
 
     def _restore_focus(self) -> None:
         if not self.learning or self.learning.state in {SentenceLearningState.LEARNING_PAUSED, SentenceLearningState.MANUAL_PAUSED, SentenceLearningState.COMPLETED}:

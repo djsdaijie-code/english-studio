@@ -63,6 +63,37 @@ def test_chinese_speed_counts_correct_hanzi_instead_of_english_wpm() -> None:
     assert 1.9 <= snapshot.cpm <= 2.0
 
 
+def test_chinese_speed_excludes_erased_hanzi_and_punctuation() -> None:
+    session = TypingSession("中，文", speed_mode="chinese")
+    session.handle_character("中")
+    session.handle_character("，")
+    assert session.handle_backspace()
+    assert session.snapshot().speed_characters == 1
+    assert session.handle_backspace()
+    assert session.snapshot().speed_characters == 0
+    for character in "中，文":
+        session.handle_character(character)
+    result = session.snapshot()
+    assert result.speed_characters == 2
+    assert result.correct_characters == 3
+    assert result.correct_keystrokes == 5
+
+
+def test_ime_commit_cannot_spill_over_to_a_new_session() -> None:
+    app = QApplication.instance() or QApplication([])
+    view = PracticeView()
+    try:
+        material = PracticeMaterial(1, "练习", 1, 0, 1, "中文", speed_mode="chinese")
+        view.start_practice(material, AppSettings())
+        view.session_completed.connect(lambda _: view.start_practice(material, AppSettings()))
+        view._handle_committed_text("中文输入")
+        app.processEvents()
+        assert view.session.position == 0
+        assert view.input_edit.toPlainText() == ""
+    finally:
+        view.close()
+
+
 def test_chinese_ime_commit_is_visible_and_advances_one_target_per_character() -> None:
     app = QApplication.instance() or QApplication([])
     view = PracticeView()

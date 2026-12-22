@@ -187,11 +187,10 @@ class SpecialPracticePage(QWidget):
         self.today_review_button.clicked.connect(self.start_today_review_requested.emit)
         self.start_saved_button.clicked.connect(self._emit_start_saved)
 
-    def set_summary(self, summary: dict[str, int]) -> None:
+    def set_summary(self, summary: dict[str, int], card_count: int | None = None) -> None:
         self.summary_label.setText(
-            f"待复习 {summary['due_count']} 个，逾期 {summary['overdue_count']} 个，"
-            f"新增 {summary['new_count']} 个，学习中 {summary['learning_count']} 个，"
-            f"已掌握 {summary['mastered_count']} 个。"
+            f"本轮可复习 {card_count} 张卡片，包含拼写和词义。" if card_count
+            else "当前没有待复习卡片。" if card_count == 0 else "复习数量暂不可用。"
         )
         self.entry_cards["vocabulary_review"].setText(f"可练数量：{summary['due_count']} 个")
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
+from datetime import datetime
 
 from english_typing_trainer.database.repositories import SettingsRepository
 from english_typing_trainer.models.article import Article
@@ -55,21 +56,47 @@ class ReadingService:
             self._save(article, 0, False, source_url=source_url.strip())
         return article
 
-    def _bookmark(self, article_id: int) -> dict:
-        raw = self._settings.get_all().get(self._key(article_id), "{}")
+    @staticmethod
+    def _parse_bookmark(raw: str | None) -> dict:
         try:
-            value = json.loads(raw)
-            return value if isinstance(value, dict) else {}
-        except (ValueError, TypeError):
+            value = json.loads(raw or "{}")
+            if not isinstance(value, dict) or not value:
+                return {}
+            total = max(0, int(value.get("total", 0)))
+            index = max(0, min(int(value.get("index", 0)), total - 1))
+        except (ValueError, TypeError, OverflowError):
             return {}
+        return value | {"index": index, "total": total, "completed": value.get("completed") is True}
+
+    def _bookmark(self, article_id: int) -> dict:
+        return self._parse_bookmark(self._settings.get(self._key(article_id)))
 
     def list_articles(self) -> list[tuple[Article, dict]]:
         settings = self._settings.get_all()
-        return [
-            (article, self._bookmark(article.id))
-            for article in self.context.article_library.list_articles()
-            if self._key(article.id) in settings
-        ]
+        result = []
+        for article in self.context.article_library.list_articles():
+            key = self._key(article.id)
+            if key in settings:
+                saved = self._parse_bookmark(settings[key])
+                result.append((article, saved if saved.get("content_hash") == article.content_hash else {}))
+        return result
+
+    def recent_bookmarks(self):
+        """Read only bookmark metadata, without loading articles or starting translation."""
+        rows = self.context.database.connect().execute(
+            """SELECT a.id, a.title, a.content_hash, s.value, s.updated_at
+               FROM settings s JOIN articles a ON s.key = 'reading.article.' || a.id
+               WHERE a.is_deleted = 0 ORDER BY s.updated_at DESC, a.id DESC"""
+        )
+        for row in rows:
+            saved = self._parse_bookmark(row["value"])
+            if not saved.get("total") or saved.get("content_hash") != row["content_hash"]:
+                continue
+            try:
+                stamp = datetime.fromisoformat(row["updated_at"])
+            except (TypeError, ValueError):
+                continue
+            yield row["id"], row["title"], stamp, saved
 
     def load(self, article_id: int, *, restart: bool = False) -> ReadingMaterial:
         article = self.context.article_library.get_article(article_id)
@@ -84,10 +111,7 @@ class ReadingService:
             raise ValueError("文章没有可精读的句子。")
         saved = self._bookmark(article_id)
         same_content = saved.get("content_hash") == article.content_hash
-        try:
-            index = int(saved.get("index", 0)) if same_content and not restart else 0
-        except (TypeError, ValueError):
-            index = 0
+        index = saved.get("index", 0) if same_content and not restart else 0
         material = ReadingMaterial(
             article, sentences, max(0, min(index, len(sentences) - 1)),
             bool(saved.get("completed")) if same_content and not restart else False,

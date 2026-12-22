@@ -11,11 +11,10 @@ $ProjectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 Set-Location $ProjectRoot
 
 $Python = Join-Path $ProjectRoot ".venv\Scripts\python.exe"
-$PyInstaller = Join-Path $ProjectRoot ".venv\Scripts\pyinstaller.exe"
 $Spec = Join-Path $ProjectRoot "EnglishStudio.spec"
 $InstallerScript = Join-Path $ProjectRoot "packaging\EnglishStudio.iss"
-$Version = "2.4.0"
-$VersionNumeric = "2.4.0.0"
+$Version = "2.5.1"
+$VersionNumeric = "2.5.1.0"
 $DistRoot = Join-Path $ProjectRoot $(if ($DebugBuild) { "dist-debug" } else { "dist" })
 $WorkRoot = Join-Path $ProjectRoot $(if ($DebugBuild) { "build-debug" } else { "build" })
 $AppDir = Join-Path $DistRoot "EnglishStudio"
@@ -25,7 +24,6 @@ $ZipPath = Join-Path $ReleaseDir "EnglishStudio-$Version-win-x64-portable.zip"
 $SetupPath = Join-Path $ReleaseDir "EnglishStudio-$Version-Setup.exe"
 
 if (-not (Test-Path -LiteralPath $Python)) { throw "未找到 Python 3.14 虚拟环境：$Python" }
-if (-not (Test-Path -LiteralPath $PyInstaller)) { throw "未找到 PyInstaller：$PyInstaller" }
 if (-not (Test-Path -LiteralPath $Spec)) { throw "未找到 spec 文件：$Spec" }
 
 $PythonVersion = & $Python --version
@@ -53,7 +51,7 @@ if (-not $SkipTests) {
 }
 
 $env:ENGLISH_STUDIO_DEBUG_CONSOLE = $(if ($DebugBuild) { "1" } else { "0" })
-& $PyInstaller --noconfirm --clean --distpath $DistRoot --workpath $WorkRoot $Spec
+& $Python -m PyInstaller --noconfirm --clean --distpath $DistRoot --workpath $WorkRoot $Spec
 if ($LASTEXITCODE -ne 0) { throw "PyInstaller 构建失败。" }
 if (-not (Test-Path -LiteralPath $Exe)) { throw "构建后未找到可执行文件：$Exe" }
 

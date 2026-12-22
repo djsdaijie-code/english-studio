@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Iterator
 from datetime import datetime, timezone
 import json
 import sqlite3
@@ -76,9 +77,32 @@ class FsrsReviewRepository:
         log.id = int(cursor.lastrowid)
         return log
 
-    def list_due(self, now: datetime, limit: int) -> list[tuple[VocabularyReviewCard, VocabularyEntry, VocabularyContext | None]]:
+    def list_due_candidates(self, now: datetime, limit: int) -> list[tuple[int, int, bool]]:
+        """Return started words first, keeping both cards of each unseen word together."""
         rows = self._connection_provider().execute(
-            """SELECT c.*, e.normalized_word entry_normalized_word,e.display_word entry_display_word,e.lemma,e.phonetic,
+            """SELECT c.id, c.vocabulary_entry_id,
+                      EXISTS (
+                          SELECT 1 FROM vocabulary_review_cards sibling
+                          WHERE sibling.vocabulary_entry_id=c.vocabulary_entry_id
+                            AND sibling.card_type IN ('spelling','meaning')
+                            AND sibling.last_reviewed_at_utc IS NOT NULL
+                      ) AS started
+               FROM vocabulary_review_cards c
+               LEFT JOIN vocabulary_learning_state s ON s.vocabulary_entry_id=c.vocabulary_entry_id
+               WHERE c.is_suspended=0 AND c.card_type IN ('spelling','meaning')
+                 AND c.due_at_utc<=? AND COALESCE(s.status,'')!='mastered'
+               ORDER BY started DESC, CASE WHEN NOT started THEN c.vocabulary_entry_id END,
+                        c.due_at_utc,c.id LIMIT ?""",
+            (_iso(now), limit),
+        )
+        return [(row[0], row[1], bool(row[2])) for row in rows]
+
+    def load_cards(self, card_ids: list[int]) -> list[tuple[VocabularyReviewCard, VocabularyEntry, VocabularyContext | None]]:
+        if not card_ids:
+            return []
+        placeholders = ",".join("?" for _ in card_ids)
+        rows = self._connection_provider().execute(
+            f"""SELECT c.*, e.normalized_word entry_normalized_word,e.display_word entry_display_word,e.lemma,e.phonetic,
                       e.primary_part_of_speech,e.dictionary_status,e.dictionary_payload_json,e.dictionary_fetched_at,e.created_at entry_created_at,e.updated_at entry_updated_at,
                       x.id context_id,x.vocabulary_entry_id context_entry_id,x.source_word,x.source_sentence,x.article_id,x.article_sentence_id,
                       x.start_offset,x.end_offset,x.contextual_part_of_speech,x.contextual_meaning_zh,x.explanation_zh,x.common_collocation,
@@ -86,13 +110,11 @@ class FsrsReviewRepository:
                       x.source_type,x.course_stable_key,x.item_stable_key,x.content_version context_content_version
                FROM vocabulary_review_cards c JOIN vocabulary_entries e ON e.id=c.vocabulary_entry_id
                LEFT JOIN vocabulary_contexts x ON x.id=c.vocabulary_context_id
-               LEFT JOIN vocabulary_learning_state s ON s.vocabulary_entry_id=e.id
-               WHERE c.is_suspended=0 AND c.card_type IN ('spelling','meaning')
-                 AND c.due_at_utc<=? AND COALESCE(s.status,'')!='mastered'
-               ORDER BY c.due_at_utc,c.id LIMIT ?""",
-            (_iso(now), limit),
-        ).fetchall()
-        return [(self._card(row), self._entry(row), self._context(row)) for row in rows]
+               WHERE c.id IN ({placeholders})""",
+            card_ids,
+        )
+        by_id = {row["id"]: (self._card(row), self._entry(row), self._context(row)) for row in rows}
+        return [by_id[card_id] for card_id in card_ids if card_id in by_id]
 
     def count_due(self, now: datetime) -> tuple[int, int, int]:
         row = self._connection_provider().execute(
@@ -106,27 +128,39 @@ class FsrsReviewRepository:
         ).fetchone()
         return int(row["overdue"] or 0), int(row["due"] or 0), int(row["learning"] or 0)
 
-    def list_new_entries(self, limit: int) -> list[tuple[VocabularyEntry, VocabularyContext | None, str | None]]:
+    def iter_new_entries(self) -> Iterator[tuple[int, int | None, str | None]]:
         rows = self._connection_provider().execute(
-            """SELECT e.*, s.next_review_at legacy_due, c.id context_id,c.source_word,c.source_sentence,c.article_id,c.article_sentence_id,
-                      c.start_offset,c.end_offset,c.contextual_part_of_speech,c.contextual_meaning_zh,c.explanation_zh,c.common_collocation,
-                      c.example_en,c.example_zh,c.ai_status,c.ai_prompt_version,c.ai_generated_at,c.is_manual,c.created_at context_created_at,c.updated_at context_updated_at,
-                      c.source_type,c.course_stable_key,c.item_stable_key,c.content_version context_content_version
+            """SELECT e.id, (SELECT id FROM vocabulary_contexts WHERE vocabulary_entry_id=e.id
+                             ORDER BY created_at DESC,id DESC LIMIT 1), s.next_review_at
                FROM vocabulary_entries e JOIN vocabulary_learning_state s ON s.vocabulary_entry_id=e.id
-               LEFT JOIN vocabulary_contexts c ON c.id=(SELECT id FROM vocabulary_contexts WHERE vocabulary_entry_id=e.id ORDER BY created_at DESC,id DESC LIMIT 1)
                WHERE s.status!='mastered' AND NOT EXISTS (
                    SELECT 1 FROM vocabulary_review_cards r
                    WHERE r.vocabulary_entry_id=e.id AND r.card_type IN ('spelling','meaning')
                )
-               ORDER BY e.created_at,e.id LIMIT ?""", (limit,)
-        ).fetchall()
-        return [(self._entry(row), self._context(row), row["legacy_due"]) for row in rows]
+               ORDER BY e.created_at,e.id"""
+        )
+        for row in rows:
+            yield row[0], row[1], row[2]
 
     def count_reviewed_new_for_day(self, day_start: datetime, day_end: datetime) -> int:
+        # Only the first rating across both card types introduces a word.
         row = self._connection_provider().execute(
-            """SELECT COUNT(DISTINCT c.vocabulary_entry_id) FROM vocabulary_review_logs l
-               JOIN vocabulary_review_cards c ON c.id=l.vocabulary_review_card_id
-               WHERE l.reviewed_at_utc>=? AND l.reviewed_at_utc<?""", (_iso(day_start), _iso(day_end))
+            """SELECT COUNT(DISTINCT c.vocabulary_entry_id)
+               FROM vocabulary_review_cards c
+               WHERE c.card_type IN ('spelling','meaning') AND c.last_reviewed_at_utc>=:start
+                 AND EXISTS (
+                     SELECT 1 FROM vocabulary_review_logs l
+                     WHERE l.vocabulary_review_card_id=c.id
+                       AND l.reviewed_at_utc>=:start AND l.reviewed_at_utc<:end
+                 )
+                 AND NOT EXISTS (
+                     SELECT 1 FROM vocabulary_review_cards sibling
+                     JOIN vocabulary_review_logs previous ON previous.vocabulary_review_card_id=sibling.id
+                     WHERE sibling.vocabulary_entry_id=c.vocabulary_entry_id
+                       AND sibling.card_type IN ('spelling','meaning')
+                       AND previous.reviewed_at_utc<:start
+                 )""",
+            {"start": _iso(day_start), "end": _iso(day_end)},
         ).fetchone()
         return int(row[0] or 0)
 

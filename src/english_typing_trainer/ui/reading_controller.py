@@ -36,8 +36,8 @@ class ReadingController(QObject):
             self.context.credential_store.get() or "", model=settings.translation_model, timeout=10.0
         )
 
-    def open_article(self, article_id: int) -> None:
-        material = self.service.load(article_id)
+    def open_article(self, article_id: int, *, restart: bool = False) -> None:
+        material = self.service.load(article_id, restart=restart)
         self.page.speech_controls.set_speed(self.settings_provider().tts_speed)
         self.page.next_button.setEnabled(not material.completed)
         self.page.load(material)

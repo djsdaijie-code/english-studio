@@ -5,8 +5,11 @@ from pathlib import Path
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from PySide6.QtCore import Qt
+import pytest
+
+from PySide6.QtCore import QEvent, Qt
 from PySide6.QtGui import QKeyEvent, QTextCursor
+from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
 from english_typing_trainer.application.context import build_app_context
@@ -149,9 +152,14 @@ def test_idle_and_enter_restore_sentence_caret(tmp_path: Path) -> None:
         view.learning._last_input_at -= 4
         assert view.learning.check_idle()
         assert view.learning.state == SentenceLearningState.IDLE_PAUSED
+        view._update_stats()
+        assert "计时已暂停" in view.state_label.text()
         view._restore_focus()
         assert view.input_edit.cursorWidth() == 2
 
+        QTest.keyClick(view.input_edit, Qt.Key.Key_Backspace)
+        assert view.learning.state == SentenceLearningState.TYPING
+        assert "正在计时" in view.state_label.text()
         while view.learning.current_session.position < len(first.text):
             position = view.learning.current_session.position
             view._handle_key(_key(first.text[position]))
@@ -161,6 +169,52 @@ def test_idle_and_enter_restore_sentence_caret(tmp_path: Path) -> None:
         assert view.learning.state == SentenceLearningState.WAITING_FIRST_INPUT
         assert view.input_edit.hasFocus()
         assert view.input_edit.cursorWidth() == 2
+    finally:
+        _close(context, window)
+
+
+@pytest.mark.parametrize("mode", ["sentence", "continuous"])
+def test_deactivation_pauses_practice_when_the_editor_has_focus(tmp_path: Path, mode: str) -> None:
+    app, context, window, _article = _library_window(tmp_path)
+    try:
+        window.practice_mode_control.button(mode).click()
+        window.continue_button.click()
+        app.processEvents()
+        view = window.stack.currentWidget()
+        assert view.input_edit.hasFocus()
+        assert view._timer.isActive()
+        QTest.keyClicks(view.input_edit, "F")
+        app.sendEvent(window, QEvent(QEvent.Type.WindowDeactivate))
+        assert view.pause_button.text() == "继续"
+        assert view.input_edit.cursorWidth() == 0
+        QTest.keyClicks(view.input_edit, "i")
+        assert view.session.position == 1
+        QTest.keyClick(view.input_edit, Qt.Key.Key_Escape)
+        QTest.keyClicks(view.input_edit, "i")
+        assert view.session.position == 2
+        assert view.input_edit.cursorWidth() == 2
+        window.current_practice_saved = True
+        window._show_library()
+        assert not view._timer.isActive()
+    finally:
+        _close(context, window)
+
+
+def test_saving_on_the_final_translation_finishes_the_article(tmp_path: Path) -> None:
+    app, context, window, article = _library_window(tmp_path, "Done.")
+    try:
+        window.continue_button.click()
+        app.processEvents()
+        view = window.sentence_practice_view
+        QTest.keyClicks(view.input_edit, "Done.")
+        assert view.learning.state == SentenceLearningState.LEARNING_PAUSED
+        window._persist_current_practice()
+        assert context.article_library.get_article(article.id).completed_section_count == 1
+        assert context.practice_service.load_practice_material(article.id).resume_character_index == 0
+        rows = context.database.connect().execute(
+            "SELECT completed, total_keystrokes FROM practice_sessions WHERE article_id = ?", (article.id,)
+        ).fetchall()
+        assert [tuple(row) for row in rows] == [(1, 5)]
     finally:
         _close(context, window)
 

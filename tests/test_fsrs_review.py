@@ -104,6 +104,115 @@ def test_new_cards_keep_spelling_and_meaning_independent(tmp_path: Path) -> None
         context.database.close()
 
 
+def test_preview_and_reopening_queue_respect_word_and_card_limits(tmp_path: Path) -> None:
+    clock = Clock(datetime(2026, 7, 13, 8, 0, tzinfo=timezone.utc))
+    context, service = make_service(tmp_path, clock)
+    try:
+        for word in ("English", "OpenAI", "model", "review"):
+            add_word(context, word)
+        connection = context.database.connect()
+        changes = connection.total_changes
+        for _ in range(2):
+            assert service.preview_today_count(new_limit=2, soft_limit=3) == 3
+        assert connection.total_changes == changes
+        assert service.preview_today_count(new_limit=0) == 0
+        assert service.preview_today_count(soft_limit=0) == 0
+        queue = service.build_today_queue(new_limit=2, soft_limit=3)
+        assert queue.new_count == len(queue.items) == 3
+        assert [item.target_word for item in queue.items] == ["English", "English", "OpenAI"]
+        for _ in range(2):
+            assert service.preview_today_count(new_limit=2) == 4
+            reopened = service.build_today_queue(new_limit=2)
+            assert [item.target_word for item in reopened.items] == ["English", "English", "OpenAI", "OpenAI"]
+        assert connection.execute("SELECT COUNT(*) FROM vocabulary_review_cards").fetchone()[0] == 4
+        assert service.preview_today_count(new_limit=1) == 2
+        assert service.preview_today_count(new_limit=0) == 0
+    finally:
+        context.database.close()
+
+
+def test_first_rating_per_word_resets_at_local_midnight_and_old_reviews_do_not_count(tmp_path: Path) -> None:
+    clock = Clock(datetime(2026, 7, 13, 15, 59, tzinfo=timezone.utc))
+    context, service = make_service(tmp_path, clock)
+    service.local_timezone = timezone(timedelta(hours=8))
+    try:
+        for word in ("English", "OpenAI", "model"):
+            add_word(context, word)
+        spelling, meaning = service.build_today_queue(new_limit=1).items
+        service.rate(spelling.card.id, "easy")
+        assert service.preview_today_count(new_limit=1) == 1
+        assert [item.card.id for item in service.build_today_queue(new_limit=1).items] == [meaning.card.id]
+
+        clock.advance(60)
+        assert service.preview_today_count(new_limit=1) == 3
+        queue = service.build_today_queue(new_limit=1)
+        assert [item.target_word for item in queue.items] == ["English", "OpenAI", "OpenAI"]
+        service.rate(meaning.card.id, "easy")
+        assert service.repository.count_reviewed_new_for_day(*service._utc_day_bounds(clock.now)) == 0
+        assert service.preview_today_count(new_limit=1) == 2
+        for item in queue.items[1:]:
+            service.rate(item.card.id, "easy")
+        assert service.repository.count_reviewed_new_for_day(*service._utc_day_bounds(clock.now)) == 1
+        assert service.preview_today_count(new_limit=1) == 0
+        assert service.build_today_queue(new_limit=1).items == []
+    finally:
+        context.database.close()
+
+
+def test_partial_queue_creation_rolls_back_and_can_be_retried(tmp_path: Path) -> None:
+    clock = Clock(datetime(2026, 7, 13, 8, 0, tzinfo=timezone.utc))
+    context, service = make_service(tmp_path, clock)
+    try:
+        add_word(context, "English")
+        add_word(context, "OpenAI")
+        connection = context.database.connect()
+        connection.execute(
+            """CREATE TEMP TRIGGER fail_second_word BEFORE INSERT ON vocabulary_review_cards
+               WHEN (SELECT COUNT(*) FROM vocabulary_review_cards) = 3
+               BEGIN SELECT RAISE(ABORT, 'simulated failure'); END"""
+        )
+        with pytest.raises(sqlite3.IntegrityError, match="simulated failure"):
+            service.build_today_queue()
+        assert connection.execute("SELECT COUNT(*) FROM vocabulary_review_cards").fetchone()[0] == 0
+        connection.execute("DROP TRIGGER fail_second_word")
+        assert len(service.build_today_queue().items) == 4
+    finally:
+        context.database.close()
+
+
+def test_unrated_course_cards_share_quota_and_never_displace_started_words(tmp_path: Path) -> None:
+    clock = Clock(datetime(2026, 7, 13, 8, 0, tzinfo=timezone.utc))
+    context, service = make_service(tmp_path, clock)
+    try:
+        new = add_word(context, "OpenAI")
+        service.ensure_entry_cards(new.entry.id, new.context.id)
+        old = add_word(context, "English")
+        spelling, meaning = service.ensure_entry_cards(old.entry.id, old.context.id)
+        service.rate(spelling.id, "easy")
+        assert service.preview_today_count(new_limit=1) == 1
+        assert service.build_today_queue(new_limit=0).items[0].card.id == meaning.id
+        assert service.build_today_queue(new_limit=2, soft_limit=1).items[0].card.id == meaning.id
+        assert service.preview_today_count(new_limit=2) == 3
+    finally:
+        context.database.close()
+
+
+def test_future_legacy_due_does_not_hide_the_next_available_word(tmp_path: Path) -> None:
+    clock = Clock(datetime(2026, 7, 13, 8, 0, tzinfo=timezone.utc))
+    context, service = make_service(tmp_path, clock)
+    try:
+        future = add_word(context, "English")
+        state = context.vocabulary_learning_service.repository.get_state(future.entry.id)
+        state.next_review_at = clock.now + timedelta(days=2)
+        with context.database.transaction() as connection:
+            context.vocabulary_learning_service.repository.update_state(connection, state)
+        add_word(context, "OpenAI")
+        assert service.preview_today_count(new_limit=1) == 2
+        assert [item.target_word for item in service.build_today_queue(new_limit=1).items] == ["OpenAI", "OpenAI"]
+    finally:
+        context.database.close()
+
+
 def test_legacy_listening_cards_are_preserved_but_not_queued(tmp_path: Path) -> None:
     clock = Clock(datetime(2026, 7, 13, 8, 0, tzinfo=timezone.utc))
     context, service = make_service(tmp_path, clock)
@@ -228,6 +337,52 @@ def test_review_page_strict_spelling_and_rating_ui(tmp_path: Path) -> None:
         page._rate("again")
         application.processEvents()
         assert ratings == [(item.card.id, "again")]
+    finally:
+        context.database.close()
+
+
+def test_review_page_hides_answers_and_blocks_duplicate_ratings(tmp_path: Path) -> None:
+    application = QApplication.instance() or QApplication([])
+    clock = Clock(datetime(2026, 7, 13, 8, 0, tzinfo=timezone.utc))
+    context, service = make_service(tmp_path, clock)
+    try:
+        sentence = "Don’t stop. Don't give up."
+        add_word(context, "Don't", sentence)
+        add_word(context, "English", "")
+        queue = service.build_today_queue()
+        page = FsrsReviewPage()
+        ratings = []
+        page.rating_requested.connect(lambda card_id, rating: ratings.append((card_id, rating)))
+        page.load_queue(queue.items)
+        assert page.context.text() == "___ stop. ___ give up."
+        page._key(QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_Return, Qt.KeyboardModifier.NoModifier, "\r"))
+        assert page.typed == ""
+        page._rate("good")
+        assert not ratings
+        page.reveal.click()
+        assert "Don't" in page.feedback.text()
+        assert page.context.text() == sentence
+        page.rating_buttons[0].click()
+        page.rating_buttons[0].click()
+        application.processEvents()
+        assert ratings == [(queue.items[0].card.id, "again")]
+        assert page.current == queue.items[1]
+        assert page.input.isHidden()
+        page._skip()
+        assert not page.input.isHidden()
+        page._defer()
+        page.reveal.click()
+        page.rating_buttons[2].click()
+        assert page.current is None
+        assert not page.feedback.text()
+        assert page.prompt.text() == "已评分 2 张"
+        assert page.context.text() == "稍后复习 1 张 · 跳过 1 张"
+        page.load_queue([queue.items[2]])
+        page.reveal.click()
+        assert "English" in page.feedback.text()
+        page._rate("hard")
+        assert page.prompt.text() == "已评分 1 张"
+        assert page.context.text() == "稍后复习 0 张 · 跳过 0 张"
     finally:
         context.database.close()
 

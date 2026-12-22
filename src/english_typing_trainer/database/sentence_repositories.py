@@ -63,6 +63,20 @@ class TranslationCacheRepository:
         ).fetchone()
         return self._row(row) if row else None
 
+    def completed_hashes(self, hashes: list[str]) -> set[str]:
+        """Read only cache keys for a bulk translation preview."""
+        completed = set()
+        for start in range(0, len(hashes), 500):
+            batch = hashes[start:start + 500]
+            placeholders = ",".join("?" for _ in batch)
+            rows = self._connection_provider().execute(
+                f"""SELECT sentence_hash FROM sentence_translations
+                    WHERE sentence_hash IN ({placeholders}) AND (status='completed' OR is_user_edited=1)""",
+                batch,
+            )
+            completed.update(row[0] for row in rows)
+        return completed
+
     def claim_pending(self, connection: sqlite3.Connection, *, sentence_hash: str, source_text: str, provider: str, model: str, prompt_version: str) -> bool:
         now = _now()
         cursor = connection.execute(

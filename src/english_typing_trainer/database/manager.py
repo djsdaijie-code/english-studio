@@ -1,12 +1,23 @@
 from __future__ import annotations
 
 import sqlite3
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from datetime import datetime
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from typing import Iterator
 
 from english_typing_trainer.database.migrations import LATEST_SCHEMA_VERSION, MigrationRunner
+
+
+def copy_snapshot(source: sqlite3.Connection, target: sqlite3.Connection) -> None:
+    # The backup API retries BUSY/LOCKED forever, even on the caller's own
+    # write lock. Return control to the UI once SQLite's busy timeout expires.
+    def check_lock(status: int, _remaining: int, _total: int) -> None:
+        if status in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+            raise RuntimeError("数据库正在使用中，请稍后重试。")
+
+    source.backup(target, progress=check_lock)
 
 
 class DatabaseManager:
@@ -19,7 +30,10 @@ class DatabaseManager:
         connection = self.connect()
         current_version = self._current_version(connection)
         if 0 < current_version < LATEST_SCHEMA_VERSION:
-            self._backup_before_migration(connection, current_version)
+            self.backup_to(
+                self.db_path.parent / "backups",
+                f"typing_trainer-v{current_version}-before-v{LATEST_SCHEMA_VERSION}",
+            )
         self._migrations.migrate(connection)
         connection.commit()
 
@@ -94,14 +108,22 @@ class DatabaseManager:
         ).fetchone()
         return int(row[0]) if row else 0
 
-    def _backup_before_migration(self, connection: sqlite3.Connection, version: int) -> Path:
-        backups_dir = self.db_path.parent / "backups"
-        backups_dir.mkdir(parents=True, exist_ok=True)
+    def backup_to(self, directory: Path, prefix: str) -> Path:
+        connection = self.connect()
+        if connection.in_transaction:
+            raise RuntimeError("请等待当前数据库事务完成后再备份。")
+        directory.mkdir(parents=True, exist_ok=True)
         stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
-        backup_path = backups_dir / f"typing_trainer-v{version}-before-v{LATEST_SCHEMA_VERSION}-{stamp}.db"
-        target = sqlite3.connect(backup_path)
+        with NamedTemporaryFile(
+            dir=directory, prefix=f"{prefix}-{stamp}-", suffix=".db", delete=False
+        ) as file:
+            backup_path = Path(file.name)
         try:
-            connection.backup(target)
-        finally:
-            target.close()
+            with closing(sqlite3.connect(backup_path)) as target:
+                copy_snapshot(connection, target)
+                # A standalone backup must also open from a read-only directory.
+                target.execute("PRAGMA journal_mode = DELETE")
+        except Exception:
+            backup_path.unlink(missing_ok=True)
+            raise
         return backup_path

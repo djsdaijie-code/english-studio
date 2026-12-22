@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import pytest
+
 from english_typing_trainer.models.sentence import ArticleSentence
 from english_typing_trainer.services.sentence_learning import SentenceLearningSession, SentenceLearningState
 
@@ -109,3 +111,63 @@ def test_idle_pause_can_be_disabled() -> None:
     assert session.check_idle() is False
     assert session.state == SentenceLearningState.TYPING
     assert session.timing_snapshot().active_seconds == 20
+
+
+def test_delayed_timer_does_not_count_inactivity_as_typing() -> None:
+    clock = FakeClock()
+    session = SentenceLearningSession(_sentences("abc"), clock=clock)
+    session.handle_character("a")
+    clock.advance(13)
+    # A keystroke arrives before the UI timer gets another chance to run.
+    session.handle_character("b")
+    clock.advance(7)
+    timing = session.timing_snapshot()
+    assert timing.active_seconds == 6
+    assert timing.idle_seconds == 14
+    assert session.state == SentenceLearningState.IDLE_PAUSED
+    session.handle_character("c")
+    assert session.attempts[0].active_seconds == 6
+    assert session.attempts[0].wpm == pytest.approx(6)
+
+
+def test_manual_pause_and_completion_close_intervals_at_the_actual_deadlines() -> None:
+    clock = FakeClock()
+    session = SentenceLearningSession(_sentences("ab"), clock=clock)
+    session.toggle_manual_pause()
+    clock.advance(5)
+    session.toggle_manual_pause()
+    session.handle_character("a")
+    clock.advance(10)
+    session.focus_lost()
+    clock.advance(8)
+    session.toggle_manual_pause()
+    assert session.state == SentenceLearningState.IDLE_PAUSED
+    clock.advance(2)
+    session.handle_character("b")
+    clock.advance(4)
+    session.next_sentence()
+    clock.advance(100)
+    timing = session.timing_snapshot()
+    assert timing.active_seconds == 3
+    assert timing.idle_seconds == 9
+    assert timing.manual_paused_seconds == 8
+    assert timing.learning_seconds == 4
+    assert timing.total_elapsed_seconds == 24
+
+
+def test_backspace_resumes_typing_without_inflating_character_speed() -> None:
+    clock = FakeClock()
+    session = SentenceLearningSession(_sentences("ab"), clock=clock)
+    session.handle_character("a")
+    clock.advance(5)
+    assert session.handle_backspace()
+    assert session.state == SentenceLearningState.TYPING
+    clock.advance(2)
+    session.handle_character("a")
+    clock.advance(1)
+    session.handle_character("b")
+    attempt = session.attempts[0]
+    assert attempt.active_seconds == 6
+    assert attempt.correct_characters == 2
+    assert attempt.cpm == 20
+    assert session.current_session.correct_keystrokes == 3

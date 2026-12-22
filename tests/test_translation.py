@@ -3,10 +3,13 @@ from __future__ import annotations
 import io
 import json
 import logging
+import os
 import urllib.error
 from threading import Event
 
 import pytest
+
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from english_typing_trainer.application.context import build_app_context
 from english_typing_trainer.models.sentence import ArticleSentence
@@ -62,6 +65,71 @@ def test_failed_translation_can_retry_without_duplicate_row(tmp_path) -> None:
         count = context.database.connect().execute("SELECT COUNT(*) FROM sentence_translations WHERE sentence_hash = ?", (sentence.sentence_hash,)).fetchone()[0]
         assert count == 1
     finally:
+        context.database.close()
+
+
+def test_bulk_translation_deduplicates_resumes_failures_and_preserves_edits(tmp_path) -> None:
+    context = build_app_context(data_dir=tmp_path / "data")
+    try:
+        service = context.translation_service
+        options = {"provider": "fake", "model": "offline"}
+        first, failed, pending, edited = [_sentence(key) for key in ("new", "failed", "pending", "edited")]
+        assert service.prepare(failed, **options).should_request
+        service.fail("failed", TranslationProviderError("network", "offline"))
+        assert service.prepare(pending, **options).should_request
+        assert service.plan_article([first, first, pending, failed, edited]) == [first, failed, edited]
+        assert service.prepare_article_sentence(failed, **options).should_request
+        assert not service.prepare_article_sentence(pending, **options).should_request
+        assert service.get("pending").status == "pending"
+        assert service.prepare(edited, **options).should_request
+        service.complete("edited", TranslationResult("初稿", []), **options)
+        service.edit("edited", "手动修改", [])
+        assert not service.prepare_article_sentence(edited, **options).should_request
+        assert service.get("edited").chinese_translation == "手动修改"
+        assert service.plan_article([edited, edited, first]) == [first]
+
+        restarted = TranslationService(context.database)
+        assert restarted.prepare(pending, **options).cached.status == "failed"
+        assert restarted.prepare_article_sentence(pending, **options).should_request
+    finally:
+        context.database.close()
+
+
+def test_article_translation_counts_once_and_cancel_stops_later_requests(tmp_path, monkeypatch) -> None:
+    from PySide6.QtWidgets import QApplication, QMessageBox
+    from english_typing_trainer.ui.main_window import MainWindow
+
+    app = QApplication.instance() or QApplication([])
+    context = build_app_context(data_dir=tmp_path / "data", credential_store=MemoryCredentialStore("mock"))
+    article = context.article_library.import_pasted_english("Story", "One. Two. One. Three.").article
+    window = MainWindow(context)
+    jobs, prompts = [], []
+    monkeypatch.setattr(window._thread_pool, "start", jobs.append)
+    monkeypatch.setattr(QMessageBox, "question", lambda *args: prompts.append(args[-1]) or QMessageBox.StandardButton.Yes)
+    monkeypatch.setattr(context.translation_service, "request", lambda *_a, **_kw: TranslationResult("译文", []))
+    try:
+        window._translate_article(article.id)
+        assert "需翻译 3 句" in prompts[0]
+        assert len(jobs) == 1
+        jobs.pop().run()
+        app.processEvents()
+        assert window._bulk_success == 1
+        assert len(jobs) == 1
+        window._bulk_progress.canceled.emit()
+        jobs.pop().run()
+        app.processEvents()
+        assert not jobs
+        assert not window._bulk_running
+        window._translate_article(article.id)
+        assert "需翻译 1 句" in prompts[-1]
+        jobs.pop().run()
+        app.processEvents()
+        assert window._bulk_done == 1 and not window._bulk_running
+        assert context.database.connect().execute(
+            "SELECT COUNT(*) FROM sentence_translations WHERE status='completed'"
+        ).fetchone()[0] == 3
+    finally:
+        window.close()
         context.database.close()
 
 

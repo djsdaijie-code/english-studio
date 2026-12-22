@@ -140,6 +140,7 @@ class PracticeView(QWidget):
     speech_sentence_changed = Signal(str)
     word_collection_requested = Signal(str, int, int)
     learning_activity = Signal(str)
+    learning_paused = Signal()
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -366,6 +367,7 @@ class PracticeView(QWidget):
             else "请在“我的输入”中打字。错误字符会标红并继续前进，Backspace 可回退一格，Esc 暂停或继续。"
         )
         self.input_edit.set_ime_enabled(material.speed_mode == "chinese")
+        self.stats_frame.setVisible(settings.show_live_stats)
         self.pause_button.setText("暂停")
         self.input_feedback_label.setText("等待输入")
         self._translation_visible = True
@@ -377,7 +379,8 @@ class PracticeView(QWidget):
         self._update_responsive_geometry()
         self._render_text()
         self._render_input()
-        self._timer.start()
+        if self.isVisible():
+            self._timer.start()
         self._set_input_active(True)
         QTimer.singleShot(0, self._restore_focus)
 
@@ -471,25 +474,31 @@ class PracticeView(QWidget):
         event.accept()
 
     def _handle_committed_text(self, text: str) -> None:
-        if self.session is None or not text:
+        session = self.session
+        if session is None or not text:
             return
         for character in text:
             key = Qt.Key.Key_Return if character == "\n" else Qt.Key.Key_unknown
             self._handle_input_event(
                 QKeyEvent(QEvent.Type.KeyPress, key, Qt.KeyboardModifier.NoModifier, character)
             )
-            if self.session.is_complete:
+            # Completing a section can synchronously start another one.
+            if self.session is not session or session.is_complete:
                 break
 
     def _handle_preedit(self, text: str) -> None:
         if text and self.session and not self.session.is_paused and not self.session.is_complete:
             self.input_feedback_label.setText(f"输入法组合：{text}")
 
-    def focusOutEvent(self, event) -> None:  # type: ignore[override]
-        if self.session and not self.session.is_complete and not self.isActiveWindow():
-            self.session.pause()
-            self.pause_button.setText("继续")
-        super().focusOutEvent(event)
+    def event(self, event: QEvent) -> bool:
+        if event.type() == QEvent.Type.Hide:
+            self._timer.stop()
+        elif event.type() == QEvent.Type.Show and self.session and not self.session.is_complete:
+            self._timer.start()
+        # The editor normally owns keyboard focus, so the view does not receive FocusOut.
+        elif event.type() == QEvent.Type.WindowDeactivate and self.isVisible():
+            self._pause()
+        return super().event(event)
 
     def _map_input_text(self, event: QKeyEvent) -> str:
         if self.session is None or self.session.is_complete:
@@ -511,12 +520,20 @@ class PracticeView(QWidget):
             self.pause_button.setText("暂停")
             self.input_feedback_label.setText("练习已继续")
             self._restore_focus()
+            self._refresh_ui()
         else:
-            self.session.pause()
+            self._pause()
+
+    def _pause(self) -> None:
+        if self.session is None or self.session.is_paused:
+            return
+        self.session.pause()
+        if self.session.is_paused:
             self.pause_button.setText("继续")
             self.input_feedback_label.setText("练习已暂停，按 Esc 继续")
             self._set_input_active(False)
-        self._refresh_ui()
+            self._refresh_ui()
+        self.learning_paused.emit()
 
     def _refresh_ui(self) -> None:
         if self.session is None:
@@ -778,14 +795,15 @@ class PracticeView(QWidget):
             return
         if not self._translation_visible:
             self.translation_text.setText("中文意思已隐藏")
-            self.translation_text.setProperty("hidden", "true")
         else:
             position = self.session.position if self.session else 0
             translation = self._segment_value_at_position(self._translation_hints, position)
             self.translation_text.setText(translation or "暂无翻译")
-            self.translation_text.setProperty("hidden", "false")
-        self.translation_text.style().unpolish(self.translation_text)
-        self.translation_text.style().polish(self.translation_text)
+        hidden = "false" if self._translation_visible else "true"
+        if self.translation_text.property("hidden") != hidden:
+            self.translation_text.setProperty("hidden", hidden)
+            self.translation_text.style().unpolish(self.translation_text)
+            self.translation_text.style().polish(self.translation_text)
 
     @staticmethod
     def _segment_value_at_position(segments: list[tuple[int, int, str]], position: int) -> str:

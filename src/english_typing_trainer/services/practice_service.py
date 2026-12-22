@@ -31,15 +31,24 @@ class PracticeService:
         completed_section_count = article.completed_section_count if mode == "resume" else 0
 
         section = self._articles.get_active_section_by_index(article_id, section_index)
+        if section is not None and character_index >= len(section.text):
+            # The last sentence may have been saved while its translation was open.
+            # Continue at the next section, or start a new round at the end of the article.
+            section = (
+                self._articles.get_active_section_by_index(article_id, section_index + 1)
+                if section_index + 1 < article.section_count
+                else None
+            )
+            character_index = 0
+            completed_section_count = section_index + 1
         if section is None:
             section = self._articles.get_active_section_by_index(article_id, 0)
             if section is None:
                 raise ValueError("当前文章没有可练习的有效段落。")
-            section_index = 0
             character_index = 0
             completed_section_count = 0
 
-        resume_character_index = min(character_index, len(section.text))
+        resume_character_index = max(0, min(character_index, len(section.text)))
         return PracticeMaterial(
             article_id=article.id,
             article_title=article.title,
@@ -59,6 +68,11 @@ class PracticeService:
         snapshot: SessionSnapshot,
     ) -> None:
         if session.is_persisted or not self._should_persist_attempt(material, snapshot):
+            return
+
+        if snapshot.is_complete and snapshot.total_keystrokes > 0:
+            # Saving from the final translation screen still finishes the section.
+            self.save_completed_session(material, session, snapshot)
             return
 
         record = self._build_record(material, session, snapshot, completed=False)
@@ -142,7 +156,7 @@ class PracticeService:
             ),
             active_seconds=snapshot.elapsed_active_seconds,
         )
-        timing = getattr(session, "timing_breakdown", {})
+        timing = session.timing_breakdown
         return PracticeSessionRecord(
             article_id=material.article_id,
             section_id=material.section_id,
