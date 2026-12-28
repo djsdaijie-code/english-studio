@@ -1,0 +1,1 @@
+The system message asks the assistant to use plain English throughout the conversation. The current request asks for a summary of one article. Check the response body to see whether the summary follows both instructions.

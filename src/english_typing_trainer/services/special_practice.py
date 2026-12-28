@@ -10,6 +10,7 @@ from english_typing_trainer.models.practice import PracticeMaterial
 from english_typing_trainer.models.vocabulary import PracticeSet, PracticeSetItem, VocabularyItem
 from english_typing_trainer.services.review_planning import ReviewPlanningService
 from english_typing_trainer.services.word_normalization import WordNormalizationService
+from english_typing_trainer.typing_engine.language import is_chinese_typing_text
 from english_typing_trainer.typing_engine.text_analysis import humanize_character
 
 MAX_GENERATED_ITEMS = 50
@@ -39,7 +40,8 @@ class SpecialPracticeService:
         self._review_planning = review_planning
 
     def list_saved_sets(self, practice_mode: str | None = None) -> list[PracticeSet]:
-        return self._set_repo.list_sets(practice_mode=practice_mode)
+        sets = self._set_repo.list_sets(practice_mode=practice_mode)
+        return [item for item in sets if item.practice_mode != "saved_sentence"]
 
     def get_material_for_set(self, practice_set_id: int) -> PracticeMaterial:
         practice_set = self._set_repo.get_set(practice_set_id)
@@ -47,6 +49,10 @@ class SpecialPracticeService:
             raise ValueError("未找到练习集。")
         items = self._set_repo.list_items(practice_set_id)
         source_items = [item.item_value for item in items]
+        chinese_sentence = (
+            practice_set.practice_mode == "saved_sentence"
+            and is_chinese_typing_text(practice_set.generated_text)
+        )
         return PracticeMaterial(
             article_id=None,
             article_title=practice_set.title,
@@ -59,6 +65,7 @@ class SpecialPracticeService:
             practice_type=practice_set.practice_mode,
             practice_set_id=practice_set.id,
             source_items=source_items,
+            speed_mode="chinese" if chinese_sentence else "english",
         )
 
     def generate_error_word_set(

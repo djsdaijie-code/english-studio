@@ -1,0 +1,1 @@
+I checked why the total supply rose despite the burn. The network minted 50,000 tokens in March and burned 8,000. The blue line shows gross issuance, so please use the last column for the net change.

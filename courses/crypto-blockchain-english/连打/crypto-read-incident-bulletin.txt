@@ -1,0 +1,1 @@
+After several users reported delayed deposits, we confirmed a delay in balance updates. Withdrawals were running normally as of ten this morning. The cause of the delay is still under investigation. We expect to post another update by noon.

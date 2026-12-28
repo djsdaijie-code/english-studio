@@ -1,0 +1,1 @@
+I'm checking the display card for the Ferrari Purosangue. It lists four seats but says nothing about the doors. Please add a separate line to show that the car has four doors.

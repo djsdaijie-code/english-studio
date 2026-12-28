@@ -1,0 +1,1 @@
+One row was rejected because the quantity was invalid. Check the original order and enter the quantity in the required format. Then resubmit only that row. Leave the accepted orders unchanged.

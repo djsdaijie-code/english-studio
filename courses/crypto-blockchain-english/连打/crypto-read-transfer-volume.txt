@@ -1,0 +1,1 @@
+The bars and the line moved in opposite directions on Friday. The bars show that the network processed more transactions. I checked the label on the line and found that transfer volume fell from 900 to 700 dollars.

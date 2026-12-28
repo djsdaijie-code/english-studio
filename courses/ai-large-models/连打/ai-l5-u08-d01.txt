@@ -1,0 +1,1 @@
+Check the stock of red and blue backpacks. Choose an available tool and inspect the result for each color. If a tool call fails, mark the quantity as unknown and tell me which check failed.

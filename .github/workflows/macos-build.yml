@@ -11,6 +11,8 @@ permissions:
 
 jobs:
   macos-arm64:
+    # Packaging is paused. See docs/macos-build.md before re-enabling this job.
+    if: ${{ false }}
     runs-on: macos-15
     timeout-minutes: 40
     env:

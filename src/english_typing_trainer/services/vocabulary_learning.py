@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import re
+import sqlite3
 from collections.abc import Callable
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
@@ -12,6 +14,25 @@ from english_typing_trainer.models.learning_content import LearningContentRef
 from english_typing_trainer.services.dictionary_provider import DictionaryProvider, DictionaryProviderError, DictionaryResult
 from english_typing_trainer.services.word_explanation_provider import DeepSeekWordExplanationProvider, WordExplanationResult
 from english_typing_trainer.services.word_normalization import WordNormalizationService
+from english_typing_trainer.services.lexicon import family, lemma
+
+
+# Match punctuation variants without changing the example's original positions.
+DICTIONARY_PUNCTUATION = str.maketrans("’‘–—", "''--")
+
+
+def _dictionary_source(context: VocabularyContext) -> VocabularyContext:
+    if context.source_type != "dictionary" or context.end_offset > context.start_offset:
+        return context
+    text = context.source_sentence
+    match = re.search(
+        r"(?<![A-Za-z])" + re.escape(context.source_word.translate(DICTIONARY_PUNCTUATION)) + r"(?![A-Za-z])",
+        text.translate(DICTIONARY_PUNCTUATION), re.I,
+    )
+    if not match:
+        return context
+    start, end = match.span()
+    return replace(context, source_word=text[start:end], start_offset=start, end_offset=end)
 
 
 @dataclass(slots=True)
@@ -33,15 +54,28 @@ class VocabularyLearningService:
     ) -> None:
         self._context_resolver = resolver
 
+    def _identity(self, raw_word):
+        parts = raw_word.strip().split()
+        if len(parts) == 1:
+            normalized, display = self.normalization.validate_selection(raw_word)
+            for form in dict.fromkeys([normalized, *family(normalized)]):
+                if self.repository.get_by_word(form):
+                    return form, display
+            return lemma(normalized), display
+        if not 2 <= len(parts) <= 8 or not all(self.normalization.is_valid_word(p) for p in parts):
+            raise ValueError("请输入一个英文单词或最多八个词的短语。")
+        display = " ".join(parts)
+        return display.lower().replace("’", "'"), display
+
     def collect(self, raw_word: str, *, sentence: str="", article_id: int|None=None,
                 article_sentence_id: int|None=None, start_offset: int=0, end_offset: int|None=None,
                 typing_target_count: int=5,
                 content_ref: LearningContentRef | None = None) -> CollectionResult:
-        normalized,display=self.normalization.validate_selection(raw_word)
+        normalized,display=self._identity(raw_word)
         entry=self.repository.get_by_word(normalized); created=entry is None
         with self.database.transaction() as connection:
             if entry is None:
-                entry=self.repository.create_entry(connection,VocabularyEntry(normalized,display,lemma=normalized))
+                entry=self.repository.create_entry(connection,VocabularyEntry(normalized,display if display.lower() == normalized else normalized,lemma=normalized))
             assert entry.id is not None
             context,context_created=self.repository.add_context(connection,VocabularyContext(
                 entry.id,
@@ -58,6 +92,74 @@ class VocabularyLearningService:
             ))
             self.repository.ensure_state(connection,entry.id,typing_target_count)
         return CollectionResult(entry,self._resolve_context(context),created,context_created)
+
+    def collect_dictionary_word(
+        self,
+        word: str,
+        meaning_zh: str = "",
+        example_en: str = "",
+        example_zh: str = "",
+        *,
+        dictionary: DictionaryResult | None = None,
+        typing_target_count: int = 5,
+    ) -> CollectionResult:
+        """Reuse a completed lookup locally, preserving other sources and learning state."""
+        normalized, display = self._identity(word)
+        example = example_en.strip()
+        with self.database.transaction() as connection:
+            entry = self.repository.get_by_word(normalized)
+            created = entry is None
+            if entry is None:
+                entry = self.repository.create_entry(
+                    connection, VocabularyEntry(normalized, display if display.lower() == normalized else normalized, lemma=normalized)
+                )
+            assert entry.id is not None
+            entry_id = entry.id
+            if dictionary and self._fill_dictionary(connection, entry, dictionary):
+                entry = self.repository.get_entry(entry_id)
+                assert entry is not None
+            context, context_created = self.repository.add_context(
+                connection,
+                _dictionary_source(VocabularyContext(
+                    entry_id,
+                    source_type="dictionary",
+                    source_word=display,
+                    source_sentence=example,
+                    contextual_part_of_speech=entry.primary_part_of_speech,
+                    contextual_meaning_zh=meaning_zh.strip(),
+                    example_en=example,
+                    example_zh=example_zh.strip(),
+                    ai_status="ready" if meaning_zh.strip() else "pending",
+                )),
+            )
+            self.repository.ensure_state(connection, entry_id, typing_target_count)
+        return CollectionResult(entry, self._resolve_context(context), created, context_created)
+
+    def fill_dictionary_if_missing(self, word: str, dictionary: DictionaryResult | None) -> bool:
+        """Apply a late lookup only if its original word still exists and needs it."""
+        normalized = self.normalization.normalize(word)
+        if not normalized or dictionary is None:
+            return False
+        with self.database.transaction() as connection:
+            entry = self.repository.get_by_word(normalized)
+            return entry is not None and self._fill_dictionary(connection, entry, dictionary)
+
+    def _fill_dictionary(
+        self, connection: sqlite3.Connection, entry: VocabularyEntry, dictionary: DictionaryResult
+    ) -> bool:
+        if (entry.id is None or entry.dictionary_status == "ready"
+                or self.normalization.normalize(dictionary.query_word) != entry.normalized_word):
+            return False
+        lemma = entry.lemma
+        if not lemma or lemma == entry.normalized_word:
+            lemma = dictionary.word.lower() or entry.normalized_word
+        self.repository.update_dictionary(
+            connection, entry.id, lemma=lemma,
+            phonetic=entry.phonetic or dictionary.phonetic,
+            part_of_speech=entry.primary_part_of_speech or dictionary.primary_part_of_speech,
+            status="ready", payload=entry.dictionary_payload or dictionary.payload,
+        )
+        return True
 
     def enrich_dictionary(self, entry_id: int, provider: DictionaryProvider, *, force: bool=False) -> VocabularyEntry:
         entry=self.repository.get_entry(entry_id)
@@ -174,6 +276,8 @@ class VocabularyLearningService:
         return self.repository.get_entry(entry_id),contexts,self.repository.get_state(entry_id)
 
     def _resolve_context(self, context: VocabularyContext) -> VocabularyContext:
+        if context.source_type == "dictionary":
+            return _dictionary_source(context)
         if context.source_type != "built_in_course" or self._context_resolver is None:
             return context
         sentence = self._context_resolver(context)
@@ -192,8 +296,10 @@ class VocabularyLearningService:
         if attempt.practice_type=="meaning_recall" and attempt.self_rating:
             days={"unknown":0,"fuzzy":1,"known":3,"familiar":7}[attempt.self_rating]
             levels={"unknown":0,"fuzzy":1,"known":2,"familiar":3}
-            state.familiarity_level=levels[attempt.self_rating]; state.status="learning" if attempt.self_rating in {"unknown","fuzzy"} else "reviewing"
-            state.next_review_at=now+timedelta(days=days)
+            state.familiarity_level=levels[attempt.self_rating]
+            if state.status != "mastered":
+                state.status="learning" if attempt.self_rating in {"unknown","fuzzy"} else "reviewing"
+                state.next_review_at=now+timedelta(days=days)
         with self.database.transaction() as connection:
             attempt_id=self.repository.save_attempt(connection,attempt); self.repository.update_state(connection,state)
         return attempt_id

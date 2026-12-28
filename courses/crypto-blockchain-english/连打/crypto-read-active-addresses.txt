@@ -1,0 +1,1 @@
+I checked the chart behind our user figures. It counts each sending address once per day, and a single user may control several addresses. Could you change the title to Daily Active Addresses before we share the report?

@@ -28,15 +28,15 @@ def _context(tmp_path: Path):
     )
 
 
-def test_crypto_course_has_complete_mvp_shape_and_no_audio_configuration() -> None:
+def test_crypto_course_preserves_foundations_and_has_no_audio_configuration() -> None:
     repository = CourseRepository()
     course = repository.get_course(COURSE_ID)
 
     assert course is not None
-    assert course.version == "0.1.0"
+    expected = {"0.1.0": (1, 2, 14, 40), "0.2.0": (4, 13, 79, 288)}
+    assert course.version in expected
     assert course.specification_version == "1.0"
     assert course.status == "draft"
-    assert len(course.levels) == 1
     units = [unit for level in course.levels for unit in level.units]
     lessons = [lesson for unit in units for lesson in unit.lessons]
     sentences = [sentence for unit in units for sentence in unit.sentences]
@@ -46,15 +46,20 @@ def test_crypto_course_has_complete_mvp_shape_and_no_audio_configuration() -> No
         for activity in lesson.activities
     }
 
-    assert len(units) == 2
-    assert len(lessons) == 14
-    assert len(sentences) == 40
-    assert all(len(unit.lessons) == 7 and len(unit.sentences) == 20 for unit in units)
+    assert (len(course.levels), len(units), len(lessons), len(sentences)) == expected[course.version]
+    assert len(lessons) == course.estimated_days
+    assert len(sentences) == course.estimated_sentences
     assert all(unit.lessons[-1].lesson_type == "review" for unit in units)
-    assert len({sentence.sentence_id for sentence in sentences}) == 40
-    assert len({sentence.stable_key for sentence in sentences}) == 40
-    assert len({sentence.english for sentence in sentences}) == 40
-    assert all(8 <= len(sentence.english.split()) <= 11 for sentence in sentences)
+    assert len({sentence.sentence_id for sentence in sentences}) == len(sentences)
+    assert len({sentence.stable_key for sentence in sentences}) == len(sentences)
+    assert len({sentence.english for sentence in sentences}) == len(sentences)
+
+    # Only the original two units follow the seven-day, short-sentence plan.
+    foundation = course.levels[0]
+    assert foundation.level_id == "crypto-l1"
+    assert len(foundation.units) == 2
+    assert all(len(unit.lessons) == 7 and len(unit.sentences) == 20 for unit in foundation.units)
+    assert all(8 <= len(s.english.split()) <= 11 for u in foundation.units for s in u.sentences)
     assert activities == {"typing", "fsrs"}
     assert all(sentence.audio_hint is None for sentence in sentences)
     assert all(
@@ -87,14 +92,22 @@ def test_every_crypto_day_builds_a_typing_session_without_article_rows(
             for unit in level.units
             for lesson in unit.lessons
         ]
-        assert len(lessons) == 14
+        assert len(lessons) == course.estimated_days
+        seen = set()
         for lesson in lessons:
             session = context.course_learning_service.build_session(
                 COURSE_ID,
                 lesson.lesson_id,
                 "manual",
             )
-            assert session.typing_sentences
+            assert session.typing_sentences, lesson.lesson_id
+            seen.update(session.item_stable_keys)
+            assert all(session.chinese_translations), lesson.lesson_id
+            if course.version == "0.2.0":
+                assert lesson.typing_paragraph
+                assert context.course_learning_service.get_typing_paragraph(
+                    COURSE_ID, lesson.lesson_id
+                ) == lesson.typing_paragraph
             assert len(session.typing_sentences) == len(session.chinese_translations)
             assert all(
                 "speaking" not in activity_types
@@ -103,6 +116,7 @@ def test_every_crypto_day_builds_a_typing_session_without_article_rows(
                 for activity_types in session.activity_types_by_item
             )
 
+        assert seen == {s.stable_key for level in course.levels for u in level.units for s in u.sentences}
         connection = context.database.connect()
         assert connection.execute("SELECT COUNT(*) FROM articles").fetchone()[0] == 0
         assert connection.execute("SELECT COUNT(*) FROM article_sentences").fetchone()[0] == 0

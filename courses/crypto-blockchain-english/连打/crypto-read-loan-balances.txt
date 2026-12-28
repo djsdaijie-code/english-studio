@@ -1,0 +1,1 @@
+I checked the lending page against our draft. We used the total supplied as the value of the collateral, but only some of the deposited assets count as collateral. Could you use the figure in the collateral column instead?

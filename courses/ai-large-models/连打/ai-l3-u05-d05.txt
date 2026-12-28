@@ -1,0 +1,1 @@
+Compare the two supplier quotes. Does each price include shipping? Use only the uploaded files and cite the document title and section for each answer. If a quote doesn't say, mark it as 'not stated'.

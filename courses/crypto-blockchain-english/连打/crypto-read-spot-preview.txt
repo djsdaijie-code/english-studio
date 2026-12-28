@@ -1,0 +1,1 @@
+I checked both previews. The buy limit order can fill at 5 NUQ or lower, but a fill is not guaranteed. The market order shows an estimate that may differ from the actual price.

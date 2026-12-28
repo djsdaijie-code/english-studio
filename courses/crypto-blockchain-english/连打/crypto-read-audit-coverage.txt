@@ -1,0 +1,1 @@
+The audit covered the second version of the bridge contract, while the web app was out of scope. The team says it has fixed both low-risk issues in the report. The auditors have yet to verify those fixes.

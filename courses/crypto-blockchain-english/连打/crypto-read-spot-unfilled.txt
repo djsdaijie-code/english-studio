@@ -1,0 +1,1 @@
+The order for ten tokens was partially filled when the cancellation request came in. At that point, four tokens had traded. The final notice confirms that the unfilled portion of six tokens was canceled.

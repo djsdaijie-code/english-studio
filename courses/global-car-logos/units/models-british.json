@@ -1,0 +1,930 @@
+{
+  "specification_version": "1.1",
+  "unit_id": "car-models-british",
+  "stable_key": "global-car-logos-unit-british",
+  "course_id": "global-car-logos",
+  "level_id": "car-stage-europe",
+  "order": 18,
+  "title": "宾利、迈凯伦、劳斯莱斯与阿斯顿·马丁",
+  "description": "从展车介绍里辨认品牌、车型与历史状态。",
+  "difficulty": "elementary",
+  "estimated_days": 5,
+  "learning_goals": [
+    "从展车介绍里辨认品牌、车型与历史状态。",
+    "读英文资料，能区分已知事实和仍需核对的信息。"
+  ],
+  "core_vocabulary": [
+    "winged B",
+    "four-door sedan",
+    "swap the captions",
+    "replace an earlier model",
+    "open-top version",
+    "come before",
+    "an Extended version",
+    "room in the back",
+    "list them together",
+    "a convertible",
+    "look for the word",
+    "the full model name"
+  ],
+  "core_patterns": [
+    "Which brand makes ...?",
+    "What does ... mean here?",
+    "Does the listing say ...?"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 4,
+    "unit_days": 5,
+    "review_day": 5,
+    "assessment_day": 5
+  },
+  "lessons": [
+    {
+      "lesson_id": "car-day-bentley-winged-b",
+      "stable_key": "global-car-logos-lesson-bentley-winged-b",
+      "unit_id": "car-models-british",
+      "day": 1,
+      "order": 1,
+      "title": "认出飞翼 B，再读懂宾利车系名",
+      "lesson_type": "new_content",
+      "description": "朋友把两张车展照片的说明写反了。先认车标，再根据 SUV、四门轿车和敞篷车这些关键词核对车名。　Bentayga 添越 · Flying Spur 飞驰 · Continental GT 欧陆 GT",
+      "learning_goals": [
+        "回想 5 分钟　带双翼的 B 字徽标、四门轿车用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　又收到一张敞篷车照片。请朋友把这张照片放在最后。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-bentley-winged-b-56c6db483475",
+        "car-line-bentley-winged-b-7407517d1576",
+        "car-line-bentley-winged-b-c3982b41a903",
+        "car-line-bentley-winged-b-eb3fe4dabd76"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-bentley-winged-b-56c6db483475",
+            "car-line-bentley-winged-b-7407517d1576",
+            "car-line-bentley-winged-b-c3982b41a903",
+            "car-line-bentley-winged-b-eb3fe4dabd76"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-bentley-winged-b-56c6db483475",
+            "car-line-bentley-winged-b-7407517d1576",
+            "car-line-bentley-winged-b-c3982b41a903",
+            "car-line-bentley-winged-b-eb3fe4dabd76"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-mclaren-successors",
+      "stable_key": "global-car-logos-lesson-mclaren-successors",
+      "unit_id": "car-models-british",
+      "day": 2,
+      "order": 2,
+      "title": "看懂迈凯伦的后继车型和敞篷版",
+      "lesson_type": "new_content",
+      "description": "整理跑车相册时，先分清相近的数字车名代表先后两款车，还是同一款车的不同车身形式。　Artura · 720S · 750S · P1 · W1",
+      "learning_goals": [
+        "回想 5 分钟　接替较早的车型、敞篷版本用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　改用更早的车名作主语，说明 720S 先于 750S 推出。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-mclaren-successors-20d213fc9305",
+        "car-line-mclaren-successors-2880329b9376",
+        "car-line-mclaren-successors-a3bd86e1a75c",
+        "car-line-mclaren-successors-a00cdaef6a51"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-mclaren-successors-20d213fc9305",
+            "car-line-mclaren-successors-2880329b9376",
+            "car-line-mclaren-successors-a3bd86e1a75c",
+            "car-line-mclaren-successors-a00cdaef6a51"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-mclaren-successors-20d213fc9305",
+            "car-line-mclaren-successors-2880329b9376",
+            "car-line-mclaren-successors-a3bd86e1a75c",
+            "car-line-mclaren-successors-a00cdaef6a51"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-rolls-royce-extended",
+      "stable_key": "global-car-logos-lesson-rolls-royce-extended",
+      "unit_id": "car-models-british",
+      "day": 3,
+      "order": 3,
+      "title": "从古思特的英文尾缀看懂加长版",
+      "lesson_type": "new_content",
+      "description": "整理车展手册时，有人把 Ghost 和 Ghost Extended 分成两个车系。先看尾缀，再按车系归类。　Phantom 幻影 · Ghost 古思特 · Cullinan 库里南 · Spectre 闪灵",
+      "learning_goals": [
+        "回想 5 分钟　一个加长版本、后排空间用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　请同事把幻影和幻影加长版归在一起。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-rolls-royce-extended-14ddefdfa947",
+        "car-line-rolls-royce-extended-52d70c3fa641",
+        "car-line-rolls-royce-extended-52f3589b3a62",
+        "car-line-rolls-royce-extended-b706b661954c"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-rolls-royce-extended-14ddefdfa947",
+            "car-line-rolls-royce-extended-52d70c3fa641",
+            "car-line-rolls-royce-extended-52f3589b3a62",
+            "car-line-rolls-royce-extended-b706b661954c"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-rolls-royce-extended-14ddefdfa947",
+            "car-line-rolls-royce-extended-52d70c3fa641",
+            "car-line-rolls-royce-extended-52f3589b3a62",
+            "car-line-rolls-royce-extended-b706b661954c"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-aston-martin-body-styles",
+      "stable_key": "global-car-logos-lesson-aston-martin-body-styles",
+      "unit_id": "car-models-british",
+      "day": 4,
+      "order": 4,
+      "title": "认出 DBX，读懂 Volante 的车身提示",
+      "lesson_type": "new_content",
+      "description": "展台上有两辆车都带 DB 字样。朋友要找敞篷车，你需要先看完整车名，再分清 SUV 和敞篷版。　DBX · DB12 · Vantage · Vanquish",
+      "learning_goals": [
+        "回想 5 分钟　敞篷车、寻找这个词用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　请朋友在车辆信息里找 Volante 这个词。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-aston-martin-body-styles-3ae56d267322",
+        "car-line-aston-martin-body-styles-06c3787c9fa2",
+        "car-line-aston-martin-body-styles-ff614b06c519",
+        "car-line-aston-martin-body-styles-cf115a8fc635"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-aston-martin-body-styles-3ae56d267322",
+            "car-line-aston-martin-body-styles-06c3787c9fa2",
+            "car-line-aston-martin-body-styles-ff614b06c519",
+            "car-line-aston-martin-body-styles-cf115a8fc635"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-aston-martin-body-styles-3ae56d267322",
+            "car-line-aston-martin-body-styles-06c3787c9fa2",
+            "car-line-aston-martin-body-styles-ff614b06c519",
+            "car-line-aston-martin-body-styles-cf115a8fc635"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-review-british",
+      "stable_key": "global-car-logos-recap-british",
+      "unit_id": "car-models-british",
+      "day": 5,
+      "order": 5,
+      "title": "综合复习 · displayed / built in",
+      "lesson_type": "review",
+      "description": "从展车介绍里辨认品牌、车型与历史状态。 复习原句后，练一整段新任务。",
+      "learning_goals": [
+        "用 5 分钟回想 展出的、于某时制造、首次推出 的英文。",
+        "花 10 分钟读懂原句和车名，10 分钟练变体与整段跟打。",
+        "余下 5 分钟不看参考，读新资料并写出下一步。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "car-line-bentley-winged-b-56c6db483475",
+        "car-line-mclaren-successors-20d213fc9305",
+        "car-line-rolls-royce-extended-14ddefdfa947",
+        "car-line-aston-martin-body-styles-3ae56d267322"
+      ],
+      "activities": [
+        {
+          "activity_type": "reinforcement",
+          "sentence_ids": [
+            "car-line-bentley-winged-b-56c6db483475",
+            "car-line-mclaren-successors-20d213fc9305",
+            "car-line-rolls-royce-extended-14ddefdfa947",
+            "car-line-aston-martin-body-styles-3ae56d267322"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-bentley-winged-b-56c6db483475",
+            "car-line-mclaren-successors-20d213fc9305",
+            "car-line-rolls-royce-extended-14ddefdfa947",
+            "car-line-aston-martin-body-styles-3ae56d267322"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "car-line-bentley-winged-b-56c6db483475",
+      "stable_key": "global-car-logos-model-bentley-winged-b-56c6db483475",
+      "unit_id": "car-models-british",
+      "lesson_id": "car-day-bentley-winged-b",
+      "day": 1,
+      "order": 1,
+      "english": "Both photos show Bentley's winged B.",
+      "chinese": "两张照片都能看到宾利的双翼 B 徽标。",
+      "scene": "朋友把两张车展照片的说明写反了。先认车标，再根据 SUV、四门轿车和敞篷车这些关键词核对车名。",
+      "difficulty": "elementary",
+      "core_words": [
+        "Both photos"
+      ],
+      "core_patterns": [
+        "用 both 表示两张照片有共同点。",
+        "宾利把这枚平面徽标称为 Winged B。最初的设计把 Bentley 的首字母置于双翼之间，用双翼表现行驶时的畅快感。车头的立体 Flying B 则是另一种标识。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "Both photos"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-british",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/bentley.svg",
+        "alt_text": "Bentley 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://en.wikipedia.org/wiki/File:Bentley_logo_2.svg",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-bentley-winged-b-7407517d1576",
+      "stable_key": "global-car-logos-model-bentley-winged-b-7407517d1576",
+      "unit_id": "car-models-british",
+      "lesson_id": "car-day-bentley-winged-b",
+      "day": 1,
+      "order": 2,
+      "english": "The Bentayga is the SUV in the first photo.",
+      "chinese": "第一张照片里的 SUV 是添越。",
+      "scene": "朋友把两张车展照片的说明写反了。先认车标，再根据 SUV、四门轿车和敞篷车这些关键词核对车名。",
+      "difficulty": "elementary",
+      "core_words": [
+        "in the first photo"
+      ],
+      "core_patterns": [
+        "用 in the first photo 指明是哪张照片。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "in the first photo"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-british",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-bentley-winged-b-c3982b41a903",
+      "stable_key": "global-car-logos-model-bentley-winged-b-c3982b41a903",
+      "unit_id": "car-models-british",
+      "lesson_id": "car-day-bentley-winged-b",
+      "day": 1,
+      "order": 3,
+      "english": "The Flying Spur is a four-door sedan.",
+      "chinese": "飞驰是一款四门轿车。",
+      "scene": "朋友把两张车展照片的说明写反了。先认车标，再根据 SUV、四门轿车和敞篷车这些关键词核对车名。",
+      "difficulty": "elementary",
+      "core_words": [
+        "four-door sedan"
+      ],
+      "core_patterns": [
+        "four-door 在名词前作修饰语，door 用单数。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "four-door sedan"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-british",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-bentley-winged-b-eb3fe4dabd76",
+      "stable_key": "global-car-logos-model-bentley-winged-b-eb3fe4dabd76",
+      "unit_id": "car-models-british",
+      "lesson_id": "car-day-bentley-winged-b",
+      "day": 1,
+      "order": 4,
+      "english": "Bentley lists the convertible as the Continental GTC.",
+      "chinese": "宾利英文目录将这款敞篷车列为 Continental GTC。",
+      "scene": "朋友把两张车展照片的说明写反了。先认车标，再根据 SUV、四门轿车和敞篷车这些关键词核对车名。",
+      "difficulty": "elementary",
+      "core_words": [
+        "lists the convertible"
+      ],
+      "core_patterns": [
+        "把车型列在目录中，可以用 list。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "lists the convertible"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-british",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-mclaren-successors-20d213fc9305",
+      "stable_key": "global-car-logos-model-mclaren-successors-20d213fc9305",
+      "unit_id": "car-models-british",
+      "lesson_id": "car-day-mclaren-successors",
+      "day": 2,
+      "order": 1,
+      "english": "The McLaren 750S replaced the 720S.",
+      "chinese": "迈凯伦 750S 接替了 720S。",
+      "scene": "整理跑车相册时，先分清相近的数字车名代表先后两款车，还是同一款车的不同车身形式。",
+      "difficulty": "elementary",
+      "core_words": [
+        "replaced the 720S"
+      ],
+      "core_patterns": [
+        "replaced 后面接被接替的旧车型。",
+        "迈凯伦把弧形标记称为 Speedmark。按车队的标识史，它在 1997 年首次出现在银色涂装的赛车上。记住这条弧线即可，别把某种轮廓猜想说成官方寓意。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "replaced the 720S"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-british",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/mclaren.svg",
+        "alt_text": "McLaren 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://cars.mclaren.com",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-mclaren-successors-2880329b9376",
+      "stable_key": "global-car-logos-model-mclaren-successors-2880329b9376",
+      "unit_id": "car-models-british",
+      "lesson_id": "car-day-mclaren-successors",
+      "day": 2,
+      "order": 2,
+      "english": "The 750S Spider is the open-top version.",
+      "chinese": "750S Spider 是敞篷版本。",
+      "scene": "整理跑车相册时，先分清相近的数字车名代表先后两款车，还是同一款车的不同车身形式。",
+      "difficulty": "elementary",
+      "core_words": [
+        "open-top version"
+      ],
+      "core_patterns": [
+        "这里的 Spider 指敞篷车身。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "open-top version"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-british",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-mclaren-successors-a3bd86e1a75c",
+      "stable_key": "global-car-logos-model-mclaren-successors-a3bd86e1a75c",
+      "unit_id": "car-models-british",
+      "lesson_id": "car-day-mclaren-successors",
+      "day": 2,
+      "order": 3,
+      "english": "The McLaren Artura is a plug-in hybrid.",
+      "chinese": "迈凯伦 Artura 是一款插电式混合动力车。",
+      "scene": "整理跑车相册时，先分清相近的数字车名代表先后两款车，还是同一款车的不同车身形式。",
+      "difficulty": "elementary",
+      "core_words": [
+        "plug-in hybrid"
+      ],
+      "core_patterns": [
+        "这里说的是公路版的动力类型。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "plug-in hybrid"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-british",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-mclaren-successors-a00cdaef6a51",
+      "stable_key": "global-car-logos-model-mclaren-successors-a00cdaef6a51",
+      "unit_id": "car-models-british",
+      "lesson_id": "car-day-mclaren-successors",
+      "day": 2,
+      "order": 4,
+      "english": "The McLaren P1 came before the W1.",
+      "chinese": "迈凯伦 P1 比 W1 更早推出。",
+      "scene": "整理跑车相册时，先分清相近的数字车名代表先后两款车，还是同一款车的不同车身形式。",
+      "difficulty": "elementary",
+      "core_words": [
+        "came before"
+      ],
+      "core_patterns": [
+        "用 came before 表达时间先后。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "came before"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-british",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-rolls-royce-extended-14ddefdfa947",
+      "stable_key": "global-car-logos-model-rolls-royce-extended-14ddefdfa947",
+      "unit_id": "car-models-british",
+      "lesson_id": "car-day-rolls-royce-extended",
+      "day": 3,
+      "order": 1,
+      "english": "Rolls-Royce offers both the Ghost and the Phantom in Extended versions.",
+      "chinese": "劳斯莱斯的古思特和幻影都有加长版。",
+      "scene": "整理车展手册时，有人把 Ghost 和 Ghost Extended 分成两个车系。先看尾缀，再按车系归类。",
+      "difficulty": "elementary",
+      "core_words": [
+        "in Extended versions"
+      ],
+      "core_patterns": [
+        "Extended 跟在车名后面时说明版本。",
+        "双 R 徽章上的两个 R 分别代表两位创始人的姓氏 Rolls 和 Royce。车头的欢庆女神雕像另称 Spirit of Ecstasy，读介绍时要分清徽章与雕像。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "in Extended versions"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-british",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/rollsroyce.svg",
+        "alt_text": "Rolls-Royce 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.rolls-roycemotorcars.com",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-rolls-royce-extended-52d70c3fa641",
+      "stable_key": "global-car-logos-model-rolls-royce-extended-52d70c3fa641",
+      "unit_id": "car-models-british",
+      "lesson_id": "car-day-rolls-royce-extended",
+      "day": 3,
+      "order": 2,
+      "english": "The Ghost Extended has more room in the back.",
+      "chinese": "古思特加长版的后排空间更大。",
+      "scene": "整理车展手册时，有人把 Ghost 和 Ghost Extended 分成两个车系。先看尾缀，再按车系归类。",
+      "difficulty": "elementary",
+      "core_words": [
+        "more room in the back"
+      ],
+      "core_patterns": [
+        "这里的 room 指空间，in the back 指车内后排。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "more room in the back"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-british",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-rolls-royce-extended-52f3589b3a62",
+      "stable_key": "global-car-logos-model-rolls-royce-extended-52f3589b3a62",
+      "unit_id": "car-models-british",
+      "lesson_id": "car-day-rolls-royce-extended",
+      "day": 3,
+      "order": 3,
+      "english": "The Cullinan is an SUV from Rolls-Royce.",
+      "chinese": "库里南是劳斯莱斯的一款 SUV。",
+      "scene": "整理车展手册时，有人把 Ghost 和 Ghost Extended 分成两个车系。先看尾缀，再按车系归类。",
+      "difficulty": "elementary",
+      "core_words": [
+        "an SUV"
+      ],
+      "core_patterns": [
+        "SUV 的首字母 S 读音以元音开头，所以用 an。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "an SUV"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-british",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-rolls-royce-extended-b706b661954c",
+      "stable_key": "global-car-logos-model-rolls-royce-extended-b706b661954c",
+      "unit_id": "car-models-british",
+      "lesson_id": "car-day-rolls-royce-extended",
+      "day": 3,
+      "order": 4,
+      "english": "The Spectre is an all-electric coupe.",
+      "chinese": "闪灵是一款纯电动轿跑车。",
+      "scene": "整理车展手册时，有人把 Ghost 和 Ghost Extended 分成两个车系。先看尾缀，再按车系归类。",
+      "difficulty": "elementary",
+      "core_words": [
+        "all-electric coupe"
+      ],
+      "core_patterns": [
+        "all-electric 指动力类型，coupe 指车身形式。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "all-electric coupe"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-british",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-aston-martin-body-styles-3ae56d267322",
+      "stable_key": "global-car-logos-model-aston-martin-body-styles-3ae56d267322",
+      "unit_id": "car-models-british",
+      "lesson_id": "car-day-aston-martin-body-styles",
+      "day": 4,
+      "order": 1,
+      "english": "The Aston Martin DBX is an SUV.",
+      "chinese": "阿斯顿·马丁 DBX 是一款 SUV。",
+      "scene": "展台上有两辆车都带 DB 字样。朋友要找敞篷车，你需要先看完整车名，再分清 SUV 和敞篷版。",
+      "difficulty": "elementary",
+      "core_words": [
+        "Aston Martin DBX"
+      ],
+      "core_patterns": [
+        "看全名时，先找出前面的品牌，再读后面的车系名。",
+        "阿斯顿·马丁在 1927 年用双翼图案替换原来的圆标。品牌史把 1932 年带羽纹的设计灵感与古埃及圣甲虫所象征的新开始联系起来。两段历史对应不同年代。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "Aston Martin DBX"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-british",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/astonmartin.svg",
+        "alt_text": "Aston Martin 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.astonmartin.com",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-aston-martin-body-styles-06c3787c9fa2",
+      "stable_key": "global-car-logos-model-aston-martin-body-styles-06c3787c9fa2",
+      "unit_id": "car-models-british",
+      "lesson_id": "car-day-aston-martin-body-styles",
+      "day": 4,
+      "order": 2,
+      "english": "The DB12 Volante is a convertible.",
+      "chinese": "DB12 Volante 是一款敞篷车。",
+      "scene": "展台上有两辆车都带 DB 字样。朋友要找敞篷车，你需要先看完整车名，再分清 SUV 和敞篷版。",
+      "difficulty": "elementary",
+      "core_words": [
+        "a convertible"
+      ],
+      "core_patterns": [
+        "convertible 在这里用作名词，指敞篷车。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "a convertible"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-british",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-aston-martin-body-styles-ff614b06c519",
+      "stable_key": "global-car-logos-model-aston-martin-body-styles-ff614b06c519",
+      "unit_id": "car-models-british",
+      "lesson_id": "car-day-aston-martin-body-styles",
+      "day": 4,
+      "order": 3,
+      "english": "The Vanquish also comes in a Volante version.",
+      "chinese": "Vanquish 也有 Volante 敞篷版。",
+      "scene": "展台上有两辆车都带 DB 字样。朋友要找敞篷车，你需要先看完整车名，再分清 SUV 和敞篷版。",
+      "difficulty": "elementary",
+      "core_words": [
+        "also comes in"
+      ],
+      "core_patterns": [
+        "用 also comes in 补充另一款车也有这种版本。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "also comes in"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-british",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-aston-martin-body-styles-cf115a8fc635",
+      "stable_key": "global-car-logos-model-aston-martin-body-styles-cf115a8fc635",
+      "unit_id": "car-models-british",
+      "lesson_id": "car-day-aston-martin-body-styles",
+      "day": 4,
+      "order": 4,
+      "english": "Look for the word Roadster in the Vantage listing.",
+      "chinese": "在 Vantage 的车辆信息中找找 Roadster 这个词。",
+      "scene": "展台上有两辆车都带 DB 字样。朋友要找敞篷车，你需要先看完整车名，再分清 SUV 和敞篷版。",
+      "difficulty": "elementary",
+      "core_words": [
+        "in the Vantage listing"
+      ],
+      "core_patterns": [
+        "listing 在这里指一条车辆信息。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "in the Vantage listing"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-british",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "content_version": "0.1.0",
+  "status": "draft"
+}

@@ -1,0 +1,1 @@
+Give both models the same order details and the same prompt. Ask for a short reply to the customer. Choose the draft with the correct shipping date and keep it for review.

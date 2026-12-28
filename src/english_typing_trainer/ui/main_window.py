@@ -7,7 +7,7 @@ from pathlib import Path
 import logging
 import re
 
-from PySide6.QtCore import QEvent, QSize, Qt, QTimer, QUrl, QThreadPool
+from PySide6.QtCore import QEvent, QSignalBlocker, QSize, Qt, QTimer, QUrl, QThreadPool
 from PySide6.QtGui import QAction, QCloseEvent, QDesktopServices, QIcon
 from PySide6.QtWidgets import (
     QApplication,
@@ -45,6 +45,7 @@ from english_typing_trainer.database.sentence_repositories import SentenceAttemp
 from english_typing_trainer.services.translation_provider import DeepSeekTranslationProvider, TranslationProviderError
 from english_typing_trainer.models.tts import TTSRequest
 from english_typing_trainer.services.audio_playback import AudioPlaybackService
+from english_typing_trainer.services.practice_feedback import mistaken_sentences, record_result
 from english_typing_trainer.services.tts_provider import MiniMaxTTSProvider, TTSProviderError
 from english_typing_trainer.ui.history_page import HistoryPage
 from english_typing_trainer.ui.practice_view import PracticeView
@@ -52,6 +53,8 @@ from english_typing_trainer.ui.result_dialog import ResultDialog
 from english_typing_trainer.ui.segmented_control import SegmentedControl
 from english_typing_trainer.ui.session_detail_dialog import SessionDetailDialog
 from english_typing_trainer.ui.sentence_practice_view import SentencePracticeView
+from english_typing_trainer.ui.sentence_notes import SentenceNotes
+from english_typing_trainer.services.study_notebook import Topic
 from english_typing_trainer.ui.translation_tasks import TranslationWorker
 from english_typing_trainer.ui.tts_tasks import TTSWorker
 from english_typing_trainer.ui.settings_page import SettingsPage
@@ -59,6 +62,8 @@ from english_typing_trainer.ui.special_practice_page import SpecialPracticePage
 from english_typing_trainer.ui.statistics_page import StatisticsPage
 from english_typing_trainer.ui.theme import apply_theme, resource_root
 from english_typing_trainer.ui.vocabulary_page import VocabularyPage
+from english_typing_trainer.services.word_books import WordBooks
+from english_typing_trainer.services.lexicon import lemma
 from english_typing_trainer.ui.word_learning_page import WordLearningPage
 from english_typing_trainer.ui.fsrs_review_page import FsrsReviewPage
 from english_typing_trainer.ui.course_page import CoursePage
@@ -154,7 +159,10 @@ class MainWindow(QMainWindow):
         self.current_course_session: CourseLearningSession | None = None
         self.current_course_capability_item: CourseCapabilityItem | None = None
         self.current_course_return: tuple[str, str] | None = None
+        self._retry_source: PracticeMaterial | None = None
         self.current_practice_saved = True
+        self._lookup_view = None
+        self._lookup_session = None
         self.preview_special_material: PracticeMaterial | None = None
         self._logger = logging.getLogger(__name__)
 
@@ -172,6 +180,7 @@ class MainWindow(QMainWindow):
         self.practice_view.learning_activity.connect(self._track_learning_activity)
         self.practice_view.learning_paused.connect(self._pause_learning)
         self.sentence_practice_view = SentencePracticeView()
+        self.sentence_practice_view.review.pronounce.connect(self._pronounce_word)
         self.sentence_practice_view.session_completed.connect(self._handle_session_completed)
         self.sentence_practice_view.back_requested.connect(self._leave_practice_view)
         self.sentence_practice_view.attempt_completed.connect(self._save_sentence_attempt)
@@ -190,6 +199,8 @@ class MainWindow(QMainWindow):
         self._sentence_attempt_ids: list[int] = []
         self._thread_pool = QThreadPool(self)
         self._thread_pool.setMaxThreadCount(3)
+        self.sentence_practice_view.notes.bind(self.context, self._thread_pool)
+        self.sentence_notes = SentenceNotes(self.sentence_practice_view, self.context, self._thread_pool)
         self._translation_workers: set[TranslationWorker] = set()
         self._bulk_running = False
         self._bulk_worker: TranslationWorker | None = None
@@ -228,6 +239,7 @@ class MainWindow(QMainWindow):
             self.context.course_progress_service,
         )
         self.course_page.lesson_start_requested.connect(self._start_course_lesson)
+        self.course_page.paragraph_requested.connect(self._start_course_paragraph)
         self.course_page.capability_requested.connect(self._start_course_capability)
         self.special_practice_page = SpecialPracticePage()
         self.special_practice_page.generate_requested.connect(self._generate_special_preview)
@@ -235,7 +247,11 @@ class MainWindow(QMainWindow):
         self.special_practice_page.start_saved_requested.connect(self._start_saved_special_practice)
         self.special_practice_page.refresh_requested.connect(self._refresh_special_practice_page)
         self.special_practice_page.start_today_review_requested.connect(self._start_fsrs_review)
-        self.vocabulary_page = VocabularyPage()
+        self.vocabulary_page = VocabularyPage(database=self.context.database)
+        self.vocabulary_page.sources.visit.connect(self._visit_word_source)
+        self.vocabulary_page.undo_bar.requested.connect(self._undo_mastery)
+        self._undo_states = []
+        self.vocabulary_page.sentence_practice_requested.connect(self._start_saved_special_practice)
         self.vocabulary_page.refresh_requested.connect(self._refresh_vocabulary_page)
         self.vocabulary_page.add_requested.connect(self._add_vocabulary_word)
         self.vocabulary_page.save_requested.connect(self._save_vocabulary_item)
@@ -249,9 +265,10 @@ class MainWindow(QMainWindow):
         self.vocabulary_page.delete_many_requested.connect(self._delete_vocabulary_entries)
         self.vocabulary_page.row_learning_requested.connect(self._start_vocabulary_row)
         self.vocabulary_page.scope_changed.connect(lambda _scope:self._refresh_vocabulary_page())
-        self.vocabulary_page.today_review_requested.connect(self._start_fsrs_review)
+        self.vocabulary_page.today_review_requested.connect(self._start_book_review)
         self.current_vocabulary_article_id = None
         self.word_learning_page = WordLearningPage()
+        self.word_learning_page.mastery_requested.connect(self._set_vocabulary_mastery)
         self.word_learning_page.back_requested.connect(self._leave_word_learning)
         self.word_learning_page.attempt_completed.connect(self._record_vocabulary_attempt)
         self.word_learning_page.play_word_requested.connect(self._play_word_from_learning)
@@ -272,6 +289,7 @@ class MainWindow(QMainWindow):
         self.fsrs_review_page.learning_activity.connect(self._track_fsrs_learning_activity)
         self.sentence_practice_view.course_words_requested.connect(self._show_current_course_words)
         self._vocabulary_workers: set[VocabularyTask] = set()
+        self._pending_saved_words: dict[str, int] = {}
         self._enrichment_loading: set[tuple[int,str]] = set()
         self._enrichment_errors: dict[tuple[int,str],str] = {}
 
@@ -374,7 +392,7 @@ class MainWindow(QMainWindow):
             (self.PAGE_HOME, "首页", "home"),
             (self.PAGE_LEARNING_CONTENT, "学习内容", "reading"),
             (self.PAGE_SPECIAL_PRACTICE, "专项练习", "practice"),
-            (self.PAGE_VOCABULARY, "单词本", "words"),
+            (self.PAGE_VOCABULARY, "学习本", "words"),
             (self.PAGE_HISTORY, "练习记录", "history"),
             (self.PAGE_STATISTICS, "学习统计", "stats"),
             (self.PAGE_SETTINGS, "设置", "settings"),
@@ -400,6 +418,9 @@ class MainWindow(QMainWindow):
         content_layout.setSpacing(0)
         self.today_learning_time_bar = TodayLearningTimeBar()
         self.dictionary_mode_button = QPushButton(navigation_icon("words"), "随手词典")
+        self.dictionary_mode_button.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.dictionary_mode_button.setShortcut("Ctrl+D")
+        self.dictionary_mode_button.setToolTip("打开随手词典 (Ctrl+D)")
         self.dictionary_mode_button.setProperty("variant", "home-outline")
         self.dictionary_mode_button.clicked.connect(self._open_dictionary_card)
         self.today_learning_time_bar.layout().addSpacing(12)
@@ -413,6 +434,7 @@ class MainWindow(QMainWindow):
 
         self._root_shell = root
         self.vocabulary_quick_access = VocabularyQuickAccess(root)
+        self.vocabulary_quick_access.open_button.clicked.connect(self.vocabulary_page.show_words)
         self.vocabulary_quick_access.open_requested.connect(self._show_vocabulary)
         self.vocabulary_quick_access.geometry_changed.connect(
             lambda: QTimer.singleShot(0, self._position_vocabulary_quick_access)
@@ -576,6 +598,8 @@ class MainWindow(QMainWindow):
             and self.learning_content_page.current_section() == "courses"
         ):
             self.course_page.reload()
+        elif self.stack.currentWidget() is self.vocabulary_page:
+            self._refresh_vocabulary_page()
         elif self.stack.currentWidget() is self.special_practice_page:
             self._refresh_special_practice_page()
         elif self.stack.currentWidget() is self.learning_content_page:
@@ -605,7 +629,11 @@ class MainWindow(QMainWindow):
     def _update_vocabulary_quick_access_visibility(self) -> None:
         if not hasattr(self,"vocabulary_quick_access"):
             return
-        focus_pages={self.practice_view,self.sentence_practice_view,self.word_learning_page,self.fsrs_review_page}
+        focus_pages = {
+            self.practice_view, self.sentence_practice_view, self.word_learning_page,
+            self.fsrs_review_page, self.vocabulary_page,
+            self.special_practice_page, self.statistics_page,
+        }
         self.vocabulary_quick_access.set_shortcut_visible(
             self.stack.currentWidget() not in focus_pages and not self._reading_is_active()
         )
@@ -616,7 +644,13 @@ class MainWindow(QMainWindow):
         self._refresh_daily_learning()
 
     def _track_learning_activity(self, event_type: str) -> None:
+        card = getattr(self, "dictionary_card", None)
+        if self._lookup_view is not None or (card is not None and card.isActiveWindow()):
+            # A translation or speech callback from the main view may arrive during lookup.
+            return
         page = self.stack.currentWidget()
+        if page in (self.practice_view, self.sentence_practice_view) and page.notebook.editor.hasFocus():
+            return
         if page is self.practice_view and self.practice_view.session and self.practice_view.session.is_paused:
             return
         if (page is self.sentence_practice_view and self.sentence_practice_view.learning
@@ -746,7 +780,9 @@ class MainWindow(QMainWindow):
             self._open_reading_article(target.article_id, restart=not target.resumable)
         else:
             try:
-                material = self.context.practice_service.load_practice_material(target.article_id)
+                material = self.context.practice_service.load_practice_material(
+                    target.article_id, sentence_mode=self.settings.sentence_learning_enabled,
+                )
             except ValueError as exc:
                 self._refresh_home_content()
                 QMessageBox.information(self, "无法继续练习", str(exc))
@@ -755,6 +791,8 @@ class MainWindow(QMainWindow):
             self._begin_practice(material)
 
     def eventFilter(self, watched, event) -> bool:
+        if watched is getattr(self, "dictionary_card", None) and event.type() == QEvent.Type.WindowActivate:
+            self._pause_for_dictionary()
         if watched is self.preview_content.viewport() and event.type()==QEvent.Type.ContextMenu:
             self._show_article_preview_menu(event.pos())
             return True
@@ -763,12 +801,15 @@ class MainWindow(QMainWindow):
     def _system_theme_changed(self, _scheme) -> None:
         if self.settings.theme == "system":
             apply_theme(self, "system")
+            self.practice_view.apply_settings(self.settings)
+            self.sentence_practice_view.refresh_colors()
             if hasattr(self, "dictionary_card"):
                 self.dictionary_card.setStyleSheet(self.styleSheet())
 
     def _apply_settings(self) -> None:
         apply_theme(self, self.settings.theme, font_size=14)
         self.practice_view.apply_settings(self.settings)
+        self.sentence_practice_view.refresh_colors()
         self.settings_page.load_settings(self.settings)
         self.preview_content.setStyleSheet(f"font-size: {max(14, self.settings.font_size - 1)}px;")
         self.practice_mode_control.set_value("sentence" if self.settings.sentence_learning_enabled else "continuous")
@@ -851,7 +892,9 @@ class MainWindow(QMainWindow):
 
     def _start_reading_typing(self, article_id: int) -> None:
         self.audio_playback.stop()
-        material = self.context.practice_service.load_practice_material(article_id)
+        material = self.context.practice_service.load_practice_material(
+            article_id, sentence_mode=self.settings.sentence_learning_enabled,
+        )
         self._begin_practice(material)
 
     def _reading_network_wait(self) -> None:
@@ -878,6 +921,7 @@ class MainWindow(QMainWindow):
         except ValueError as exc:
             QMessageBox.information(self, "收藏单词", str(exc))
             return
+        self._reactivate(result.entry.id)
         self._show_vocabulary_added(result.entry.display_word, self._vocabulary_collection_message(result))
         self._refresh_vocabulary_page()
         self._track_learning_activity("meaning_revealed")
@@ -898,7 +942,6 @@ class MainWindow(QMainWindow):
 
     def _show_vocabulary(self) -> None:
         self._switch_page(self.PAGE_VOCABULARY)
-        self._refresh_vocabulary_page()
 
     def _leave_word_learning(self) -> None:
         if self.current_course_session is not None:
@@ -913,8 +956,17 @@ class MainWindow(QMainWindow):
             return
         self._show_vocabulary()
 
-    def _start_fsrs_review(self) -> None:
+    def _start_book_review(self):
+        scope = {}
+        for row in self._current_vocabulary_rows():
+            if row["status"] != "mastered":
+                for source in row["selected_sources"]:
+                    scope.setdefault(source.entry_id, source.context_id)
+        self._start_fsrs_review(scope=scope)
+
+    def _start_fsrs_review(self, *, scope=None) -> None:
         queue = self.context.fsrs_review_service.build_today_queue(
+            scope=scope,
             new_limit=self.settings.fsrs_new_cards_per_day,
             soft_limit=self.settings.fsrs_review_soft_limit,
         )
@@ -1033,34 +1085,17 @@ class MainWindow(QMainWindow):
         )
         self.special_practice_page.populate_saved_sets(self.context.special_practice_service.list_saved_sets())
 
+    def _visit_word_source(self, course_id, lesson_id):
+        self._show_courses()
+        self.course_page.show_lesson(course_id, lesson_id)
+
     def _refresh_vocabulary_page(self) -> None:
-        scope=str(self.vocabulary_page.scope_combo.currentData())
-        article_id=self.current_vocabulary_article_id if scope=="article" else None
-        if scope=="article" and article_id is None:
-            self.vocabulary_page.populate_items([])
-            self.vocabulary_page.set_status_message("请先在文章库选择一篇文章。")
-            return
-        items=self.context.vocabulary_learning_service.list_entries(
-            search=self.vocabulary_page.search_input.text(),
-            status=str(self.vocabulary_page.status_combo.currentData()),
-            article_id=article_id,
-        )
-        rows=[]
-        for item in items:
-            if scope=="learning" and item["status"]=="mastered":
-                continue
-            row=dict(item) | {
-                "occurrence_count":"-",
-                "is_archived":False,
-                "meaning":"",
-                "note":"",
-                "mastery_level":0,
-            }
-            if article_id is not None:
-                row["article_title"]=self.preview_title.text()
-            rows.append(row)
-        self.vocabulary_page.set_status_message("")
-        self.vocabulary_page.populate_items(rows)
+        self.vocabulary_page.refresh_sentences()
+        self.books = WordBooks(self.context)
+        self.vocabulary_page.refresh_books(self.books, self.current_vocabulary_article_id)
+        card = getattr(self, "dictionary_card", None)
+        if card and card.isVisible():
+            card.sync_books(self.books)
 
     def _selected_article_id(self) -> int | None:
         item = self.article_list.currentItem()
@@ -1125,12 +1160,14 @@ class MainWindow(QMainWindow):
     def _build_article_preview_menu(self):
         menu=self.preview_content.createStandardContextMenu()
         if menu.actions():menu.addSeparator()
-        add_action=menu.addAction("加入单词本")
+        add_action=menu.addAction("加入学习本")
         add_action.setEnabled(bool(self.preview_content.textCursor().selectedText().strip()))
         return menu,add_action
 
     def _show_current_article_words(self) -> None:
         if self.current_vocabulary_article_id is None:return
+        self.vocabulary_page.show_words()
+        self.vocabulary_page.shelf.select("all")
         index=self.vocabulary_page.scope_combo.findData("article")
         self.vocabulary_page.scope_combo.setCurrentIndex(index)
         self._show_vocabulary()
@@ -1307,11 +1344,20 @@ class MainWindow(QMainWindow):
             QMessageBox.information(self, "未选择文章", "请先选择一篇文章。")
             return
         self._persist_current_practice()
-        material = self.context.practice_service.load_practice_material(article_id, mode=mode)
+        material = self.context.practice_service.load_practice_material(
+            article_id, mode=mode, sentence_mode=self.settings.sentence_learning_enabled,
+        )
         self._begin_practice(material)
 
-    def _begin_practice(self, material: PracticeMaterial) -> None:
+    def _begin_practice(
+        self, material: PracticeMaterial, *, course_return: tuple[str, str] | None = None,
+        retry_source: PracticeMaterial | None = None,
+    ) -> None:
+        if not self._flush_notebooks():
+            return
         self.current_course_session = None
+        self.current_course_return = course_return
+        self._retry_source = retry_source
         self.current_material = material
         self.current_practice_saved = False
         self._sentence_attempt_ids = []
@@ -1321,7 +1367,20 @@ class MainWindow(QMainWindow):
             and material.practice_type in {"article", "article_section"}
             and material.section_id is not None
         )
+        self.practice_view.notebook.hide()
+        if material.practice_type == "course_paragraph" and course_return:
+            course = self.context.course_repository.get_course(course_return[0])
+            lesson = self.context.course_repository.get_lesson(*course_return)
+            if course and lesson:
+                self.practice_view.notebook.open_topic(self.context.database, Topic(
+                    "course:" + course.stable_key, course.title, lesson.stable_key, lesson.title,
+                ))
+                self.practice_view.notebook.show()
         if use_sentence_mode:
+            self.sentence_practice_view.notebook.open_topic(self.context.database, Topic(
+                f"article:{material.article_id}", material.article_title, str(material.section_id),
+                f"第 {material.section_index + 1} 段",
+            ))
             sentences = self.context.sentence_service.ensure_for_section(material.section_id)
             self.sentence_practice_view.start_practice(material, sentences, self.settings)
             self.stack.setCurrentWidget(self.sentence_practice_view)
@@ -1356,8 +1415,27 @@ class MainWindow(QMainWindow):
             button.style().unpolish(button)
             button.style().polish(button)
 
-    def _start_course_lesson(self, course_id: str, lesson_id: str, session_mode: str) -> None:
+    def _start_course_paragraph(self, course_id: str, lesson_id: str) -> None:
+        paragraph = self.context.course_learning_service.get_typing_paragraph(course_id, lesson_id)
+        lesson = self.context.course_repository.get_lesson(course_id, lesson_id)
+        if not paragraph or lesson is None:
+            self._show_courses()
+            self.course_page.show_lesson(course_id, lesson_id)
+            return
         self._persist_current_practice()
+        self.audio_playback.stop()
+        material = PracticeMaterial(
+            article_id=None, article_title=lesson.title, section_id=None,
+            section_index=0, section_count=1, section_text=paragraph,
+            practice_type="course_paragraph",
+        )
+        self._begin_practice(material, course_return=(course_id, lesson_id))
+
+    def _start_course_lesson(self, course_id: str, lesson_id: str, session_mode: str) -> None:
+        if not self._flush_notebooks():
+            return
+        self._persist_current_practice()
+        self._retry_source = None
         self.current_course_capability_item = None
         self.current_course_return = (course_id, lesson_id)
         try:
@@ -1400,6 +1478,18 @@ class MainWindow(QMainWindow):
         )
         self.current_practice_saved = False
         self._sentence_attempt_ids = []
+        self.sentence_practice_view.notebook.open_topic(self.context.database, Topic(
+            "course:" + course_session.course_stable_key, course_session.course_title,
+            course_session.lesson_stable_key, course_session.lesson_title,
+        ))
+        review_indices = set()
+        for index, key in enumerate(course_session.item_stable_keys):
+            item = self.context.course_repository.get_sentence_by_stable_key(key)
+            if item and not item.visual_prompt and (
+                item.scene.startswith(("整段", "全文跟打", "连贯跟打"))
+                or item.review_group.endswith(("-full-request", "-paragraph"))
+            ):
+                review_indices.add(index)
         self.sentence_practice_view.start_course_practice(
             self.current_material,
             list(course_session.typing_sentences),
@@ -1410,6 +1500,9 @@ class MainWindow(QMainWindow):
             course_session.core_patterns_by_item,
             course_session.visual_prompts,
             self.settings,
+            review_indices=review_indices,
+            source_keys=course_session.item_stable_keys,
+            source_numbers=course_session.source_numbers,
         )
         self.stack.setCurrentWidget(self.sentence_practice_view)
         self.sidebar.hide()
@@ -1497,6 +1590,7 @@ class MainWindow(QMainWindow):
                 end_offset=occurrence.end_offset,
                 typing_target_count=self.settings.vocabulary_typing_count,
             )
+            self._reactivate(result.entry.id)
             if dialog.action == "review" and result.entry.id is not None:
                 self.context.course_capability_service.ensure_vocabulary_review(
                     item.ref, result.entry.id, result.context.id
@@ -1510,6 +1604,12 @@ class MainWindow(QMainWindow):
 
     def _active_practice_view(self):
         return self.sentence_practice_view if self.stack.currentWidget() is self.sentence_practice_view else self.practice_view
+
+    def _pronounce_word(self, text):
+        view = self.sentence_practice_view
+        # A single word must never complete the course's whole-sentence listening task.
+        self._request_speech_internal(text, float(view.speech_controls.speed_combo.currentData()),
+                                      view.speech_controls, None)
 
     def _request_speech(self, text: str, speed: float, controls=None) -> None:
         content_ref = None
@@ -2120,7 +2220,16 @@ class MainWindow(QMainWindow):
     def _open_data_dir(self) -> None:
         QDesktopServices.openUrl(QUrl.fromLocalFile(str(self.context.paths.data_dir)))
 
+    def _flush_notebooks(self) -> bool:
+        for view in (self.sentence_practice_view, self.practice_view):
+            if not view.notebook.flush():
+                QMessageBox.warning(self, "草稿尚未保存", "请检查磁盘空间或先复制草稿内容，再重试。")
+                return False
+        return True
+
     def _backup_database(self) -> None:
+        if not self._flush_notebooks():
+            return
         try:
             backup = self.context.data_management_service.backup_database()
             QMessageBox.information(self, "备份完成", f"数据库备份已保存：\n{backup}")
@@ -2128,6 +2237,8 @@ class MainWindow(QMainWindow):
             QMessageBox.critical(self, "备份失败", f"无法创建数据库备份：\n{exc}")
 
     def _restore_database(self) -> None:
+        if not self._flush_notebooks():
+            return
         path, _ = QFileDialog.getOpenFileName(self, "选择数据库备份", str(self.context.paths.backups_dir), "SQLite 数据库 (*.db);;所有文件 (*.*)")
         if not path:
             return
@@ -2196,22 +2307,31 @@ class MainWindow(QMainWindow):
         self.audio_playback.stop()
         if not self._confirm_leave_practice():
             return
-        if self.current_course_session is not None:
-            course_id = self.current_course_session.course_id
-            lesson_id = self.current_course_session.lesson_id
+        source = self._retry_source or self.current_material
+        self._retry_source = None
+        if self.current_course_return is not None:
+            course_id, lesson_id = self.current_course_return
             self.current_course_session = None
             self.current_course_return = None
             self.current_material = None
             self._show_courses()
             self.course_page.show_lesson(course_id, lesson_id)
             return
-        if self.current_material and self.current_material.practice_type not in {"article", "article_section"}:
+        if source and source.practice_type == "saved_sentence":
+            self._show_vocabulary()
+        elif source and source.speed_mode == "chinese":
+            self._show_chinese_typing()
+        elif source and source.practice_type not in {"article", "article_section"}:
             self._show_special_practice()
         else:
             self._show_library()
 
     def _persist_current_practice(self) -> None:
         if self.current_practice_saved:
+            return
+        if self._retry_source or (self.current_material and self.current_material.practice_type == "course_paragraph"):
+            # Optional drills never write the source text or advance the study plan.
+            self.current_practice_saved = True
             return
         if self.current_course_session is not None:
             if self.sentence_practice_view.learning is not None:
@@ -2227,6 +2347,9 @@ class MainWindow(QMainWindow):
             self._active_practice_view().session,
             snapshot,
         )
+        if snapshot.is_complete and self._active_practice_view().session.is_persisted:
+            # Saving from the final translation counts as a finish even without a dialog.
+            self._record_result_change(snapshot)
         self.current_practice_saved = True
         self._attach_sentence_attempts()
         self._refresh_history()
@@ -2234,7 +2357,9 @@ class MainWindow(QMainWindow):
         self._refresh_special_practice_page()
 
     def _confirm_leave_practice(self) -> bool:
-        if self.current_course_session is not None:
+        if not self._flush_notebooks():
+            return False
+        if self.current_course_return is not None or self._retry_source:
             self._persist_current_practice()
             return True
         if self.current_practice_saved or self.current_material is None or self._active_practice_view().session is None:
@@ -2261,11 +2386,64 @@ class MainWindow(QMainWindow):
             self.current_practice_saved = True
         return True
 
+    def _record_result_change(self, snapshot):
+        view = self._active_practice_view()
+        learning = view.learning if view is self.sentence_practice_view else None
+        try:
+            return record_result(
+                self.context.database, self.current_material, view.session, snapshot,
+                course=self.current_course_return,
+                retry_source=self._retry_source,
+                sentences=learning.sentences if learning else None,
+                idle_seconds=learning.idle_pause_seconds if learning else view.session.idle_pause_seconds,
+            )
+        except Exception as exc:
+            # This optional comparison must never prevent leaving a finished exercise.
+            self._logger.warning("result comparison unavailable: %s", type(exc).__name__)
+            return None
+
+    def _present_result(self, snapshot, **options) -> str:
+        retry = self._build_retry_errors_material()
+        review = None
+        if self.current_material and self.current_material.practice_type == "course_paragraph" and self.current_course_return:
+            from english_typing_trainer.ui.paragraph_review import ParagraphReview
+
+            review = ParagraphReview(self.context, self.current_course_return, self.current_material.section_text,
+                                     self.settings.tts_speed, self._request_speech_internal)
+            options["review"] = review
+        dialog = ResultDialog(
+            self._active_practice_view().session, snapshot,
+            allow_retry_errors=retry is not None,
+            retry_sentences=bool(retry and retry.practice_type == "sentence_retry"),
+            change=self._record_result_change(snapshot), parent=self, **options,
+        )
+        dialog.exec()
+        if review is not None:
+            if self._active_speech_control is review.controls:
+                self.audio_playback.stop()
+                self._active_speech_control = None
+                self._active_speech_text = ""
+                self._active_speech_ref = None
+            dialog.deleteLater()
+        if dialog.action == "retry_errors" and retry is not None:
+            origin = self._retry_source or self.current_material
+            self._begin_practice(
+                retry, course_return=self.current_course_return,
+                retry_source=origin if retry.practice_type == "sentence_retry" else None,
+            )
+            return "retry_errors"
+        return dialog.action
+
     def _handle_session_completed(self, snapshot) -> None:
+        if not self._flush_notebooks():
+            return
         if self.current_material is None or self._active_practice_view().session is None:
             return
         if self.current_course_session is not None:
             self._handle_course_session_completed(snapshot)
+            return
+        if self.current_material.practice_type in {"course_paragraph", "sentence_retry"}:
+            self._handle_drill_completed(snapshot)
             return
         next_material = self.context.practice_service.save_completed_session(
             self.current_material,
@@ -2302,7 +2480,7 @@ class MainWindow(QMainWindow):
             timing = self.sentence_practice_view.learning.timing_snapshot()
             extra_lines.extend([
                 f"总学习时间：{timing.total_elapsed_seconds:.1f} 秒",
-                f"翻译阅读时间：{timing.learning_seconds:.1f} 秒",
+                f"句间停留（含查词）：{timing.learning_seconds:.1f} 秒",
                 f"自动暂停时间：{timing.idle_seconds:.1f} 秒",
                 f"手动暂停时间：{timing.manual_paused_seconds:.1f} 秒",
             ])
@@ -2311,32 +2489,45 @@ class MainWindow(QMainWindow):
                 f"{change['word']}：熟练度 {change['mastery_level']}，下次复习 {change['next_review_at']}"
                 for change in review_changes[:6]
             )
-        dialog = ResultDialog(
-            self._active_practice_view().session,
+        action = self._present_result(
             snapshot,
             has_next_section=next_material is not None,
-            title="练习完成" if self.current_material.practice_type in {"article", "article_section"} else "专项练习完成",
+            title="整句跟打完成" if self.current_material.practice_type == "saved_sentence" else "练习完成",
             extra_lines=extra_lines,
-            allow_retry_errors=self.current_material.practice_type != "article",
-            parent=self,
         )
-        dialog.exec()
-
-        if dialog.action == "next" and next_material is not None:
+        if action == "retry_errors":
+            return
+        if action == "next" and next_material is not None:
             self._begin_practice(next_material)
             return
-        if dialog.action == "restart":
+        if action == "restart":
             restarted = replace(
                 self.current_material, resume_character_index=0,
                 completed_section_count=self.current_material.section_index,
             )
             self._begin_practice(restarted)
             return
-        if dialog.action == "retry_errors":
-            retry_material = self._build_retry_errors_material()
-            if retry_material is not None:
-                self._begin_practice(retry_material)
-                return
+        self._leave_practice_view()
+
+    def _handle_drill_completed(self, snapshot) -> None:
+        session = self.practice_view.session
+        self.current_practice_saved = True
+        self.context.learning_time_tracker.activity(
+            "course_correct_words" if self.current_course_return else "correct_words",
+            metadata={"count": self._count_correct_words(session)},
+        )
+        self._pause_learning()
+        action = self._present_result(
+            snapshot, has_next_section=False,
+            title="错句重练完成" if self._retry_source else "整段跟打完成",
+        )
+        if action == "retry_errors":
+            return
+        if action == "restart":
+            self._begin_practice(
+                self.current_material, course_return=self.current_course_return, retry_source=self._retry_source,
+            )
+            return
         self._leave_practice_view()
 
     def _handle_course_session_completed(self, snapshot) -> None:
@@ -2380,28 +2571,33 @@ class MainWindow(QMainWindow):
             extra_lines.extend(
                 [
                     f"总学习时间：{timing.total_elapsed_seconds:.1f} 秒",
-                    f"译文阅读时间：{timing.learning_seconds:.1f} 秒",
+                    f"句间停留（含查词）：{timing.learning_seconds:.1f} 秒",
                 ]
             )
         self.course_page.reload()
-        dialog = ResultDialog(
-            typing_session,
+        action = self._present_result(
             snapshot,
             has_next_section=next_lesson is not None,
-            title="课程 Day 完成",
+            title="课程练习完成",
+            allow_paragraph=bool(self.context.course_learning_service.get_typing_paragraph(
+                course_session.course_id, course_session.lesson_id,
+            )),
             extra_lines=extra_lines,
             next_button_text="学习下一课",
-            parent=self,
         )
-        dialog.exec()
-        if dialog.action == "next" and next_lesson is not None:
+        if action == "retry_errors":
+            return
+        if action == "paragraph":
+            self._start_course_paragraph(course_session.course_id, course_session.lesson_id)
+            return
+        if action == "next" and next_lesson is not None:
             self._start_course_lesson(
                 course_session.course_id,
                 next_lesson.lesson_id,
                 "recommended",
             )
             return
-        if dialog.action == "restart":
+        if action == "restart":
             self._start_course_lesson(
                 course_session.course_id,
                 course_session.lesson_id,
@@ -2420,15 +2616,32 @@ class MainWindow(QMainWindow):
         return count
 
     def _build_retry_errors_material(self) -> PracticeMaterial | None:
-        if self._active_practice_view().session is None or self.current_material is None:
+        view = self._active_practice_view()
+        if view.session is None or self.current_material is None or not view.session.errors:
             return None
+        if self.current_material.practice_type in {
+            "article", "article_section", "context_sentences", "saved_sentence",
+            "course_lesson", "course_paragraph", "sentence_retry",
+        }:
+            sentences = view.sentences if view is self.sentence_practice_view else None
+            lines = mistaken_sentences(
+                view.session, sentences,
+                retry_lines=self.current_material.source_items
+                if self.current_material.practice_type == "sentence_retry" else None,
+            )
+            if not lines:
+                return None
+            return PracticeMaterial(
+                article_id=None, article_title="错句重练", section_id=None, section_index=0, section_count=1,
+                section_text="\n".join(lines), practice_type="sentence_retry", source_items=lines,
+                speed_mode=view.session.speed_mode,
+            )
         wrong_words = [
             self.context.normalization_service.normalize(error.word)
             for error in self._active_practice_view().session.errors
             if self.context.normalization_service.normalize(error.word)
         ]
         if not wrong_words:
-            QMessageBox.information(self, "没有可重练内容", "本次没有错误单词可重练。")
             return None
         display_words = [word for word, _ in Counter(wrong_words).most_common()]
         text = "\n".join(display_words)
@@ -2497,7 +2710,9 @@ class MainWindow(QMainWindow):
         except ValueError as exc:
             QMessageBox.warning(self, "无效单词", str(exc))
             return
-        self._refresh_vocabulary_page()
+        self._reactivate(result.entry.id)
+        self.vocabulary_page.shelf.select("daily")
+        self.vocabulary_page.switch_book()
         message=self._vocabulary_collection_message(result)
         self.vocabulary_page.set_status_message(message)
         self._show_vocabulary_added(result.entry.display_word,message)
@@ -2518,10 +2733,50 @@ class MainWindow(QMainWindow):
         self._set_vocabulary_mastery_many([item_id], mastered)
 
     def _set_vocabulary_mastery_many(self, item_ids: list[int], mastered: bool) -> None:
-        self.context.vocabulary_learning_service.set_mastered_many(item_ids, mastered)
+        books = WordBooks(self.context)
+        repo = books.vocab.repository
+        before = [repo.get_state(i) for i in books.expand(item_ids)]
+        books.set_mastered(item_ids, mastered)
+        self._after_word_change()
+        if mastered:
+            self._undo_states = [s for s in before if s and s.status != "mastered"]
+            card = getattr(self, "dictionary_card", None)
+            bar = card.drawer.undo_bar if card and card.drawer.isVisible() else self.vocabulary_page.undo_bar
+            bar.offer("已掌握，所有单词本已同步。")
+        else:
+            self.vocabulary_page.set_status_message("已重新加入复习。")
+
+    def _undo_mastery(self):
+        repo = self.context.vocabulary_learning_service.repository
+        with self.context.database.transaction() as db:
+            for state in self._undo_states:
+                current = repo.get_state(state.vocabulary_entry_id)
+                if current and current.status == "mastered":
+                    current.status, current.mastered_at = state.status, state.mastered_at
+                    repo.update_state(db, current)
+        self._after_word_change()
+
+    def _after_word_change(self):
+        self._undo_states = []
+        self.vocabulary_page.undo_bar.hide()
+        card = getattr(self, "dictionary_card", None)
+        if card:
+            card.drawer.undo_bar.hide()
         self._refresh_vocabulary_page()
-        self._refresh_special_practice_page()
-        self.vocabulary_page.set_status_message(f"已更新 {len(item_ids)} 个单词的学习状态。")
+        self._refresh_daily_learning()
+        drill = self.word_learning_page
+        if drill.isVisible() and drill.entry:
+            drill.refresh_mastery(self.context.vocabulary_learning_service.repository.get_state(drill.entry.id))
+        view = self.sentence_practice_view
+        if view.translation_scroll.isVisible():
+            view.review.refresh_saved()
+
+    def _reactivate(self, item_id):
+        state = self.context.vocabulary_learning_service.repository.get_state(item_id)
+        if state and state.status == "mastered":
+            self._set_vocabulary_mastery(item_id, False)
+            return True
+        return False
 
     def _collect_selected_word(self, text: str, start: int, end: int) -> None:
         if self.current_course_session is not None:
@@ -2536,6 +2791,8 @@ class MainWindow(QMainWindow):
                     end_offset=end,
                     typing_target_count=self.settings.vocabulary_typing_count,
                 )
+                self._reactivate(result.entry.id)
+                self._store_review_gloss(result)
                 message=self._vocabulary_collection_message(result)
                 self._show_vocabulary_added(result.entry.display_word,message)
                 self._refresh_vocabulary_page()
@@ -2548,8 +2805,29 @@ class MainWindow(QMainWindow):
             self.sentence_practice_view._restore_focus()
             return
         view=self._active_practice_view(); sentence=""; article_sentence_id=None; local_start=start
+        source = self._retry_source or self.current_material
+        content_ref = None
         if view is self.sentence_practice_view and view.current_sentence:
             current=view.current_sentence; sentence=current.normalized_text; article_sentence_id=current.id
+        elif self.current_course_return and self.current_material:
+            # A passage can be independent of every lesson sentence. In that case
+            # collect just the word, never the whole passage as an article context.
+            local_start = 0
+            content = self.current_material.section_text
+            for item in self.context.course_capability_service.lesson_items(*self.current_course_return):
+                offset = content.rfind(item.text, 0, start + len(item.text))
+                if 0 <= offset <= start < end <= offset + len(item.text):
+                    content_ref = item.ref
+                    local_start = start - offset
+                    break
+        elif self._retry_source and self.current_material:
+            content = self.current_material.section_text
+            line_start = content.rfind("\n", 0, start) + 1
+            sentence = content[line_start:].partition("\n")[0]
+            local_start = start - line_start
+            if source.section_id is not None:
+                originals = self.context.sentence_service.ensure_for_section(source.section_id)
+                article_sentence_id = next((s.id for s in originals if s.text == sentence), None)
         elif self.current_material:
             sentence=self.current_material.section_text
             if self.current_material.section_id:
@@ -2561,25 +2839,42 @@ class MainWindow(QMainWindow):
                     if a<=start<b: sentence=item.normalized_text; article_sentence_id=item.id; local_start=start-a; break
         try:
             result=self.context.vocabulary_learning_service.collect(text,sentence=sentence,
-                article_id=self.current_material.article_id if self.current_material else None,
+                article_id=source.article_id if source else None, content_ref=content_ref,
                 article_sentence_id=article_sentence_id,start_offset=local_start,end_offset=local_start+len(text),
                 typing_target_count=self.settings.vocabulary_typing_count)
         except ValueError as exc:
             QMessageBox.information(self,"收藏单词",str(exc)); view._restore_focus(); return
+        self._reactivate(result.entry.id)
+        self._store_review_gloss(result)
         message=self._vocabulary_collection_message(result)
         self._show_vocabulary_added(result.entry.display_word,message)
         view._restore_focus(); self._refresh_vocabulary_page()
         if result.entry.id and self.settings.vocabulary_auto_enrich:self._start_vocabulary_enrichment(result.entry.id,result.context.id)
 
+    def _store_review_gloss(self, result):
+        review = self.sentence_practice_view.review
+        if review.isVisible():
+            meaning = review.meaning_for(result.context.source_word)
+            if meaning:
+                with self.context.database.transaction() as db:
+                    db.execute("""UPDATE vocabulary_contexts SET contextual_meaning_zh=?
+                        WHERE id=? AND is_manual=0 AND contextual_meaning_zh=''""", (meaning, result.context.id))
+
     @staticmethod
     def _vocabulary_collection_message(result) -> str:
         if result.entry_created:
-            return "已加入单词本。"
+            return "已加入学习本。"
         if result.context_created:
             return "已加入新的来源句。"
         return "该单词已收藏。"
 
     def _show_vocabulary_added(self, word: str, message: str) -> None:
+        review = self.sentence_practice_view.review
+        if review.isVisible() and not review.paragraph:
+            review.mark_saved(word)
+            # The inline star already confirms the save. Keep notebook controls clear.
+            if review.is_saved(word):
+                return
         self.vocabulary_quick_access.show_added(word,message)
         self._position_vocabulary_quick_access()
 
@@ -2593,6 +2888,12 @@ class MainWindow(QMainWindow):
         self._position_vocabulary_quick_access()
 
     def _start_vocabulary_enrichment(self, entry_id: int, context_id: int | None, *, force: bool=False) -> None:
+        entry = self.context.vocabulary_learning_service.repository.get_entry(entry_id)
+        if entry and " " in entry.normalized_word:
+            return
+        if entry_id in self._pending_saved_words.values():
+            self._update_word_enrichment_status(entry_id, context_id)
+            return
         entry=self.context.vocabulary_learning_service.repository.get_entry(entry_id)
         context=self.context.vocabulary_learning_service.repository.get_context(context_id) if context_id else None
         not_found_fresh=entry and entry.dictionary_status=="not_found" and entry.dictionary_fetched_at and (datetime.now()-entry.dictionary_fetched_at).days<7
@@ -2652,8 +2953,15 @@ class MainWindow(QMainWindow):
             if item_id:ids.append(int(item_id))
         ids=[entry_id]+[item for item in ids if item!=entry_id]
         items=[]
+        selection = {r["id"]:r for r in rows}
         for item_id in ids:
-            entry,contexts,state=self.context.vocabulary_learning_service.detail(item_id)
+            row = selection.get(item_id, {})
+            preferred = row.get("selected_sources", ())
+            target = preferred[0].entry_id if preferred else item_id
+            entry,contexts,state=self.context.vocabulary_learning_service.detail(target)
+            if preferred:
+                allowed = {s.context_id for s in preferred if s.entry_id == target}
+                contexts = [c for c in contexts if c.id in allowed]
             if entry and state:items.append((entry,contexts,state))
         if not items:return
         self.word_learning_page.load_queue(items); self.stack.setCurrentWidget(self.word_learning_page); self.sidebar.hide()
@@ -2669,13 +2977,16 @@ class MainWindow(QMainWindow):
     def _refresh_open_word_details(self,entry_id:int,context_id:int|None=None):
         if not self._is_current_word(entry_id,context_id):return
         entry,contexts,state=self.context.vocabulary_learning_service.detail(entry_id)
-        if entry and state:self.word_learning_page.update_details(entry,contexts,state)
+        if entry and state:
+            allowed = {c.id for c in self.word_learning_page.contexts}
+            self.word_learning_page.update_details(entry, [c for c in contexts if c.id in allowed], state)
 
     def _update_word_enrichment_status(self,entry_id:int,context_id:int|None) -> None:
         if not self._is_current_word(entry_id,context_id):return
         entry=self.context.vocabulary_learning_service.repository.get_entry(entry_id); context=self.context.vocabulary_learning_service.repository.get_context(context_id) if context_id else None
         if not entry:return
-        loading_dict=(entry_id,"dictionary") in self._enrichment_loading; loading_ai=(entry_id,"ai") in self._enrichment_loading
+        loading_dict = (entry_id, "dictionary") in self._enrichment_loading or entry_id in self._pending_saved_words.values()
+        loading_ai = (entry_id, "ai") in self._enrichment_loading
         dict_error=self._enrichment_errors.get((entry_id,"dictionary")); ai_error=self._enrichment_errors.get((entry_id,"ai"))
         if dict_error or ai_error:
             detail="；".join(filter(None,("词典获取失败" if dict_error else "","中文讲解获取失败" if ai_error else "")))
@@ -2693,9 +3004,16 @@ class MainWindow(QMainWindow):
         self.word_learning_page.set_enrichment_status("；".join(labels) or "等待获取",False)
 
     def _retry_current_word_enrichment(self,entry_id:int,context_id:int|None) -> None:
-        self._enrichment_errors.pop((entry_id,"dictionary"),None); self._enrichment_errors.pop((entry_id,"ai"),None)
-        self._start_vocabulary_enrichment(entry_id,context_id,force=True)
-        if context_id:self._start_word_explanation(context_id,force=True)
+        repository = self.context.vocabulary_learning_service.repository
+        entry = repository.get_entry(entry_id)
+        context = repository.get_context(context_id) if context_id else None
+        self._enrichment_errors.pop((entry_id, "dictionary"), None)
+        self._enrichment_errors.pop((entry_id, "ai"), None)
+        if entry and entry.dictionary_status != "ready":
+            self._start_vocabulary_enrichment(entry_id, context_id, force=True)
+        if context and not context.is_manual and context.ai_status != "ready":
+            self._start_word_explanation(context_id, force=True)
+        self._update_word_enrichment_status(entry_id, context_id)
 
     def _ensure_current_word_enrichment(self,entry_id:int):
         entry,contexts,_=self.context.vocabulary_learning_service.detail(entry_id)
@@ -2778,33 +3096,111 @@ class MainWindow(QMainWindow):
         self._refresh_history()
         self._refresh_statistics()
 
+    def _pause_for_dictionary(self) -> None:
+        view = self.stack.currentWidget()
+        if view in (self.practice_view, self.sentence_practice_view) and self._lookup_view is None:
+            self._lookup_view, self._lookup_session = view, view.session
+            view.begin_lookup()
+        self._handle_learning_update(self.context.learning_time_tracker.stop())
+
+    def _finish_dictionary_pause(self) -> None:
+        view, session = self._lookup_view, self._lookup_session
+        self._lookup_view = self._lookup_session = None
+        if view is not None and view is self.stack.currentWidget() and view.session is session:
+            view.end_lookup()
+
+    def changeEvent(self, event) -> None:
+        super().changeEvent(event)
+        if event.type() == QEvent.Type.ActivationChange and self.isActiveWindow() and getattr(self, "_lookup_view", None):
+            # A pinned dictionary may stay open while the learner returns to typing.
+            self._finish_dictionary_pause()
+
     def _open_dictionary_card(self) -> None:
-        if not self._confirm_leave_practice():
-            return
         from english_typing_trainer.ui.dictionary_card import DictionaryCard
-        if self.stack.currentWidget() in (self.practice_view, self.sentence_practice_view):
-            self._leave_practice_view()
         if not hasattr(self, "dictionary_card"):
             self.dictionary_card = DictionaryCard(self.context, self._thread_pool, self)
+            self.dictionary_card.installEventFilter(self)
+            self.dictionary_card.mastery.connect(self._set_vocabulary_mastery)
+            self.dictionary_card.drawer.undo_bar.requested.connect(self._undo_mastery)
             self.dictionary_card.return_requested.connect(self._return_from_dictionary)
+            self.dictionary_card.save_word_requested.connect(self._save_dictionary_word)
+            self.dictionary_card.dictionary_ready.connect(self._complete_saved_lookup)
+            self.dictionary_card.save_sentence_requested.connect(self._save_dictionary_sentence)
             self.dictionary_card.speech_requested.connect(
                 lambda text, speed, controls: self._request_speech_internal(text, speed, controls, None)
             )
             self.dictionary_card.stop_speech_requested.connect(self._stop_dictionary_speech)
-        self._handle_learning_update(self.context.learning_time_tracker.stop())
+        self._pause_for_dictionary()
         self.audio_playback.stop()
         self.dictionary_card.setStyleSheet(self.styleSheet())
+        topic = self._active_practice_view().notebook.topic if self.stack.currentWidget() in (
+            self.sentence_practice_view, self.practice_view) else None
+        self.dictionary_card.sync_books(WordBooks(self.context), topic.book if topic else "all")
         self.dictionary_card.show()
         self.dictionary_card.raise_()
         self.dictionary_card.activateWindow()
-        self.dictionary_card.input.setFocus()
-        self.hide()
+        self.dictionary_card.focus_lookup()
+
+    def _save_dictionary_word(self, word: str, meaning: str, example: str, translation: str) -> None:
+        card = self.dictionary_card
+        try:
+            collected = self.context.vocabulary_learning_service.collect_dictionary_word(
+                word, meaning, example, translation,
+                dictionary=card.dictionary_result,
+                typing_target_count=self.settings.vocabulary_typing_count,
+            )
+        except ValueError as exc:
+            card.show_save_result(str(exc), False)
+            return
+        except Exception as exc:
+            self._logger.warning("saving lookup word failed: %s", type(exc).__name__)
+            card.show_save_result("暂时无法保存生词，请重试。", False)
+            return
+        if collected.entry.dictionary_status != "ready" and card.dictionary_pending(word):
+            self._pending_saved_words[word.casefold()] = collected.entry.id
+        self._reactivate(collected.entry.id)
+        self._after_word_change()
+        card.show_save_result(self._vocabulary_collection_message(collected))
+
+    def _complete_saved_lookup(self, word: str, result) -> None:
+        entry_id = self._pending_saved_words.pop(word.casefold(), None)
+        if entry_id is None:
+            return
+        service = self.context.vocabulary_learning_service
+        try:
+            entry = service.repository.get_entry(entry_id)
+            if entry is None or entry.dictionary_status == "ready":
+                return
+            if service.fill_dictionary_if_missing(word, result):
+                self._enrichment_errors.pop((entry_id, "dictionary"), None)
+                if self.stack.currentWidget() is self.vocabulary_page:
+                    self._refresh_vocabulary_page()
+                self._refresh_open_word_details(entry_id)
+            else:
+                self._enrichment_errors[(entry_id, "dictionary")] = "词典暂不可用"
+            context = self.word_learning_page.current_context
+            self._update_word_enrichment_status(entry_id, context.id if context else None)
+        except Exception as exc:
+            self._logger.warning("saving delayed dictionary result failed: %s", type(exc).__name__)
+
+    def _save_dictionary_sentence(self, text: str, translation: str) -> None:
+        card = self.dictionary_card
+        try:
+            created = self.vocabulary_page.save_sentence(text, translation)
+        except ValueError as exc:
+            card.show_save_result(str(exc), False)
+            return
+        except Exception as exc:
+            self._logger.warning("saving lookup sentence failed: %s", type(exc).__name__)
+            card.show_save_result("暂时无法收藏句子，请重试。", False)
+            return
+        card.show_save_result("已加入学习本 · 收藏句子" if created else "这句话已收藏。")
 
     def _return_from_dictionary(self) -> None:
         self._active_speech_text = ""
-        self.show()
         self.raise_()
         self.activateWindow()
+        QTimer.singleShot(0, self, self._finish_dictionary_pause)
 
     def _stop_dictionary_speech(self) -> None:
         self._active_speech_text = ""
@@ -2818,7 +3214,10 @@ class MainWindow(QMainWindow):
             return
         self.audio_playback.stop()
         if hasattr(self, "dictionary_card"):
-            self.dictionary_card.hide()
+            # Invalidate the current translation before its callbacks can queue
+            # another segment. Closing the app must not activate it again.
+            with QSignalBlocker(self.dictionary_card):
+                self.dictionary_card.close()
         self._bulk_running = False
         self.reading_controller.shutdown()
         self._handle_learning_update(self.context.learning_time_tracker.stop())

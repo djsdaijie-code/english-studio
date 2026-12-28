@@ -1,0 +1,1 @@
+Users paid 800 units in fees last month. Service providers received 600 of those units. This report counts the remaining 200 as protocol revenue. See the next page for operating costs.

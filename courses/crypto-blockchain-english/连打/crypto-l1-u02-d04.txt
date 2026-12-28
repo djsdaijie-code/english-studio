@@ -1,0 +1,1 @@
+In this example, a stablecoin serves as collateral for a leveraged position. The coin aims to track the dollar, but its price can fall below one dollar. If the collateral drops below the required value, the position may be liquidated.

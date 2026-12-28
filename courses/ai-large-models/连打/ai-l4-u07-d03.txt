@@ -1,0 +1,1 @@
+Compare the token usage for the two summaries. The total token count includes both input and output tokens. If the replies are about the same length, check how much text went into each request.

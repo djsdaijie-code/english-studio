@@ -1,0 +1,1 @@
+I found the trade on the ZAVO/NUQ spot page. NUQ is the quote asset, so 4 means 4 NUQ per ZAVO. The number under Amount tells us how many ZAVO tokens were traded.

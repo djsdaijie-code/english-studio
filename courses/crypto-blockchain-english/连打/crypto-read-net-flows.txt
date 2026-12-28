@@ -1,0 +1,1 @@
+I checked the negative figure in Monday's report. The tracked addresses received 80 tokens from outside the group and sent 100 back out. That gives us a net outflow of 20 tokens. Transfers within the group don't count toward either total.

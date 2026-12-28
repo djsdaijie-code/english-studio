@@ -1,0 +1,1 @@
+The wallet history shows a token approval from Monday. It allowed a smart contract to spend up to ten tokens. The approval was revoked on Tuesday. The report shows no spending under that approval.

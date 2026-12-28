@@ -1,0 +1,264 @@
+{
+  "specification_version": "1.1",
+  "course_id": "global-car-logos",
+  "stable_key": "global-car-logos",
+  "version": "0.2.0",
+  "content_version": "0.2.0",
+  "title": "全球汽车品牌与车标英语",
+  "subtitle": "认车标，读车名，分清市场、年款和版本",
+  "description": "保留原有 14 天品牌课。第 2 阶段从迈腾、速腾和卡罗拉开始，按品牌练车型介绍、识别车标、核对市场。整段跟打与配套练习单每天约 30 分钟。",
+  "language": "en",
+  "target_level": "mixed",
+  "topics": [
+    "car logos",
+    "brand history",
+    "model names",
+    "regional differences",
+    "reading vehicle listings"
+  ],
+  "estimated_days": 90,
+  "estimated_sentences": 285,
+  "prerequisites": [
+    "能输入基础英文单词和短句",
+    "了解车标只作为品牌内容的辅助记忆线索"
+  ],
+  "learning_goals": [
+    "借助车标和官方资料辨认品牌，区分可见图形和品牌解释。",
+    "读懂中英文车名与市场标注，分清车型、年款、配置与代号。",
+    "遇到陌生车型能用上下文推断品牌，并用英语说明判断依据。"
+  ],
+  "default_learning_plan": {
+    "new_sentences_per_day": 5,
+    "unit_days": 7,
+    "review_day": 5,
+    "assessment_day": 7
+  },
+  "levels": [
+    {
+      "level_id": "car-logo-l1",
+      "stable_key": "global-car-logos-level-foundations",
+      "order": 1,
+      "title": "汽车品牌名与简短介绍",
+      "description": "从高频品牌进入，再扩展到地区、豪华和新兴电动车品牌；每项先读品牌名，再学习一句介绍。",
+      "difficulty": "beginner",
+      "learning_goals": [
+        "学习 40 个常见汽车品牌的英文名称",
+        "读懂并准确跟打 40 条简短品牌介绍"
+      ],
+      "units": [
+        {
+          "unit_id": "car-logo-u01",
+          "stable_key": "global-car-logos-unit-common",
+          "order": 1,
+          "title": "高频汽车品牌与介绍",
+          "status": "draft",
+          "content_path": "units/unit-01.json"
+        },
+        {
+          "unit_id": "car-logo-u02",
+          "stable_key": "global-car-logos-unit-regional-premium",
+          "order": 2,
+          "title": "地区与进阶品牌介绍",
+          "status": "draft",
+          "content_path": "units/unit-02.json"
+        }
+      ]
+    },
+    {
+      "level_id": "car-stage-china-global",
+      "stable_key": "global-car-logos-level-china-global",
+      "order": 2,
+      "title": "中国市场 · 大众与丰田",
+      "description": "从中国合资厂商名录读到海外车型。",
+      "difficulty": "elementary",
+      "learning_goals": [
+        "从中国合资厂商名录读到海外车型。"
+      ],
+      "units": [
+        {
+          "unit_id": "car-models-vw",
+          "stable_key": "global-car-logos-unit-vw",
+          "order": 3,
+          "title": "大众 · 一汽、上汽与海外名称",
+          "status": "draft",
+          "content_path": "units/models-vw.json"
+        },
+        {
+          "unit_id": "car-models-toyota",
+          "stable_key": "global-car-logos-unit-toyota",
+          "order": 4,
+          "title": "丰田 · 两家合资厂商与全球车系",
+          "status": "draft",
+          "content_path": "units/models-toyota.json"
+        }
+      ]
+    },
+    {
+      "level_id": "car-stage-china",
+      "stable_key": "global-car-logos-level-china",
+      "order": 3,
+      "title": "中国品牌 · 家用车与新能源",
+      "description": "核对国内车名、动力、出口名称和不同版本。",
+      "difficulty": "elementary",
+      "learning_goals": [
+        "核对国内车名、动力、出口名称和不同版本。"
+      ],
+      "units": [
+        {
+          "unit_id": "car-models-china",
+          "stable_key": "global-car-logos-unit-china",
+          "order": 5,
+          "title": "比亚迪、吉利与小鹏",
+          "status": "draft",
+          "content_path": "units/models-china.json"
+        },
+        {
+          "unit_id": "car-models-newenergy",
+          "stable_key": "global-car-logos-unit-newenergy",
+          "order": 6,
+          "title": "理想、蔚来、极氪、问界与小米",
+          "status": "draft",
+          "content_path": "units/models-newenergy.json"
+        },
+        {
+          "unit_id": "car-models-local",
+          "stable_key": "global-car-logos-unit-local",
+          "order": 7,
+          "title": "长安、奇瑞、哈弗与红旗",
+          "status": "draft",
+          "content_path": "units/models-local.json"
+        },
+        {
+          "unit_id": "car-models-urban",
+          "stable_key": "global-car-logos-unit-urban",
+          "order": 8,
+          "title": "五菱、零跑、埃安与腾势",
+          "status": "draft",
+          "content_path": "units/models-urban.json"
+        }
+      ]
+    },
+    {
+      "level_id": "car-stage-east",
+      "stable_key": "global-car-logos-level-east",
+      "order": 4,
+      "title": "亚洲其他品牌 · 日本、韩国与印度",
+      "description": "阅读车型介绍，区分公司、品牌和各市场的车名。",
+      "difficulty": "elementary",
+      "learning_goals": [
+        "阅读车型介绍，区分公司、品牌和各市场的车名。"
+      ],
+      "units": [
+        {
+          "unit_id": "car-models-japan",
+          "stable_key": "global-car-logos-unit-japan",
+          "order": 9,
+          "title": "本田、日产、马自达与雷克萨斯",
+          "status": "draft",
+          "content_path": "units/models-japan.json"
+        },
+        {
+          "unit_id": "car-models-japanmore",
+          "stable_key": "global-car-logos-unit-japanmore",
+          "order": 10,
+          "title": "斯巴鲁、三菱、铃木与英菲尼迪",
+          "status": "draft",
+          "content_path": "units/models-japanmore.json"
+        },
+        {
+          "unit_id": "car-models-asia",
+          "stable_key": "global-car-logos-unit-asia",
+          "order": 11,
+          "title": "现代、起亚与塔塔",
+          "status": "draft",
+          "content_path": "units/models-asia.json"
+        }
+      ]
+    },
+    {
+      "level_id": "car-stage-west",
+      "stable_key": "global-car-logos-level-west",
+      "order": 5,
+      "title": "德国与美系品牌 · 中国和海外对照",
+      "description": "分辨级别、车系、厂商及版本。",
+      "difficulty": "elementary",
+      "learning_goals": [
+        "分辨级别、车系、厂商及版本。"
+      ],
+      "units": [
+        {
+          "unit_id": "car-models-german",
+          "stable_key": "global-car-logos-unit-german",
+          "order": 12,
+          "title": "宝马、奔驰与奥迪",
+          "status": "draft",
+          "content_path": "units/models-german.json"
+        },
+        {
+          "unit_id": "car-models-us",
+          "stable_key": "global-car-logos-unit-us",
+          "order": 13,
+          "title": "福特、特斯拉与 Jeep",
+          "status": "draft",
+          "content_path": "units/models-us.json"
+        },
+        {
+          "unit_id": "car-models-gm",
+          "stable_key": "global-car-logos-unit-gm",
+          "order": 14,
+          "title": "别克、雪佛兰与凯迪拉克",
+          "status": "draft",
+          "content_path": "units/models-gm.json"
+        }
+      ]
+    },
+    {
+      "level_id": "car-stage-europe",
+      "stable_key": "global-car-logos-level-europe",
+      "order": 6,
+      "title": "欧洲品牌 · 历史、地区与高端车型",
+      "description": "读懂车展资料、品牌沿革和车系命名。",
+      "difficulty": "elementary",
+      "learning_goals": [
+        "读懂车展资料、品牌沿革和车系命名。"
+      ],
+      "units": [
+        {
+          "unit_id": "car-models-euro",
+          "stable_key": "global-car-logos-unit-euro",
+          "order": 15,
+          "title": "法国、意大利、西班牙与捷克",
+          "status": "draft",
+          "content_path": "units/models-euro.json"
+        },
+        {
+          "unit_id": "car-models-north",
+          "stable_key": "global-car-logos-unit-north",
+          "order": 16,
+          "title": "沃尔沃、MINI、路虎与名爵",
+          "status": "draft",
+          "content_path": "units/models-north.json"
+        },
+        {
+          "unit_id": "car-models-sports",
+          "stable_key": "global-car-logos-unit-sports",
+          "order": 17,
+          "title": "保时捷、法拉利、兰博基尼与玛莎拉蒂",
+          "status": "draft",
+          "content_path": "units/models-sports.json"
+        },
+        {
+          "unit_id": "car-models-british",
+          "stable_key": "global-car-logos-unit-british",
+          "order": 18,
+          "title": "宾利、迈凯伦、劳斯莱斯与阿斯顿·马丁",
+          "status": "draft",
+          "content_path": "units/models-british.json"
+        }
+      ]
+    }
+  ],
+  "status": "draft",
+  "built_in": true,
+  "read_only": true
+}

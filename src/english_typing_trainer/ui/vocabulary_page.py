@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from PySide6.QtCore import QItemSelectionModel, QModelIndex, QRect, Qt, Signal
+from PySide6.QtCore import QTimer, QItemSelection, QItemSelectionModel, QModelIndex, QRect, QSignalBlocker, Qt, Signal
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QCheckBox,
@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QLineEdit,
     QPushButton,
+    QStackedWidget,
     QTableWidget,
     QTableWidgetItem,
     QTextEdit,
@@ -23,6 +24,13 @@ from PySide6.QtWidgets import (
     QStyle,
     QStyleOptionButton,
 )
+
+from english_typing_trainer.database.manager import DatabaseManager
+from english_typing_trainer.services.saved_sentences import SavedSentenceService
+from english_typing_trainer.ui.saved_sentences import SavedSentencesPage
+from english_typing_trainer.ui.segmented_control import SegmentedControl
+from english_typing_trainer.ui.lesson_notes import NotesLibrary
+from english_typing_trainer.ui.book_widgets import BookList, Sources, UndoBar, mastery_button, sound_button
 
 
 def _local_text(value: str | None) -> str:
@@ -127,8 +135,9 @@ class VocabularyPage(QWidget):
     row_learning_requested = Signal(object)
     scope_changed = Signal(str)
     today_review_requested = Signal()
+    sentence_practice_requested = Signal(int)
 
-    def __init__(self, parent: QWidget | None = None) -> None:
+    def __init__(self, parent: QWidget | None = None, *, database: DatabaseManager | None = None) -> None:
         super().__init__(parent)
         self._rows: list[dict[str, object]] = []
         self._editor = VocabularyEditorDialog(self)
@@ -137,74 +146,123 @@ class VocabularyPage(QWidget):
         layout.setContentsMargins(24, 24, 24, 24)
         layout.setSpacing(16)
 
-        title = QLabel("单词本")
+        header = QHBoxLayout()
+        title = QLabel("学习本")
         title.setProperty("role", "page-title")
-        subtitle = QLabel("主动收藏想学习的单词，用词典、语境讲解和输入练习逐步掌握。")
-        subtitle.setProperty("role", "subtitle")
-        layout.addWidget(title)
-        layout.addWidget(subtitle)
+        self.section_control = SegmentedControl([("生词", "words"), ("收藏句子", "sentences"), ("学习笔记", "notes")])
+        self.section_control.set_value("words")
+        header.addWidget(title)
+        header.addStretch(1)
+        header.addWidget(self.section_control)
+        layout.addLayout(header)
 
+        self.content_stack = QStackedWidget()
+        words = QWidget()
+        self.sentence_service = SavedSentenceService(database) if database else None
+        self.sentences_page = SavedSentencesPage(self.sentence_service)
+        self.sentences_page.practice_requested.connect(self.sentence_practice_requested.emit)
+        self.content_stack.addWidget(words)
+        self.content_stack.addWidget(self.sentences_page)
+        self.notes_page = NotesLibrary(database)
+        self.content_stack.addWidget(self.notes_page)
+        layout.addWidget(self.content_stack, stretch=1)
+        self.section_control.value_changed.connect(self.set_section)
+        shell = QHBoxLayout(words)
+        shell.setContentsMargins(0, 0, 0, 0)
+        shell.setSpacing(12)
+        self.shelf = BookList()
+        shell.addWidget(self.shelf)
+        layout = QVBoxLayout()
+        shell.addLayout(layout, 1)
+        layout.setSpacing(8)
+        self.shelf.changed.connect(self.switch_book)
+        self.undo_bar = UndoBar()
+        layout.addWidget(self.undo_bar)
         filter_card = QFrame()
         filter_card.setObjectName("Card")
         filter_layout = QVBoxLayout(filter_card)
-        filter_layout.setContentsMargins(16, 16, 16, 16)
+        filter_layout.setContentsMargins(12, 9, 12, 10)
+        heading = QHBoxLayout()
+        self.book_title = QLabel("全部生词")
+        self.book_title.setProperty("role", "section-title")
+        self.book_title.setSizePolicy(self.book_title.sizePolicy().Policy.Ignored, self.book_title.sizePolicy().Policy.Preferred)
+        self.book_title.setTextFormat(Qt.PlainText)
+        heading.addWidget(self.book_title, 1)
+        self.book_count = QLabel()
+        self.book_count.setProperty("role", "subtitle")
+        heading.addWidget(self.book_count)
+        self.review_book = QPushButton("复习列表")
+        self.review_book.setProperty("variant", "primary")
+        self.review_book.clicked.connect(self.practice_book)
+        heading.addWidget(self.review_book)
+        self.today_review_button = QPushButton("今日复习")
+        self.today_review_button.setToolTip("仅复习当前列表内的到期卡和今日新词")
+        heading.addWidget(self.today_review_button)
+        filter_layout.addLayout(heading)
         top_filters = QHBoxLayout()
         self.scope_combo = QComboBox()
         self.scope_combo.addItem("待学习", "learning")
+        self.scope_combo.addItem("已掌握", "mastered")
+        self.scope_combo.addItem("全部状态", "all")
         self.scope_combo.addItem("当前文章已收藏", "article")
-        self.scope_combo.addItem("全部单词", "all")
+        self.lesson_combo = QComboBox()
+        self.lesson_combo.setMinimumContentsLength(6)
+        self.lesson_combo.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+        self.lesson_combo.currentIndexChanged.connect(lambda _:self.refresh_requested.emit())
         self.search_input = QLineEdit()
-        self.search_input.setPlaceholderText("搜索单词、释义或备注")
-        self.status_combo = QComboBox()
+        self.search_input.setPlaceholderText("搜索单词、词组或释义")
+        self.status_combo = QComboBox(self)
         self.status_combo.addItem("全部状态", "all")
-        self.status_combo.addItem("新加入", "new")
-        self.status_combo.addItem("学习中", "learning")
-        self.status_combo.addItem("复习中", "reviewing")
-        self.status_combo.addItem("已掌握", "mastered")
-        self.sort_combo=QComboBox(); self.sort_combo.addItem("首次出现","first"); self.sort_combo.addItem("出现次数","frequency"); self.sort_combo.addItem("字母顺序","alpha")
-        self.hide_mastered_checkbox=QCheckBox("隐藏已掌握")
-        self.archived_checkbox = QCheckBox("显示已归档")
-        self.due_only_checkbox = QCheckBox("只看待复习")
+        self.sort_combo = QComboBox()
+        self.sort_combo.addItem("最近加入","first")
+        self.sort_combo.addItem("出现次数","frequency")
+        self.sort_combo.addItem("字母顺序","alpha")
+        self.hide_mastered_checkbox = QCheckBox("隐藏已掌握", self)
+        self.archived_checkbox = QCheckBox("显示已归档", self)
+        self.due_only_checkbox = QCheckBox("只看待复习", self)
         self.refresh_button = QPushButton("刷新")
         self.refresh_button.setProperty("variant", "ghost")
-        self.today_review_button = QPushButton("今日复习")
-        self.today_review_button.setProperty("variant", "primary")
-        for widget in (
-            self.scope_combo,
-            self.search_input,
-            self.status_combo,
-            self.sort_combo,
-            self.hide_mastered_checkbox,
-            self.archived_checkbox,
-            self.due_only_checkbox,
-            self.refresh_button,
-            self.today_review_button,
-        ):
+        self.hide_mastered_checkbox.hide()
+        self.status_combo.hide()
+        top_filters.addWidget(self.search_input, 3)
+        top_filters.addWidget(self.lesson_combo, 2)
+        for widget in (self.scope_combo, self.sort_combo, self.refresh_button):
             top_filters.addWidget(widget)
         filter_layout.addLayout(top_filters)
-
-        add_row = QHBoxLayout()
+        self.add_panel = QWidget()
+        add_row = QHBoxLayout(self.add_panel)
+        add_row.setContentsMargins(0,0,0,0)
         self.manual_word_input = QLineEdit()
-        self.manual_word_input.setPlaceholderText("手动添加一个单词")
-        self.add_button = QPushButton("添加单词")
-        self.add_button.setProperty("variant", "primary")
+        self.manual_word_input.setPlaceholderText("随手记一个词或词组，按 Enter 加入日常生词")
+        self.manual_word_input.returnPressed.connect(self._emit_add)
+        self.add_button = QPushButton("加入日常生词")
+        self.add_button.setProperty("variant", "home-outline")
         add_row.addWidget(self.manual_word_input)
         add_row.addWidget(self.add_button)
-        filter_layout.addLayout(add_row)
+        filter_layout.addWidget(self.add_panel)
         layout.addWidget(filter_card)
 
-        self.table = QTableWidget(0, 8)
+        self.table = QTableWidget(0, 10)
         self.row_header = SelectionRowHeader(self.table)
         self.table.setVerticalHeader(self.row_header)
         self.table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
         self.table.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
         self.table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
-        self.table.setHorizontalHeaderLabels(["单词", "出现次数", "音标", "中文意思", "词性", "来源文章", "状态", "最近练习"])
+        self.table.setHorizontalHeaderLabels(["单词", "出现次数", "音标", "中文意思", "词性", "来源", "状态", "最近练习", "发音", "操作"])
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        for col in (1,2,4,7):
+            self.table.setColumnHidden(col, True)
+        for col, width in ((6,78),(8,54),(9,90)):
+            self.table.horizontalHeader().setSectionResizeMode(col, QHeaderView.Fixed)
+            self.table.setColumnWidth(col, width)
+        self.table.verticalHeader().setDefaultSectionSize(42)
+        self.table.setShowGrid(False)
         layout.addWidget(self.table, stretch=1)
+        self.sources = Sources()
+        layout.addWidget(self.sources)
 
         footer = QHBoxLayout()
-        self.empty_label = QLabel("单词本还是空的")
+        self.empty_label = QLabel("暂无符合条件的生词")
         self.empty_label.setProperty("role", "muted")
         self.select_all_button = QPushButton("全选")
         self.select_all_button.setProperty("variant", "secondary")
@@ -214,7 +272,7 @@ class VocabularyPage(QWidget):
         self.archive_button = QPushButton("归档")
         self.restore_button = QPushButton("恢复")
         self.mastered_button = QPushButton("标记掌握")
-        self.learning_button = QPushButton("重新设为学习中")
+        self.learning_button = QPushButton("重新加入")
         self.review_button = QPushButton("立即复习")
         self.review_button.setProperty("variant", "primary")
         self.open_button = QPushButton("打开学习"); self.open_button.setProperty("variant", "primary")
@@ -261,7 +319,114 @@ class VocabularyPage(QWidget):
         for obsolete in (self.edit_button,self.archive_button,self.restore_button,self.review_button,self.archived_checkbox,self.due_only_checkbox):
             obsolete.hide()
 
+    def switch_book(self):
+        with QSignalBlocker(self.scope_combo), QSignalBlocker(self.search_input), QSignalBlocker(self.lesson_combo):
+            self.scope_combo.setCurrentIndex(0)
+            self.search_input.clear()
+            self.lesson_combo.clear()
+        self.refresh_requested.emit()
+
+    def practice_book(self):
+        first = next((r for r in self._rows if r["status"] != "mastered"), None)
+        if first:
+            self.open_learning_requested.emit(first["id"])
+
+    def refresh_books(self, catalog, article):
+        self.shelf.reload(catalog)
+        scope = self.scope_combo.currentData()
+        key = "article:" + str(article) if scope == "article" else self.shelf.key()
+        self.book_title.setText(catalog.books.get(key, "当前文章"))
+        self.book_title.setToolTip(self.book_title.text())
+        self.add_panel.setVisible(key in ("daily", "all") and scope != "mastered")
+        with QSignalBlocker(self.lesson_combo):
+            selected = self.lesson_combo.currentData()
+            options = catalog.lessons(key)
+            self.lesson_combo.clear()
+            self.lesson_combo.addItem("全部课时", "")
+            for lesson, title in options:
+                self.lesson_combo.addItem(title, lesson)
+            self.lesson_combo.setCurrentIndex(max(0, self.lesson_combo.findData(selected)))
+            self.lesson_combo.setVisible(bool(options))
+        rows = catalog.rows(key, self.lesson_combo.currentData(),
+                            {"learning":"active","mastered":"mastered"}.get(scope, "all"), self.search_input.text())
+        if self.sort_combo.currentData() == "frequency":
+            rows.sort(key=lambda r:-r["occurrence_count"])
+        elif self.sort_combo.currentData() == "alpha":
+            rows.sort(key=lambda r:r["root"])
+        self.review_book.setText("复习本课" if key.startswith("course:") else "复习列表")
+        active = any(r["status"] != "mastered" for r in rows)
+        self.review_book.setEnabled(active)
+        self.today_review_button.setEnabled(active)
+        self.book_count.setText(f"{len(rows)} 个词")
+        self.populate_items(rows)
+        self.set_status_message("")
+
+    def current_section(self) -> str:
+        return self.section_control.value()
+
+    def set_section(self, section: str) -> None:
+        self.section_control.set_value(section)
+        self.content_stack.setCurrentIndex({"sentences": 1, "notes": 2}.get(self.current_section(), 0))
+        self.refresh_sentences()
+
+    def show_words(self) -> None:
+        self.set_section("words")
+
+    def show_sentences(self) -> None:
+        self.set_section("sentences")
+
+    def refresh_sentences(self) -> None:
+        if self.current_section() == "sentences":
+            self.sentences_page.refresh()
+        elif self.current_section() == "notes":
+            self.notes_page.refresh()
+
+    def save_sentence(self, text: str, translation: str = "") -> bool:
+        if self.sentence_service is None:
+            raise ValueError("学习本尚未连接数据库。")
+        created = self.sentence_service.save(text, translation)
+        self.refresh_sentences()
+        return created
+
     def populate_items(self, rows: list[dict[str, object]]) -> None:
+        current_id = self.selected_item_id()
+        column = max(0, self.table.currentColumn())
+        selected_ids = set(self.selected_item_ids())
+        vertical = self.table.verticalScrollBar()
+        horizontal = self.table.horizontalScrollBar()
+        top, left = vertical.value(), horizontal.value()
+        with QSignalBlocker(self.table):
+            self._replace_rows(rows)
+            current = next((i for i, row in enumerate(rows) if row["id"] == current_id), None)
+            selected = [i for i, row in enumerate(rows) if row["id"] in selected_ids]
+            flags = QItemSelectionModel.SelectionFlag
+            if selected or (current is not None and not selected_ids):
+                # Keep the keyboard cursor separate from checkbox selection.
+                self.table.setCurrentCell(current if current is not None else selected[0], column, flags.NoUpdate)
+                selection = QItemSelection()
+                model = self.table.model()
+                for index in selected:
+                    item = model.index(index, 0)
+                    selection.select(item, item)
+                self.table.selectionModel().select(selection, flags.ClearAndSelect | flags.Rows)
+                vertical.setValue(top)
+                horizontal.setValue(left)
+                if not self.table.isVisible():
+                    QTimer.singleShot(0, self, lambda: vertical.setValue(top) if self._rows is rows else None)
+            elif rows:
+                self.table.setCurrentCell(0, 0, flags.ClearAndSelect | flags.Rows)
+                self.table.scrollToTop()
+        self.row_header.viewport().update()
+        self._update_action_state()
+
+    def _replace_rows(self, rows: list[dict[str, object]]) -> None:
+        # Qt defers deleting index widgets. Hide them before replacing the model
+        # so a rapid book switch cannot leave a clickable button over row one.
+        for i in range(self.table.rowCount()):
+            for column in (8, 9):
+                old = self.table.cellWidget(i, column)
+                if old:
+                    old.hide()
         self._rows = rows
         self.table.setRowCount(len(rows))
         self.empty_label.setVisible(len(rows) == 0)
@@ -280,10 +445,12 @@ class VocabularyPage(QWidget):
                 item = QTableWidgetItem(str(value))
                 if column == 0:
                     item.setData(32, row["id"])
+                item.setToolTip(str(value))
                 self.table.setItem(row_index, column, item)
-        if rows:
-            self.table.setCurrentCell(0, 0)
-        self._update_action_state()
+            play = sound_button()
+            play.clicked.connect(lambda checked=False, key=row["id"]: self.play_requested.emit(key))
+            self.table.setCellWidget(row_index, 8, play)
+            self.table.setCellWidget(row_index, 9, mastery_button(row, self.mastery_requested))
 
     def selected_item_id(self) -> int | None:
         row = self.table.currentRow()
@@ -324,6 +491,7 @@ class VocabularyPage(QWidget):
         selected_count = len(selected_rows)
         has_selection = selected_count > 0
         single_selection = selected_count == 1
+        self.sources.fill(selected_rows[0] if single_selection else None)
         self.selected_count_label.setText(f"已选 {selected_count} 项")
         all_selected = bool(self._rows) and selected_count == len(self._rows)
         self.select_all_button.setText("取消全选" if all_selected else "全选")
@@ -339,8 +507,8 @@ class VocabularyPage(QWidget):
         self.delete_button.setEnabled(has_selection)
         has_unmastered = any(row.get("status") != "mastered" for row in selected_rows)
         has_mastered = any(row.get("status") == "mastered" for row in selected_rows)
-        self.mastered_button.setVisible(has_unmastered)
-        self.learning_button.setVisible(has_mastered)
+        self.mastered_button.setVisible(has_unmastered and selected_count > 1)
+        self.learning_button.setVisible(has_mastered and selected_count > 1)
         self.edit_button.hide(); self.archive_button.hide(); self.restore_button.hide(); self.review_button.hide()
 
     def _toggle_select_all(self) -> None:

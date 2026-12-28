@@ -1,0 +1,1 @@
+Check the booking status before trying again. Inspect the tool result to see whether the original request went through. If the status is unclear, let me review the details. Do not make another booking without my confirmation.

@@ -1,0 +1,1 @@
+Split the manual into smaller sections and summarize each one. Use the table of contents to check that no important section was skipped. If any pages are missing, ask me for them before combining the results.

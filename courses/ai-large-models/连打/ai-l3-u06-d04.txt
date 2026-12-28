@@ -1,0 +1,1 @@
+The totals row is missing from the new report. Compare both templates using the same data. Roll back the last change only if it caused the problem. Keep the parts that already work.

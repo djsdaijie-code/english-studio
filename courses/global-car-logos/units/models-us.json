@@ -1,0 +1,715 @@
+{
+  "specification_version": "1.1",
+  "unit_id": "car-models-us",
+  "stable_key": "global-car-logos-unit-us",
+  "course_id": "global-car-logos",
+  "level_id": "car-stage-west",
+  "order": 13,
+  "title": "福特、特斯拉与 Jeep",
+  "description": "读懂北美与中国市场车型、车身和版本。",
+  "difficulty": "elementary",
+  "estimated_days": 4,
+  "learning_goals": [
+    "读懂北美与中国市场车型、车身和版本。",
+    "读英文资料，能区分已知事实和仍需核对的信息。"
+  ],
+  "core_vocabulary": [
+    "a sedan",
+    "a pickup truck",
+    "the same version",
+    "still in production",
+    "a pre-owned vehicle",
+    "check the listing",
+    "listed separately",
+    "a rental booking",
+    "leave out a word"
+  ],
+  "core_patterns": [
+    "Which brand makes ...?",
+    "What does ... mean here?",
+    "Does the listing say ...?"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 4,
+    "unit_days": 4,
+    "review_day": 4,
+    "assessment_day": 4
+  },
+  "lessons": [
+    {
+      "lesson_id": "car-day-ford-market-guides",
+      "stable_key": "global-car-logos-lesson-ford-market-guides",
+      "unit_id": "car-models-us",
+      "day": 1,
+      "order": 1,
+      "title": "看懂两地的福特车型目录",
+      "lesson_type": "new_content",
+      "description": "对照中国和美国的福特车型目录。先认品牌和车系，读到同一个车名时，再核对市场和版本。　Mondeo 蒙迪欧 · Explorer 探险者 · Edge L 锐界L · Bronco 烈马 · F-150 · Mustang",
+      "learning_goals": [
+        "回想 5 分钟　一辆轿车、一辆皮卡用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　在中国目录里找到了烈马，问它是否也列在 SUV 一栏。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-ford-market-guides-c20881f43959",
+        "car-line-ford-market-guides-ce8374731c95",
+        "car-line-ford-market-guides-d17029b3daa3",
+        "car-line-ford-market-guides-e101e9fa869d"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-ford-market-guides-c20881f43959",
+            "car-line-ford-market-guides-ce8374731c95",
+            "car-line-ford-market-guides-d17029b3daa3",
+            "car-line-ford-market-guides-e101e9fa869d"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-ford-market-guides-c20881f43959",
+            "car-line-ford-market-guides-ce8374731c95",
+            "car-line-ford-market-guides-d17029b3daa3",
+            "car-line-ford-market-guides-e101e9fa869d"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-tesla-production-status",
+      "stable_key": "global-car-logos-lesson-tesla-production-status",
+      "unit_id": "car-models-us",
+      "day": 2,
+      "order": 2,
+      "title": "读懂特斯拉车型页的生产状态",
+      "lesson_type": "new_content",
+      "description": "你搜到一份电动车介绍。看到车型页还在，怎样判断它写的是新车生产情况，还是二手车库存？　Model 3 · Model Y · Model S · Model X",
+      "learning_goals": [
+        "回想 5 分钟　仍在生产、一辆二手车，与 a used car 同义用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　把问题从“还有车吗”换成“这辆 Model Y 是新车还是二手车”。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-tesla-production-status-08b52e650a31",
+        "car-line-tesla-production-status-9d45a0e1b4c4",
+        "car-line-tesla-production-status-7d07f21af5e1",
+        "car-line-tesla-production-status-d6206dd23940"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-tesla-production-status-08b52e650a31",
+            "car-line-tesla-production-status-9d45a0e1b4c4",
+            "car-line-tesla-production-status-7d07f21af5e1",
+            "car-line-tesla-production-status-d6206dd23940"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-tesla-production-status-08b52e650a31",
+            "car-line-tesla-production-status-9d45a0e1b4c4",
+            "car-line-tesla-production-status-7d07f21af5e1",
+            "car-line-tesla-production-status-d6206dd23940"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-jeep-full-names",
+      "stable_key": "global-car-logos-lesson-jeep-full-names",
+      "unit_id": "car-models-us",
+      "day": 3,
+      "order": 3,
+      "title": "认出牧马人，读全大切诺基的车名",
+      "lesson_type": "new_content",
+      "description": "朋友把租车清单里的 Grand Cherokee 简写成了 Cherokee。你要核对预订车型，还要分清同品牌的 SUV 和皮卡。　Wrangler 牧马人 · Gladiator 角斗士 · Grand Cherokee 大切诺基 · Cherokee 切诺基 · Compass 指南者",
+      "learning_goals": [
+        "回想 5 分钟　分开列出、租车预订用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　请朋友查清预订的是牧马人还是角斗士。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-jeep-full-names-2026c530bf8d",
+        "car-line-jeep-full-names-4f2d7b9890d7",
+        "car-line-jeep-full-names-c2725fd848bf",
+        "car-line-jeep-full-names-67b831714f4c"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-jeep-full-names-2026c530bf8d",
+            "car-line-jeep-full-names-4f2d7b9890d7",
+            "car-line-jeep-full-names-c2725fd848bf",
+            "car-line-jeep-full-names-67b831714f4c"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-jeep-full-names-2026c530bf8d",
+            "car-line-jeep-full-names-4f2d7b9890d7",
+            "car-line-jeep-full-names-c2725fd848bf",
+            "car-line-jeep-full-names-67b831714f4c"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-review-us",
+      "stable_key": "global-car-logos-recap-us",
+      "unit_id": "car-models-us",
+      "day": 4,
+      "order": 4,
+      "title": "综合复习 · vehicle type / pickup truck",
+      "lesson_type": "review",
+      "description": "读懂北美与中国市场车型、车身和版本。 复习原句后，练一整段新任务。",
+      "learning_goals": [
+        "用 5 分钟回想 车辆类别、皮卡、取车时间 的英文。",
+        "花 10 分钟读懂原句和车名，10 分钟练变体与整段跟打。",
+        "余下 5 分钟不看参考，读新资料并写出下一步。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "car-line-ford-market-guides-c20881f43959",
+        "car-line-tesla-production-status-08b52e650a31",
+        "car-line-jeep-full-names-2026c530bf8d"
+      ],
+      "activities": [
+        {
+          "activity_type": "reinforcement",
+          "sentence_ids": [
+            "car-line-ford-market-guides-c20881f43959",
+            "car-line-tesla-production-status-08b52e650a31",
+            "car-line-jeep-full-names-2026c530bf8d"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-ford-market-guides-c20881f43959",
+            "car-line-tesla-production-status-08b52e650a31",
+            "car-line-jeep-full-names-2026c530bf8d"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "car-line-ford-market-guides-c20881f43959",
+      "stable_key": "global-car-logos-model-ford-market-guides-c20881f43959",
+      "unit_id": "car-models-us",
+      "lesson_id": "car-day-ford-market-guides",
+      "day": 1,
+      "order": 1,
+      "english": "Ford lists the Mondeo as a sedan in China.",
+      "chinese": "福特在中国把蒙迪欧列为轿车。",
+      "scene": "对照中国和美国的福特车型目录。先认品牌和车系，读到同一个车名时，再核对市场和版本。",
+      "difficulty": "elementary",
+      "core_words": [
+        "lists the Mondeo as"
+      ],
+      "core_patterns": [
+        "读分类表时，用 list ... as ... 表达把某款车列为哪一类。",
+        "福特的手写体字样和椭圆框曾各自使用，后来合在一起。福特品牌史记载，英国代理商曾用椭圆标志宣传可靠、经济的形象。蓝色椭圆是识别线索。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "lists the Mondeo as"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-us",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/ford.svg",
+        "alt_text": "Ford 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://secure.ford.com/brochures/",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-ford-market-guides-ce8374731c95",
+      "stable_key": "global-car-logos-model-ford-market-guides-ce8374731c95",
+      "unit_id": "car-models-us",
+      "lesson_id": "car-day-ford-market-guides",
+      "day": 1,
+      "order": 2,
+      "english": "The Explorer and the Edge L are both SUVs.",
+      "chinese": "探险者和锐界L都是 SUV。",
+      "scene": "对照中国和美国的福特车型目录。先认品牌和车系，读到同一个车名时，再核对市场和版本。",
+      "difficulty": "elementary",
+      "core_words": [
+        "are both SUVs"
+      ],
+      "core_patterns": [
+        "把两个车名放在一起，both 说明两者有共同点。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "are both SUVs"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-us",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-ford-market-guides-d17029b3daa3",
+      "stable_key": "global-car-logos-model-ford-market-guides-d17029b3daa3",
+      "unit_id": "car-models-us",
+      "lesson_id": "car-day-ford-market-guides",
+      "day": 1,
+      "order": 3,
+      "english": "I also found the F-150 in the US truck section.",
+      "chinese": "我还在美国目录的卡车栏里找到了 F-150。",
+      "scene": "对照中国和美国的福特车型目录。先认品牌和车系，读到同一个车名时，再核对市场和版本。",
+      "difficulty": "elementary",
+      "core_words": [
+        "truck section"
+      ],
+      "core_patterns": [
+        "section 指目录的一栏，这里在说在哪一栏找到了车型。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "truck section"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-us",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-ford-market-guides-e101e9fa869d",
+      "stable_key": "global-car-logos-model-ford-market-guides-e101e9fa869d",
+      "unit_id": "car-models-us",
+      "lesson_id": "car-day-ford-market-guides",
+      "day": 1,
+      "order": 4,
+      "english": "Do these two listings refer to the same version?",
+      "chinese": "这两条信息说的是同一个版本吗？",
+      "scene": "对照中国和美国的福特车型目录。先认品牌和车系，读到同一个车名时，再核对市场和版本。",
+      "difficulty": "elementary",
+      "core_words": [
+        "refer to"
+      ],
+      "core_patterns": [
+        "对照两个市场的介绍时，先问清所指的版本。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "refer to"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-us",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-tesla-production-status-08b52e650a31",
+      "stable_key": "global-car-logos-model-tesla-production-status-08b52e650a31",
+      "unit_id": "car-models-us",
+      "lesson_id": "car-day-tesla-production-status",
+      "day": 2,
+      "order": 1,
+      "english": "Tesla lists the Model 3 as an electric sedan.",
+      "chinese": "特斯拉把 Model 3 列为电动轿车。",
+      "scene": "你搜到一份电动车介绍。看到车型页还在，怎样判断它写的是新车生产情况，还是二手车库存？",
+      "difficulty": "elementary",
+      "core_words": [
+        "electric sedan"
+      ],
+      "core_patterns": [
+        "sedan 说明车身类别，electric 说明动力类型。",
+        "先认造型像大写 T 的标志，再看 TESLA 字样。这里用字形帮助记忆，不给 T 的各部分附会含义。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "electric sedan"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-us",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/tesla.svg",
+        "alt_text": "Tesla 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.tesla.com/tesla-gallery",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-tesla-production-status-9d45a0e1b4c4",
+      "stable_key": "global-car-logos-model-tesla-production-status-9d45a0e1b4c4",
+      "unit_id": "car-models-us",
+      "lesson_id": "car-day-tesla-production-status",
+      "day": 2,
+      "order": 2,
+      "english": "The Model Y is an electric SUV.",
+      "chinese": "Model Y 是一款电动 SUV。",
+      "scene": "你搜到一份电动车介绍。看到车型页还在，怎样判断它写的是新车生产情况，还是二手车库存？",
+      "difficulty": "elementary",
+      "core_words": [
+        "electric SUV"
+      ],
+      "core_patterns": [
+        "同样是电动车，还要区分是轿车还是 SUV。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "electric SUV"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-us",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-tesla-production-status-7d07f21af5e1",
+      "stable_key": "global-car-logos-model-tesla-production-status-7d07f21af5e1",
+      "unit_id": "car-models-us",
+      "lesson_id": "car-day-tesla-production-status",
+      "day": 2,
+      "order": 3,
+      "english": "Tesla no longer makes the Model S or the Model X.",
+      "chinese": "特斯拉已不再生产 Model S 和 Model X。",
+      "scene": "你搜到一份电动车介绍。看到车型页还在，怎样判断它写的是新车生产情况，还是二手车库存？",
+      "difficulty": "elementary",
+      "core_words": [
+        "no longer makes"
+      ],
+      "core_patterns": [
+        "no longer 表示以前有、现在已停止，这里说的是生产。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "no longer makes"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-us",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-tesla-production-status-d6206dd23940",
+      "stable_key": "global-car-logos-model-tesla-production-status-d6206dd23940",
+      "unit_id": "car-models-us",
+      "lesson_id": "car-day-tesla-production-status",
+      "day": 2,
+      "order": 4,
+      "english": "Some used cars may still be available.",
+      "chinese": "可能仍有一些二手车可供选择。",
+      "scene": "你搜到一份电动车介绍。看到车型页还在，怎样判断它写的是新车生产情况，还是二手车库存？",
+      "difficulty": "elementary",
+      "core_words": [
+        "may still be available"
+      ],
+      "core_patterns": [
+        "may 表示可能，这句话没有保证一定有车。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "may still be available"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-us",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-jeep-full-names-2026c530bf8d",
+      "stable_key": "global-car-logos-model-jeep-full-names-2026c530bf8d",
+      "unit_id": "car-models-us",
+      "lesson_id": "car-day-jeep-full-names",
+      "day": 3,
+      "order": 1,
+      "english": "The Jeep Wrangler is an SUV, while the Gladiator is a pickup.",
+      "chinese": "Jeep 牧马人是 SUV，角斗士则是皮卡。",
+      "scene": "朋友把租车清单里的 Grand Cherokee 简写成了 Cherokee。你要核对预订车型，还要分清同品牌的 SUV 和皮卡。",
+      "difficulty": "elementary",
+      "core_words": [
+        "while the Gladiator"
+      ],
+      "core_patterns": [
+        "while 在这里对比两种车型，可以理解为“而”。",
+        "Jeep 是品牌字标。车头的七孔格栅是另一个识别线索，品牌设计史把这种格栅追溯到 1945 年的民用 CJ-2A。官方把“七大洲”等解释列为传说。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "while the Gladiator"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-us",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/jeep.svg",
+        "alt_text": "Jeep 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Jeep_logo.svg",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-jeep-full-names-4f2d7b9890d7",
+      "stable_key": "global-car-logos-model-jeep-full-names-4f2d7b9890d7",
+      "unit_id": "car-models-us",
+      "lesson_id": "car-day-jeep-full-names",
+      "day": 3,
+      "order": 2,
+      "english": "Jeep lists the Cherokee and the Grand Cherokee separately.",
+      "chinese": "Jeep 把切诺基和大切诺基分开列出。",
+      "scene": "朋友把租车清单里的 Grand Cherokee 简写成了 Cherokee。你要核对预订车型，还要分清同品牌的 SUV 和皮卡。",
+      "difficulty": "elementary",
+      "core_words": [
+        "separately"
+      ],
+      "core_patterns": [
+        "分开列出提示我们要核对完整车名。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "separately"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-us",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-jeep-full-names-c2725fd848bf",
+      "stable_key": "global-car-logos-model-jeep-full-names-c2725fd848bf",
+      "unit_id": "car-models-us",
+      "lesson_id": "car-day-jeep-full-names",
+      "day": 3,
+      "order": 3,
+      "english": "The booking says Grand Cherokee, but my notes say Cherokee.",
+      "chinese": "预订信息上写着大切诺基，我的笔记里却写着切诺基。",
+      "scene": "朋友把租车清单里的 Grand Cherokee 简写成了 Cherokee。你要核对预订车型，还要分清同品牌的 SUV 和皮卡。",
+      "difficulty": "elementary",
+      "core_words": [
+        "The booking says"
+      ],
+      "core_patterns": [
+        "says 也能说明某份记录上写了什么。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "The booking says"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-us",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-jeep-full-names-67b831714f4c",
+      "stable_key": "global-car-logos-model-jeep-full-names-67b831714f4c",
+      "unit_id": "car-models-us",
+      "lesson_id": "car-day-jeep-full-names",
+      "day": 3,
+      "order": 4,
+      "english": "Could you confirm the full model name?",
+      "chinese": "能请你确认一下完整的车型名称吗？",
+      "scene": "朋友把租车清单里的 Grand Cherokee 简写成了 Cherokee。你要核对预订车型，还要分清同品牌的 SUV 和皮卡。",
+      "difficulty": "elementary",
+      "core_words": [
+        "full model name"
+      ],
+      "core_patterns": [
+        "车名只差一个词时，要求对方确认全名。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "full model name"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-us",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "content_version": "0.1.0",
+  "status": "draft"
+}

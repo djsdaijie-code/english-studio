@@ -1,0 +1,1 @@
+The app sent a summary request to the API endpoint. The response body contains a request ID, but the summary is still being generated. Keep the task open until the finished summary is available.

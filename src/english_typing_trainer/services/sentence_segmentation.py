@@ -84,6 +84,9 @@ class SentenceSegmentationService:
             return False
         if 0 < index < len(text) - 1 and text[index - 1].isdigit() and text[index + 1].isdigit():
             return True
+        # Keep filenames and hostnames in the surrounding sentence.
+        if 0 < index < len(text) - 1 and text[index - 1].isalnum() and text[index + 1].islower():
+            return True
         if index + 2 < len(text) and text[index - 1:index].isalpha() and text[index + 1].isalpha() and text[index + 2] == ".":
             return True
         token_start = index

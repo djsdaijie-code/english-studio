@@ -62,8 +62,9 @@ def test_home_prefers_unfinished_work_and_keeps_reading_separate(context, window
     home = window.home_page
     assert home.continue_card.target.kind == "reading"
     assert home.continue_card.progress.value() == 33
-    assert [item.kind for item in home.recent_card.items] == ["reading", "typing"]
-    assert home.recent_card.items[1].progress == 25
+    assert home.continue_card.action_button.text() == "继续学习"
+    assert [item.kind for item in home.recent_card.items] == ["typing"]
+    assert home.recent_card.items[0].progress == 25
     home.continue_card.action_button.click()
     assert window._reading_is_active()
     assert window.reading_page.material.index == 1
@@ -76,7 +77,9 @@ def test_home_prefers_unfinished_work_and_keeps_reading_separate(context, window
     assert window.reading_page.material.index == 0
     assert not window.reading_page.material.completed
     window._switch_page(window.PAGE_HOME)
-    home.recent_card.rows[1][-1].click()
+    assert home.continue_card.target.kind == "reading"
+    assert home.recent_card.items[0].kind == "typing"
+    home.recent_card.rows[0][-1].click()
     assert window.current_material.resume_character_index == 4
 
 
@@ -102,6 +105,8 @@ def test_home_opens_recommended_course_and_ignores_paused_courses(context, windo
     target = window.home_page.continue_card.target
     assert target.kind == "course"
     assert target.studied_at is None
+    assert not window.home_page.course_task.isVisible()
+    assert window.home_page.course_card.isVisible()
     assert window.home_page.recent_card.items == []
     window.home_page.continue_card.action_button.click()
     assert window.current_course_session.lesson_id == target.lesson_id
@@ -111,6 +116,34 @@ def test_home_opens_recommended_course_and_ignores_paused_courses(context, windo
     window._switch_page(window.PAGE_HOME)
     assert window.home_page.continue_card.target.course_id != target.course_id
     assert window.home_page.recent_card.items == []
+
+
+def test_home_has_only_one_resume_entry_per_target(context, window):
+    course = context.course_repository.list_courses()[0]
+    progress = context.course_progress_service
+    first = progress.get_next_required_item(course.course_id)
+    progress.complete_item(course.course_id, first.stable_key)
+    window._switch_page(window.PAGE_HOME)
+    home = window.home_page
+    active = home.continue_card.target
+    assert active.course_id == course.course_id
+    assert home.continue_card.action_button.text() == "继续学习"
+    assert active not in home.recent_card.items
+    assert not home.course_task.isVisible()
+    assert not home.review_task.action_button.isVisible()
+    assert not home.error_task.action_button.isVisible()
+    reader = window.reading_controller.service
+    article = reader.import_article("Second", "Now read this. Then practice.")
+    reader.load(article.id)
+    with context.database.transaction() as connection:
+        connection.execute("UPDATE course_enrollments SET last_studied_at='2025-05-01T10:00:00'")
+    window._switch_page(window.PAGE_HOME)
+    assert home.continue_card.target.kind == "reading"
+    assert home.course_task.isVisible()
+    assert home.course_target.course_id == course.course_id
+    assert not home.recent_card.items
+    home.course_task.action_button.click()
+    assert window.current_course_session.lesson_id == active.lesson_id
 
 
 def test_home_compares_utc_course_and_local_bookmarks_and_ignores_invalid_entries(context):

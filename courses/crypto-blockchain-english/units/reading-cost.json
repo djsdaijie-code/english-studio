@@ -1,0 +1,1037 @@
+{
+  "specification_version": "1.0",
+  "content_version": "0.1.0",
+  "unit_id": "crypto-topics-cost",
+  "stable_key": "crypto-blockchain-english-topic-cost",
+  "course_id": "crypto-blockchain-english",
+  "level_id": "crypto-path-protocol",
+  "order": 6,
+  "title": "费用明细与兑换报价",
+  "description": "把费率、估计值、实收值和报价条件放回原文。",
+  "difficulty": "intermediate",
+  "estimated_days": 6,
+  "learning_goals": [
+    "把费率、估计值、实收值和报价条件放回原文。",
+    "读模拟报价、协议文档和月报，从限定词判断适用范围。"
+  ],
+  "core_vocabulary": [
+    "withdrawal fee",
+    "network fee",
+    "estimate",
+    "charged separately",
+    "gross amount",
+    "net amount",
+    "deducted from",
+    "credited to",
+    "maker",
+    "taker",
+    "fill",
+    "fee rate",
+    "estimated output",
+    "minimum received",
+    "slippage tolerance",
+    "fall below",
+    "price impact",
+    "valid for",
+    "expired",
+    "actual slippage",
+    "net credit"
+  ],
+  "core_patterns": [
+    "charges a fixed withdrawal fee",
+    "before fees",
+    "fee schedule",
+    "estimated output",
+    "valid for"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 5,
+    "unit_days": 6,
+    "review_day": 6,
+    "assessment_day": 6
+  },
+  "lessons": [
+    {
+      "lesson_id": "crypto-read-cost-fee-breakdown",
+      "stable_key": "crypto-blockchain-english-read-cost-fee-breakdown",
+      "unit_id": "crypto-topics-cost",
+      "day": 1,
+      "order": 1,
+      "title": "辨认平台提现费和网络费",
+      "lesson_type": "new_content",
+      "description": "同一笔提现在平台回执和链上记录里各有一行费用，客服需要解释为什么金额不同。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 withdrawal fee、network fee 等在本场景里的意思。",
+        "用 10 分钟逐句练习。预览页改成了百分比。用英文询问提现费是否按提现金额的一定比例收取。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-cost-fee-breakdown-22a694636c11",
+        "crypto-line-cost-fee-breakdown-3ecbb7c0de4f",
+        "crypto-line-cost-fee-breakdown-779384a54b8b",
+        "crypto-line-cost-fee-breakdown-289ef691b7b2"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-cost-fee-breakdown-22a694636c11",
+            "crypto-line-cost-fee-breakdown-3ecbb7c0de4f",
+            "crypto-line-cost-fee-breakdown-779384a54b8b",
+            "crypto-line-cost-fee-breakdown-289ef691b7b2"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-cost-fee-breakdown-22a694636c11",
+            "crypto-line-cost-fee-breakdown-3ecbb7c0de4f",
+            "crypto-line-cost-fee-breakdown-779384a54b8b",
+            "crypto-line-cost-fee-breakdown-289ef691b7b2"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-cost-net-credit",
+      "stable_key": "crypto-blockchain-english-read-cost-net-credit",
+      "unit_id": "crypto-topics-cost",
+      "day": 2,
+      "order": 2,
+      "title": "从扣费前总额读到实际到账",
+      "lesson_type": "new_content",
+      "description": "同事在对账时把提现总额当成了到账额，需要根据明细判断哪项费用已扣除。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 gross amount、net amount 等在本场景里的意思。",
+        "用 10 分钟逐句练习。改成服务费从总额中扣除。用英文说明账单上没有单独扣款。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-cost-net-credit-8c8902161f37",
+        "crypto-line-cost-net-credit-3516c7e41daa",
+        "crypto-line-cost-net-credit-154398d88903",
+        "crypto-line-cost-net-credit-ed4ac9459ded"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-cost-net-credit-8c8902161f37",
+            "crypto-line-cost-net-credit-3516c7e41daa",
+            "crypto-line-cost-net-credit-154398d88903",
+            "crypto-line-cost-net-credit-ed4ac9459ded"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-cost-net-credit-8c8902161f37",
+            "crypto-line-cost-net-credit-3516c7e41daa",
+            "crypto-line-cost-net-credit-154398d88903",
+            "crypto-line-cost-net-credit-ed4ac9459ded"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-cost-trading-rates",
+      "stable_key": "crypto-blockchain-english-read-cost-trading-rates",
+      "unit_id": "crypto-topics-cost",
+      "day": 3,
+      "order": 3,
+      "title": "对照挂单和吃单费率",
+      "lesson_type": "new_content",
+      "description": "一笔现货订单分两次成交，怎么对照费率表读出每次成交的角色和计费单位？",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 maker、taker 等在本场景里的意思。",
+        "用 10 分钟逐句练习。新版账单只列出了以美元计的手续费。用一句英文询问能否同时列出吃单费率。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-cost-trading-rates-ba1316f17390",
+        "crypto-line-cost-trading-rates-cae991ef91ea",
+        "crypto-line-cost-trading-rates-0e3d81a20a78",
+        "crypto-line-cost-trading-rates-cbbd437abee4",
+        "crypto-line-cost-trading-rates-83dfc9874621"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-cost-trading-rates-ba1316f17390",
+            "crypto-line-cost-trading-rates-cae991ef91ea",
+            "crypto-line-cost-trading-rates-0e3d81a20a78",
+            "crypto-line-cost-trading-rates-cbbd437abee4",
+            "crypto-line-cost-trading-rates-83dfc9874621"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-cost-trading-rates-ba1316f17390",
+            "crypto-line-cost-trading-rates-cae991ef91ea",
+            "crypto-line-cost-trading-rates-0e3d81a20a78",
+            "crypto-line-cost-trading-rates-cbbd437abee4",
+            "crypto-line-cost-trading-rates-83dfc9874621"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-cost-swap-minimum",
+      "stable_key": "crypto-blockchain-english-read-cost-swap-minimum",
+      "unit_id": "crypto-topics-cost",
+      "day": 4,
+      "order": 4,
+      "title": "区分预计收到和最低收到",
+      "lesson_type": "new_content",
+      "description": "兑换预览里并排出现两个代币数量，编辑需要为两个英文标签写清说明，并保留报价中的成交条件。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 estimated output、minimum received 等在本场景里的意思。",
+        "用 10 分钟逐句练习。报价只写明少于 48 枚就会兑换失败。用英文询问恰好 48 枚是否符合数量要求。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-cost-swap-minimum-6673d5498199",
+        "crypto-line-cost-swap-minimum-918e252ffed4",
+        "crypto-line-cost-swap-minimum-72b7a69cdb96",
+        "crypto-line-cost-swap-minimum-936512a142e7"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-cost-swap-minimum-6673d5498199",
+            "crypto-line-cost-swap-minimum-918e252ffed4",
+            "crypto-line-cost-swap-minimum-72b7a69cdb96",
+            "crypto-line-cost-swap-minimum-936512a142e7"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-cost-swap-minimum-6673d5498199",
+            "crypto-line-cost-swap-minimum-918e252ffed4",
+            "crypto-line-cost-swap-minimum-72b7a69cdb96",
+            "crypto-line-cost-swap-minimum-936512a142e7"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-cost-quote-window",
+      "stable_key": "crypto-blockchain-english-read-cost-quote-window",
+      "unit_id": "crypto-topics-cost",
+      "day": 5,
+      "order": 5,
+      "title": "读懂报价时效和价格偏差",
+      "lesson_type": "new_content",
+      "description": "同事把旧截图上的价格影响填进了实际滑点一栏，需要查清报价的有效期和成交记录里的比较基准。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 price impact、valid for 等在本场景里的意思。",
+        "用 10 分钟逐句练习。报告改用最初的报价来衡量滑点。用英文指出新的比较基准。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-cost-quote-window-ddded7ab9240",
+        "crypto-line-cost-quote-window-9bd80fcadfe0",
+        "crypto-line-cost-quote-window-4a7d8be69d56",
+        "crypto-line-cost-quote-window-e0d3ea9506c9",
+        "crypto-line-cost-quote-window-3f59db7bd42b"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-cost-quote-window-ddded7ab9240",
+            "crypto-line-cost-quote-window-9bd80fcadfe0",
+            "crypto-line-cost-quote-window-4a7d8be69d56",
+            "crypto-line-cost-quote-window-e0d3ea9506c9",
+            "crypto-line-cost-quote-window-3f59db7bd42b"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-cost-quote-window-ddded7ab9240",
+            "crypto-line-cost-quote-window-9bd80fcadfe0",
+            "crypto-line-cost-quote-window-4a7d8be69d56",
+            "crypto-line-cost-quote-window-e0d3ea9506c9",
+            "crypto-line-cost-quote-window-3f59db7bd42b"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-cost-review",
+      "stable_key": "crypto-blockchain-english-read-cost-review",
+      "unit_id": "crypto-topics-cost",
+      "day": 6,
+      "order": 6,
+      "title": "综合核对报价、费用与到账记录",
+      "lesson_type": "review",
+      "description": "同事把兑换和随后的提现写在一份摘要里，如何按记录顺序核对预估数量、实际兑换数量和最终到账金额？",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 gross amount、estimated output 等在本场景里的意思。",
+        "用 10 分钟逐句练习。一笔订单分两次成交，第一笔按吃单费率计费。用英文询问第二笔是否也适用相同的吃单费率。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "crypto-line-cost-fee-breakdown-22a694636c11",
+        "crypto-line-cost-net-credit-8c8902161f37",
+        "crypto-line-cost-trading-rates-ba1316f17390",
+        "crypto-line-cost-swap-minimum-6673d5498199",
+        "crypto-line-cost-quote-window-ddded7ab9240"
+      ],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-cost-fee-breakdown-22a694636c11",
+            "crypto-line-cost-net-credit-8c8902161f37",
+            "crypto-line-cost-trading-rates-ba1316f17390",
+            "crypto-line-cost-swap-minimum-6673d5498199",
+            "crypto-line-cost-quote-window-ddded7ab9240"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-cost-fee-breakdown-22a694636c11",
+            "crypto-line-cost-net-credit-8c8902161f37",
+            "crypto-line-cost-trading-rates-ba1316f17390",
+            "crypto-line-cost-swap-minimum-6673d5498199",
+            "crypto-line-cost-quote-window-ddded7ab9240"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "crypto-line-cost-fee-breakdown-22a694636c11",
+      "stable_key": "crypto-blockchain-english-line-cost-fee-breakdown-22a694636c11",
+      "unit_id": "crypto-topics-cost",
+      "lesson_id": "crypto-read-cost-fee-breakdown",
+      "day": 1,
+      "order": 1,
+      "english": "The exchange charges a fixed withdrawal fee of two tokens.",
+      "chinese": "这家交易平台收取两枚代币的固定提现费。",
+      "scene": "同一笔提现在平台回执和链上记录里各有一行费用，客服需要解释为什么金额不同。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "charges a fixed withdrawal fee"
+      ],
+      "core_patterns": [
+        "charge 后面接费用，of 后面接金额。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-cost",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-cost-fee-breakdown-3ecbb7c0de4f",
+      "stable_key": "crypto-blockchain-english-line-cost-fee-breakdown-3ecbb7c0de4f",
+      "unit_id": "crypto-topics-cost",
+      "lesson_id": "crypto-read-cost-fee-breakdown",
+      "day": 1,
+      "order": 2,
+      "english": "The network fee on the preview page is an estimate.",
+      "chinese": "预览页上的网络费是估算值。",
+      "scene": "同一笔提现在平台回执和链上记录里各有一行费用，客服需要解释为什么金额不同。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "an estimate"
+      ],
+      "core_patterns": [
+        "预估费用也常写成 estimated fee，实收金额要看最终记录。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-cost",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-cost-fee-breakdown-779384a54b8b",
+      "stable_key": "crypto-blockchain-english-line-cost-fee-breakdown-779384a54b8b",
+      "unit_id": "crypto-topics-cost",
+      "lesson_id": "crypto-read-cost-fee-breakdown",
+      "day": 1,
+      "order": 3,
+      "english": "The exchange paid the actual network fee for this transfer.",
+      "chinese": "这笔转账的实际网络费由交易平台支付。",
+      "scene": "同一笔提现在平台回执和链上记录里各有一行费用，客服需要解释为什么金额不同。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "paid the actual network fee"
+      ],
+      "core_patterns": [
+        "paid 前面的主语说明谁支付了这笔费用。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-cost",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-cost-fee-breakdown-289ef691b7b2",
+      "stable_key": "crypto-blockchain-english-line-cost-fee-breakdown-289ef691b7b2",
+      "unit_id": "crypto-topics-cost",
+      "lesson_id": "crypto-read-cost-fee-breakdown",
+      "day": 1,
+      "order": 4,
+      "english": "Was the network fee charged separately or included in the withdrawal fee?",
+      "chinese": "网络费是另外收取的，还是已经包含在提现费里？",
+      "scene": "同一笔提现在平台回执和链上记录里各有一行费用，客服需要解释为什么金额不同。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "included in the withdrawal fee"
+      ],
+      "core_patterns": [
+        "用 or 列出两种收费方式，请对方确认。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-cost",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-cost-net-credit-8c8902161f37",
+      "stable_key": "crypto-blockchain-english-line-cost-net-credit-8c8902161f37",
+      "unit_id": "crypto-topics-cost",
+      "lesson_id": "crypto-read-cost-net-credit",
+      "day": 2,
+      "order": 1,
+      "english": "The gross amount column shows the withdrawal amount before fees.",
+      "chinese": "总额一栏显示扣费前的提现金额。",
+      "scene": "同事在对账时把提现总额当成了到账额，需要根据明细判断哪项费用已扣除。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "before fees"
+      ],
+      "core_patterns": [
+        "before fees 表示扣费前，after fees 表示扣费后。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-cost",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-cost-net-credit-3516c7e41daa",
+      "stable_key": "crypto-blockchain-english-line-cost-net-credit-3516c7e41daa",
+      "unit_id": "crypto-topics-cost",
+      "lesson_id": "crypto-read-cost-net-credit",
+      "day": 2,
+      "order": 2,
+      "english": "The withdrawal fee was deducted from the gross amount.",
+      "chinese": "提现费已从总额中扣除。",
+      "scene": "同事在对账时把提现总额当成了到账额，需要根据明细判断哪项费用已扣除。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "was deducted from"
+      ],
+      "core_patterns": [
+        "from 后面说明从哪一笔钱里扣费。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-cost",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-cost-net-credit-154398d88903",
+      "stable_key": "crypto-blockchain-english-line-cost-net-credit-154398d88903",
+      "unit_id": "crypto-topics-cost",
+      "lesson_id": "crypto-read-cost-net-credit",
+      "day": 2,
+      "order": 3,
+      "english": "Only the net amount was credited to the recipient's account.",
+      "chinese": "只有扣费后的净额记入了收款人的账户。",
+      "scene": "同事在对账时把提现总额当成了到账额，需要根据明细判断哪项费用已扣除。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "was credited to"
+      ],
+      "core_patterns": [
+        "credited 表示已经入账，to 后面接入账的账户。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-cost",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-cost-net-credit-ed4ac9459ded",
+      "stable_key": "crypto-blockchain-english-line-cost-net-credit-ed4ac9459ded",
+      "unit_id": "crypto-topics-cost",
+      "lesson_id": "crypto-read-cost-net-credit",
+      "day": 2,
+      "order": 4,
+      "english": "The service fee appears as a separate debit on the statement.",
+      "chinese": "服务费在账单上单列为一笔扣款。",
+      "scene": "同事在对账时把提现总额当成了到账额，需要根据明细判断哪项费用已扣除。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "a separate debit"
+      ],
+      "core_patterns": [
+        "debit 在账单里指扣款，和表示入账的 credit 配对记。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-cost",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-cost-trading-rates-ba1316f17390",
+      "stable_key": "crypto-blockchain-english-line-cost-trading-rates-ba1316f17390",
+      "unit_id": "crypto-topics-cost",
+      "lesson_id": "crypto-read-cost-trading-rates",
+      "day": 3,
+      "order": 1,
+      "english": "The fee schedule lists separate maker and taker rates.",
+      "chinese": "费率表分别列出了挂单和吃单费率。",
+      "scene": "一笔现货订单分两次成交，怎么对照费率表读出每次成交的角色和计费单位？",
+      "difficulty": "intermediate",
+      "core_words": [
+        "fee schedule"
+      ],
+      "core_patterns": [
+        "在费用页面，schedule 常指列有收费标准的表格。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-cost",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-cost-trading-rates-cae991ef91ea",
+      "stable_key": "crypto-blockchain-english-line-cost-trading-rates-cae991ef91ea",
+      "unit_id": "crypto-topics-cost",
+      "lesson_id": "crypto-read-cost-trading-rates",
+      "day": 3,
+      "order": 2,
+      "english": "The first fill took liquidity from the order book.",
+      "chinese": "第一笔成交消耗了订单簿里的流动性。",
+      "scene": "一笔现货订单分两次成交，怎么对照费率表读出每次成交的角色和计费单位？",
+      "difficulty": "intermediate",
+      "core_words": [
+        "took liquidity"
+      ],
+      "core_patterns": [
+        "took 是 take 的过去式，提示这笔成交属于吃单。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-cost",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-cost-trading-rates-0e3d81a20a78",
+      "stable_key": "crypto-blockchain-english-line-cost-trading-rates-0e3d81a20a78",
+      "unit_id": "crypto-topics-cost",
+      "lesson_id": "crypto-read-cost-trading-rates",
+      "day": 3,
+      "order": 3,
+      "english": "The maker rate applied to the rest of the order.",
+      "chinese": "订单的其余部分适用挂单费率。",
+      "scene": "一笔现货订单分两次成交，怎么对照费率表读出每次成交的角色和计费单位？",
+      "difficulty": "intermediate",
+      "core_words": [
+        "applied to"
+      ],
+      "core_patterns": [
+        "费率后接 applied to，说明这个费率适用于哪部分成交。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-cost",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-cost-trading-rates-cbbd437abee4",
+      "stable_key": "crypto-blockchain-english-line-cost-trading-rates-cbbd437abee4",
+      "unit_id": "crypto-topics-cost",
+      "lesson_id": "crypto-read-cost-trading-rates",
+      "day": 3,
+      "order": 4,
+      "english": "Here the fee is a percentage of each fill's value.",
+      "chinese": "这里的手续费按每笔成交金额的一定比例收取。",
+      "scene": "一笔现货订单分两次成交，怎么对照费率表读出每次成交的角色和计费单位？",
+      "difficulty": "intermediate",
+      "core_words": [
+        "a percentage of"
+      ],
+      "core_patterns": [
+        "of 后面的金额是计算这项费用的基数。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-cost",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-cost-trading-rates-83dfc9874621",
+      "stable_key": "crypto-blockchain-english-line-cost-trading-rates-83dfc9874621",
+      "unit_id": "crypto-topics-cost",
+      "lesson_id": "crypto-read-cost-trading-rates",
+      "day": 3,
+      "order": 5,
+      "english": "The receipt shows the fee in tokens and the rate as a percentage.",
+      "chinese": "回执以代币为单位列出手续费，以百分比列出费率。",
+      "scene": "一笔现货订单分两次成交，怎么对照费率表读出每次成交的角色和计费单位？",
+      "difficulty": "intermediate",
+      "core_words": [
+        "in tokens"
+      ],
+      "core_patterns": [
+        "用 in 说明计量单位，用 as 说明数字的表示形式。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-cost",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-cost-swap-minimum-6673d5498199",
+      "stable_key": "crypto-blockchain-english-line-cost-swap-minimum-6673d5498199",
+      "unit_id": "crypto-topics-cost",
+      "lesson_id": "crypto-read-cost-swap-minimum",
+      "day": 4,
+      "order": 1,
+      "english": "The swap preview shows an estimated output of 50 tokens.",
+      "chinese": "兑换预览显示预计可收到 50 枚代币。",
+      "scene": "兑换预览里并排出现两个代币数量，编辑需要为两个英文标签写清说明，并保留报价中的成交条件。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "estimated output"
+      ],
+      "core_patterns": [
+        "output 是兑换后得到的数量，estimated 表示这一数值仍可能变化。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-cost",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-cost-swap-minimum-918e252ffed4",
+      "stable_key": "crypto-blockchain-english-line-cost-swap-minimum-918e252ffed4",
+      "unit_id": "crypto-topics-cost",
+      "lesson_id": "crypto-read-cost-swap-minimum",
+      "day": 4,
+      "order": 2,
+      "english": "The figure under Minimum Received is lower than the estimate.",
+      "chinese": "“最低收到”一栏的数字低于预估值。",
+      "scene": "兑换预览里并排出现两个代币数量，编辑需要为两个英文标签写清说明，并保留报价中的成交条件。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "under Minimum Received"
+      ],
+      "core_patterns": [
+        "under 后接栏名，指出数字在页面上的位置。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-cost",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-cost-swap-minimum-72b7a69cdb96",
+      "stable_key": "crypto-blockchain-english-line-cost-swap-minimum-72b7a69cdb96",
+      "unit_id": "crypto-topics-cost",
+      "lesson_id": "crypto-read-cost-swap-minimum",
+      "day": 4,
+      "order": 3,
+      "english": "The minimum reflects the slippage tolerance shown on this quote.",
+      "chinese": "本次报价中的最低接收数量反映了所列的滑点容忍度。",
+      "scene": "兑换预览里并排出现两个代币数量，编辑需要为两个英文标签写清说明，并保留报价中的成交条件。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "slippage tolerance"
+      ],
+      "core_patterns": [
+        "tolerance 说明允许多大偏差，实际偏差要看成交记录。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-cost",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-cost-swap-minimum-936512a142e7",
+      "stable_key": "crypto-blockchain-english-line-cost-swap-minimum-936512a142e7",
+      "unit_id": "crypto-topics-cost",
+      "lesson_id": "crypto-read-cost-swap-minimum",
+      "day": 4,
+      "order": 4,
+      "english": "This swap will fail if the output falls below the minimum.",
+      "chinese": "如果可收到的数量低于下限，这笔兑换就会失败。",
+      "scene": "兑换预览里并排出现两个代币数量，编辑需要为两个英文标签写清说明，并保留报价中的成交条件。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "falls below the minimum"
+      ],
+      "core_patterns": [
+        "below 表示严格低于，等于下限不属于这里写的情况。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-cost",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-cost-quote-window-ddded7ab9240",
+      "stable_key": "crypto-blockchain-english-line-cost-quote-window-ddded7ab9240",
+      "unit_id": "crypto-topics-cost",
+      "lesson_id": "crypto-read-cost-quote-window",
+      "day": 5,
+      "order": 1,
+      "english": "This quote is valid for thirty seconds from the time shown.",
+      "chinese": "这份报价从所示时间起三十秒内有效。",
+      "scene": "同事把旧截图上的价格影响填进了实际滑点一栏，需要查清报价的有效期和成交记录里的比较基准。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "valid for"
+      ],
+      "core_patterns": [
+        "for 后面接时长，until 后面接截止时间。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-cost",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-cost-quote-window-9bd80fcadfe0",
+      "stable_key": "crypto-blockchain-english-line-cost-quote-window-9bd80fcadfe0",
+      "unit_id": "crypto-topics-cost",
+      "lesson_id": "crypto-read-cost-quote-window",
+      "day": 5,
+      "order": 2,
+      "english": "The estimated price impact is already included in this quote.",
+      "chinese": "这份报价已经计入了预估的价格影响。",
+      "scene": "同事把旧截图上的价格影响填进了实际滑点一栏，需要查清报价的有效期和成交记录里的比较基准。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "estimated price impact"
+      ],
+      "core_patterns": [
+        "这里指兑换本身对价格的预计影响，already included 表示报价已计入这一影响。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-cost",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-cost-quote-window-4a7d8be69d56",
+      "stable_key": "crypto-blockchain-english-line-cost-quote-window-4a7d8be69d56",
+      "unit_id": "crypto-topics-cost",
+      "lesson_id": "crypto-read-cost-quote-window",
+      "day": 5,
+      "order": 3,
+      "english": "This swap could move the price by half a percent.",
+      "chinese": "这笔兑换本身可能使价格变动 0.5%。",
+      "scene": "同事把旧截图上的价格影响填进了实际滑点一栏，需要查清报价的有效期和成交记录里的比较基准。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "move the price by"
+      ],
+      "core_patterns": [
+        "by 后面接变动幅度，could 表示有这种可能。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-cost",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-cost-quote-window-e0d3ea9506c9",
+      "stable_key": "crypto-blockchain-english-line-cost-quote-window-e0d3ea9506c9",
+      "unit_id": "crypto-topics-cost",
+      "lesson_id": "crypto-read-cost-quote-window",
+      "day": 5,
+      "order": 4,
+      "english": "The original quote expired before the swap went through.",
+      "chinese": "这笔兑换完成前，最初的报价就已过期。",
+      "scene": "同事把旧截图上的价格影响填进了实际滑点一栏，需要查清报价的有效期和成交记录里的比较基准。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "expired before"
+      ],
+      "core_patterns": [
+        "before 后面的事件发生得更晚，读记录时要分清先后。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-cost",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-cost-quote-window-3f59db7bd42b",
+      "stable_key": "crypto-blockchain-english-line-cost-quote-window-3f59db7bd42b",
+      "unit_id": "crypto-topics-cost",
+      "lesson_id": "crypto-read-cost-quote-window",
+      "day": 5,
+      "order": 5,
+      "english": "The report compares the execution price with the updated quote to measure slippage.",
+      "chinese": "这份报告用成交价与更新后的报价比较，来衡量滑点。",
+      "scene": "同事把旧截图上的价格影响填进了实际滑点一栏，需要查清报价的有效期和成交记录里的比较基准。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "compares the execution price with"
+      ],
+      "core_patterns": [
+        "compare A with B 说明比较的是哪两个数，注意报价版本。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-cost",
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "status": "draft"
+}

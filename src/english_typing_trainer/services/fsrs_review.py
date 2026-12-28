@@ -70,7 +70,7 @@ class FsrsReviewService:
         """Count cards available this round without creating cards or loading dictionary data."""
         return self._plan_today_queue(self.now(), new_limit, soft_limit).size
 
-    def _plan_today_queue(self, now: datetime, new_limit: int, soft_limit: int) -> _QueuePlan:
+    def _plan_today_queue(self, now: datetime, new_limit: int, soft_limit: int, scope=None) -> _QueuePlan:
         if soft_limit <= 0:
             return _QueuePlan([], [], 0, 0)
         day_start, day_end = self._utc_day_bounds(now)
@@ -81,7 +81,13 @@ class FsrsReviewService:
         # Unrated cards may already exist after opening a queue or collecting a course word.
         # They share the same new-word quota as words without any cards.
         selected_words: set[int] = set()
-        for card_id, entry_id, started in self.repository.list_due_candidates(now, soft_limit):
+        # In a filtered round, apply the limit after matching the selected book.
+        limit = -1 if scope is not None else soft_limit
+        for card_id, entry_id, started in self.repository.list_due_candidates(now, limit):
+            if len(card_ids) >= soft_limit:
+                break
+            if scope is not None and entry_id not in scope:
+                continue
             if started:
                 started_count += 1
             elif entry_id not in selected_words:
@@ -95,6 +101,8 @@ class FsrsReviewService:
         size = len(card_ids)
         if remaining and size < soft_limit:
             for entry_id, context_id, legacy_due in self.repository.iter_new_entries():
+                if scope is not None and entry_id not in scope:
+                    continue
                 due = self._legacy_due(legacy_due, now)
                 if due > now:
                     continue
@@ -105,9 +113,11 @@ class FsrsReviewService:
                     break
         return _QueuePlan(card_ids, new_entries, size, size - started_count)
 
-    def build_today_queue(self, *, new_limit: int = 20, soft_limit: int = 100) -> ReviewQueue:
+    def build_today_queue(self, *, new_limit: int = 20, soft_limit: int = 100,
+                          scope: dict[int, int] | None = None) -> ReviewQueue:
+        """Optionally restrict to entry IDs and show the selected book's context for this round."""
         now = self.now()
-        plan = self._plan_today_queue(now, new_limit, soft_limit)
+        plan = self._plan_today_queue(now, new_limit, soft_limit, scope)
         if plan.new_entries:
             with self.database.transaction() as connection:
                 for entry_id, context_id, initial_due in plan.new_entries:
@@ -118,7 +128,15 @@ class FsrsReviewService:
                         plan.card_ids.append(card.id)
         overdue, due, learning = self.repository.count_due(now)
         rows = self.repository.load_cards(plan.card_ids[:plan.size])
-        items = [ReviewQueueItem(card, entry, self._resolve_context(context)) for card, entry, context in rows]
+        items = []
+        preferred = {}
+        for card, entry, context in rows:
+            if scope is not None and scope.get(entry.id):
+                if entry.id not in preferred:
+                    _, contexts, _ = self._entry_detail(entry.id)
+                    preferred[entry.id] = next((c for c in contexts if c.id == scope[entry.id]), None)
+                context = preferred[entry.id]
+            items.append(ReviewQueueItem(card, entry, self._resolve_context(context)))
         return ReviewQueue(items, overdue, due, learning, plan.new_count)
 
     def rate(self, card_id: int, rating: str) -> VocabularyReviewCard:

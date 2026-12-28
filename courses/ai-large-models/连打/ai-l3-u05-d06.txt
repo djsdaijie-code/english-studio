@@ -1,0 +1,1 @@
+Extract the names and dates from the scanned sign-in sheets into a table. Mark any text you can't read and leave empty cells blank. If a page is missing, ask me for it before you finish.

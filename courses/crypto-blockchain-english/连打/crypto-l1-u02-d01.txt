@@ -1,0 +1,1 @@
+I checked how the DeFi app estimates yield for this liquidity pool. It uses the trading fees earned by liquidity providers over the past week. The estimate leaves out impermanent loss, so please keep the risk note beside the figure.

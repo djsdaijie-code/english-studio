@@ -1,0 +1,1 @@
+As of Monday, the explorer will use a new format for batch reports. Reader version 4 and later can open both formats. We haven't tested the new format with older versions, so their compatibility is still unknown.

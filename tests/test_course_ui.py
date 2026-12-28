@@ -474,11 +474,22 @@ def test_course_index_filters_and_handles_empty_matches_without_writes(tmp_path:
         position = view.visualItemRect(view.item(1)).center()
         QTest.mouseClick(view.viewport(), Qt.MouseButton.LeftButton, pos=position)
         assert page.current_course_id == "global-car-logos"
-        assert page.stage.count() == 1
+        cars = context.course_repository.get_course("global-car-logos")
+        assert cars is not None
+        assert [page.stage.itemData(i) for i in range(page.stage.count())] == [
+            level.level_id for level in cars.levels
+        ]
+        assert page.stage.isEnabled() == (len(cars.levels) > 1)
         assert page.course_title_label.text() == "全球汽车品牌与车标英语"
+        page.stage.setCurrentIndex(len(cars.levels) - 1)
+        assert set(page.unit_panels) == {unit.unit_id for unit in cars.levels[-1].units}
         page.search.setText("defi")
         assert page.course_count.text() == "1"
         assert page.current_course_id == "crypto-blockchain-english"
+        crypto = context.course_repository.get_course(page.current_course_id)
+        assert crypto is not None
+        assert page.stage.currentData() == crypto.levels[0].level_id
+        assert page.stage.count() == len(crypto.levels)
         page.search.setText("没有这门课程")
         assert page.empty_label.isVisibleTo(page)
         assert not page.lesson_rows and not page.current_course_id

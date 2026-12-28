@@ -1,5 +1,18 @@
 # 拾句 macOS Apple Silicon 测试版
 
+## 当前状态与恢复步骤
+
+暂停 macOS 专属打包、发布及新增适配。保留源码启动、兼容代码、依赖、测试、构建配置和历史交付说明。Windows 继续运行跨平台测试，仅原生钥匙串测试按现有条件跳过。
+
+本机保留 `release/Shiju-2.3.0-macOS-arm64.dmg`、同名 ZIP 和 `release/SHA256SUMS-macOS.txt`。安装包和校验清单留在原处，恢复构建请使用独立的干净工作目录，避免覆盖旧文件。
+
+1. 确认恢复 Mac 工作后，先核对构建版本、公开课程清单和 [上次交付记录](macos-delivery-2.3.0.md)。在原生 Apple Silicon Mac 上按下文准备 Python 环境。
+2. 将 `scripts/package_macos.py` 的 `MACOS_PACKAGING_PAUSED` 改为 `False`。先在本机运行 `.venv/bin/python scripts/package_macos.py`，保留完整测试和资源审计。
+3. 检查构建报告、首次启动及重启报告、安装包校验值，按下文实机清单验证学习进度、草稿本、笔记、词典和钥匙串。
+4. 需要恢复 CI 时，再移除 `.github/workflows/macos-build.yml` 中 `macos-arm64` 任务的 `if: ${{ false }}`。构建和发布分别确认。仓库中的开关只对包含该修改的版本生效，不影响远端旧版本。
+
+## 原有构建基线
+
 目标设备：MacBook Air M2、8GB 内存；目标使用系统为用户提供的 macOS 27.2。
 应用基线：Python 3.14、PySide6 6.11.1、SQLite schema 13。
 
@@ -36,7 +49,7 @@ Mac 包自带 certifi CA 根证书，启动时仅在未显式配置 `SSL_CERT_FI
 - `release/SHA256SUMS-macOS.txt`：SHA-256 校验文件。
 - `artifacts/macos-build/report.json`：构建与资源审计报告。
 
-GitHub Actions 使用 `.github/workflows/macos-build.yml`，在 `codex/macos-arm64` 分支推送时构建；也支持手动触发。
+恢复后，GitHub Actions 使用 `.github/workflows/macos-build.yml`，在 `codex/macos-arm64` 分支推送时构建，也支持手动触发。
 产物通过 Actions Artifact 提供，不自动发布到正式 GitHub Release。
 
 ## 测试版安装

@@ -44,10 +44,12 @@ class DeepSeekTranslationProvider(TranslationProvider):
     name = "deepseek"
     endpoint = "https://api.deepseek.com/chat/completions"
 
-    def __init__(self, api_key: str, *, model: str = "deepseek-v4-flash", timeout: float = 20.0, opener=None) -> None:
+    def __init__(self, api_key: str, *, model: str = "deepseek-v4-flash", timeout: float = 20.0, opener=None,
+                 system_prompt: str = SYSTEM_PROMPT) -> None:
         if not api_key.strip():
             raise TranslationProviderError("missing_key", "尚未配置 DeepSeek API Key。")
         self._api_key = api_key.strip()
+        self._system_prompt = system_prompt
         self.model = model
         self.timeout = timeout
         self._opener = opener or urllib.request.urlopen
@@ -64,7 +66,7 @@ class DeepSeekTranslationProvider(TranslationProvider):
         payload = {
             "model": self.model,
             "messages": [
-                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "system", "content": self._system_prompt},
                 {"role": "user", "content": "\n".join(context_lines)},
             ],
             "response_format": {"type": "json_object"},

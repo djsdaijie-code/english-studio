@@ -14,18 +14,27 @@ from PySide6.QtWidgets import (
 )
 
 from english_typing_trainer.models.learning import LearningDashboard
+from english_typing_trainer.models.settings import DEFAULT_DAILY_GOAL_MINUTES
 from english_typing_trainer.services.learning_progress import ACHIEVEMENT_NAMES
+from english_typing_trainer.ui.today_learning_time import format_learning_duration
 
 
 RANK_COLORS = {
-    "启程": "#8291a5",
-    "微光": "#3d8fa8",
-    "晨星": "#8eb9d7",
-    "星河": "#6e72bf",
-    "极光": "#4d9e9a",
-    "天穹": "#36527a",
-    "恒星": "#c9a34c",
+    "启程": "#87a092",
+    "微光": "#087453",
+    "晨星": "#99edc3",
+    "星河": "#98bf64",
+    "极光": "#00a86b",
+    "天穹": "#416f56",
+    "恒星": "#aef359",
 }
+
+
+def _duration(total_seconds: int) -> str:
+    minutes, seconds = divmod(total_seconds, 60)
+    if not seconds:
+        return f"{minutes} 分钟"
+    return f"{minutes} 分 {seconds} 秒" if minutes else f"{seconds} 秒"
 
 
 class ProgressRing(QWidget):
@@ -38,7 +47,7 @@ class ProgressRing(QWidget):
         return self._progress
 
     def set_progress(self, value: float) -> None:
-        self._progress = max(0.0, float(value))
+        self._progress = min(1.0, max(0.0, float(value)))
         self.update()
 
     progress = Property(float, get_progress, set_progress)
@@ -49,9 +58,9 @@ class ProgressRing(QWidget):
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         dark = self.palette().window().color().lightness() < 128
         rect = QRectF(self.rect()).adjusted(10, 10, -10, -10)
-        painter.setPen(QPen(QColor("#2a3a50" if dark else "#dfe7f4"), 10, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
+        painter.setPen(QPen(QColor("#304a3c" if dark else "#e2f1e9"), 10, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
         painter.drawArc(rect, 0, 360 * 16)
-        painter.setPen(QPen(QColor("#5f8fe8" if dark else "#2f6fec"), 10, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
+        painter.setPen(QPen(QColor("#50c878" if dark else "#3cb043"), 10, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
         painter.drawArc(rect, 90 * 16, -int(360 * 16 * min(1.0, self._progress)))
 
         painter.setPen(self.palette().text().color())
@@ -63,8 +72,8 @@ class ProgressRing(QWidget):
         font.setPointSize(8)
         font.setBold(False)
         painter.setFont(font)
-        painter.setPen(QColor("#9aa9bb" if dark else "#64748b"))
-        painter.drawText(QRectF(0, 68, self.width(), 24), Qt.AlignmentFlag.AlignCenter, "已完成")
+        painter.setPen(QColor("#9fb6a9" if dark else "#496555"))
+        painter.drawText(QRectF(0, 68, self.width(), 24), Qt.AlignmentFlag.AlignCenter, "目标进度")
 
 
 class DailyLearningCard(QFrame):
@@ -83,9 +92,15 @@ class DailyLearningCard(QFrame):
         root = QVBoxLayout(self)
         root.setContentsMargins(22, 18, 22, 16)
         root.setSpacing(10)
-        title = QLabel("今日目标")
+        header = QHBoxLayout()
+        title = QLabel("今日学习")
         title.setProperty("role", "home-section-title")
-        root.addWidget(title)
+        self.checkin_label = QLabel()
+        self.checkin_label.setProperty("role", "home-kicker")
+        header.addWidget(title)
+        header.addStretch(1)
+        header.addWidget(self.checkin_label)
+        root.addLayout(header)
 
         body = QHBoxLayout()
         body.setSpacing(22)
@@ -94,24 +109,23 @@ class DailyLearningCard(QFrame):
 
         details = QVBoxLayout()
         details.setSpacing(0)
-        self.goal_label = self._detail_row("今日目标", "15 分钟")
-        self.time_label = self._detail_row("已完成", "0 分钟")
-        self.streak_label = self._detail_row("连续学习", "0 天")
+        self.time_label = self._detail_row("有效学习", format_learning_duration(0))
+        self.goal_label = self._detail_row("学习目标", f"{DEFAULT_DAILY_GOAL_MINUTES} 分钟")
+        self.streak_label = self._detail_row("连续打卡", "0 天")
         self.rank_value = self._detail_row("当前等级", "启程 III")
-        for row, _value in (self.goal_label, self.time_label, self.streak_label, self.rank_value):
+        for row, _value in (self.time_label, self.goal_label, self.streak_label, self.rank_value):
             details.addLayout(row)
         body.addLayout(details, stretch=1)
         root.addLayout(body, stretch=1)
 
-        self.heading = QLabel("开始今天的学习")
-        self.heading.setProperty("role", "home-goal-footer")
-        self.tier_label = QLabel("达到 15 分钟后自动完成今日打卡")
+        self.heading = QLabel()
+        self.heading.setProperty("role", "home-section-title")
+        self.tier_label = QLabel()
         self.tier_label.setProperty("role", "home-meta")
         root.addWidget(self.heading)
         root.addWidget(self.tier_label)
 
         # Retain the public fields used by the learning progression controller.
-        self.checkin_label = QLabel()
         self.total_label = QLabel()
         self.week_label = QLabel()
         self.rank_badge = QLabel("启程 III")
@@ -144,38 +158,41 @@ class DailyLearningCard(QFrame):
         animate: bool = False,
         reduce_motion: bool = False,
     ) -> None:
-        goal_seconds = max(60, goal_minutes * 60)
-        target = data.effective_seconds / goal_seconds
+        goal_minutes = max(1, goal_minutes)
+        goal_seconds = goal_minutes * 60
+        elapsed = max(0, int(data.effective_seconds))
+        target = min(1.0, elapsed / goal_seconds)
+        if self._animation is not None:
+            self._animation.stop()
         if animate and not reduce_motion:
             self._animate_ring(target)
         else:
             self.ring.set_progress(target)
 
-        elapsed = int(data.effective_seconds)
         self.goal_label[1].setText(f"{goal_minutes} 分钟")
-        self.time_label[1].setText(f"{elapsed} 秒" if 0 < elapsed < 60 else f"{elapsed // 60} 分钟")
+        self.time_label[1].setText(format_learning_duration(elapsed))
         self.streak_label[1].setText(f"{data.current_streak} 天")
         self.rank_value[1].setText(data.current_rank)
+        self.checkin_label.setText("已自动打卡 · 满 15 分钟" if data.checked_in else "满 15 分钟自动打卡")
         if elapsed >= goal_seconds:
-            self.heading.setText("今日学习目标已完成")
+            self.heading.setText(f"已完成 {goal_minutes} 分钟学习目标")
         else:
-            minutes, seconds = divmod(goal_seconds - elapsed, 60)
-            duration = f"{minutes} 分 {seconds} 秒" if minutes and seconds else f"{minutes} 分钟" if minutes else f"{seconds} 秒"
-            self.heading.setText(f"距离今日目标还有 {duration}")
-        if data.next_tier_minutes is None:
-            self.tier_label.setText("已达到今日最高经验档位，继续学习仍会记录有效时间")
+            self.heading.setText(f"距 {goal_minutes} 分钟目标还差 {_duration(goal_seconds - elapsed)}")
+        # A saved 15-minute goal stays in force. Show the half-hour reference
+        # separately, without moving the check-in threshold or XP milestones.
+        if goal_minutes < DEFAULT_DAILY_GOAL_MINUTES and elapsed < DEFAULT_DAILY_GOAL_MINUTES * 60:
+            remaining = DEFAULT_DAILY_GOAL_MINUTES * 60 - elapsed
+            self.tier_label.setText(f"学满 {DEFAULT_DAILY_GOAL_MINUTES} 分钟还需 {_duration(remaining)}")
+        elif data.next_tier_minutes is None:
+            self.tier_label.setText("今日经验已达最高档，继续学习仍会计时")
         else:
-            self.tier_label.setText(
-                f"今日已打卡  ·  下一经验档位 {data.next_tier_minutes} 分钟"
-                if data.checked_in else "累计学习 15 分钟后自动打卡"
-            )
+            self.tier_label.setText(f"下一经验档位 · {data.next_tier_minutes} 分钟")
 
-        self.checkin_label.setText("今日已自动打卡" if data.checked_in else "达到 15 分钟自动打卡")
         self.total_label.setText(f"累计有效打卡 {data.total_checkin_days} 天 · 本月 {data.month_completed} 天")
         self.week_label.setText(" ".join("●" if done else "○" for done in data.week_track))
         self.rank_badge.setText(data.current_rank)
         family = data.current_rank.split()[0]
-        color = RANK_COLORS.get(family, "#8291a5")
+        color = RANK_COLORS.get(family, "#87a092")
         self.rank_badge.setStyleSheet(f"padding: 8px 14px; border: 1px solid {color}; border-radius: 14px; font-weight: 650;")
         if self._last_rank is not None and self._last_rank != data.current_rank and not reduce_motion:
             self._fade_in(self.rank_value[1], 1400)

@@ -1,0 +1,980 @@
+{
+  "specification_version": "1.1",
+  "unit_id": "car-models-local",
+  "stable_key": "global-car-logos-unit-local",
+  "course_id": "global-car-logos",
+  "level_id": "car-stage-china",
+  "order": 7,
+  "title": "长安、奇瑞、哈弗与红旗",
+  "description": "对照本地车名和境外介绍，判断哪些信息需要另查。",
+  "difficulty": "elementary",
+  "estimated_days": 5,
+  "learning_goals": [
+    "对照本地车名和境外介绍，判断哪些信息需要另查。",
+    "读英文资料，能区分已知事实和仍需核对的信息。"
+  ],
+  "core_vocabulary": [
+    "book a car",
+    "a sedan",
+    "full model name",
+    "both names",
+    "end in",
+    "the letters before the number",
+    "owner's manual",
+    "third-generation",
+    "model year",
+    "a model name",
+    "the extra letter",
+    "make a difference"
+  ],
+  "core_patterns": [
+    "Which brand makes ...?",
+    "What does ... mean here?",
+    "Does the listing say ...?"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 5,
+    "unit_days": 5,
+    "review_day": 5,
+    "assessment_day": 5
+  },
+  "lessons": [
+    {
+      "lesson_id": "car-day-changan-plus-names",
+      "stable_key": "global-car-logos-lesson-changan-plus-names",
+      "unit_id": "car-models-local",
+      "day": 1,
+      "order": 1,
+      "title": "长安 CS75 PLUS 和逸动 PLUS 怎么分",
+      "lesson_type": "new_content",
+      "description": "你收到一份只写着 PLUS 的英文租车记录。先问完整车名，再确认对方指的是 SUV 还是轿车。　CS75 PLUS 长安 CS75 PLUS · CS55 PLUS 长安 CS55 PLUS · EADO PLUS 逸动 PLUS · UNI-V 长安 UNI-V · UNI-Z 长安 UNI-Z",
+      "learning_goals": [
+        "回想 5 分钟　预订一辆车、一辆轿车用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　改问对方订的是 CS55 PLUS 还是 CS75 PLUS。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-changan-plus-names-cbd67db18fec",
+        "car-line-changan-plus-names-e97ed0f27478",
+        "car-line-changan-plus-names-b4d4e0c5860f",
+        "car-line-changan-plus-names-20d36da96ac5",
+        "car-line-changan-plus-names-09d106169583"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-changan-plus-names-cbd67db18fec",
+            "car-line-changan-plus-names-e97ed0f27478",
+            "car-line-changan-plus-names-b4d4e0c5860f",
+            "car-line-changan-plus-names-20d36da96ac5",
+            "car-line-changan-plus-names-09d106169583"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-changan-plus-names-cbd67db18fec",
+            "car-line-changan-plus-names-e97ed0f27478",
+            "car-line-changan-plus-names-b4d4e0c5860f",
+            "car-line-changan-plus-names-20d36da96ac5",
+            "car-line-changan-plus-names-09d106169583"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-chery-tiggo-arrizo",
+      "stable_key": "global-car-logos-lesson-chery-tiggo-arrizo",
+      "unit_id": "car-models-local",
+      "day": 2,
+      "order": 2,
+      "title": "瑞虎8、艾瑞泽8 都有数字 8",
+      "lesson_type": "new_content",
+      "description": "有人把两份英文车型介绍都标成了“8”。看数字前面的单词，找出哪一份讲轿车，哪一份讲 SUV。　TIGGO7 瑞虎7 · TIGGO8 瑞虎8 · TIGGO9 瑞虎9 · ARRIZO8 艾瑞泽8",
+      "learning_goals": [
+        "回想 5 分钟　两个名称、以……结尾用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　把瑞虎8 换成瑞虎7。说明它和瑞虎9 的车名都以 TIGGO 开头。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-chery-tiggo-arrizo-83818399cd1a",
+        "car-line-chery-tiggo-arrizo-d10bab2e6158",
+        "car-line-chery-tiggo-arrizo-76724e93bcda",
+        "car-line-chery-tiggo-arrizo-4e247009b3c5"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-chery-tiggo-arrizo-83818399cd1a",
+            "car-line-chery-tiggo-arrizo-d10bab2e6158",
+            "car-line-chery-tiggo-arrizo-76724e93bcda",
+            "car-line-chery-tiggo-arrizo-4e247009b3c5"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-chery-tiggo-arrizo-83818399cd1a",
+            "car-line-chery-tiggo-arrizo-d10bab2e6158",
+            "car-line-chery-tiggo-arrizo-76724e93bcda",
+            "car-line-chery-tiggo-arrizo-4e247009b3c5"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-haval-suv-lineup",
+      "stable_key": "global-car-logos-lesson-haval-suv-lineup",
+      "unit_id": "car-models-local",
+      "day": 3,
+      "order": 3,
+      "title": "从哈弗 H6 的车名里分清车系和代次",
+      "lesson_type": "new_content",
+      "description": "同一页上有第三代 H6 和二代 H9。试着告诉朋友，哪个数字属于车名，哪个数字说的是换代。　H6 哈弗 H6 · H9 哈弗 H9 · H5 哈弗 H5 · Menglong 哈弗猛龙 · Dagou 哈弗大狗",
+      "learning_goals": [
+        "回想 5 分钟　车主手册、第三代的用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　手册上写着 H5，朋友要找的是 H9。告诉他两者的区别。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-haval-suv-lineup-1b90548c5143",
+        "car-line-haval-suv-lineup-966d03fbbd3b",
+        "car-line-haval-suv-lineup-60899e029648",
+        "car-line-haval-suv-lineup-e98c5f366c4d"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-haval-suv-lineup-1b90548c5143",
+            "car-line-haval-suv-lineup-966d03fbbd3b",
+            "car-line-haval-suv-lineup-60899e029648",
+            "car-line-haval-suv-lineup-e98c5f366c4d"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-haval-suv-lineup-1b90548c5143",
+            "car-line-haval-suv-lineup-966d03fbbd3b",
+            "car-line-haval-suv-lineup-60899e029648",
+            "car-line-haval-suv-lineup-e98c5f366c4d"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-hongqi-letter-clues",
+      "stable_key": "global-car-logos-lesson-hongqi-letter-clues",
+      "unit_id": "car-models-local",
+      "day": 4,
+      "order": 4,
+      "title": "红旗 H5 与 HS5 只差一个字母",
+      "lesson_type": "new_content",
+      "description": "两张展签分别写了 H5 和 HS5。朋友又提到 H9，但别的品牌也使用 H9。练习把品牌、车名和车身类别说完整。　H5 红旗 H5 · HS5 红旗 HS5 · H9 红旗 H9 · H6 红旗 H6 · HS7 红旗 HS7",
+      "learning_goals": [
+        "回想 5 分钟　一个车型名、多出来的那个字母用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　在展厅里确认轿车的展签写的是 H5 还是 HS5。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-hongqi-letter-clues-1f3d9706ed7b",
+        "car-line-hongqi-letter-clues-d21bd5c234e2",
+        "car-line-hongqi-letter-clues-7165f4f47635",
+        "car-line-hongqi-letter-clues-357823cf5aee",
+        "car-line-hongqi-letter-clues-9d6f2779fee6"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-hongqi-letter-clues-1f3d9706ed7b",
+            "car-line-hongqi-letter-clues-d21bd5c234e2",
+            "car-line-hongqi-letter-clues-7165f4f47635",
+            "car-line-hongqi-letter-clues-357823cf5aee",
+            "car-line-hongqi-letter-clues-9d6f2779fee6"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-hongqi-letter-clues-1f3d9706ed7b",
+            "car-line-hongqi-letter-clues-d21bd5c234e2",
+            "car-line-hongqi-letter-clues-7165f4f47635",
+            "car-line-hongqi-letter-clues-357823cf5aee",
+            "car-line-hongqi-letter-clues-9d6f2779fee6"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-review-local",
+      "stable_key": "global-car-logos-recap-local",
+      "unit_id": "car-models-local",
+      "day": 5,
+      "order": 5,
+      "title": "综合复习 · trim level / first registration",
+      "lesson_type": "review",
+      "description": "对照本地车名和境外介绍，判断哪些信息需要另查。 复习原句后，练一整段新任务。",
+      "learning_goals": [
+        "用 5 分钟回想 配置等级、首次登记、缺失的 的英文。",
+        "花 10 分钟读懂原句和车名，10 分钟练变体与整段跟打。",
+        "余下 5 分钟不看参考，读新资料并写出下一步。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "car-line-changan-plus-names-cbd67db18fec",
+        "car-line-chery-tiggo-arrizo-83818399cd1a",
+        "car-line-haval-suv-lineup-1b90548c5143",
+        "car-line-hongqi-letter-clues-1f3d9706ed7b"
+      ],
+      "activities": [
+        {
+          "activity_type": "reinforcement",
+          "sentence_ids": [
+            "car-line-changan-plus-names-cbd67db18fec",
+            "car-line-chery-tiggo-arrizo-83818399cd1a",
+            "car-line-haval-suv-lineup-1b90548c5143",
+            "car-line-hongqi-letter-clues-1f3d9706ed7b"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-changan-plus-names-cbd67db18fec",
+            "car-line-chery-tiggo-arrizo-83818399cd1a",
+            "car-line-haval-suv-lineup-1b90548c5143",
+            "car-line-hongqi-letter-clues-1f3d9706ed7b"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "car-line-changan-plus-names-cbd67db18fec",
+      "stable_key": "global-car-logos-model-changan-plus-names-cbd67db18fec",
+      "unit_id": "car-models-local",
+      "lesson_id": "car-day-changan-plus-names",
+      "day": 1,
+      "order": 1,
+      "english": "Which Changan model did you book?",
+      "chinese": "你订的是长安的哪款车？",
+      "scene": "你收到一份只写着 PLUS 的英文租车记录。先问完整车名，再确认对方指的是 SUV 还是轿车。",
+      "difficulty": "elementary",
+      "core_words": [
+        "Which Changan model"
+      ],
+      "core_patterns": [
+        "只知道品牌时，追问具体车型。",
+        "长安汽车 2025 年报告中的 CHANGAN 图形有椭圆外框，中心像字母 V。认图形时同时看品牌全称，别把旗下其他品牌的标识也当成这个 V 形标。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "Which Changan model"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-local",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-changan-plus-names-e97ed0f27478",
+      "stable_key": "global-car-logos-model-changan-plus-names-e97ed0f27478",
+      "unit_id": "car-models-local",
+      "lesson_id": "car-day-changan-plus-names",
+      "day": 1,
+      "order": 2,
+      "english": "The Changan CS75 PLUS is an SUV.",
+      "chinese": "长安 CS75 PLUS 是一款 SUV。",
+      "scene": "你收到一份只写着 PLUS 的英文租车记录。先问完整车名，再确认对方指的是 SUV 还是轿车。",
+      "difficulty": "elementary",
+      "core_words": [
+        "an SUV"
+      ],
+      "core_patterns": [
+        "SUV 逐字母读，S 发音以元音开头，前面用 an。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "an SUV"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-local",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-changan-plus-names-b4d4e0c5860f",
+      "stable_key": "global-car-logos-model-changan-plus-names-b4d4e0c5860f",
+      "unit_id": "car-models-local",
+      "lesson_id": "car-day-changan-plus-names",
+      "day": 1,
+      "order": 3,
+      "english": "The Changan EADO PLUS is a sedan.",
+      "chinese": "长安逸动 PLUS 是一款轿车。",
+      "scene": "你收到一份只写着 PLUS 的英文租车记录。先问完整车名，再确认对方指的是 SUV 还是轿车。",
+      "difficulty": "elementary",
+      "core_words": [
+        "a sedan"
+      ],
+      "core_patterns": [
+        "用 sedan 说明车身类别。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "a sedan"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-local",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-changan-plus-names-20d36da96ac5",
+      "stable_key": "global-car-logos-model-changan-plus-names-20d36da96ac5",
+      "unit_id": "car-models-local",
+      "lesson_id": "car-day-changan-plus-names",
+      "day": 1,
+      "order": 4,
+      "english": "My booking just says PLUS.",
+      "chinese": "我的预订记录上只写着 PLUS。",
+      "scene": "你收到一份只写着 PLUS 的英文租车记录。先问完整车名，再确认对方指的是 SUV 还是轿车。",
+      "difficulty": "elementary",
+      "core_words": [
+        "just says"
+      ],
+      "core_patterns": [
+        "描述记录上实际写出的内容。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "just says"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-local",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-changan-plus-names-09d106169583",
+      "stable_key": "global-car-logos-model-changan-plus-names-09d106169583",
+      "unit_id": "car-models-local",
+      "lesson_id": "car-day-changan-plus-names",
+      "day": 1,
+      "order": 5,
+      "english": "Could you check the full model name?",
+      "chinese": "能帮忙核对完整车型名吗？",
+      "scene": "你收到一份只写着 PLUS 的英文租车记录。先问完整车名，再确认对方指的是 SUV 还是轿车。",
+      "difficulty": "elementary",
+      "core_words": [
+        "full model name"
+      ],
+      "core_patterns": [
+        "车名只显示了一部分时这样问。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "full model name"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-local",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-chery-tiggo-arrizo-83818399cd1a",
+      "stable_key": "global-car-logos-model-chery-tiggo-arrizo-83818399cd1a",
+      "unit_id": "car-models-local",
+      "lesson_id": "car-day-chery-tiggo-arrizo",
+      "day": 2,
+      "order": 1,
+      "english": "Chery makes both the TIGGO8 and the ARRIZO8.",
+      "chinese": "瑞虎8 和艾瑞泽8 都是奇瑞的车型。",
+      "scene": "有人把两份英文车型介绍都标成了“8”。看数字前面的单词，找出哪一份讲轿车，哪一份讲 SUV。",
+      "difficulty": "elementary",
+      "core_words": [
+        "both the TIGGO8 and the ARRIZO8"
+      ],
+      "core_patterns": [
+        "both ... and ... 把两款车放在一起介绍。",
+        "奇瑞汽车 2024 年报告的品牌图中，椭圆形图案下方写着 CHERY。TIGGO 和 ARRIZO 出现在车型表里，都是这一品牌的系列名。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "both the TIGGO8 and the ARRIZO8"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-local",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-chery-tiggo-arrizo-d10bab2e6158",
+      "stable_key": "global-car-logos-model-chery-tiggo-arrizo-d10bab2e6158",
+      "unit_id": "car-models-local",
+      "lesson_id": "car-day-chery-tiggo-arrizo",
+      "day": 2,
+      "order": 2,
+      "english": "Both names end in the number eight.",
+      "chinese": "两个名字都以数字 8 结尾。",
+      "scene": "有人把两份英文车型介绍都标成了“8”。看数字前面的单词，找出哪一份讲轿车，哪一份讲 SUV。",
+      "difficulty": "elementary",
+      "core_words": [
+        "end in"
+      ],
+      "core_patterns": [
+        "说名称以哪个字母或数字结尾。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "end in"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-local",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-chery-tiggo-arrizo-76724e93bcda",
+      "stable_key": "global-car-logos-model-chery-tiggo-arrizo-76724e93bcda",
+      "unit_id": "car-models-local",
+      "lesson_id": "car-day-chery-tiggo-arrizo",
+      "day": 2,
+      "order": 3,
+      "english": "Look at the letters before the number.",
+      "chinese": "看看数字前面的字母。",
+      "scene": "有人把两份英文车型介绍都标成了“8”。看数字前面的单词，找出哪一份讲轿车，哪一份讲 SUV。",
+      "difficulty": "elementary",
+      "core_words": [
+        "before the number"
+      ],
+      "core_patterns": [
+        "先看数字前面的系列名。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "before the number"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-local",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-chery-tiggo-arrizo-4e247009b3c5",
+      "stable_key": "global-car-logos-model-chery-tiggo-arrizo-4e247009b3c5",
+      "unit_id": "car-models-local",
+      "lesson_id": "car-day-chery-tiggo-arrizo",
+      "day": 2,
+      "order": 4,
+      "english": "The TIGGO8 is an SUV, while the ARRIZO8 is a sedan.",
+      "chinese": "瑞虎8 是 SUV，而艾瑞泽8 是轿车。",
+      "scene": "有人把两份英文车型介绍都标成了“8”。看数字前面的单词，找出哪一份讲轿车，哪一份讲 SUV。",
+      "difficulty": "elementary",
+      "core_words": [
+        "while the ARRIZO8 is a sedan"
+      ],
+      "core_patterns": [
+        "这里用 while 引出差异。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "while the ARRIZO8 is a sedan"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-local",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-haval-suv-lineup-1b90548c5143",
+      "stable_key": "global-car-logos-model-haval-suv-lineup-1b90548c5143",
+      "unit_id": "car-models-local",
+      "lesson_id": "car-day-haval-suv-lineup",
+      "day": 3,
+      "order": 1,
+      "english": "The Haval H6 and H9 are different SUVs.",
+      "chinese": "哈弗 H6 和 H9 是两款不同的 SUV。",
+      "scene": "同一页上有第三代 H6 和二代 H9。试着告诉朋友，哪个数字属于车名，哪个数字说的是换代。",
+      "difficulty": "elementary",
+      "core_words": [
+        "different SUVs"
+      ],
+      "core_patterns": [
+        "看到同一个字母开头，继续看后面的数字。",
+        "先认 HAVAL 字标。长城在 2023 年曼谷车展介绍当时更新的哈弗标识，强调简洁和科技感。看到字标，再区分 H6 与 H9。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "different SUVs"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-local",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-haval-suv-lineup-966d03fbbd3b",
+      "stable_key": "global-car-logos-model-haval-suv-lineup-966d03fbbd3b",
+      "unit_id": "car-models-local",
+      "lesson_id": "car-day-haval-suv-lineup",
+      "day": 3,
+      "order": 2,
+      "english": "I found a manual for the third-generation Haval H6.",
+      "chinese": "我找到了一本第三代哈弗 H6 的手册。",
+      "scene": "同一页上有第三代 H6 和二代 H9。试着告诉朋友，哪个数字属于车名，哪个数字说的是换代。",
+      "difficulty": "elementary",
+      "core_words": [
+        "third-generation"
+      ],
+      "core_patterns": [
+        "放在车名前作定语，说明是哪一代。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "third-generation"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-local",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-haval-suv-lineup-60899e029648",
+      "stable_key": "global-car-logos-model-haval-suv-lineup-60899e029648",
+      "unit_id": "car-models-local",
+      "lesson_id": "car-day-haval-suv-lineup",
+      "day": 3,
+      "order": 3,
+      "english": "The Haval H9 brochure shows the second generation.",
+      "chinese": "这份哈弗 H9 介绍资料展示的是第二代。",
+      "scene": "同一页上有第三代 H6 和二代 H9。试着告诉朋友，哪个数字属于车名，哪个数字说的是换代。",
+      "difficulty": "elementary",
+      "core_words": [
+        "the second generation"
+      ],
+      "core_patterns": [
+        "generation 可以表示车型代次。这里说的是这份资料介绍的车型。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "the second generation"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-local",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-haval-suv-lineup-e98c5f366c4d",
+      "stable_key": "global-car-logos-model-haval-suv-lineup-e98c5f366c4d",
+      "unit_id": "car-models-local",
+      "lesson_id": "car-day-haval-suv-lineup",
+      "day": 3,
+      "order": 4,
+      "english": "Check the model year before you pick a manual.",
+      "chinese": "选用手册前，先核对年款。",
+      "scene": "同一页上有第三代 H6 和二代 H9。试着告诉朋友，哪个数字属于车名，哪个数字说的是换代。",
+      "difficulty": "elementary",
+      "core_words": [
+        "model year"
+      ],
+      "core_patterns": [
+        "查手册时分清年款、代次和车型名。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "model year"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-local",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-hongqi-letter-clues-1f3d9706ed7b",
+      "stable_key": "global-car-logos-model-hongqi-letter-clues-1f3d9706ed7b",
+      "unit_id": "car-models-local",
+      "lesson_id": "car-day-hongqi-letter-clues",
+      "day": 4,
+      "order": 1,
+      "english": "The Hongqi H5 is a sedan.",
+      "chinese": "红旗 H5 是一款轿车。",
+      "scene": "两张展签分别写了 H5 和 HS5。朋友又提到 H9，但别的品牌也使用 H9。练习把品牌、车名和车身类别说完整。",
+      "difficulty": "elementary",
+      "core_words": [
+        "Hongqi H5"
+      ],
+      "core_patterns": [
+        "看展签时把品牌和车型连起来读。",
+        "红旗官网的设计说明将车头贯通的旗标、轮标和车尾“红旗”汉字分别介绍。可以把车头的旗形线条和车尾汉字连起来记。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "Hongqi H5"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-local",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-hongqi-letter-clues-d21bd5c234e2",
+      "stable_key": "global-car-logos-model-hongqi-letter-clues-d21bd5c234e2",
+      "unit_id": "car-models-local",
+      "lesson_id": "car-day-hongqi-letter-clues",
+      "day": 4,
+      "order": 2,
+      "english": "The Hongqi HS5 is an SUV.",
+      "chinese": "红旗 HS5 是一款 SUV。",
+      "scene": "两张展签分别写了 H5 和 HS5。朋友又提到 H9，但别的品牌也使用 H9。练习把品牌、车名和车身类别说完整。",
+      "difficulty": "elementary",
+      "core_words": [
+        "Hongqi HS5"
+      ],
+      "core_patterns": [
+        "读完整的字母组合，注意 H 后面的 S。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "Hongqi HS5"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-local",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-hongqi-letter-clues-7165f4f47635",
+      "stable_key": "global-car-logos-model-hongqi-letter-clues-7165f4f47635",
+      "unit_id": "car-models-local",
+      "lesson_id": "car-day-hongqi-letter-clues",
+      "day": 4,
+      "order": 3,
+      "english": "One letter makes a difference here.",
+      "chinese": "这里一个字母就有区别。",
+      "scene": "两张展签分别写了 H5 和 HS5。朋友又提到 H9，但别的品牌也使用 H9。练习把品牌、车名和车身类别说完整。",
+      "difficulty": "elementary",
+      "core_words": [
+        "makes a difference"
+      ],
+      "core_patterns": [
+        "表示这个细节会影响判断。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "makes a difference"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-local",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-hongqi-letter-clues-357823cf5aee",
+      "stable_key": "global-car-logos-model-hongqi-letter-clues-357823cf5aee",
+      "unit_id": "car-models-local",
+      "lesson_id": "car-day-hongqi-letter-clues",
+      "day": 4,
+      "order": 4,
+      "english": "Both Hongqi and Haval use the name H9.",
+      "chinese": "红旗和哈弗都使用 H9 这个名称。",
+      "scene": "两张展签分别写了 H5 和 HS5。朋友又提到 H9，但别的品牌也使用 H9。练习把品牌、车名和车身类别说完整。",
+      "difficulty": "elementary",
+      "core_words": [
+        "use the name"
+      ],
+      "core_patterns": [
+        "不同品牌会采用相同的车型代号。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "use the name"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-local",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-hongqi-letter-clues-9d6f2779fee6",
+      "stable_key": "global-car-logos-model-hongqi-letter-clues-9d6f2779fee6",
+      "unit_id": "car-models-local",
+      "lesson_id": "car-day-hongqi-letter-clues",
+      "day": 4,
+      "order": 5,
+      "english": "Which brand does the sign mention?",
+      "chinese": "展签上说的是哪个品牌？",
+      "scene": "两张展签分别写了 H5 和 HS5。朋友又提到 H9，但别的品牌也使用 H9。练习把品牌、车名和车身类别说完整。",
+      "difficulty": "elementary",
+      "core_words": [
+        "Which brand"
+      ],
+      "core_patterns": [
+        "只知道车型编号时先问品牌。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "Which brand"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-local",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "content_version": "0.1.0",
+  "status": "draft"
+}

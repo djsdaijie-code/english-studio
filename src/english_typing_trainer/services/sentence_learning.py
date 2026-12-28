@@ -110,6 +110,17 @@ class SentenceLearningSession:
     def check_idle(self) -> bool:
         return self._check_idle_at(self._clock())
 
+    def suspend_input(self) -> None:
+        """Stop at blur, even when automatic idle detection is disabled."""
+        if self.state != SentenceLearningState.TYPING:
+            return
+        now = self._clock()
+        if self._check_idle_at(now):
+            return
+        self._stop_active(now)
+        self._idle_started = now
+        self.state = SentenceLearningState.IDLE_PAUSED
+
     def _check_idle_at(self, now: float) -> bool:
         # Input can arrive before a delayed UI timer, e.g. after waking from sleep.
         if self.idle_pause_seconds <= 0 or self.state != SentenceLearningState.TYPING or self._last_input_at is None:
@@ -122,17 +133,19 @@ class SentenceLearningSession:
         self.state = SentenceLearningState.IDLE_PAUSED
         return True
 
-    def toggle_manual_pause(self) -> None:
+    def toggle_manual_pause(self, *, wait_for_input: bool = False) -> None:
         now = self._clock()
         if self.state == SentenceLearningState.MANUAL_PAUSED:
             if self._manual_started is not None:
                 self._manual += now - self._manual_started
             self._manual_started = None
             self.state = self._resume_state
+            if self.state == SentenceLearningState.TYPING and wait_for_input:
+                self.state = SentenceLearningState.IDLE_PAUSED
             if self.state == SentenceLearningState.TYPING:
                 self._active_started = now
                 self._last_input_at = now
-            elif self.state == SentenceLearningState.IDLE_PAUSED:
+            elif self.state in {SentenceLearningState.IDLE_PAUSED, SentenceLearningState.WAITING_FIRST_INPUT} and self._total_started is not None:
                 self._idle_started = now
             elif self.state == SentenceLearningState.LEARNING_PAUSED:
                 self._learning_started = now
@@ -164,6 +177,8 @@ class SentenceLearningSession:
         self.current_session = self._new_typing_session()
         self._sentence_total_started = now
         self._sentence_active_start = self._active
+        # Enter advances the prompt. Waiting to type the next sentence is idle.
+        self._idle_started = now
         self.state = SentenceLearningState.WAITING_FIRST_INPUT
         return True
 
@@ -183,11 +198,10 @@ class SentenceLearningSession:
         if self._total_started is None:
             self._total_started = now
             self._sentence_total_started = now
-        if self.state == SentenceLearningState.IDLE_PAUSED:
+        if self.state in {SentenceLearningState.WAITING_FIRST_INPUT, SentenceLearningState.IDLE_PAUSED}:
             if self._idle_started is not None:
                 self._idle += now - self._idle_started
             self._idle_started = None
-        if self.state in {SentenceLearningState.WAITING_FIRST_INPUT, SentenceLearningState.IDLE_PAUSED}:
             self._active_started = now
             self.state = SentenceLearningState.TYPING
 
@@ -219,7 +233,7 @@ class SentenceLearningSession:
     def _stop_current_interval(self, now: float) -> None:
         if self.state == SentenceLearningState.TYPING:
             self._stop_active(now)
-        elif self.state == SentenceLearningState.IDLE_PAUSED and self._idle_started is not None:
+        elif self._idle_started is not None:
             self._idle += now - self._idle_started
             self._idle_started = None
         elif self.state == SentenceLearningState.LEARNING_PAUSED and self._learning_started is not None:

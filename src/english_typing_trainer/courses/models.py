@@ -102,6 +102,7 @@ class CourseLesson:
     assessment: CourseAssessment | None
     content_version: str
     status: str
+    typing_paragraph: str | None = None
 
 
 @dataclass(frozen=True, slots=True)

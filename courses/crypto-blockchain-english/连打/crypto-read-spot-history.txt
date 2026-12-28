@@ -1,0 +1,1 @@
+I found two fills under one order ID in Trade History. Three tokens traded at 10 NUQ and one at 6 NUQ. That brings the total to 36 NUQ for four tokens, or an average of 9 NUQ each.

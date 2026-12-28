@@ -1,0 +1,1 @@
+According to the official notice, the ticker will change from PAVU to PAVX. Only spot balances recorded in the August 10 snapshot at 12:00 UTC are eligible for the migration. The exchange will announce the switch date separately.

@@ -1,0 +1,1 @@
+When the sales file arrives, check the date first. If the date is missing, stop the workflow and notify me. Add the figures to the weekly report only after the file has been reviewed and approved.

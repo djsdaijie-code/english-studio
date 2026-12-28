@@ -1,0 +1,1 @@
+Does this model support image input? If it does, upload the product label photo. Otherwise, type the text from the label. Ask for the model number.

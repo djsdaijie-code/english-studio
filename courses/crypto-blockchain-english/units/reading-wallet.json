@@ -1,0 +1,1074 @@
+{
+  "specification_version": "1.0",
+  "content_version": "0.1.0",
+  "unit_id": "crypto-topics-wallet",
+  "stable_key": "crypto-blockchain-english-topic-wallet",
+  "course_id": "crypto-blockchain-english",
+  "level_id": "crypto-path-screens",
+  "order": 3,
+  "title": "钱包余额、网络与入账",
+  "description": "区分可用余额、网络支持、备注、链上确认与平台入账。",
+  "difficulty": "elementary",
+  "estimated_days": 6,
+  "learning_goals": [
+    "区分可用余额、网络支持、备注、链上确认与平台入账。",
+    "从一条状态提示读到一则有时间限制的公告。"
+  ],
+  "core_vocabulary": [
+    "total balance",
+    "available balance",
+    "locked funds",
+    "on hold",
+    "deposit address",
+    "selected network",
+    "supported networks",
+    "valid on",
+    "memo",
+    "destination tag",
+    "required",
+    "optional",
+    "pending",
+    "awaiting confirmations",
+    "required confirmations",
+    "credited",
+    "transaction history",
+    "first seen",
+    "credited at",
+    "as of",
+    "on this network",
+    "in addition to",
+    "credited to the account",
+    "still on hold"
+  ],
+  "core_patterns": [
+    "available balance",
+    "supported for deposits",
+    "required for this deposit",
+    "still pending",
+    "appears in"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 5,
+    "unit_days": 6,
+    "review_day": 6,
+    "assessment_day": 6
+  },
+  "lessons": [
+    {
+      "lesson_id": "crypto-read-wallet-balances",
+      "stable_key": "crypto-blockchain-english-read-wallet-balances",
+      "unit_id": "crypto-topics-wallet",
+      "day": 1,
+      "order": 1,
+      "title": "区分总余额、可用余额和锁定金额",
+      "lesson_type": "new_content",
+      "description": "模拟钱包首页和详情页显示的数字不同，你需要给同事解释哪一部分现在可用。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 total balance、available balance 等在本场景里的意思。",
+        "用 10 分钟逐句练习。原来有一部分被锁定，现在全部二十枚代币都可用。用一句话说明新状态。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-wallet-balances-27f260bcf50d",
+        "crypto-line-wallet-balances-0e5fe6fdcdf9",
+        "crypto-line-wallet-balances-e5d716aa13ff",
+        "crypto-line-wallet-balances-79e32832451e"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-wallet-balances-27f260bcf50d",
+            "crypto-line-wallet-balances-0e5fe6fdcdf9",
+            "crypto-line-wallet-balances-e5d716aa13ff",
+            "crypto-line-wallet-balances-79e32832451e"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-wallet-balances-27f260bcf50d",
+            "crypto-line-wallet-balances-0e5fe6fdcdf9",
+            "crypto-line-wallet-balances-e5d716aa13ff",
+            "crypto-line-wallet-balances-79e32832451e"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-wallet-network",
+      "stable_key": "crypto-blockchain-english-read-wallet-network",
+      "unit_id": "crypto-topics-wallet",
+      "day": 2,
+      "order": 2,
+      "title": "辨认充值地址适用的网络",
+      "lesson_type": "new_content",
+      "description": "同一代币出现在两张模拟网络卡片上，你要核对页面支持哪些网络，以及当前地址适用于哪里。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 deposit address、selected network 等在本场景里的意思。",
+        "用 10 分钟逐句练习。Lake 现在也支持这种代币充值。询问同事，Lake 的充值地址是否与 Pine 的相同。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-wallet-network-43ece85265d1",
+        "crypto-line-wallet-network-3c2225e937c0",
+        "crypto-line-wallet-network-d97324f96019",
+        "crypto-line-wallet-network-aa553790dedb",
+        "crypto-line-wallet-network-28d35d6ee9a4"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-wallet-network-43ece85265d1",
+            "crypto-line-wallet-network-3c2225e937c0",
+            "crypto-line-wallet-network-d97324f96019",
+            "crypto-line-wallet-network-aa553790dedb",
+            "crypto-line-wallet-network-28d35d6ee9a4"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-wallet-network-43ece85265d1",
+            "crypto-line-wallet-network-3c2225e937c0",
+            "crypto-line-wallet-network-d97324f96019",
+            "crypto-line-wallet-network-aa553790dedb",
+            "crypto-line-wallet-network-28d35d6ee9a4"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-wallet-memo",
+      "stable_key": "crypto-blockchain-english-read-wallet-memo",
+      "unit_id": "crypto-topics-wallet",
+      "day": 3,
+      "order": 3,
+      "title": "看清备注和标签是否必填",
+      "lesson_type": "new_content",
+      "description": "一张模拟充值单同时出现地址和附加字段，你要读出哪一项必填、哪一项可以留空。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 memo、destination tag 等在本场景里的意思。",
+        "用 10 分钟逐句练习。另一张表规定备注和地址都必填。用一句英文把这两项要求一起说清楚。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-wallet-memo-f63e4dcd00b5",
+        "crypto-line-wallet-memo-75fc43ead243",
+        "crypto-line-wallet-memo-579317b0f321",
+        "crypto-line-wallet-memo-c5698ddd2a77",
+        "crypto-line-wallet-memo-6738d3c15660"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-wallet-memo-f63e4dcd00b5",
+            "crypto-line-wallet-memo-75fc43ead243",
+            "crypto-line-wallet-memo-579317b0f321",
+            "crypto-line-wallet-memo-c5698ddd2a77",
+            "crypto-line-wallet-memo-6738d3c15660"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-wallet-memo-f63e4dcd00b5",
+            "crypto-line-wallet-memo-75fc43ead243",
+            "crypto-line-wallet-memo-579317b0f321",
+            "crypto-line-wallet-memo-c5698ddd2a77",
+            "crypto-line-wallet-memo-6738d3c15660"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-wallet-confirmations",
+      "stable_key": "crypto-blockchain-english-read-wallet-confirmations",
+      "unit_id": "crypto-topics-wallet",
+      "day": 4,
+      "order": 4,
+      "title": "读懂还差几次确认",
+      "lesson_type": "new_content",
+      "description": "模拟充值页同时显示确认次数和入账状态，你要说明这笔充值现在进展到哪一步。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 pending、awaiting confirmations 等在本场景里的意思。",
+        "用 10 分钟逐句练习。页面刚从两次确认更新为五次，总共需要六次。用一句英文报告还差几次。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-wallet-confirmations-78ca1f87071d",
+        "crypto-line-wallet-confirmations-7537511f167f",
+        "crypto-line-wallet-confirmations-92e80f255c98",
+        "crypto-line-wallet-confirmations-f797235490d4",
+        "crypto-line-wallet-confirmations-496541242560"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-wallet-confirmations-78ca1f87071d",
+            "crypto-line-wallet-confirmations-7537511f167f",
+            "crypto-line-wallet-confirmations-92e80f255c98",
+            "crypto-line-wallet-confirmations-f797235490d4",
+            "crypto-line-wallet-confirmations-496541242560"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-wallet-confirmations-78ca1f87071d",
+            "crypto-line-wallet-confirmations-7537511f167f",
+            "crypto-line-wallet-confirmations-92e80f255c98",
+            "crypto-line-wallet-confirmations-f797235490d4",
+            "crypto-line-wallet-confirmations-496541242560"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-wallet-history",
+      "stable_key": "crypto-blockchain-english-read-wallet-history",
+      "unit_id": "crypto-topics-wallet",
+      "day": 5,
+      "order": 5,
+      "title": "对照交易记录和入账时间",
+      "lesson_type": "new_content",
+      "description": "同事看到一条模拟交易记录就以为资金已经入账，你要核对记录里的时间各指什么。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 transaction history、first seen 等在本场景里的意思。",
+        "用 10 分钟逐句练习。另一笔充值上午九点出现在交易记录中，截至十点仍显示待处理。用英文说清这两个时间点。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-wallet-history-24fd62af92eb",
+        "crypto-line-wallet-history-354a986e0b26",
+        "crypto-line-wallet-history-67e910dffea2",
+        "crypto-line-wallet-history-2c366a7eba2f"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-wallet-history-24fd62af92eb",
+            "crypto-line-wallet-history-354a986e0b26",
+            "crypto-line-wallet-history-67e910dffea2",
+            "crypto-line-wallet-history-2c366a7eba2f"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-wallet-history-24fd62af92eb",
+            "crypto-line-wallet-history-354a986e0b26",
+            "crypto-line-wallet-history-67e910dffea2",
+            "crypto-line-wallet-history-2c366a7eba2f"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-wallet-review",
+      "stable_key": "crypto-blockchain-english-read-wallet-review",
+      "unit_id": "crypto-topics-wallet",
+      "day": 6,
+      "order": 6,
+      "title": "综合复习，核对确认、入账与可用余额",
+      "lesson_type": "review",
+      "description": "一封模拟工单把网络确认、入账和可用余额混在一起，你要按记录写一段简短回复。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 on this network、in addition to 等在本场景里的意思。",
+        "用 10 分钟逐句练习。另一笔二十枚代币的充值已全部入账，其中五枚仍被冻结。用一句英文说明已入账和现在可用的数量。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "crypto-line-wallet-balances-27f260bcf50d",
+        "crypto-line-wallet-network-43ece85265d1",
+        "crypto-line-wallet-memo-f63e4dcd00b5",
+        "crypto-line-wallet-confirmations-78ca1f87071d",
+        "crypto-line-wallet-history-24fd62af92eb"
+      ],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-wallet-balances-27f260bcf50d",
+            "crypto-line-wallet-network-43ece85265d1",
+            "crypto-line-wallet-memo-f63e4dcd00b5",
+            "crypto-line-wallet-confirmations-78ca1f87071d",
+            "crypto-line-wallet-history-24fd62af92eb"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-wallet-balances-27f260bcf50d",
+            "crypto-line-wallet-network-43ece85265d1",
+            "crypto-line-wallet-memo-f63e4dcd00b5",
+            "crypto-line-wallet-confirmations-78ca1f87071d",
+            "crypto-line-wallet-history-24fd62af92eb"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "crypto-line-wallet-balances-27f260bcf50d",
+      "stable_key": "crypto-blockchain-english-line-wallet-balances-27f260bcf50d",
+      "unit_id": "crypto-topics-wallet",
+      "lesson_id": "crypto-read-wallet-balances",
+      "day": 1,
+      "order": 1,
+      "english": "Why is my available balance lower?",
+      "chinese": "为什么我的可用余额更少？",
+      "scene": "模拟钱包首页和详情页显示的数字不同，你需要给同事解释哪一部分现在可用。",
+      "difficulty": "elementary",
+      "core_words": [
+        "available balance"
+      ],
+      "core_patterns": [
+        "比较两栏数字时用 lower 表示数额较小。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-wallet",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-wallet-balances-0e5fe6fdcdf9",
+      "stable_key": "crypto-blockchain-english-line-wallet-balances-0e5fe6fdcdf9",
+      "unit_id": "crypto-topics-wallet",
+      "lesson_id": "crypto-read-wallet-balances",
+      "day": 1,
+      "order": 2,
+      "english": "The total includes locked funds.",
+      "chinese": "总额包含锁定的资金。",
+      "scene": "模拟钱包首页和详情页显示的数字不同，你需要给同事解释哪一部分现在可用。",
+      "difficulty": "elementary",
+      "core_words": [
+        "includes locked funds"
+      ],
+      "core_patterns": [
+        "includes 表示已计入总额，读表时不用再把这部分加一次。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-wallet",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-wallet-balances-e5d716aa13ff",
+      "stable_key": "crypto-blockchain-english-line-wallet-balances-e5d716aa13ff",
+      "unit_id": "crypto-topics-wallet",
+      "lesson_id": "crypto-read-wallet-balances",
+      "day": 1,
+      "order": 3,
+      "english": "Ten tokens are on hold.",
+      "chinese": "有十枚代币暂时被冻结。",
+      "scene": "模拟钱包首页和详情页显示的数字不同，你需要给同事解释哪一部分现在可用。",
+      "difficulty": "elementary",
+      "core_words": [
+        "on hold"
+      ],
+      "core_patterns": [
+        "这里说明资金的状态，页面也可能写 temporarily locked。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-wallet",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-wallet-balances-79e32832451e",
+      "stable_key": "crypto-blockchain-english-line-wallet-balances-79e32832451e",
+      "unit_id": "crypto-topics-wallet",
+      "lesson_id": "crypto-read-wallet-balances",
+      "day": 1,
+      "order": 4,
+      "english": "How much can I use right now?",
+      "chinese": "我现在能用多少？",
+      "scene": "模拟钱包首页和详情页显示的数字不同，你需要给同事解释哪一部分现在可用。",
+      "difficulty": "elementary",
+      "core_words": [
+        "right now"
+      ],
+      "core_patterns": [
+        "口语里用 can I use 询问可用数额。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-wallet",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-wallet-network-43ece85265d1",
+      "stable_key": "crypto-blockchain-english-line-wallet-network-43ece85265d1",
+      "unit_id": "crypto-topics-wallet",
+      "lesson_id": "crypto-read-wallet-network",
+      "day": 2,
+      "order": 1,
+      "english": "Which networks are supported for deposits?",
+      "chinese": "支持通过哪些网络充值？",
+      "scene": "同一代币出现在两张模拟网络卡片上，你要核对页面支持哪些网络，以及当前地址适用于哪里。",
+      "difficulty": "elementary",
+      "core_words": [
+        "supported for deposits"
+      ],
+      "core_patterns": [
+        "for deposits 限定这里问的是充值功能。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-wallet",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-wallet-network-3c2225e937c0",
+      "stable_key": "crypto-blockchain-english-line-wallet-network-3c2225e937c0",
+      "unit_id": "crypto-topics-wallet",
+      "lesson_id": "crypto-read-wallet-network",
+      "day": 2,
+      "order": 2,
+      "english": "The selected network is Pine.",
+      "chinese": "所选网络是 Pine。",
+      "scene": "同一代币出现在两张模拟网络卡片上，你要核对页面支持哪些网络，以及当前地址适用于哪里。",
+      "difficulty": "elementary",
+      "core_words": [
+        "selected network"
+      ],
+      "core_patterns": [
+        "selected 表示当前选中，supported 表示受支持。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-wallet",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-wallet-network-d97324f96019",
+      "stable_key": "crypto-blockchain-english-line-wallet-network-d97324f96019",
+      "unit_id": "crypto-topics-wallet",
+      "lesson_id": "crypto-read-wallet-network",
+      "day": 2,
+      "order": 3,
+      "english": "This token is not supported on Grove.",
+      "chinese": "Grove 网络不支持这种代币。",
+      "scene": "同一代币出现在两张模拟网络卡片上，你要核对页面支持哪些网络，以及当前地址适用于哪里。",
+      "difficulty": "elementary",
+      "core_words": [
+        "not supported"
+      ],
+      "core_patterns": [
+        "Unsupported token 是同类提示，指不支持这种代币。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-wallet",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-wallet-network-aa553790dedb",
+      "stable_key": "crypto-blockchain-english-line-wallet-network-aa553790dedb",
+      "unit_id": "crypto-topics-wallet",
+      "lesson_id": "crypto-read-wallet-network",
+      "day": 2,
+      "order": 4,
+      "english": "This deposit address is valid only on Pine.",
+      "chinese": "这个充值地址只适用于 Pine 网络。",
+      "scene": "同一代币出现在两张模拟网络卡片上，你要核对页面支持哪些网络，以及当前地址适用于哪里。",
+      "difficulty": "elementary",
+      "core_words": [
+        "valid only on Pine"
+      ],
+      "core_patterns": [
+        "only on 限定地址适用的网络范围。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-wallet",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-wallet-network-28d35d6ee9a4",
+      "stable_key": "crypto-blockchain-english-line-wallet-network-28d35d6ee9a4",
+      "unit_id": "crypto-topics-wallet",
+      "lesson_id": "crypto-read-wallet-network",
+      "day": 2,
+      "order": 5,
+      "english": "Deposits are currently unavailable on Hill.",
+      "chinese": "Hill 网络目前无法充值。",
+      "scene": "同一代币出现在两张模拟网络卡片上，你要核对页面支持哪些网络，以及当前地址适用于哪里。",
+      "difficulty": "elementary",
+      "core_words": [
+        "currently unavailable"
+      ],
+      "core_patterns": [
+        "currently 限定当前状态，不能据此推断以后也无法充值。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-wallet",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-wallet-memo-f63e4dcd00b5",
+      "stable_key": "crypto-blockchain-english-line-wallet-memo-f63e4dcd00b5",
+      "unit_id": "crypto-topics-wallet",
+      "lesson_id": "crypto-read-wallet-memo",
+      "day": 3,
+      "order": 1,
+      "english": "Is a memo required for this deposit?",
+      "chinese": "这笔充值必须填写备注吗？",
+      "scene": "一张模拟充值单同时出现地址和附加字段，你要读出哪一项必填、哪一项可以留空。",
+      "difficulty": "elementary",
+      "core_words": [
+        "required for this deposit"
+      ],
+      "core_patterns": [
+        "用 Is a memo required 询问备注是否必填，for this deposit 把问题限定在这笔充值。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-wallet",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-wallet-memo-75fc43ead243",
+      "stable_key": "crypto-blockchain-english-line-wallet-memo-75fc43ead243",
+      "unit_id": "crypto-topics-wallet",
+      "lesson_id": "crypto-read-wallet-memo",
+      "day": 3,
+      "order": 2,
+      "english": "The address alone is not enough.",
+      "chinese": "只有地址还不够。",
+      "scene": "一张模拟充值单同时出现地址和附加字段，你要读出哪一项必填、哪一项可以留空。",
+      "difficulty": "elementary",
+      "core_words": [
+        "address alone"
+      ],
+      "core_patterns": [
+        "alone 强调单凭这一项还不够。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-wallet",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-wallet-memo-579317b0f321",
+      "stable_key": "crypto-blockchain-english-line-wallet-memo-579317b0f321",
+      "unit_id": "crypto-topics-wallet",
+      "lesson_id": "crypto-read-wallet-memo",
+      "day": 3,
+      "order": 3,
+      "english": "The tag identifies the receiving account.",
+      "chinese": "标签用于识别收款账户。",
+      "scene": "一张模拟充值单同时出现地址和附加字段，你要读出哪一项必填、哪一项可以留空。",
+      "difficulty": "elementary",
+      "core_words": [
+        "receiving account"
+      ],
+      "core_patterns": [
+        "receiving 表示接收这笔款项，区别于发出款项的一方。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-wallet",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-wallet-memo-c5698ddd2a77",
+      "stable_key": "crypto-blockchain-english-line-wallet-memo-c5698ddd2a77",
+      "unit_id": "crypto-topics-wallet",
+      "lesson_id": "crypto-read-wallet-memo",
+      "day": 3,
+      "order": 4,
+      "english": "The personal note is optional.",
+      "chinese": "个人附注是选填项。",
+      "scene": "一张模拟充值单同时出现地址和附加字段，你要读出哪一项必填、哪一项可以留空。",
+      "difficulty": "elementary",
+      "core_words": [
+        "is optional"
+      ],
+      "core_patterns": [
+        "is optional 也可以说成 is not required，表示这一栏可以不填。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-wallet",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-wallet-memo-6738d3c15660",
+      "stable_key": "crypto-blockchain-english-line-wallet-memo-6738d3c15660",
+      "unit_id": "crypto-topics-wallet",
+      "lesson_id": "crypto-read-wallet-memo",
+      "day": 3,
+      "order": 5,
+      "english": "Can the memo field be left blank?",
+      "chinese": "备注栏可以留空吗？",
+      "scene": "一张模拟充值单同时出现地址和附加字段，你要读出哪一项必填、哪一项可以留空。",
+      "difficulty": "elementary",
+      "core_words": [
+        "be left blank"
+      ],
+      "core_patterns": [
+        "询问字段能否留空，blank 表示空白。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-wallet",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-wallet-confirmations-78ca1f87071d",
+      "stable_key": "crypto-blockchain-english-line-wallet-confirmations-78ca1f87071d",
+      "unit_id": "crypto-topics-wallet",
+      "lesson_id": "crypto-read-wallet-confirmations",
+      "day": 4,
+      "order": 1,
+      "english": "The deposit is still pending.",
+      "chinese": "这笔充值仍在处理中。",
+      "scene": "模拟充值页同时显示确认次数和入账状态，你要说明这笔充值现在进展到哪一步。",
+      "difficulty": "elementary",
+      "core_words": [
+        "still pending"
+      ],
+      "core_patterns": [
+        "still 表示状态持续，pending 本身没有说明具体原因。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-wallet",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-wallet-confirmations-7537511f167f",
+      "stable_key": "crypto-blockchain-english-line-wallet-confirmations-7537511f167f",
+      "unit_id": "crypto-topics-wallet",
+      "lesson_id": "crypto-read-wallet-confirmations",
+      "day": 4,
+      "order": 2,
+      "english": "We are waiting for network confirmations.",
+      "chinese": "我们正在等待网络确认。",
+      "scene": "模拟充值页同时显示确认次数和入账状态，你要说明这笔充值现在进展到哪一步。",
+      "difficulty": "elementary",
+      "core_words": [
+        "waiting for"
+      ],
+      "core_patterns": [
+        "状态栏里的 Awaiting confirmations 也表示正在等待确认。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-wallet",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-wallet-confirmations-92e80f255c98",
+      "stable_key": "crypto-blockchain-english-line-wallet-confirmations-92e80f255c98",
+      "unit_id": "crypto-topics-wallet",
+      "lesson_id": "crypto-read-wallet-confirmations",
+      "day": 4,
+      "order": 3,
+      "english": "The page shows two of six confirmations.",
+      "chinese": "页面显示所需的六次确认已完成两次。",
+      "scene": "模拟充值页同时显示确认次数和入账状态，你要说明这笔充值现在进展到哪一步。",
+      "difficulty": "elementary",
+      "core_words": [
+        "two of six"
+      ],
+      "core_patterns": [
+        "读进度时，前面的数表示已完成的次数，后面的数表示所需总次数。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-wallet",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-wallet-confirmations-f797235490d4",
+      "stable_key": "crypto-blockchain-english-line-wallet-confirmations-f797235490d4",
+      "unit_id": "crypto-topics-wallet",
+      "lesson_id": "crypto-read-wallet-confirmations",
+      "day": 4,
+      "order": 4,
+      "english": "How many more confirmations do we need?",
+      "chinese": "我们还需要几次确认？",
+      "scene": "模拟充值页同时显示确认次数和入账状态，你要说明这笔充值现在进展到哪一步。",
+      "difficulty": "elementary",
+      "core_words": [
+        "How many more"
+      ],
+      "core_patterns": [
+        "more 问的是还差几次，去掉 more 就是在问需要几次。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-wallet",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-wallet-confirmations-496541242560",
+      "stable_key": "crypto-blockchain-english-line-wallet-confirmations-496541242560",
+      "unit_id": "crypto-topics-wallet",
+      "lesson_id": "crypto-read-wallet-confirmations",
+      "day": 4,
+      "order": 5,
+      "english": "Has the deposit been credited yet?",
+      "chinese": "这笔充值已经入账了吗？",
+      "scene": "模拟充值页同时显示确认次数和入账状态，你要说明这笔充值现在进展到哪一步。",
+      "difficulty": "elementary",
+      "core_words": [
+        "been credited yet"
+      ],
+      "core_patterns": [
+        "确认账户是否已经入账，句末 yet 表示截至现在。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-wallet",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-wallet-history-24fd62af92eb",
+      "stable_key": "crypto-blockchain-english-line-wallet-history-24fd62af92eb",
+      "unit_id": "crypto-topics-wallet",
+      "lesson_id": "crypto-read-wallet-history",
+      "day": 5,
+      "order": 1,
+      "english": "The transfer appears in my transaction history.",
+      "chinese": "转账已显示在我的交易记录里。",
+      "scene": "同事看到一条模拟交易记录就以为资金已经入账，你要核对记录里的时间各指什么。",
+      "difficulty": "elementary",
+      "core_words": [
+        "appears in"
+      ],
+      "core_patterns": [
+        "View transaction history 是“查看交易记录”的入口，shows up in 也表示出现在列表里。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-wallet",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-wallet-history-354a986e0b26",
+      "stable_key": "crypto-blockchain-english-line-wallet-history-354a986e0b26",
+      "unit_id": "crypto-topics-wallet",
+      "lesson_id": "crypto-read-wallet-history",
+      "day": 5,
+      "order": 2,
+      "english": "What does the time next to this entry mean?",
+      "chinese": "这条记录旁边的时间是什么意思？",
+      "scene": "同事看到一条模拟交易记录就以为资金已经入账，你要核对记录里的时间各指什么。",
+      "difficulty": "elementary",
+      "core_words": [
+        "next to this entry"
+      ],
+      "core_patterns": [
+        "entry 指列表中的一条记录，next to 表示在它旁边。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-wallet",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-wallet-history-67e910dffea2",
+      "stable_key": "crypto-blockchain-english-line-wallet-history-67e910dffea2",
+      "unit_id": "crypto-topics-wallet",
+      "lesson_id": "crypto-read-wallet-history",
+      "day": 5,
+      "order": 3,
+      "english": "The wallet first detected the transfer at noon.",
+      "chinese": "钱包在中午首次检测到这笔转账。",
+      "scene": "同事看到一条模拟交易记录就以为资金已经入账，你要核对记录里的时间各指什么。",
+      "difficulty": "elementary",
+      "core_words": [
+        "first detected"
+      ],
+      "core_patterns": [
+        "记录里的 First seen 也可以表示系统首次检测到的时间。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-wallet",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-wallet-history-2c366a7eba2f",
+      "stable_key": "crypto-blockchain-english-line-wallet-history-2c366a7eba2f",
+      "unit_id": "crypto-topics-wallet",
+      "lesson_id": "crypto-read-wallet-history",
+      "day": 5,
+      "order": 4,
+      "english": "The deposit was credited ten minutes later.",
+      "chinese": "这笔充值在十分钟后入账。",
+      "scene": "同事看到一条模拟交易记录就以为资金已经入账，你要核对记录里的时间各指什么。",
+      "difficulty": "elementary",
+      "core_words": [
+        "ten minutes later"
+      ],
+      "core_patterns": [
+        "later 从上文的时间起算，表示过了多久才入账。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-wallet",
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "status": "draft"
+}

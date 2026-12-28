@@ -1,0 +1,1 @@
+The card shows a current borrow APR of 5%. The chart puts the seven-day average at 4%. Since the rate can change throughout the day, I'd label the two figures separately in our weekly report.

@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (
 
 from english_typing_trainer.courses.models import Course, CourseLesson, CourseUnit
 from english_typing_trainer.courses.repository import CourseRepository
+from english_typing_trainer.services.course_learning import lesson_typing_paragraph
 from english_typing_trainer.services.course_progress import CourseProgressService
 from english_typing_trainer.ui.course_outline import CourseListCard, LessonRow, UnitPanel
 from english_typing_trainer.ui.navigation_icons import navigation_icon
@@ -45,6 +46,7 @@ class CoursePage(QWidget):
     """Course list, hierarchy and lesson confirmation in one navigable page."""
 
     lesson_start_requested = Signal(str, str, str)
+    paragraph_requested = Signal(str, str)
     capability_requested = Signal(str, str, str)
 
     def __init__(
@@ -106,7 +108,7 @@ class CoursePage(QWidget):
         self.course_count.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.reload_button = QPushButton()
         self.reload_button.setObjectName("CourseReload")
-        self.reload_button.setIcon(navigation_icon("refresh", "#7186a2"))
+        self.reload_button.setIcon(navigation_icon("refresh", "#728c69"))
         self.reload_button.setToolTip("重新加载课程")
         self.reload_button.setAccessibleName("重新加载课程")
         self.reload_button.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -121,7 +123,7 @@ class CoursePage(QWidget):
         self.search.setPlaceholderText("搜索课程")
         self.search.setAccessibleName("搜索课程")
         self.search.setClearButtonEnabled(True)
-        self.search.addAction(navigation_icon("search", "#7d8fa8"), QLineEdit.ActionPosition.LeadingPosition)
+        self.search.addAction(navigation_icon("search", "#728c69"), QLineEdit.ActionPosition.LeadingPosition)
         self.search.textChanged.connect(self._filter_courses)
         left.addWidget(self.search)
         self.course_list = QListWidget()
@@ -171,7 +173,7 @@ class CoursePage(QWidget):
         self.stage.setMinimumWidth(236)
         self.stage_arrow = QLabel(self.stage)
         self.stage_arrow.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
-        self.stage_arrow.setPixmap(navigation_icon("chevron-down", "#7186a2", 17).pixmap(17, 17))
+        self.stage_arrow.setPixmap(navigation_icon("chevron-down", "#728c69", 17).pixmap(17, 17))
         arrow_layout = QHBoxLayout(self.stage)
         arrow_layout.setContentsMargins(0, 0, 12, 0)
         arrow_layout.addWidget(self.stage_arrow, alignment=Qt.AlignmentFlag.AlignRight)
@@ -247,6 +249,9 @@ class CoursePage(QWidget):
             )
             capability_layout.addWidget(button)
             self.capability_buttons[capability] = button
+        self.paragraph_button = QPushButton("整段跟打")
+        self.paragraph_button.clicked.connect(self._emit_paragraph)
+        capability_layout.addWidget(self.paragraph_button)
         capability_layout.addStretch(1)
         layout.addWidget(self.capability_row)
 
@@ -631,6 +636,12 @@ class CoursePage(QWidget):
         if not referenced_ids:
             self.lesson_error_label.setText("本课还没有可学习的句子。")
         self._configure_capability_buttons(course, lesson, referenced_ids)
+        paragraph = lesson_typing_paragraph(unit, lesson)
+        self.paragraph_button.setVisible(bool(paragraph))
+        self.paragraph_button.setEnabled(bool(paragraph))
+        if paragraph:
+            source = "本课练习段" if lesson.typing_paragraph else "本课新句连练"
+            self.paragraph_button.setToolTip(f"{source} · {len(paragraph.split())} 词，连续输入即可")
         self.lesson_warning_label.setText(self._prerequisite_warning(course, lesson, states))
         self.view_stack.setCurrentWidget(self.lesson_view)
 
@@ -648,6 +659,10 @@ class CoursePage(QWidget):
                 self.current_lesson_id,
                 str(mode),
             )
+
+    def _emit_paragraph(self) -> None:
+        if self.current_course_id and self.current_lesson_id:
+            self.paragraph_requested.emit(self.current_course_id, self.current_lesson_id)
 
     def _emit_capability(self, capability: str) -> None:
         if self.current_course_id and self.current_lesson_id:

@@ -69,11 +69,31 @@ class VocabularyLearningRepository:
                     context.end_offset,
                 ),
             ).fetchone()
+        elif context.source_type == "dictionary":
+            existing = connection.execute(
+                """SELECT * FROM vocabulary_contexts
+                   WHERE vocabulary_entry_id=? AND source_type='dictionary' AND source_sentence=?""",
+                (context.vocabulary_entry_id, context.source_sentence),
+            ).fetchone()
+            if existing and not existing["is_manual"]:
+                meaning = existing["contextual_meaning_zh"] or context.contextual_meaning_zh
+                translation = existing["example_zh"] or context.example_zh
+                if meaning != existing["contextual_meaning_zh"] or translation != existing["example_zh"]:
+                    connection.execute(
+                        """UPDATE vocabulary_contexts
+                           SET contextual_meaning_zh=?, example_zh=?, ai_status=?, updated_at=?
+                           WHERE id=?""",
+                        (meaning, translation, "ready" if meaning else existing["ai_status"],
+                         now_iso(), existing["id"]),
+                    )
+                    existing = connection.execute(
+                        "SELECT * FROM vocabulary_contexts WHERE id=?", (existing["id"],)
+                    ).fetchone()
         else:
             existing = connection.execute(
-                """SELECT * FROM vocabulary_contexts WHERE vocabulary_entry_id=? AND article_id IS ?
+                """SELECT * FROM vocabulary_contexts WHERE vocabulary_entry_id=? AND source_type=? AND article_id IS ?
                    AND article_sentence_id IS ? AND start_offset=? AND end_offset=?""",
-                (context.vocabulary_entry_id, context.article_id, context.article_sentence_id,
+                (context.vocabulary_entry_id, context.source_type, context.article_id, context.article_sentence_id,
                  context.start_offset, context.end_offset),
             ).fetchone()
         if existing:
@@ -148,14 +168,17 @@ class VocabularyLearningRepository:
                  s.last_practiced_at, s.next_review_at,
                  COALESCE((SELECT contextual_meaning_zh FROM vocabulary_contexts c
                            WHERE c.vocabulary_entry_id=e.id AND contextual_meaning_zh!=''
-                           ORDER BY c.updated_at DESC LIMIT 1), '') AS meaning_zh,
-                 COALESCE((SELECT a.title FROM vocabulary_contexts c LEFT JOIN articles a ON a.id=c.article_id
-                           WHERE c.vocabulary_entry_id=e.id ORDER BY c.created_at DESC LIMIT 1), '') AS article_title
+                           ORDER BY c.is_manual DESC, c.updated_at DESC, c.id DESC LIMIT 1), '') AS meaning_zh,
+                 COALESCE((SELECT CASE WHEN c.source_type='dictionary' THEN '随手词典' ELSE a.title END
+                           FROM vocabulary_contexts c LEFT JOIN articles a ON a.id=c.article_id
+                           WHERE c.vocabulary_entry_id=e.id ORDER BY c.created_at DESC, c.id DESC LIMIT 1), '') AS article_title
                  FROM vocabulary_entries e JOIN vocabulary_learning_state s ON s.vocabulary_entry_id=e.id WHERE 1=1"""
         params: list[object] = []
         if search.strip():
-            sql += " AND (e.normalized_word LIKE ? OR e.display_word LIKE ?)"
-            params += [f"%{search.strip()}%", f"%{search.strip()}%"]
+            sql += """ AND (e.normalized_word LIKE ? OR e.display_word LIKE ? OR EXISTS (
+                       SELECT 1 FROM vocabulary_contexts c WHERE c.vocabulary_entry_id=e.id
+                       AND (c.contextual_meaning_zh LIKE ? OR c.explanation_zh LIKE ?)))"""
+            params += [f"%{search.strip()}%"] * 4
         if status != "all":
             sql += " AND s.status=?"; params.append(status)
         if article_id is not None:

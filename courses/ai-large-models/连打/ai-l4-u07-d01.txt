@@ -1,0 +1,1 @@
+In this example, the app sends the order notes and the model name as JSON in the request body. Check the status code first. If the request succeeded, look for the summary in the response body.

@@ -1,0 +1,1 @@
+Use the same shipping notice and the same prompt for both models. Check all three dates in each answer. For this task, choose quality over speed.

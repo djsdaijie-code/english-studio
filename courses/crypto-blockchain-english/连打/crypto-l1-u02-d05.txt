@@ -1,0 +1,1 @@
+Our DeFi overview shows the value of assets in two liquidity pools as of noon. The TVL figure uses the last available price for each asset from the oracle. The yield estimate is updated separately and still shows yesterday's rate.

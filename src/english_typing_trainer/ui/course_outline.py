@@ -14,9 +14,9 @@ from english_typing_trainer.ui.navigation_icons import navigation_icon
 
 
 _COVERS = {
-    "ai-large-models": ("chip", "#3679ee"),
-    "global-car-logos": ("car", "#219666"),
-    "crypto-blockchain-english": ("blocks", "#df930c"),
+    "ai-large-models": ("chip", "#0b6623"),
+    "global-car-logos": ("car", "#008457"),
+    "crypto-blockchain-english": ("blocks", "#728c69"),
 }
 
 
@@ -38,7 +38,7 @@ class CourseListCard(QFrame):
         row = QHBoxLayout(self)
         row.setContentsMargins(15, 10, 14, 10)
         row.setSpacing(14)
-        icon, color = _COVERS.get(course.course_id, ("course", "#7469c7"))
+        icon, color = _COVERS.get(course.course_id, ("course", "#728c69"))
         tile = QLabel()
         tile.setFixedSize(44, 44)
         tile.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -88,7 +88,7 @@ class _TimelineNode(QWidget):
         center = QPointF(x, y)
         with QPainter(self) as p:
             p.setRenderHint(QPainter.RenderHint.Antialiasing)
-            p.setPen(QPen(QColor("#99a9bf"), 1.3))
+            p.setPen(QPen(QColor("#9fb9ab"), 1.3))
             radius = 10 if self.current or self.state == "completed" else 7
             if not self.first:
                 p.drawLine(QPointF(x, 0), QPointF(x, y - radius))
@@ -96,7 +96,7 @@ class _TimelineNode(QWidget):
                 p.drawLine(QPointF(x, y + radius), QPointF(x, self.height()))
             if self.state == "completed":
                 p.setPen(Qt.PenStyle.NoPen)
-                p.setBrush(QColor("#129363"))
+                p.setBrush(QColor("#00a86b"))
                 p.drawEllipse(center, 10, 10)
                 pen = QPen(QColor("#ffffff"), 2)
                 pen.setCapStyle(Qt.PenCapStyle.RoundCap)
@@ -104,14 +104,14 @@ class _TimelineNode(QWidget):
                 p.drawLine(QPointF(x - 4, y), QPointF(x - 1, y + 3))
                 p.drawLine(QPointF(x - 1, y + 3), QPointF(x + 4, y - 3))
             elif self.current:
-                blue = QColor("#3679f5")
-                p.setPen(QPen(blue, 1.8))
+                jade = QColor("#00a86b")
+                p.setPen(QPen(jade, 1.8))
                 p.drawEllipse(center, radius, radius)
                 p.setPen(Qt.PenStyle.NoPen)
-                p.setBrush(blue)
+                p.setBrush(jade)
                 p.drawEllipse(center, radius - 3, radius - 3)
             else:
-                p.setPen(QPen(QColor("#95a3b6"), 1.7))
+                p.setPen(QPen(QColor("#9ab1a4"), 1.7))
                 p.drawEllipse(center, radius, radius)
 
 
@@ -158,7 +158,7 @@ class LessonRow(QToolButton):
                 badge.setProperty("role", "course-meta")
                 layout.addWidget(badge)
             arrow = QLabel()
-            arrow.setPixmap(navigation_icon("chevron-right", "#7488a5", 17).pixmap(17, 17))
+            arrow.setPixmap(navigation_icon("chevron-right", "#728c69", 17).pixmap(17, 17))
             layout.addWidget(arrow)
         for i in range(layout.count()):
             child = layout.itemAt(i).widget()
@@ -207,6 +207,6 @@ class UnitPanel(QFrame):
     def _toggle(self, expanded: bool) -> None:
         self.body.setVisible(expanded)
         icon = "chevron-up" if expanded else "chevron-down"
-        self.chevron.setPixmap(navigation_icon(icon, "#7589a6", 18).pixmap(18, 18))
+        self.chevron.setPixmap(navigation_icon(icon, "#728c69", 18).pixmap(18, 18))
         if expanded:
             self.expanded.emit()

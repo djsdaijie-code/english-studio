@@ -1,6 +1,6 @@
 QWidget {
-    background: #0f1720;
-    color: #e5edf7;
+    background: #121d17;
+    color: #e8f4ed;
     font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Helvetica Neue", "Segoe UI";
     font-size: 14px;
 }
@@ -10,12 +10,12 @@ QLabel {
 }
 
 QMainWindow, QWidget#RootShell {
-    background: #0f1720;
+    background: #121d17;
 }
 
 QFrame#Sidebar {
-    background: #111b28;
-    border-right: 1px solid #223043;
+    background: #15241c;
+    border-right: 1px solid #273e31;
 }
 
 QFrame#ContentArea {
@@ -23,107 +23,107 @@ QFrame#ContentArea {
 }
 
 QFrame#WordLearningFocusCard, QFrame#WordLearningDetailCard {
-    background: #152232;
-    border: 1px solid #26384f;
+    background: #192e22;
+    border: 1px solid #2c4939;
     border-radius: 14px;
 }
 
 QLabel#WordLearningEyebrow, QLabel#WordLearningProgressText {
-    color: #91a2b8;
+    color: #97b2a3;
     font-size: 13px;
 }
 
 QLabel#WordLearningPrompt {
-    color: #f2f6fb;
+    color: #f3faf6;
     font-size: 34px;
     font-weight: 700;
     padding: 4px 12px;
 }
 
 QFrame#WordLearningInputPanel {
-    background: #111c29;
-    border: 1px solid #293d55;
+    background: #15251c;
+    border: 1px solid #304e3d;
     border-radius: 12px;
 }
 
 QLabel#WordLearningInputTitle, QLabel#WordDetailSectionTitle {
-    color: #9fb0c5;
+    color: #a5bfb1;
     font-size: 12px;
     font-weight: 650;
 }
 
 QPlainTextEdit#WordLearningInput {
-    background: #101a27;
-    border: 1px solid #506984;
+    background: #14231b;
+    border: 1px solid #587c68;
     border-radius: 9px;
-    color: #edf3fa;
+    color: #eff8f3;
     font-size: 24px;
     padding: 13px 14px;
 }
 
 QPlainTextEdit#WordLearningInput:focus {
-    border: 2px solid #6f96cc;
+    border: 2px solid #50c878;
 }
 
 QLabel#WordLearningInputHint, QLabel#WordExplanationText {
-    color: #91a2b8;
+    color: #97b2a3;
     font-size: 12px;
 }
 
 QProgressBar#WordQueueProgress, QProgressBar#WordRepeatProgress {
-    background: #26384f;
+    background: #2c4939;
     border: none;
     border-radius: 4px;
 }
 
 QProgressBar#WordQueueProgress::chunk, QProgressBar#WordRepeatProgress::chunk {
-    background: #6f96cc;
+    background: #50c878;
     border-radius: 4px;
 }
 
 QFrame#WordLearningModeControl {
-    background: #101a27;
-    border: 1px solid #2d4058;
+    background: #14231b;
+    border: 1px solid #345141;
     border-radius: 11px;
 }
 
 QFrame#WordMeaningCard {
-    background: #111d2b;
-    border: 1px solid #2a4059;
+    background: #15271d;
+    border: 1px solid #315240;
     border-radius: 11px;
 }
 
 QLabel#WordMeaningText {
-    color: #f1f5fa;
+    color: #f2f9f5;
     font-size: 21px;
     font-weight: 700;
 }
 
 QLabel#WordCollocationText {
-    color: #d4deea;
+    color: #d7e7de;
     font-size: 15px;
     font-weight: 600;
 }
 
 QLabel#WordSourceSentence {
-    color: #c0ccda;
+    color: #c4d6cc;
     font-size: 15px;
 }
 
 QFrame#TodayLearningTimeBar {
     min-height: 46px;
     max-height: 46px;
-    background: #111b28;
-    border-bottom: 1px solid #223043;
+    background: #15241c;
+    border-bottom: 1px solid #273e31;
 }
 
 QLabel#TodayLearningTimeTitle {
-    color: #91a2b8;
+    color: #97b2a3;
     font-size: 12px;
 }
 
 QLabel#TodayLearningTimeValue {
-    color: #e3ebf5;
+    color: #e6f2eb;
     font-size: 13px;
     font-weight: 650;
 }
@@ -140,18 +140,18 @@ QToolButton#TodayLearningTimeToggle {
 }
 
 QToolButton#TodayLearningTimeToggle:hover {
-    background: #1d2d40;
+    background: #223b2d;
 }
 
 QFrame#Card, QFrame#MetricCard, QFrame#EmptyCard, QFrame#PanelCard {
-    background: #152232;
-    border: 1px solid #223043;
+    background: #192e22;
+    border: 1px solid #273e31;
     border-radius: 12px;
 }
 
 QFrame#CardAccent {
-    background: #162843;
-    border: 1px solid #264a80;
+    background: #174a35;
+    border: 1px solid #347250;
     border-radius: 12px;
 }
 
@@ -161,13 +161,13 @@ QScrollArea#HomeScroll, QWidget#HomeContent {
 }
 
 QFrame#HomeContinueCard, QFrame#HomeGoalCard, QFrame#HomePanel {
-    background: #152232;
-    border: 1px solid #26384f;
+    background: #192e22;
+    border: 1px solid #2c4939;
     border-radius: 14px;
 }
 
 QFrame#HomeCourseCover {
-    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #244fba, stop:0.58 #5068c8, stop:1 #7968c6);
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #0b6623, stop:0.58 #077351, stop:1 #168553);
     border: none;
     border-radius: 12px;
 }
@@ -179,53 +179,53 @@ QLabel[role="home-cover-title"] {
 }
 
 QLabel[role="home-cover-meta"] {
-    color: #dbe8ff;
+    color: #e5f5ec;
     font-size: 13px;
 }
 
 QLabel[role="home-kicker"] {
-    color: #8fb8ff;
-    background: #1b3152;
+    color: #99edc3;
+    background: #174a35;
     border-radius: 8px;
     padding: 3px 8px;
     font-size: 12px;
 }
 
 QLabel[role="home-course-title"] {
-    color: #f8fbff;
+    color: #fafdfb;
     font-size: 21px;
     font-weight: 700;
 }
 
 QLabel[role="home-lesson-title"], QLabel[role="home-section-title"] {
-    color: #f2f6fb;
+    color: #f3faf6;
     font-size: 17px;
     font-weight: 650;
 }
 
 QLabel[role="home-meta"] {
-    color: #91a1b5;
+    color: #97afa2;
     font-size: 12px;
 }
 
 QLabel[role="home-goal-value"], QLabel[role="home-task-title"], QLabel[role="home-goal-footer"] {
-    color: #ecf3fb;
+    color: #eef9f3;
     font-weight: 600;
 }
 
 QLabel[role="home-task-status"] {
-    color: #8495aa;
+    color: #8aa496;
     font-size: 12px;
 }
 
 QLabel[role="home-task-status"][completed="true"] {
-    color: #72c88d;
+    color: #99edc3;
 }
 
 QFrame#HomeTaskRow, QFrame#HomeRecentRow {
     background: transparent;
     border: none;
-    border-bottom: 1px solid #223043;
+    border-bottom: 1px solid #273e31;
 }
 
 QLabel#HomeTaskBadge {
@@ -233,10 +233,10 @@ QLabel#HomeTaskBadge {
     font-weight: 700;
 }
 
-QLabel#HomeTaskBadge[tone="blue"] { background: #1d355c; color: #8fb8ff; }
-QLabel#HomeTaskBadge[tone="green"] { background: #183b2b; color: #72c88d; }
-QLabel#HomeTaskBadge[tone="violet"] { background: #33294d; color: #b49aff; }
-QLabel#HomeTaskBadge[tone="cyan"] { background: #173b42; color: #70c9d5; }
+QLabel#HomeTaskBadge[tone="blue"] { background: #174a35; color: #99edc3; }
+QLabel#HomeTaskBadge[tone="green"] { background: #183b2b; color: #99edc3; }
+QLabel#HomeTaskBadge[tone="violet"] { background: #174a35; color: #3ded97; }
+QLabel#HomeTaskBadge[tone="cyan"] { background: #1e3b2b; color: #99edc3; }
 QLabel#HomeTaskBadge[tone="amber"] { background: #42321d; color: #e8b56a; }
 
 QFrame#HomeQuickCard {
@@ -247,8 +247,8 @@ QFrame#HomeQuickCard {
 QPushButton[variant="home-outline"] {
     min-height: 30px;
     padding: 0 11px;
-    color: #8fb8ff;
-    border: 1px solid #3b5e8c;
+    color: #99edc3;
+    border: 1px solid #487f61;
     background: transparent;
 }
 
@@ -256,30 +256,30 @@ QPushButton[variant="home-quick"] {
     min-height: 44px;
     font-weight: 600;
     padding: 0 8px;
-    color: #8fb8ff;
-    border: 1px solid #314967;
-    background: #172636;
+    color: #99edc3;
+    border: 1px solid #395f4a;
+    background: #1c3125;
 }
 
 QPushButton[variant="home-quick"]:hover, QPushButton[variant="home-outline"]:hover,
 QPushButton[variant="home-quick"]:focus, QPushButton[variant="home-outline"]:focus {
-    background: #203c60;
-    border-color: #5e89bf;
+    background: #174a35;
+    border-color: #50c878;
 }
 
 QProgressBar#HomeCourseProgress, QProgressBar#HomeRecentProgress {
-    background: #27374a;
+    background: #2c4537;
     border: none;
     border-radius: 3px;
 }
 
 QProgressBar#HomeCourseProgress::chunk, QProgressBar#HomeRecentProgress::chunk {
-    background: #5f8fe8;
+    background: #50c878;
     border-radius: 3px;
 }
 
 QLabel[role="page-title"], QLabel[role="app-title"] {
-    color: #f8fbff;
+    color: #fafdfb;
     font-weight: 600;
 }
 
@@ -292,12 +292,12 @@ QLabel[role="app-title"] {
 }
 
 QLabel[role="subtitle"], QLabel[role="muted"], QLabel[role="metric-title"] {
-    color: #96a5b8;
+    color: #9bb3a6;
 }
 
 QFrame#CoursePanel {
-    background: #152232;
-    border: 1px solid #30445d;
+    background: #192e22;
+    border: 1px solid #375645;
     border-radius: 14px;
 }
 
@@ -308,14 +308,14 @@ QWidget#CourseUnitBody, QWidget#CourseNode {
 }
 
 QLabel[role="course-index-title"] {
-    color: #f0f5fc;
+    color: #f2faf6;
     font-size: 20px;
     font-weight: 700;
 }
 
 QLabel#CourseCount {
-    color: #a7bad1;
-    background: #1b2c40;
+    color: #aecaba;
+    background: #213a2c;
     border-radius: 11px;
     min-width: 26px;
     min-height: 22px;
@@ -325,13 +325,13 @@ QLabel#CourseCount {
 }
 
 QLabel[role="course-heading"] {
-    color: #f0f5fc;
+    color: #f2faf6;
     font-size: 26px;
     font-weight: 700;
 }
 
 QLabel[role="course-meta"] {
-    color: #a7bad1;
+    color: #aecaba;
     font-size: 14px;
 }
 
@@ -347,51 +347,51 @@ QListWidget#CourseList, QListWidget#CourseList::item, QListWidget#CourseList::it
 }
 
 QFrame#CourseListCard {
-    background: #152232;
-    border: 1px solid #30445d;
+    background: #192e22;
+    border: 1px solid #375645;
     border-radius: 10px;
 }
 
 QFrame#CourseListCard[selected="true"] {
-    background: #1e3a60;
-    border-color: #1e3a60;
-    border-left: 4px solid #387bf2;
+    background: #174a35;
+    border-color: #174a35;
+    border-left: 4px solid #00a86b;
     padding-right: 3px;
 }
 
 QLabel[role="course-card-title"] {
-    color: #f0f5fc;
+    color: #f2faf6;
     font-size: 16px;
     font-weight: 600;
 }
 
 QLabel[role="course-card-statistics"] {
-    color: #a7bad1;
+    color: #aecaba;
     font-size: 13px;
 }
 
 QProgressBar#CourseCardProgress {
-    background: #384b62;
+    background: #3f5b4b;
     border: none;
     border-radius: 3px;
 }
 
 QProgressBar#CourseCardProgress::chunk {
-    background: #3478f5;
+    background: #3cb043;
     border-radius: 3px;
 }
 
 QLineEdit#CourseSearch, QComboBox#CourseStage {
-    color: #d6e3f7;
-    background: #152232;
-    border: 1px solid #30445d;
+    color: #dbf2e5;
+    background: #192e22;
+    border: 1px solid #375645;
     border-radius: 8px;
     min-height: 36px;
 }
 
 QLineEdit#CourseSearch:focus, QComboBox#CourseStage:focus,
 QComboBox#CourseStage:hover {
-    border-color: #6497f8;
+    border-color: #50c878;
 }
 
 QComboBox#CourseStage {
@@ -404,13 +404,13 @@ QComboBox#CourseStage::drop-down {
 }
 
 QComboBox#CourseStage:disabled {
-    color: #d6e3f7;
-    background: #1b2c40;
+    color: #dbf2e5;
+    background: #213a2c;
 }
 
 QFrame#CourseUnit {
-    background: #152232;
-    border: 1px solid #30445d;
+    background: #192e22;
+    border: 1px solid #375645;
     border-radius: 10px;
 }
 
@@ -422,29 +422,29 @@ QToolButton#CourseUnitHeader, QToolButton#CourseLesson {
 }
 
 QToolButton#CourseUnitHeader {
-    background: #1b2c40;
+    background: #213a2c;
 }
 
 QToolButton#CourseLesson[current="true"], QToolButton#CourseUnitHeader:hover {
-    background: #1e3a60;
+    background: #174a35;
 }
 
 QToolButton#CourseLesson:hover {
-    background: #223450;
+    background: #294937;
 }
 
 QToolButton#CourseLesson:focus, QToolButton#CourseUnitHeader:focus {
-    border-color: #6397ec;
+    border-color: #00a86b;
 }
 
 QLabel[role="course-unit-title"] {
-    color: #f0f5fc;
+    color: #f2faf6;
     font-size: 16px;
     font-weight: 600;
 }
 
 QLabel[role="course-day"], QLabel[role="course-lesson-title"] {
-    color: #d6e3f7;
+    color: #dbf2e5;
     font-size: 15px;
 }
 
@@ -453,7 +453,7 @@ QLabel[role="course-day"] {
 }
 
 QPushButton#CourseReload, QPushButton#CourseLink {
-    color: #91baff;
+    color: #99edc3;
     background: transparent;
     border: 1px solid transparent;
     border-radius: 7px;
@@ -463,11 +463,11 @@ QPushButton#CourseReload, QPushButton#CourseLink {
 }
 
 QPushButton#CourseReload:hover, QPushButton#CourseLink:hover {
-    background: #1e3a60;
+    background: #174a35;
 }
 
 QPushButton#CourseStart {
-    background: #215fea;
+    background: #0b6623;
     color: #ffffff;
     border: none;
     border-radius: 7px;
@@ -477,59 +477,59 @@ QPushButton#CourseStart {
 }
 
 QPushButton#CourseStart:hover {
-    background: #164cca;
+    background: #0b6623;
 }
 
 QPushButton#CourseStart:focus, QPushButton#CourseLink:focus, QPushButton#CourseReload:focus {
-    border: 1px solid #79a4ff;
+    border: 1px solid #50c878;
 }
 
 QPushButton#CourseBackButton {
     min-height: 40px;
     padding: 0 16px;
-    background: #172636;
-    border: 1px solid #3a506a;
-    color: #d9e5f2;
+    background: #1c3125;
+    border: 1px solid #416350;
+    color: #ddeee5;
     font-weight: 600;
 }
 
 QPushButton#CourseBackButton:hover {
-    background: #1b3152;
-    border-color: #5d82b4;
-    color: #a9c9f4;
+    background: #174a35;
+    border-color: #50c878;
+    color: #99edc3;
 }
 
 QPushButton#CourseBackButton:pressed {
-    background: #203a60;
+    background: #174a35;
 }
 
 QLabel[role="metric-value"] {
-    color: #f8fbff;
+    color: #fafdfb;
     font-size: 28px;
     font-weight: 600;
 }
 
 QPushButton {
-    background: #172636;
-    border: 1px solid #26384f;
+    background: #1c3125;
+    border: 1px solid #2c4939;
     border-radius: 10px;
     min-height: 38px;
     padding: 0 14px;
-    color: #e5edf7;
+    color: #e8f4ed;
 }
 
 QPushButton:hover {
-    background: #1c3045;
+    background: #223f2f;
 }
 
 QPushButton[variant="primary"] {
-    background: #3b82f6;
+    background: #077351;
     color: #ffffff;
-    border: 1px solid #3b82f6;
+    border: 1px solid #077351;
 }
 
 QPushButton[variant="primary"]:hover {
-    background: #2563eb;
+    background: #0b6623;
 }
 
 QPushButton[variant="danger"] {
@@ -541,7 +541,7 @@ QPushButton[variant="danger"] {
 QPushButton[variant="ghost"] {
     background: transparent;
     border: 1px solid transparent;
-    color: #9fb0c5;
+    color: #a5bfb1;
 }
 
 QPushButton[nav="true"] {
@@ -549,22 +549,22 @@ QPushButton[nav="true"] {
     padding-left: 14px;
     border: 1px solid transparent;
     background: transparent;
-    color: #9fb0c5;
+    color: #a5bfb1;
 }
 
 QPushButton[nav="true"][active="true"] {
-    background: #172b48;
-    color: #8fb8ff;
-    border: 1px solid #244676;
+    background: #1f402e;
+    color: #99edc3;
+    border: 1px solid #31694a;
     font-weight: 600;
 }
 
 QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QTextEdit, QPlainTextEdit, QTextBrowser, QDateEdit, QListWidget, QTableWidget {
-    background: #111b28;
-    border: 1px solid #26384f;
+    background: #15241c;
+    border: 1px solid #2c4939;
     border-radius: 10px;
-    selection-background-color: #21457c;
-    selection-color: #f8fbff;
+    selection-background-color: #174a35;
+    selection-color: #fafdfb;
 }
 
 QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QDateEdit {
@@ -577,15 +577,15 @@ QTextEdit, QPlainTextEdit, QTextBrowser {
 }
 
 QHeaderView::section {
-    background: #132031;
+    background: #182c21;
     border: none;
-    border-bottom: 1px solid #223043;
+    border-bottom: 1px solid #273e31;
     padding: 8px;
-    color: #a9bad0;
+    color: #afcabb;
 }
 
 QTableWidget {
-    gridline-color: #1f2b3c;
+    gridline-color: #23382c;
 }
 
 QScrollBar:vertical {
@@ -595,7 +595,7 @@ QScrollBar:vertical {
 }
 
 QScrollBar::handle:vertical {
-    background: #39506d;
+    background: #416551;
     border-radius: 5px;
     min-height: 24px;
 }
@@ -607,32 +607,32 @@ QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
 }
 
 QFrame#PracticeSourceCard, QFrame#PracticeInputCard {
-    background: #152232;
-    border: 1px solid #2d4058;
+    background: #192e22;
+    border: 1px solid #345141;
     border-radius: 12px;
 }
 
 QTextBrowser#PracticeSource {
     border: none;
-    background: #111b28;
+    background: #15241c;
 }
 
 QPlainTextEdit#PracticeInput {
-    background: #101a27;
-    border: 2px solid #405874;
+    background: #14231b;
+    border: 2px solid #486c58;
     border-radius: 10px;
     padding: 16px;
-    color: #f1f5f9;
+    color: #f2f8f5;
     line-height: 1.6;
 }
 
 QPlainTextEdit#PracticeInput:focus {
-    border: 2px solid #7797bb;
-    background: #132131;
+    border: 2px solid #82b097;
+    background: #182c21;
 }
 
 QLabel[role="section-title"] {
-    color: #f8fbff;
+    color: #fafdfb;
     font-size: 16px;
     font-weight: 600;
 }
@@ -643,63 +643,63 @@ QSplitter::handle:vertical {
 }
 
 QFrame#TranslationCard {
-    background: #152232;
-    border: 1px solid #2d4058;
+    background: #192e22;
+    border: 1px solid #345141;
     border-radius: 12px;
 }
 
 QLabel#SentenceTranslationHeading {
-    color: #f4f8fc;
+    color: #f5fbf8;
     font-size: 19px;
     font-weight: 700;
 }
 
 QLabel#SentenceTranslationStatus {
-    color: #b8c8dc;
+    color: #bed6c9;
     font-size: 12px;
-    background: #203247;
-    border: 1px solid #344b65;
+    background: #264132;
+    border: 1px solid #3c5d4b;
     border-radius: 9px;
     padding: 4px 9px;
 }
 
 QFrame#SentenceTranslationBody {
-    background: #192a3d;
-    border: 1px solid #334a64;
+    background: #1f372a;
+    border: 1px solid #3b5c4a;
     border-radius: 10px;
 }
 
 QLabel#SentenceTranslationText {
-    color: #f3f7fc;
+    color: #f4fbf7;
     font-size: 20px;
     font-weight: 600;
 }
 
 QLabel#SentenceSourceTitle {
-    color: #8091a7;
+    color: #86a192;
     font-size: 12px;
     font-weight: 600;
 }
 
 QLabel#SentenceTranslationSource {
-    color: #a9b7c9;
+    color: #aec4b8;
     font-size: 14px;
 }
 
 QLabel#SentenceExpressionsTitle {
-    color: #dce6f2;
+    color: #dfefe6;
     font-size: 15px;
     font-weight: 600;
 }
 
 QLabel#SentenceExpressionsText {
-    color: #adbacb;
+    color: #b2c6bb;
     font-size: 14px;
 }
 
 QFrame#ContinuousTranslationCard {
-    background: #152232;
-    border: 1px solid #2d4058;
+    background: #192e22;
+    border: 1px solid #345141;
     border-radius: 12px;
 }
 
@@ -711,24 +711,24 @@ QToolButton#TranslationVisibilityButton {
 }
 
 QToolButton#TranslationVisibilityButton:hover {
-    background: #1d2d40;
+    background: #223b2d;
 }
 
 QToolButton#SpeechButton { background: transparent; border: none; border-radius: 8px; padding: 6px; }
-QToolButton#SpeechButton:hover { background: #1d2d40; }
+QToolButton#SpeechButton:hover { background: #223b2d; }
 
 QLabel#ContinuousTranslationText {
-    color: #d5deea;
+    color: #d8e7df;
     font-size: 17px;
 }
 
 QLabel#ContinuousTranslationText[hidden="true"] {
-    color: #8291a5;
+    color: #87a092;
 }
 
 QFrame#SegmentedControl {
-    background: #101a27;
-    border: 1px solid #2d4058;
+    background: #14231b;
+    border: 1px solid #345141;
     border-radius: 11px;
 }
 
@@ -738,13 +738,13 @@ QPushButton[segment="true"] {
     background: transparent;
     border: 1px solid transparent;
     border-radius: 8px;
-    color: #91a2b8;
+    color: #97b2a3;
 }
 
 QPushButton[segment="true"]:checked {
-    background: #24364b;
-    border-color: #405874;
-    color: #f4f7fb;
+    background: #2a4536;
+    border-color: #486c58;
+    color: #f5faf7;
     font-weight: 600;
 }
 
@@ -758,37 +758,37 @@ QToolButton#VocabularyQuickButton {
     max-width: 48px;
     min-height: 48px;
     max-height: 48px;
-    background: #172636;
-    border: 1px solid #3a506a;
+    background: #1c3125;
+    border: 1px solid #416350;
     border-radius: 24px;
 }
 
 QToolButton#VocabularyQuickButton:hover {
-    background: #203a60;
-    border-color: #5d82b4;
+    background: #174a35;
+    border-color: #50c878;
 }
 
 QFrame#VocabularyAddedPopup {
     min-width: 286px;
     max-width: 340px;
-    background: #152232;
-    border: 1px solid #314760;
+    background: #192e22;
+    border: 1px solid #385947;
     border-radius: 12px;
 }
 
 QLabel[role="vocabulary-popup-title"] {
-    color: #9db0c5;
+    color: #a3bfb0;
     font-size: 12px;
     font-weight: 600;
 }
 
 QLabel[role="vocabulary-popup-word"] {
-    color: #f3f7fc;
+    color: #f4fbf7;
     font-size: 20px;
     font-weight: 700;
 }
 
 QLabel[role="vocabulary-popup-message"] {
-    color: #91a4ba;
+    color: #97b4a4;
     font-size: 12px;
 }

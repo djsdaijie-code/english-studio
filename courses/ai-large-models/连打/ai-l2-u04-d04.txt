@@ -1,0 +1,1 @@
+Rewrite only the first paragraph of this restock notice. If the arrival date is missing, say so clearly. Do not guess the date. Leave the rest unchanged.

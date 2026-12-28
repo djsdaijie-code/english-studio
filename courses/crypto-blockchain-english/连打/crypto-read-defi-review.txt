@@ -1,0 +1,1 @@
+I found two issues in our weekly report. The 3% figure next to the pool name is a pool share, but our draft calls it the borrow APR. The price caption also needs the time of the quote. We used the page refresh time by mistake.

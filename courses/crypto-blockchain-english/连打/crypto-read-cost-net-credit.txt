@@ -1,0 +1,1 @@
+I found out why the recipient got fewer tokens than expected. The receipt lists the gross amount first. The exchange deducted its fee before sending the tokens, so the net amount matches the credit on the recipient's statement.

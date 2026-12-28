@@ -27,7 +27,7 @@ _SHAPES = {
 }
 
 
-def navigation_icon(name: str, color: str = "#5485d8", size: int = 20) -> QIcon:
+def navigation_icon(name: str, color: str = "#008e59", size: int = 20) -> QIcon:
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" '
         f'stroke="{color}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'

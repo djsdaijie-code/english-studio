@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import re
 from typing import Literal
 
 from english_typing_trainer.courses.models import (
@@ -16,6 +17,46 @@ from english_typing_trainer.services.course_progress import CourseProgressServic
 
 
 CourseSessionMode = Literal["recommended", "manual", "review"]
+
+
+def lesson_typing_paragraph(unit: CourseUnit, lesson: CourseLesson) -> str | None:
+    """Keep the whole day available even when normal practice resumes mid-lesson."""
+    if lesson.status == "deprecated":
+        return None
+    if lesson.typing_paragraph:
+        return lesson.typing_paragraph
+    # Only join complete new sentences from this very lesson. Never append
+    # earlier review items, piece together a quiz or expose visual answers.
+    if (
+        lesson.lesson_type not in {"new_content", "reading", "scenario"}
+        or lesson.assessment is not None
+        or len(lesson.new_sentence_ids) < 2
+    ):
+        return None
+    by_id = {sentence.sentence_id: sentence for sentence in unit.sentences}
+    parts: list[str] = []
+    groups: set[str] = set()
+    for sentence_id in lesson.new_sentence_ids:
+        sentence = by_id.get(sentence_id)
+        if (
+            sentence is None
+            or sentence.lesson_id != lesson.lesson_id
+            or sentence.status == "deprecated"
+            or sentence.visual_prompt is not None
+        ):
+            return None
+        text = " ".join(sentence.english.split())
+        if (
+            not text.isprintable()
+            or not text.rstrip("\"')]”’").endswith((".", "!", "?"))
+            or len(re.findall(r"[a-zA-Z]+", text)) < 2
+        ):
+            return None
+        parts.append(text)
+        groups.add(sentence.review_group)
+    if len(groups) > 1 or len(set(parts)) != len(parts):
+        return None
+    return " ".join(parts)
 
 
 class CourseLearningError(RuntimeError):
@@ -54,6 +95,7 @@ class CourseLearningSession:
     visual_prompts: tuple[CourseVisualPrompt | None, ...]
     section_text: str
     _started_item_keys: set[str] = field(default_factory=set, repr=False)
+    source_numbers: dict[str, int] = field(default_factory=dict)
 
     @property
     def current_item_stable_key(self) -> str | None:
@@ -83,6 +125,13 @@ class CourseLearningService:
     ) -> None:
         self.courses = courses
         self.progress = progress
+
+    def get_typing_paragraph(self, course_id: str, lesson_id: str) -> str | None:
+        lesson = self.courses.get_lesson(course_id, lesson_id)
+        if lesson is None:
+            return None
+        unit = self.courses.get_unit(course_id, lesson.unit_id)
+        return lesson_typing_paragraph(unit, lesson) if unit is not None else None
 
     def build_session(
         self,
@@ -154,6 +203,7 @@ class CourseLearningService:
             core_patterns_by_item=tuple(sentence.core_patterns for sentence in selected),
             visual_prompts=tuple(sentence.visual_prompt for sentence in selected),
             section_text=section_text,
+            source_numbers={sentence.stable_key: i for i, sentence in enumerate(content, 1)},
         )
 
     @staticmethod

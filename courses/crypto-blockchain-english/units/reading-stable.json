@@ -1,0 +1,1074 @@
+{
+  "specification_version": "1.0",
+  "content_version": "0.1.0",
+  "unit_id": "crypto-topics-stable",
+  "stable_key": "crypto-blockchain-english-topic-stable",
+  "course_id": "crypto-blockchain-english",
+  "level_id": "crypto-path-protocol",
+  "order": 7,
+  "title": "稳定币报告与储备说明",
+  "description": "分清锚定目标、实际报价、赎回条件和报告日期。",
+  "difficulty": "intermediate",
+  "estimated_days": 6,
+  "learning_goals": [
+    "分清锚定目标、实际报价、赎回条件和报告日期。",
+    "读模拟报价、协议文档和月报，从限定词判断适用范围。"
+  ],
+  "core_vocabulary": [
+    "one-dollar peg",
+    "trade below the peg",
+    "change hands",
+    "depeg",
+    "mint",
+    "direct redemption",
+    "eligible for",
+    "up to",
+    "as of",
+    "breakdown of reserves",
+    "account for",
+    "Treasury bills",
+    "attestation report",
+    "tokens outstanding",
+    "financial statements",
+    "express no opinion on",
+    "native token",
+    "bridged version",
+    "ticker",
+    "contract address",
+    "below its peg",
+    "before fees",
+    "reserve balances",
+    "applies only to"
+  ],
+  "core_patterns": [
+    "a target of",
+    "minted two million",
+    "published its June reserve report",
+    "examined the issuer's reserve statement",
+    "issue the native token"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 5,
+    "unit_days": 6,
+    "review_day": 6,
+    "assessment_day": 6
+  },
+  "lessons": [
+    {
+      "lesson_id": "crypto-read-stable-peg",
+      "stable_key": "crypto-blockchain-english-read-stable-peg",
+      "unit_id": "crypto-topics-stable",
+      "day": 1,
+      "order": 1,
+      "title": "从行情简报里找出锚定目标和实际价格",
+      "lesson_type": "new_content",
+      "description": "你在校对一份虚构的稳定币行情简报，需要分清哪一处写目标，哪一处写市场成交价。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 one-dollar peg、trade below the peg 等在本场景里的意思。",
+        "用 10 分钟逐句练习。把简报改成周二代币曾短暂以一美元零两美分成交，写出它比一美元的锚定目标高多少。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-stable-peg-0227f8475703",
+        "crypto-line-stable-peg-0e775425867b",
+        "crypto-line-stable-peg-bc03ca3101ed",
+        "crypto-line-stable-peg-ed21400b51b3",
+        "crypto-line-stable-peg-213b5094cf15"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-stable-peg-0227f8475703",
+            "crypto-line-stable-peg-0e775425867b",
+            "crypto-line-stable-peg-bc03ca3101ed",
+            "crypto-line-stable-peg-ed21400b51b3",
+            "crypto-line-stable-peg-213b5094cf15"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-stable-peg-0227f8475703",
+            "crypto-line-stable-peg-0e775425867b",
+            "crypto-line-stable-peg-bc03ca3101ed",
+            "crypto-line-stable-peg-ed21400b51b3",
+            "crypto-line-stable-peg-213b5094cf15"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-stable-redemption",
+      "stable_key": "crypto-blockchain-english-read-stable-redemption",
+      "unit_id": "crypto-topics-stable",
+      "day": 2,
+      "order": 2,
+      "title": "读懂发行量、直接赎回资格和处理时限",
+      "lesson_type": "new_content",
+      "description": "你在整理虚构发行方的月报和服务条款，想把本月发行量、谁能直接赎回以及费用和时限写清楚。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 mint、direct redemption 等在本场景里的意思。",
+        "用 10 分钟逐句练习。把条款改成只有获批的个人可以直接赎回，处理时间最长为两个工作日。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-stable-redemption-6129d57c9b52",
+        "crypto-line-stable-redemption-a1bd198649d3",
+        "crypto-line-stable-redemption-e46eb02cf4de",
+        "crypto-line-stable-redemption-6903c2152f57",
+        "crypto-line-stable-redemption-233256fb8c99"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-stable-redemption-6129d57c9b52",
+            "crypto-line-stable-redemption-a1bd198649d3",
+            "crypto-line-stable-redemption-e46eb02cf4de",
+            "crypto-line-stable-redemption-6903c2152f57",
+            "crypto-line-stable-redemption-233256fb8c99"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-stable-redemption-6129d57c9b52",
+            "crypto-line-stable-redemption-a1bd198649d3",
+            "crypto-line-stable-redemption-e46eb02cf4de",
+            "crypto-line-stable-redemption-6903c2152f57",
+            "crypto-line-stable-redemption-233256fb8c99"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-stable-reserves",
+      "stable_key": "crypto-blockchain-english-read-stable-reserves",
+      "unit_id": "crypto-topics-stable",
+      "day": 3,
+      "order": 3,
+      "title": "核对储备构成和余额对应的日期",
+      "lesson_type": "new_content",
+      "description": "一份虚构的六月储备月报在七月发布，你要给图表标上正确日期，并说明现金和短期国债各占多少。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 as of、breakdown of reserves 等在本场景里的意思。",
+        "用 10 分钟逐句练习。换成八月二日发布的七月报告，用一句英文同时给出发布日期和七月三十一日的余额时点。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-stable-reserves-e8c52b92288a",
+        "crypto-line-stable-reserves-5c6dd793d0ee",
+        "crypto-line-stable-reserves-e0246ec7a1ee",
+        "crypto-line-stable-reserves-07787c31cc2c"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-stable-reserves-e8c52b92288a",
+            "crypto-line-stable-reserves-5c6dd793d0ee",
+            "crypto-line-stable-reserves-e0246ec7a1ee",
+            "crypto-line-stable-reserves-07787c31cc2c"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-stable-reserves-e8c52b92288a",
+            "crypto-line-stable-reserves-5c6dd793d0ee",
+            "crypto-line-stable-reserves-e0246ec7a1ee",
+            "crypto-line-stable-reserves-07787c31cc2c"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-stable-attestation",
+      "stable_key": "crypto-blockchain-english-read-stable-attestation",
+      "unit_id": "crypto-topics-stable",
+      "day": 4,
+      "order": 4,
+      "title": "查清会计师的鉴证报告涵盖哪些项目",
+      "lesson_type": "new_content",
+      "description": "同事把虚构月报的标题写成了“发行方通过全面审计”，你要核对会计师实际查验的项目和日期。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 attestation report、tokens outstanding 等在本场景里的意思。",
+        "用 10 分钟逐句练习。将查验范围改成仅核对三月三十一日的现金余额，用一句英文概括。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-stable-attestation-1f69ae2509dc",
+        "crypto-line-stable-attestation-c8d57036d33e",
+        "crypto-line-stable-attestation-f15caa9a0d5d",
+        "crypto-line-stable-attestation-c3eb7e28353f"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-stable-attestation-1f69ae2509dc",
+            "crypto-line-stable-attestation-c8d57036d33e",
+            "crypto-line-stable-attestation-f15caa9a0d5d",
+            "crypto-line-stable-attestation-c3eb7e28353f"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-stable-attestation-1f69ae2509dc",
+            "crypto-line-stable-attestation-c8d57036d33e",
+            "crypto-line-stable-attestation-f15caa9a0d5d",
+            "crypto-line-stable-attestation-c3eb7e28353f"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-stable-versions",
+      "stable_key": "crypto-blockchain-english-read-stable-versions",
+      "unit_id": "crypto-topics-stable",
+      "day": 5,
+      "order": 5,
+      "title": "从钱包公告分清原生版和桥接版",
+      "lesson_type": "new_content",
+      "description": "虚构钱包在 Pine 网络上列出同一种稳定币的两个版本，你要根据发行来源和合约信息判断更名通知涉及哪一项。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 native token、bridged version 等在本场景里的意思。",
+        "用 10 分钟逐句练习。把公告条件改成两个版本的代币代码不同，但使用同一个图标。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-stable-versions-8e912cb71b37",
+        "crypto-line-stable-versions-f09bfe84613b",
+        "crypto-line-stable-versions-e0018cc9e15e",
+        "crypto-line-stable-versions-876a1950918f",
+        "crypto-line-stable-versions-80edf3ac047a"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-stable-versions-8e912cb71b37",
+            "crypto-line-stable-versions-f09bfe84613b",
+            "crypto-line-stable-versions-e0018cc9e15e",
+            "crypto-line-stable-versions-876a1950918f",
+            "crypto-line-stable-versions-80edf3ac047a"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-stable-versions-8e912cb71b37",
+            "crypto-line-stable-versions-f09bfe84613b",
+            "crypto-line-stable-versions-e0018cc9e15e",
+            "crypto-line-stable-versions-876a1950918f",
+            "crypto-line-stable-versions-80edf3ac047a"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-stable-review",
+      "stable_key": "crypto-blockchain-english-read-stable-review",
+      "unit_id": "crypto-topics-stable",
+      "day": 6,
+      "order": 6,
+      "title": "合读市场简报、赎回公告和储备报告",
+      "lesson_type": "review",
+      "description": "你要给同事一段英文校对意见，防止把虚构材料里不同日期、不同版本和不同用途的数字放在一起解释。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 below its peg、before fees 等在本场景里的意思。",
+        "用 10 分钟逐句练习。把更名公告的适用对象改为原生版，并明确桥接版保留原名。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "crypto-line-stable-peg-0227f8475703",
+        "crypto-line-stable-redemption-6129d57c9b52",
+        "crypto-line-stable-reserves-e8c52b92288a",
+        "crypto-line-stable-attestation-1f69ae2509dc",
+        "crypto-line-stable-versions-8e912cb71b37"
+      ],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-stable-peg-0227f8475703",
+            "crypto-line-stable-redemption-6129d57c9b52",
+            "crypto-line-stable-reserves-e8c52b92288a",
+            "crypto-line-stable-attestation-1f69ae2509dc",
+            "crypto-line-stable-versions-8e912cb71b37"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-stable-peg-0227f8475703",
+            "crypto-line-stable-redemption-6129d57c9b52",
+            "crypto-line-stable-reserves-e8c52b92288a",
+            "crypto-line-stable-attestation-1f69ae2509dc",
+            "crypto-line-stable-versions-8e912cb71b37"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "crypto-line-stable-peg-0227f8475703",
+      "stable_key": "crypto-blockchain-english-line-stable-peg-0227f8475703",
+      "unit_id": "crypto-topics-stable",
+      "lesson_id": "crypto-read-stable-peg",
+      "day": 1,
+      "order": 1,
+      "english": "The issuer sets a target of one dollar per token.",
+      "chinese": "发行方把每枚代币的目标价格定为一美元。",
+      "scene": "你在校对一份虚构的稳定币行情简报，需要分清哪一处写目标，哪一处写市场成交价。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "a target of"
+      ],
+      "core_patterns": [
+        "用 of 引出目标数值，实际价格要看成交记录。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-stable",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-stable-peg-0e775425867b",
+      "stable_key": "crypto-blockchain-english-line-stable-peg-0e775425867b",
+      "unit_id": "crypto-topics-stable",
+      "lesson_id": "crypto-read-stable-peg",
+      "day": 1,
+      "order": 2,
+      "english": "The stablecoin briefly traded below its peg on Monday.",
+      "chinese": "周一，这种稳定币的成交价曾短暂低于锚定水平。",
+      "scene": "你在校对一份虚构的稳定币行情简报，需要分清哪一处写目标，哪一处写市场成交价。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "traded below its peg"
+      ],
+      "core_patterns": [
+        "把 below 换成 above，就能描述向上偏离。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-stable",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-stable-peg-bc03ca3101ed",
+      "stable_key": "crypto-blockchain-english-line-stable-peg-bc03ca3101ed",
+      "unit_id": "crypto-topics-stable",
+      "lesson_id": "crypto-read-stable-peg",
+      "day": 1,
+      "order": 3,
+      "english": "At its lowest point, the token traded at 98 cents.",
+      "chinese": "这种代币的最低成交价为九十八美分。",
+      "scene": "你在校对一份虚构的稳定币行情简报，需要分清哪一处写目标，哪一处写市场成交价。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "At its lowest point"
+      ],
+      "core_patterns": [
+        "引出一段时间内的最低点，最高点可用 at its highest point。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-stable",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-stable-peg-ed21400b51b3",
+      "stable_key": "crypto-blockchain-english-line-stable-peg-ed21400b51b3",
+      "unit_id": "crypto-topics-stable",
+      "lesson_id": "crypto-read-stable-peg",
+      "day": 1,
+      "order": 4,
+      "english": "By noon, the price was back near one dollar.",
+      "chinese": "到中午时，价格已回到接近一美元的水平。",
+      "scene": "你在校对一份虚构的稳定币行情简报，需要分清哪一处写目标，哪一处写市场成交价。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "back near"
+      ],
+      "core_patterns": [
+        "near 表示接近，写成 back at one dollar 则表示回到了一美元。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-stable",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-stable-peg-213b5094cf15",
+      "stable_key": "crypto-blockchain-english-line-stable-peg-213b5094cf15",
+      "unit_id": "crypto-topics-stable",
+      "lesson_id": "crypto-read-stable-peg",
+      "day": 1,
+      "order": 5,
+      "english": "The chart labels Monday's brief dip as a depeg.",
+      "chinese": "图表把周一的短暂下跌标为一次脱锚。",
+      "scene": "你在校对一份虚构的稳定币行情简报，需要分清哪一处写目标，哪一处写市场成交价。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "labels Monday's brief dip as a depeg"
+      ],
+      "core_patterns": [
+        "这里用 label 后接事件，再用 as 引出图表给它的名称。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-stable",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-stable-redemption-6129d57c9b52",
+      "stable_key": "crypto-blockchain-english-line-stable-redemption-6129d57c9b52",
+      "unit_id": "crypto-topics-stable",
+      "lesson_id": "crypto-read-stable-redemption",
+      "day": 2,
+      "order": 1,
+      "english": "The issuer minted two million new tokens in May.",
+      "chinese": "发行方在五月新铸造了两百万枚代币。",
+      "scene": "你在整理虚构发行方的月报和服务条款，想把本月发行量、谁能直接赎回以及费用和时限写清楚。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "minted two million"
+      ],
+      "core_patterns": [
+        "这里写当月新发行的数量，不能直接当作月末流通量。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-stable",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-stable-redemption-a1bd198649d3",
+      "stable_key": "crypto-blockchain-english-line-stable-redemption-a1bd198649d3",
+      "unit_id": "crypto-topics-stable",
+      "lesson_id": "crypto-read-stable-redemption",
+      "day": 2,
+      "order": 2,
+      "english": "The report lists redemptions separately from new issuance.",
+      "chinese": "报告将赎回量和新发行量分开列示。",
+      "scene": "你在整理虚构发行方的月报和服务条款，想把本月发行量、谁能直接赎回以及费用和时限写清楚。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "separately from"
+      ],
+      "core_patterns": [
+        "介绍报表时，用 separately from 说明两个项目分开统计。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-stable",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-stable-redemption-e46eb02cf4de",
+      "stable_key": "crypto-blockchain-english-line-stable-redemption-e46eb02cf4de",
+      "unit_id": "crypto-topics-stable",
+      "lesson_id": "crypto-read-stable-redemption",
+      "day": 2,
+      "order": 3,
+      "english": "Only approved businesses are eligible for direct redemption.",
+      "chinese": "只有获批的企业才有资格直接向发行方赎回。",
+      "scene": "你在整理虚构发行方的月报和服务条款，想把本月发行量、谁能直接赎回以及费用和时限写清楚。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "Only approved businesses"
+      ],
+      "core_patterns": [
+        "Only 限定适用对象，approved 表示已经获批。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-stable",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-stable-redemption-6903c2152f57",
+      "stable_key": "crypto-blockchain-english-line-stable-redemption-6903c2152f57",
+      "unit_id": "crypto-topics-stable",
+      "lesson_id": "crypto-read-stable-redemption",
+      "day": 2,
+      "order": 4,
+      "english": "The stated rate is one dollar per token before fees.",
+      "chinese": "列明的赎回价为每枚一美元，尚未扣费。",
+      "scene": "你在整理虚构发行方的月报和服务条款，想把本月发行量、谁能直接赎回以及费用和时限写清楚。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "before fees"
+      ],
+      "core_patterns": [
+        "说明列出的价格尚未扣费，扣费后可用 after fees。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-stable",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-stable-redemption-233256fb8c99",
+      "stable_key": "crypto-blockchain-english-line-stable-redemption-233256fb8c99",
+      "unit_id": "crypto-topics-stable",
+      "lesson_id": "crypto-read-stable-redemption",
+      "day": 2,
+      "order": 5,
+      "english": "Processing may take up to three business days.",
+      "chinese": "处理时间可能长达三个工作日。",
+      "scene": "你在整理虚构发行方的月报和服务条款，想把本月发行量、谁能直接赎回以及费用和时限写清楚。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "up to three business days"
+      ],
+      "core_patterns": [
+        "up to 给出上限，business days 按工作日计算。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-stable",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-stable-reserves-e8c52b92288a",
+      "stable_key": "crypto-blockchain-english-line-stable-reserves-e8c52b92288a",
+      "unit_id": "crypto-topics-stable",
+      "lesson_id": "crypto-read-stable-reserves",
+      "day": 3,
+      "order": 1,
+      "english": "The issuer published its June reserve report on July 8.",
+      "chinese": "发行方在七月八日发布了六月储备报告。",
+      "scene": "一份虚构的六月储备月报在七月发布，你要给图表标上正确日期，并说明现金和短期国债各占多少。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "published its June reserve report"
+      ],
+      "core_patterns": [
+        "June 修饰报告的所属月份，on July 8 给出发布日期。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-stable",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-stable-reserves-5c6dd793d0ee",
+      "stable_key": "crypto-blockchain-english-line-stable-reserves-5c6dd793d0ee",
+      "unit_id": "crypto-topics-stable",
+      "lesson_id": "crypto-read-stable-reserves",
+      "day": 3,
+      "order": 2,
+      "english": "The table shows reserve balances as of June 30.",
+      "chinese": "表格列出截至六月三十日的储备余额。",
+      "scene": "一份虚构的六月储备月报在七月发布，你要给图表标上正确日期，并说明现金和短期国债各占多少。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "as of June 30"
+      ],
+      "core_patterns": [
+        "用 as of 标出余额对应的日期，引用表格时保留这一限定。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-stable",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-stable-reserves-e0246ec7a1ee",
+      "stable_key": "crypto-blockchain-english-line-stable-reserves-e0246ec7a1ee",
+      "unit_id": "crypto-topics-stable",
+      "lesson_id": "crypto-read-stable-reserves",
+      "day": 3,
+      "order": 3,
+      "english": "Cash accounted for a quarter of the reserves.",
+      "chinese": "现金占储备资产的四分之一。",
+      "scene": "一份虚构的六月储备月报在七月发布，你要给图表标上正确日期，并说明现金和短期国债各占多少。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "accounted for a quarter"
+      ],
+      "core_patterns": [
+        "主语写资产类别，accounted for 后面接它所占的比例。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-stable",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-stable-reserves-07787c31cc2c",
+      "stable_key": "crypto-blockchain-english-line-stable-reserves-07787c31cc2c",
+      "unit_id": "crypto-topics-stable",
+      "lesson_id": "crypto-read-stable-reserves",
+      "day": 3,
+      "order": 4,
+      "english": "The issuer held the remaining three quarters in Treasury bills.",
+      "chinese": "其余四分之三的储备是发行方持有的短期国债。",
+      "scene": "一份虚构的六月储备月报在七月发布，你要给图表标上正确日期，并说明现金和短期国债各占多少。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "the remaining three quarters"
+      ],
+      "core_patterns": [
+        "remaining 接前文已说过的占比，说明其余部分。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-stable",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-stable-attestation-1f69ae2509dc",
+      "stable_key": "crypto-blockchain-english-line-stable-attestation-1f69ae2509dc",
+      "unit_id": "crypto-topics-stable",
+      "lesson_id": "crypto-read-stable-attestation",
+      "day": 4,
+      "order": 1,
+      "english": "An independent accounting firm examined the issuer's reserve statement.",
+      "chinese": "一家独立会计师事务所查验了发行方的储备声明。",
+      "scene": "同事把虚构月报的标题写成了“发行方通过全面审计”，你要核对会计师实际查验的项目和日期。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "examined the issuer's reserve statement"
+      ],
+      "core_patterns": [
+        "找出 examined 后面的对象，确认事务所查验的是哪份材料。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-stable",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-stable-attestation-c8d57036d33e",
+      "stable_key": "crypto-blockchain-english-line-stable-attestation-c8d57036d33e",
+      "unit_id": "crypto-topics-stable",
+      "lesson_id": "crypto-read-stable-attestation",
+      "day": 4,
+      "order": 2,
+      "english": "The attestation report covers a single date, June 30.",
+      "chinese": "这份鉴证报告只涉及六月三十日这一天。",
+      "scene": "同事把虚构月报的标题写成了“发行方通过全面审计”，你要核对会计师实际查验的项目和日期。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "covers a single date"
+      ],
+      "core_patterns": [
+        "a single date 把范围限定在一天，逗号后点明具体日期。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-stable",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-stable-attestation-f15caa9a0d5d",
+      "stable_key": "crypto-blockchain-english-line-stable-attestation-f15caa9a0d5d",
+      "unit_id": "crypto-topics-stable",
+      "lesson_id": "crypto-read-stable-attestation",
+      "day": 4,
+      "order": 3,
+      "english": "The firm also checked the number of tokens outstanding that day.",
+      "chinese": "事务所还核对了当天发行在外的代币数量。",
+      "scene": "同事把虚构月报的标题写成了“发行方通过全面审计”，你要核对会计师实际查验的项目和日期。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "the number of tokens outstanding"
+      ],
+      "core_patterns": [
+        "the number of 引出数量，outstanding 放在 tokens 后面，说明统计的是当时仍在外的代币。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-stable",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-stable-attestation-c3eb7e28353f",
+      "stable_key": "crypto-blockchain-english-line-stable-attestation-c3eb7e28353f",
+      "unit_id": "crypto-topics-stable",
+      "lesson_id": "crypto-read-stable-attestation",
+      "day": 4,
+      "order": 4,
+      "english": "The firm did not conduct a full audit of the issuer's financial statements.",
+      "chinese": "事务所没有对发行方的财务报表进行全面审计。",
+      "scene": "同事把虚构月报的标题写成了“发行方通过全面审计”，你要核对会计师实际查验的项目和日期。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "conduct a full audit of"
+      ],
+      "core_patterns": [
+        "说明审计范围时，of 后面要写清审计对象。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-stable",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-stable-versions-8e912cb71b37",
+      "stable_key": "crypto-blockchain-english-line-stable-versions-8e912cb71b37",
+      "unit_id": "crypto-topics-stable",
+      "lesson_id": "crypto-read-stable-versions",
+      "day": 5,
+      "order": 1,
+      "english": "We issue the native token directly on the Pine network.",
+      "chinese": "我们直接在 Pine 网络上发行原生代币。",
+      "scene": "虚构钱包在 Pine 网络上列出同一种稳定币的两个版本，你要根据发行来源和合约信息判断更名通知涉及哪一项。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "issue the native token"
+      ],
+      "core_patterns": [
+        "这里的 we 指发布公告的发行方，directly 强调直接发行。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-stable",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-stable-versions-f09bfe84613b",
+      "stable_key": "crypto-blockchain-english-line-stable-versions-f09bfe84613b",
+      "unit_id": "crypto-topics-stable",
+      "lesson_id": "crypto-read-stable-versions",
+      "day": 5,
+      "order": 2,
+      "english": "An independent bridge operator manages the bridged version.",
+      "chinese": "桥接版由一家独立的跨链桥运营方管理。",
+      "scene": "虚构钱包在 Pine 网络上列出同一种稳定币的两个版本，你要根据发行来源和合约信息判断更名通知涉及哪一项。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "bridge operator"
+      ],
+      "core_patterns": [
+        "operator 指运营方，bridged 用来修饰经过桥接的版本。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-stable",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-stable-versions-e0018cc9e15e",
+      "stable_key": "crypto-blockchain-english-line-stable-versions-e0018cc9e15e",
+      "unit_id": "crypto-topics-stable",
+      "lesson_id": "crypto-read-stable-versions",
+      "day": 5,
+      "order": 3,
+      "english": "Both versions appear under the same ticker in this wallet.",
+      "chinese": "在这款钱包里，两个版本显示的代币代码相同。",
+      "scene": "虚构钱包在 Pine 网络上列出同一种稳定币的两个版本，你要根据发行来源和合约信息判断更名通知涉及哪一项。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "under the same ticker"
+      ],
+      "core_patterns": [
+        "描述列表中的显示方式时，用 appear under 引出显示的代码或名称。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-stable",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-stable-versions-876a1950918f",
+      "stable_key": "crypto-blockchain-english-line-stable-versions-876a1950918f",
+      "unit_id": "crypto-topics-stable",
+      "lesson_id": "crypto-read-stable-versions",
+      "day": 5,
+      "order": 4,
+      "english": "The details panel lists a different contract address for each version.",
+      "chinese": "详情面板为两个版本列出了不同的合约地址。",
+      "scene": "虚构钱包在 Pine 网络上列出同一种稳定币的两个版本，你要根据发行来源和合约信息判断更名通知涉及哪一项。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "for each version"
+      ],
+      "core_patterns": [
+        "each 后接单数，强调每个版本各有对应的地址。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-stable",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-stable-versions-80edf3ac047a",
+      "stable_key": "crypto-blockchain-english-line-stable-versions-80edf3ac047a",
+      "unit_id": "crypto-topics-stable",
+      "lesson_id": "crypto-read-stable-versions",
+      "day": 5,
+      "order": 5,
+      "english": "The name change applies only to the bridged token.",
+      "chinese": "这次更名仅涉及桥接代币。",
+      "scene": "虚构钱包在 Pine 网络上列出同一种稳定币的两个版本，你要根据发行来源和合约信息判断更名通知涉及哪一项。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "applies only to"
+      ],
+      "core_patterns": [
+        "用 applies only to 划定公告适用的范围。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-stable",
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "status": "draft"
+}

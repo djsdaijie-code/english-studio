@@ -1,0 +1,1105 @@
+{
+  "specification_version": "1.1",
+  "unit_id": "car-models-newenergy",
+  "stable_key": "global-car-logos-unit-newenergy",
+  "course_id": "global-car-logos",
+  "level_id": "car-stage-china",
+  "order": 6,
+  "title": "理想、蔚来、极氪、问界与小米",
+  "description": "按字母、数字和版本后缀辨认新能源车。",
+  "difficulty": "elementary",
+  "estimated_days": 6,
+  "learning_goals": [
+    "按字母、数字和版本后缀辨认新能源车。",
+    "读英文资料，能区分已知事实和仍需核对的信息。"
+  ],
+  "core_vocabulary": [
+    "five-seat SUV",
+    "seat count",
+    "can be misleading",
+    "on the label",
+    "end in",
+    "coupe SUV",
+    "model code",
+    "leading zeros",
+    "shooting brake",
+    "trim level",
+    "seating layout",
+    "a separate model",
+    "body type",
+    "model name",
+    "a version of"
+  ],
+  "core_patterns": [
+    "Which brand makes ...?",
+    "What does ... mean here?",
+    "Does the listing say ...?"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 4,
+    "unit_days": 6,
+    "review_day": 6,
+    "assessment_day": 6
+  },
+  "lessons": [
+    {
+      "lesson_id": "car-day-li-auto-models-and-seats",
+      "stable_key": "global-car-logos-lesson-li-auto-models-and-seats",
+      "unit_id": "car-models-newenergy",
+      "day": 1,
+      "order": 1,
+      "title": "理想 L7 的 7 代表七座吗",
+      "lesson_type": "new_content",
+      "description": "看一张家庭用车对照表，分清车型代号、座位数和车身类型。理想在英文资料中用 Li Auto 指品牌，用 Li L7 这样的写法指具体车型。　Li L6 理想 L6 · Li L7 理想 L7 · Li L8 理想 L8 · Li L9 理想 L9 · Li MEGA 理想 MEGA · Li i6 理想 i6",
+      "learning_goals": [
+        "回想 5 分钟　五座 SUV，seat 放在名词前作修饰时用单数、座位数用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　请把关注点从 L7 换到 L6，问它有多少个座位。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-li-auto-models-and-seats-2a61a0da00de",
+        "car-line-li-auto-models-and-seats-4a0d35139e74",
+        "car-line-li-auto-models-and-seats-02903826b490",
+        "car-line-li-auto-models-and-seats-1dc6566d9fae"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-li-auto-models-and-seats-2a61a0da00de",
+            "car-line-li-auto-models-and-seats-4a0d35139e74",
+            "car-line-li-auto-models-and-seats-02903826b490",
+            "car-line-li-auto-models-and-seats-1dc6566d9fae"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-li-auto-models-and-seats-2a61a0da00de",
+            "car-line-li-auto-models-and-seats-4a0d35139e74",
+            "car-line-li-auto-models-and-seats-02903826b490",
+            "car-line-li-auto-models-and-seats-1dc6566d9fae"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-nio-letters-and-body-styles",
+      "stable_key": "global-car-logos-lesson-nio-letters-and-body-styles",
+      "unit_id": "car-models-newenergy",
+      "day": 2,
+      "order": 2,
+      "title": "蔚来 ET、ES、EC 只差一个字母吗",
+      "lesson_type": "new_content",
+      "description": "把车展的英文展签配回中文图册。遇到尾数相同的车名，先核对前面的字母，再找介绍中的车身类型。　ET5 蔚来 ET5 · ET7 蔚来 ET7 · ES6 蔚来 ES6 · ES8 蔚来 ES8 · EC6 蔚来 EC6",
+      "learning_goals": [
+        "回想 5 分钟　在标签上、以……结尾用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　标签上写的是 ES8。请朋友核对最后的数字。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-nio-letters-and-body-styles-0f4167731dbd",
+        "car-line-nio-letters-and-body-styles-5326006963ee",
+        "car-line-nio-letters-and-body-styles-8317b20e0f7a",
+        "car-line-nio-letters-and-body-styles-ee685cc0ec8d"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-nio-letters-and-body-styles-0f4167731dbd",
+            "car-line-nio-letters-and-body-styles-5326006963ee",
+            "car-line-nio-letters-and-body-styles-8317b20e0f7a",
+            "car-line-nio-letters-and-body-styles-ee685cc0ec8d"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-nio-letters-and-body-styles-0f4167731dbd",
+            "car-line-nio-letters-and-body-styles-5326006963ee",
+            "car-line-nio-letters-and-body-styles-8317b20e0f7a",
+            "car-line-nio-letters-and-body-styles-ee685cc0ec8d"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-zeekr-matching-model-codes",
+      "stable_key": "global-car-logos-lesson-zeekr-matching-model-codes",
+      "unit_id": "car-models-newenergy",
+      "day": 3,
+      "order": 3,
+      "title": "极氪 001、007、009 的零要保留吗",
+      "lesson_type": "new_content",
+      "description": "整理一份英文试驾车名单。表格自动去掉了开头的零，试着用官网的完整车名和车型描述找回正确写法。　001 极氪 001 · 007 极氪 007 · 009 极氪 009 · X 极氪 X · 7X 极氪 7X",
+      "learning_goals": [
+        "回想 5 分钟　车型代号、数字串开头的零用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　表格里只剩 9，提醒对方把完整车名写成 ZEEKR 009。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-zeekr-matching-model-codes-c61d3ad15db0",
+        "car-line-zeekr-matching-model-codes-77e2ea904604",
+        "car-line-zeekr-matching-model-codes-6890274a4072",
+        "car-line-zeekr-matching-model-codes-a6e0924baf1b"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-zeekr-matching-model-codes-c61d3ad15db0",
+            "car-line-zeekr-matching-model-codes-77e2ea904604",
+            "car-line-zeekr-matching-model-codes-6890274a4072",
+            "car-line-zeekr-matching-model-codes-a6e0924baf1b"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-zeekr-matching-model-codes-c61d3ad15db0",
+            "car-line-zeekr-matching-model-codes-77e2ea904604",
+            "car-line-zeekr-matching-model-codes-6890274a4072",
+            "car-line-zeekr-matching-model-codes-a6e0924baf1b"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-aito-model-or-trim",
+      "stable_key": "global-car-logos-lesson-aito-model-or-trim",
+      "unit_id": "car-models-newenergy",
+      "day": 4,
+      "order": 4,
+      "title": "看懂问界车名后的 Ultra",
+      "lesson_type": "new_content",
+      "description": "看一份问界车型对照表。先找 M 开头的车型代号，再核对配置和动力栏，避免把两个版本当成两个车系。　M5 问界 M5 · M7 问界 M7 · M8 问界 M8 · M9 问界 M9",
+      "learning_goals": [
+        "回想 5 分钟　配置级别、座椅布局用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　把问题改为询问表格中 M7 的座位数。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-aito-model-or-trim-6cb7a7377882",
+        "car-line-aito-model-or-trim-ea438df919cf",
+        "car-line-aito-model-or-trim-df8959e13959",
+        "car-line-aito-model-or-trim-de3f2ba4d6e4"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-aito-model-or-trim-6cb7a7377882",
+            "car-line-aito-model-or-trim-ea438df919cf",
+            "car-line-aito-model-or-trim-df8959e13959",
+            "car-line-aito-model-or-trim-de3f2ba4d6e4"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-aito-model-or-trim-6cb7a7377882",
+            "car-line-aito-model-or-trim-ea438df919cf",
+            "car-line-aito-model-or-trim-df8959e13959",
+            "car-line-aito-model-or-trim-de3f2ba4d6e4"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-xiaomi-two-names",
+      "stable_key": "global-car-logos-lesson-xiaomi-two-names",
+      "unit_id": "car-models-newenergy",
+      "day": 5,
+      "order": 5,
+      "title": "SU7 和 YU7，先看第一个字母",
+      "lesson_type": "new_content",
+      "description": "同事把两款小米汽车记成同一款的两种配置。读英文资料，按车身类型和车系名整理笔记。　SU7 小米 SU7 · YU7 小米 YU7",
+      "learning_goals": [
+        "回想 5 分钟　车身类型、车型名称用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　请对方先核对车系名，再看版本。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-xiaomi-two-names-41680c14de48",
+        "car-line-xiaomi-two-names-2092704b3327",
+        "car-line-xiaomi-two-names-fa53dd8b1cc8",
+        "car-line-xiaomi-two-names-700ddec11d2f"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-xiaomi-two-names-41680c14de48",
+            "car-line-xiaomi-two-names-2092704b3327",
+            "car-line-xiaomi-two-names-fa53dd8b1cc8",
+            "car-line-xiaomi-two-names-700ddec11d2f"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-xiaomi-two-names-41680c14de48",
+            "car-line-xiaomi-two-names-2092704b3327",
+            "car-line-xiaomi-two-names-fa53dd8b1cc8",
+            "car-line-xiaomi-two-names-700ddec11d2f"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-review-newenergy",
+      "stable_key": "global-car-logos-recap-newenergy",
+      "unit_id": "car-models-newenergy",
+      "day": 6,
+      "order": 6,
+      "title": "综合复习 · model name / version",
+      "lesson_type": "review",
+      "description": "按字母、数字和版本后缀辨认新能源车。 复习原句后，练一整段新任务。",
+      "learning_goals": [
+        "用 5 分钟回想 车型名称、版本、包括 的英文。",
+        "花 10 分钟读懂原句和车名，10 分钟练变体与整段跟打。",
+        "余下 5 分钟不看参考，读新资料并写出下一步。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "car-line-li-auto-models-and-seats-2a61a0da00de",
+        "car-line-nio-letters-and-body-styles-0f4167731dbd",
+        "car-line-zeekr-matching-model-codes-c61d3ad15db0",
+        "car-line-aito-model-or-trim-6cb7a7377882",
+        "car-line-xiaomi-two-names-41680c14de48"
+      ],
+      "activities": [
+        {
+          "activity_type": "reinforcement",
+          "sentence_ids": [
+            "car-line-li-auto-models-and-seats-2a61a0da00de",
+            "car-line-nio-letters-and-body-styles-0f4167731dbd",
+            "car-line-zeekr-matching-model-codes-c61d3ad15db0",
+            "car-line-aito-model-or-trim-6cb7a7377882",
+            "car-line-xiaomi-two-names-41680c14de48"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-li-auto-models-and-seats-2a61a0da00de",
+            "car-line-nio-letters-and-body-styles-0f4167731dbd",
+            "car-line-zeekr-matching-model-codes-c61d3ad15db0",
+            "car-line-aito-model-or-trim-6cb7a7377882",
+            "car-line-xiaomi-two-names-41680c14de48"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "car-line-li-auto-models-and-seats-2a61a0da00de",
+      "stable_key": "global-car-logos-model-li-auto-models-and-seats-2a61a0da00de",
+      "unit_id": "car-models-newenergy",
+      "lesson_id": "car-day-li-auto-models-and-seats",
+      "day": 1,
+      "order": 1,
+      "english": "Li Auto lists the Li L7 as a five-seat SUV.",
+      "chinese": "理想汽车把理想 L7 列为五座 SUV。",
+      "scene": "看一张家庭用车对照表，分清车型代号、座位数和车身类型。理想在英文资料中用 Li Auto 指品牌，用 Li L7 这样的写法指具体车型。",
+      "difficulty": "elementary",
+      "core_words": [
+        "lists the Li L7 as"
+      ],
+      "core_patterns": [
+        "用 list ... as ... 说明表格把一款车列入了哪一类。",
+        "看理想官方报告封面左上角，把几何图标和旁边的“理想”两字一起认。英文车型名中的 Li 也能帮你认出品牌。这里用外形助记，不猜图形寓意。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "lists the Li L7 as"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-newenergy",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-li-auto-models-and-seats-4a0d35139e74",
+      "stable_key": "global-car-logos-model-li-auto-models-and-seats-4a0d35139e74",
+      "unit_id": "car-models-newenergy",
+      "lesson_id": "car-day-li-auto-models-and-seats",
+      "day": 1,
+      "order": 2,
+      "english": "The Li L8 and Li L9 both have six seats.",
+      "chinese": "理想 L8 和理想 L9 都有六个座位。",
+      "scene": "看一张家庭用车对照表，分清车型代号、座位数和车身类型。理想在英文资料中用 Li Auto 指品牌，用 Li L7 这样的写法指具体车型。",
+      "difficulty": "elementary",
+      "core_words": [
+        "both have"
+      ],
+      "core_patterns": [
+        "两个车型有同一项特征时用 both。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "both have"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-newenergy",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-li-auto-models-and-seats-02903826b490",
+      "stable_key": "global-car-logos-model-li-auto-models-and-seats-02903826b490",
+      "unit_id": "car-models-newenergy",
+      "lesson_id": "car-day-li-auto-models-and-seats",
+      "day": 1,
+      "order": 3,
+      "english": "The Li MEGA is an electric MPV.",
+      "chinese": "理想 MEGA 是一款纯电动 MPV。",
+      "scene": "看一张家庭用车对照表，分清车型代号、座位数和车身类型。理想在英文资料中用 Li Auto 指品牌，用 Li L7 这样的写法指具体车型。",
+      "difficulty": "elementary",
+      "core_words": [
+        "an electric MPV"
+      ],
+      "core_patterns": [
+        "读车型介绍时，先把动力形式和车身类别分开。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "an electric MPV"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-newenergy",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-li-auto-models-and-seats-1dc6566d9fae",
+      "stable_key": "global-car-logos-model-li-auto-models-and-seats-1dc6566d9fae",
+      "unit_id": "car-models-newenergy",
+      "lesson_id": "car-day-li-auto-models-and-seats",
+      "day": 1,
+      "order": 4,
+      "english": "Check the seat count next to each model name.",
+      "chinese": "查看每个车型名旁边标出的座位数。",
+      "scene": "看一张家庭用车对照表，分清车型代号、座位数和车身类型。理想在英文资料中用 Li Auto 指品牌，用 Li L7 这样的写法指具体车型。",
+      "difficulty": "elementary",
+      "core_words": [
+        "seat count"
+      ],
+      "core_patterns": [
+        "核对表格时，next to 指与车名相邻的那个位置。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "seat count"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-newenergy",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-nio-letters-and-body-styles-0f4167731dbd",
+      "stable_key": "global-car-logos-model-nio-letters-and-body-styles-0f4167731dbd",
+      "unit_id": "car-models-newenergy",
+      "lesson_id": "car-day-nio-letters-and-body-styles",
+      "day": 2,
+      "order": 1,
+      "english": "The NIO ET7 is a sedan.",
+      "chinese": "蔚来 ET7 是一款轿车。",
+      "scene": "把车展的英文展签配回中文图册。遇到尾数相同的车名，先核对前面的字母，再找介绍中的车身类型。",
+      "difficulty": "elementary",
+      "core_words": [
+        "a sedan"
+      ],
+      "core_patterns": [
+        "看展签时，sedan 是车身类别。",
+        "蔚来官方用标志上部表达天空和愿景，下部表达大地和行动。两者交会的地平线寄托着希望、可能性和新的开始。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "a sedan"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-newenergy",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-nio-letters-and-body-styles-5326006963ee",
+      "stable_key": "global-car-logos-model-nio-letters-and-body-styles-5326006963ee",
+      "unit_id": "car-models-newenergy",
+      "lesson_id": "car-day-nio-letters-and-body-styles",
+      "day": 2,
+      "order": 2,
+      "english": "The NIO ES6 and EC6 both end in six.",
+      "chinese": "蔚来 ES6 和 EC6 的名称都以 6 结尾。",
+      "scene": "把车展的英文展签配回中文图册。遇到尾数相同的车名，先核对前面的字母，再找介绍中的车身类型。",
+      "difficulty": "elementary",
+      "core_words": [
+        "end in six"
+      ],
+      "core_patterns": [
+        "用 end in 说明一个名字以什么结尾。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "end in six"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-newenergy",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-nio-letters-and-body-styles-8317b20e0f7a",
+      "stable_key": "global-car-logos-model-nio-letters-and-body-styles-8317b20e0f7a",
+      "unit_id": "car-models-newenergy",
+      "lesson_id": "car-day-nio-letters-and-body-styles",
+      "day": 2,
+      "order": 3,
+      "english": "NIO describes the EC6 as a coupe SUV.",
+      "chinese": "蔚来把 EC6 描述为一款轿跑 SUV。",
+      "scene": "把车展的英文展签配回中文图册。遇到尾数相同的车名，先核对前面的字母，再找介绍中的车身类型。",
+      "difficulty": "elementary",
+      "core_words": [
+        "a coupe SUV"
+      ],
+      "core_patterns": [
+        "看完整词组，别读到 coupe 就漏掉后面的 SUV。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "a coupe SUV"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-newenergy",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-nio-letters-and-body-styles-ee685cc0ec8d",
+      "stable_key": "global-car-logos-model-nio-letters-and-body-styles-ee685cc0ec8d",
+      "unit_id": "car-models-newenergy",
+      "lesson_id": "car-day-nio-letters-and-body-styles",
+      "day": 2,
+      "order": 4,
+      "english": "Check the second letter on the label.",
+      "chinese": "核对标签上的第二个字母。",
+      "scene": "把车展的英文展签配回中文图册。遇到尾数相同的车名，先核对前面的字母，再找介绍中的车身类型。",
+      "difficulty": "elementary",
+      "core_words": [
+        "second letter"
+      ],
+      "core_patterns": [
+        "对照相近型号时，可用 second 指明第几个字母。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "second letter"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-newenergy",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-zeekr-matching-model-codes-c61d3ad15db0",
+      "stable_key": "global-car-logos-model-zeekr-matching-model-codes-c61d3ad15db0",
+      "unit_id": "car-models-newenergy",
+      "lesson_id": "car-day-zeekr-matching-model-codes",
+      "day": 3,
+      "order": 1,
+      "english": "Keep both zeros in the name ZEEKR 001.",
+      "chinese": "写极氪 001 的车名时要保留两个零。",
+      "scene": "整理一份英文试驾车名单。表格自动去掉了开头的零，试着用官网的完整车名和车型描述找回正确写法。",
+      "difficulty": "elementary",
+      "core_words": [
+        "both zeros"
+      ],
+      "core_patterns": [
+        "用 both 强调两个都要保留。",
+        "认 ZEEKR 字标时可以分成 ZE、E、KR。官方把三部分分别联系到从零开始、电动时代的演进和氪元素。这是英文品牌名的解释，不能用来推断图形标志的寓意。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "both zeros"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-newenergy",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-zeekr-matching-model-codes-77e2ea904604",
+      "stable_key": "global-car-logos-model-zeekr-matching-model-codes-77e2ea904604",
+      "unit_id": "car-models-newenergy",
+      "lesson_id": "car-day-zeekr-matching-model-codes",
+      "day": 3,
+      "order": 2,
+      "english": "The ZEEKR 007 is a sedan.",
+      "chinese": "极氪 007 是一款轿车。",
+      "scene": "整理一份英文试驾车名单。表格自动去掉了开头的零，试着用官网的完整车名和车型描述找回正确写法。",
+      "difficulty": "elementary",
+      "core_words": [
+        "a sedan"
+      ],
+      "core_patterns": [
+        "在同一品牌的名单中用车身类别复核车型编号。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "a sedan"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-newenergy",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-zeekr-matching-model-codes-6890274a4072",
+      "stable_key": "global-car-logos-model-zeekr-matching-model-codes-6890274a4072",
+      "unit_id": "car-models-newenergy",
+      "lesson_id": "car-day-zeekr-matching-model-codes",
+      "day": 3,
+      "order": 3,
+      "english": "The ZEEKR 009 is an electric MPV.",
+      "chinese": "极氪 009 是一款纯电动 MPV。",
+      "scene": "整理一份英文试驾车名单。表格自动去掉了开头的零，试着用官网的完整车名和车型描述找回正确写法。",
+      "difficulty": "elementary",
+      "core_words": [
+        "an electric MPV"
+      ],
+      "core_patterns": [
+        "字母组合 MPV 指多用途汽车。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "an electric MPV"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-newenergy",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-zeekr-matching-model-codes-a6e0924baf1b",
+      "stable_key": "global-car-logos-model-zeekr-matching-model-codes-a6e0924baf1b",
+      "unit_id": "car-models-newenergy",
+      "lesson_id": "car-day-zeekr-matching-model-codes",
+      "day": 3,
+      "order": 4,
+      "english": "The ZEEKR X and the ZEEKR 7X are different models.",
+      "chinese": "极氪 X 和极氪 7X 是两款不同的车。",
+      "scene": "整理一份英文试驾车名单。表格自动去掉了开头的零，试着用官网的完整车名和车型描述找回正确写法。",
+      "difficulty": "elementary",
+      "core_words": [
+        "different models"
+      ],
+      "core_patterns": [
+        "同一品牌下，字母相同也要确认数字是否完整。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "different models"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-newenergy",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-aito-model-or-trim-6cb7a7377882",
+      "stable_key": "global-car-logos-model-aito-model-or-trim-6cb7a7377882",
+      "unit_id": "car-models-newenergy",
+      "lesson_id": "car-day-aito-model-or-trim",
+      "day": 4,
+      "order": 1,
+      "english": "AITO lists the M5 and M7 as separate models.",
+      "chinese": "问界把 M5 和 M7 分列为两个车型。",
+      "scene": "看一份问界车型对照表。先找 M 开头的车型代号，再核对配置和动力栏，避免把两个版本当成两个车系。",
+      "difficulty": "elementary",
+      "core_words": [
+        "separate models"
+      ],
+      "core_patterns": [
+        "比较两个车系时，先找各自的代号。",
+        "赛力斯公开的商标资料把一款图形称为“AITO 盾牌 logo”。可以将盾形轮廓与 AITO 四个字母配对记忆。资料只支持辨认外形，未据此推断象征意义。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "separate models"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-newenergy",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-aito-model-or-trim-ea438df919cf",
+      "stable_key": "global-car-logos-model-aito-model-or-trim-ea438df919cf",
+      "unit_id": "car-models-newenergy",
+      "lesson_id": "car-day-aito-model-or-trim",
+      "day": 4,
+      "order": 2,
+      "english": "Ultra is part of the trim name on this M5.",
+      "chinese": "这辆 M5 上的 Ultra 是配置名称的一部分。",
+      "scene": "看一份问界车型对照表。先找 M 开头的车型代号，再核对配置和动力栏，避免把两个版本当成两个车系。",
+      "difficulty": "elementary",
+      "core_words": [
+        "trim name"
+      ],
+      "core_patterns": [
+        "用 trim 指车款的配置级别。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "trim name"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-newenergy",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-aito-model-or-trim-df8959e13959",
+      "stable_key": "global-car-logos-model-aito-model-or-trim-df8959e13959",
+      "unit_id": "car-models-newenergy",
+      "lesson_id": "car-day-aito-model-or-trim",
+      "day": 4,
+      "order": 3,
+      "english": "The AITO M7 announcement lists two seating layouts.",
+      "chinese": "问界 M7 的这份发布公告列出了两种座椅布局。",
+      "scene": "看一份问界车型对照表。先找 M 开头的车型代号，再核对配置和动力栏，避免把两个版本当成两个车系。",
+      "difficulty": "elementary",
+      "core_words": [
+        "seating layouts"
+      ],
+      "core_patterns": [
+        "把座椅布局与车型名称分开读。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "seating layouts"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-newenergy",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-aito-model-or-trim-de3f2ba4d6e4",
+      "stable_key": "global-car-logos-model-aito-model-or-trim-de3f2ba4d6e4",
+      "unit_id": "car-models-newenergy",
+      "lesson_id": "car-day-aito-model-or-trim",
+      "day": 4,
+      "order": 4,
+      "english": "Which version of the AITO M8 does this row describe?",
+      "chinese": "表格这一行描述的是问界 M8 的哪个版本？",
+      "scene": "看一份问界车型对照表。先找 M 开头的车型代号，再核对配置和动力栏，避免把两个版本当成两个车系。",
+      "difficulty": "elementary",
+      "core_words": [
+        "Which version"
+      ],
+      "core_patterns": [
+        "问清具体版本，不能只凭车系名推断动力类型。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "Which version"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-newenergy",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-xiaomi-two-names-41680c14de48",
+      "stable_key": "global-car-logos-model-xiaomi-two-names-41680c14de48",
+      "unit_id": "car-models-newenergy",
+      "lesson_id": "car-day-xiaomi-two-names",
+      "day": 5,
+      "order": 1,
+      "english": "Xiaomi makes the SU7 and the YU7.",
+      "chinese": "小米生产 SU7 和 YU7。",
+      "scene": "同事把两款小米汽车记成同一款的两种配置。读英文资料，按车身类型和车系名整理笔记。",
+      "difficulty": "elementary",
+      "core_words": [
+        "Xiaomi makes"
+      ],
+      "core_patterns": [
+        "用品牌加 makes 说明车型归属。",
+        "小米官方把标志中的 MI 解释为 Mobile Internet，也提到 Mission Impossible。这里说的是品牌字标，同一字标不能区分车系。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "Xiaomi makes"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-newenergy",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-xiaomi-two-names-2092704b3327",
+      "stable_key": "global-car-logos-model-xiaomi-two-names-2092704b3327",
+      "unit_id": "car-models-newenergy",
+      "lesson_id": "car-day-xiaomi-two-names",
+      "day": 5,
+      "order": 2,
+      "english": "The SU7 is a sedan.",
+      "chinese": "SU7 是轿车。",
+      "scene": "同事把两款小米汽车记成同一款的两种配置。读英文资料，按车身类型和车系名整理笔记。",
+      "difficulty": "elementary",
+      "core_words": [
+        "a sedan"
+      ],
+      "core_patterns": [
+        "读车身类别时抓住 sedan。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "a sedan"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-newenergy",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-xiaomi-two-names-fa53dd8b1cc8",
+      "stable_key": "global-car-logos-model-xiaomi-two-names-fa53dd8b1cc8",
+      "unit_id": "car-models-newenergy",
+      "lesson_id": "car-day-xiaomi-two-names",
+      "day": 5,
+      "order": 3,
+      "english": "The YU7 is an SUV.",
+      "chinese": "YU7 是 SUV。",
+      "scene": "同事把两款小米汽车记成同一款的两种配置。读英文资料，按车身类型和车系名整理笔记。",
+      "difficulty": "elementary",
+      "core_words": [
+        "an SUV"
+      ],
+      "core_patterns": [
+        "按字母读 SUV，开头用 an。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "an SUV"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-newenergy",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-xiaomi-two-names-700ddec11d2f",
+      "stable_key": "global-car-logos-model-xiaomi-two-names-700ddec11d2f",
+      "unit_id": "car-models-newenergy",
+      "lesson_id": "car-day-xiaomi-two-names",
+      "day": 5,
+      "order": 4,
+      "english": "The YU7 Pro is a version of the YU7.",
+      "chinese": "YU7 Pro 是 YU7 的一个版本。",
+      "scene": "同事把两款小米汽车记成同一款的两种配置。读英文资料，按车身类型和车系名整理笔记。",
+      "difficulty": "elementary",
+      "core_words": [
+        "a version of"
+      ],
+      "core_patterns": [
+        "区分一款车的不同版本和不同车系。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "a version of"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-newenergy",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "content_version": "0.1.0",
+  "status": "draft"
+}

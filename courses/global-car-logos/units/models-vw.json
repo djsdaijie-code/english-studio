@@ -1,0 +1,756 @@
+{
+  "specification_version": "1.1",
+  "unit_id": "car-models-vw",
+  "stable_key": "global-car-logos-unit-vw",
+  "course_id": "global-car-logos",
+  "level_id": "car-stage-china-global",
+  "order": 3,
+  "title": "大众 · 一汽、上汽与海外名称",
+  "description": "核对中国和美国车名，保留厂商与尾标信息。",
+  "difficulty": "elementary",
+  "estimated_days": 4,
+  "learning_goals": [
+    "核对中国和美国车名，保留厂商与尾标信息。",
+    "读英文资料，能区分已知事实和仍需核对的信息。"
+  ],
+  "core_vocabulary": [
+    "a used car listing",
+    "a different model",
+    "model year / trim",
+    "a model list",
+    "under the right heading",
+    "keep the full name",
+    "a hatchback",
+    "an SUV",
+    "or similar"
+  ],
+  "core_patterns": [
+    "Which brand makes ...?",
+    "What does ... mean here?",
+    "Does the listing say ...?"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 5,
+    "unit_days": 4,
+    "review_day": 4,
+    "assessment_day": 4
+  },
+  "lessons": [
+    {
+      "lesson_id": "car-day-volkswagen-faw-sedans",
+      "stable_key": "global-car-logos-lesson-volkswagen-faw-sedans",
+      "unit_id": "car-models-vw",
+      "day": 1,
+      "order": 1,
+      "title": "迈腾、速腾和宝来，别把车系当配置",
+      "lesson_type": "new_content",
+      "description": "朋友找的是迈腾。你看了几条英文车源，要核对车名，还要分清车系、年款和配置。　Magotan 迈腾 · Sagitar 速腾 · Bora 宝来 · Jetta Jetta（美国市场车名）",
+      "learning_goals": [
+        "回想 5 分钟　一条二手车源信息、另一款车型用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　你在找宝来，问卖家这辆是不是宝来。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-volkswagen-faw-sedans-f7d7bc1dd84c",
+        "car-line-volkswagen-faw-sedans-046f53708653",
+        "car-line-volkswagen-faw-sedans-7f4914f0feb7",
+        "car-line-volkswagen-faw-sedans-c118d9135afb",
+        "car-line-volkswagen-faw-sedans-cfec443ed9f6"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-volkswagen-faw-sedans-f7d7bc1dd84c",
+            "car-line-volkswagen-faw-sedans-046f53708653",
+            "car-line-volkswagen-faw-sedans-7f4914f0feb7",
+            "car-line-volkswagen-faw-sedans-c118d9135afb",
+            "car-line-volkswagen-faw-sedans-cfec443ed9f6"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-volkswagen-faw-sedans-f7d7bc1dd84c",
+            "car-line-volkswagen-faw-sedans-046f53708653",
+            "car-line-volkswagen-faw-sedans-7f4914f0feb7",
+            "car-line-volkswagen-faw-sedans-c118d9135afb",
+            "car-line-volkswagen-faw-sedans-cfec443ed9f6"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-volkswagen-saic-names",
+      "stable_key": "global-car-logos-lesson-volkswagen-saic-names",
+      "unit_id": "car-models-vw",
+      "day": 2,
+      "order": 2,
+      "title": "核对帕萨特、朗逸和凌渡 L 的英文名",
+      "lesson_type": "new_content",
+      "description": "你在校对一份中英双语车型表。既要认出上汽大众的车名，又要保留名称里的字母和数字。　Passat 帕萨特 · Lavida 朗逸 · Lamando L 凌渡 L · ID.3 · Santana 桑塔纳",
+      "learning_goals": [
+        "回想 5 分钟　一份车型清单、放在正确的栏目下用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　同事漏打了 ID.3 中的句点，提醒他补上。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-volkswagen-saic-names-3ca77722ed70",
+        "car-line-volkswagen-saic-names-a9e7ad3c1522",
+        "car-line-volkswagen-saic-names-f7729778aeb6",
+        "car-line-volkswagen-saic-names-3b01fb794060"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-volkswagen-saic-names-3ca77722ed70",
+            "car-line-volkswagen-saic-names-a9e7ad3c1522",
+            "car-line-volkswagen-saic-names-f7729778aeb6",
+            "car-line-volkswagen-saic-names-3b01fb794060"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-volkswagen-saic-names-3ca77722ed70",
+            "car-line-volkswagen-saic-names-a9e7ad3c1522",
+            "car-line-volkswagen-saic-names-f7729778aeb6",
+            "car-line-volkswagen-saic-names-3b01fb794060"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-volkswagen-hatchback-suv",
+      "stable_key": "global-car-logos-lesson-volkswagen-hatchback-suv",
+      "unit_id": "car-models-vw",
+      "day": 3,
+      "order": 3,
+      "title": "从高尔夫到途观 L，分清掀背车与 SUV",
+      "lesson_type": "new_content",
+      "description": "两份租车清单都列了大众品牌。你要找一辆 SUV，先看车身类型，再确认交付时能否拿到指定车型。　Golf 高尔夫 · Tiguan L 途观 L · Tayron 探岳 · Teramont 途昂 · T-ROC 探歌",
+      "learning_goals": [
+        "回想 5 分钟　一辆掀背车、一辆运动型多用途车用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　改为询问探岳是否能订到。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-volkswagen-hatchback-suv-509ce0c77eaf",
+        "car-line-volkswagen-hatchback-suv-060b4f0612b1",
+        "car-line-volkswagen-hatchback-suv-5b4d25c9032a",
+        "car-line-volkswagen-hatchback-suv-3f1743257d42"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-volkswagen-hatchback-suv-509ce0c77eaf",
+            "car-line-volkswagen-hatchback-suv-060b4f0612b1",
+            "car-line-volkswagen-hatchback-suv-5b4d25c9032a",
+            "car-line-volkswagen-hatchback-suv-3f1743257d42"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-volkswagen-hatchback-suv-509ce0c77eaf",
+            "car-line-volkswagen-hatchback-suv-060b4f0612b1",
+            "car-line-volkswagen-hatchback-suv-5b4d25c9032a",
+            "car-line-volkswagen-hatchback-suv-3f1743257d42"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-review-vw",
+      "stable_key": "global-car-logos-recap-vw",
+      "unit_id": "car-models-vw",
+      "day": 4,
+      "order": 4,
+      "title": "综合复习 · vehicle listing / model year",
+      "lesson_type": "review",
+      "description": "核对中国和美国车名，保留厂商与尾标信息。 复习原句后，练一整段新任务。",
+      "learning_goals": [
+        "用 5 分钟回想 车源信息、年款、合资企业 的英文。",
+        "花 10 分钟读懂原句和车名，10 分钟练变体与整段跟打。",
+        "余下 5 分钟不看参考，读新资料并写出下一步。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "car-line-volkswagen-faw-sedans-f7d7bc1dd84c",
+        "car-line-volkswagen-saic-names-3ca77722ed70",
+        "car-line-volkswagen-hatchback-suv-509ce0c77eaf"
+      ],
+      "activities": [
+        {
+          "activity_type": "reinforcement",
+          "sentence_ids": [
+            "car-line-volkswagen-faw-sedans-f7d7bc1dd84c",
+            "car-line-volkswagen-saic-names-3ca77722ed70",
+            "car-line-volkswagen-hatchback-suv-509ce0c77eaf"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-volkswagen-faw-sedans-f7d7bc1dd84c",
+            "car-line-volkswagen-saic-names-3ca77722ed70",
+            "car-line-volkswagen-hatchback-suv-509ce0c77eaf"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "car-line-volkswagen-faw-sedans-f7d7bc1dd84c",
+      "stable_key": "global-car-logos-model-volkswagen-faw-sedans-f7d7bc1dd84c",
+      "unit_id": "car-models-vw",
+      "lesson_id": "car-day-volkswagen-faw-sedans",
+      "day": 1,
+      "order": 1,
+      "english": "I'm looking for a Volkswagen Magotan.",
+      "chinese": "我在找一辆大众迈腾。",
+      "scene": "朋友找的是迈腾。你看了几条英文车源，要核对车名，还要分清车系、年款和配置。",
+      "difficulty": "elementary",
+      "core_words": [
+        "looking for"
+      ],
+      "core_patterns": [
+        "说清想找的车，用品牌加车名。",
+        "先看圆圈，上面是 V，下面是 W。大众在 2019 年发布扁平化的二维标识，方便在数字屏幕等不同场合清楚呈现。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "looking for"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-vw",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/volkswagen.svg",
+        "alt_text": "Volkswagen 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.vw.com",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-volkswagen-faw-sedans-046f53708653",
+      "stable_key": "global-car-logos-model-volkswagen-faw-sedans-046f53708653",
+      "unit_id": "car-models-vw",
+      "lesson_id": "car-day-volkswagen-faw-sedans",
+      "day": 1,
+      "order": 2,
+      "english": "This listing says Sagitar.",
+      "chinese": "这条车源写的是速腾。",
+      "scene": "朋友找的是迈腾。你看了几条英文车源，要核对车名，还要分清车系、年款和配置。",
+      "difficulty": "elementary",
+      "core_words": [
+        "listing says"
+      ],
+      "core_patterns": [
+        "先读车源上实际标注的名字。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "listing says"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-vw",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-volkswagen-faw-sedans-7f4914f0feb7",
+      "stable_key": "global-car-logos-model-volkswagen-faw-sedans-7f4914f0feb7",
+      "unit_id": "car-models-vw",
+      "lesson_id": "car-day-volkswagen-faw-sedans",
+      "day": 1,
+      "order": 3,
+      "english": "The Bora is another sedan from FAW-Volkswagen.",
+      "chinese": "宝来是一汽-大众的另一款轿车。",
+      "scene": "朋友找的是迈腾。你看了几条英文车源，要核对车名，还要分清车系、年款和配置。",
+      "difficulty": "elementary",
+      "core_words": [
+        "another sedan"
+      ],
+      "core_patterns": [
+        "another 表示同类中的另一款。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "another sedan"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-vw",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-volkswagen-faw-sedans-c118d9135afb",
+      "stable_key": "global-car-logos-model-volkswagen-faw-sedans-c118d9135afb",
+      "unit_id": "car-models-vw",
+      "lesson_id": "car-day-volkswagen-faw-sedans",
+      "day": 1,
+      "order": 4,
+      "english": "Is this a different model or just a different trim?",
+      "chinese": "这是另一个车型，还是仅仅配置不同？",
+      "scene": "朋友找的是迈腾。你看了几条英文车源，要核对车名，还要分清车系、年款和配置。",
+      "difficulty": "elementary",
+      "core_words": [
+        "a different trim"
+      ],
+      "core_patterns": [
+        "trim 在车型比较里常指配置级别。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "a different trim"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-vw",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-volkswagen-faw-sedans-cfec443ed9f6",
+      "stable_key": "global-car-logos-model-volkswagen-faw-sedans-cfec443ed9f6",
+      "unit_id": "car-models-vw",
+      "lesson_id": "car-day-volkswagen-faw-sedans",
+      "day": 1,
+      "order": 5,
+      "english": "Which model year is it?",
+      "chinese": "这是哪个年款？",
+      "scene": "朋友找的是迈腾。你看了几条英文车源，要核对车名，还要分清车系、年款和配置。",
+      "difficulty": "elementary",
+      "core_words": [
+        "model year"
+      ],
+      "core_patterns": [
+        "年款与首次上牌时间要分开问。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "model year"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-vw",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-volkswagen-saic-names-3ca77722ed70",
+      "stable_key": "global-car-logos-model-volkswagen-saic-names-3ca77722ed70",
+      "unit_id": "car-models-vw",
+      "lesson_id": "car-day-volkswagen-saic-names",
+      "day": 2,
+      "order": 1,
+      "english": "SAIC Volkswagen lists both the Passat and the Lavida.",
+      "chinese": "上汽大众的目录列有帕萨特和朗逸。",
+      "scene": "你在校对一份中英双语车型表。既要认出上汽大众的车名，又要保留名称里的字母和数字。",
+      "difficulty": "elementary",
+      "core_words": [
+        "lists both"
+      ],
+      "core_patterns": [
+        "读厂商目录时，用 lists 说明列出了哪些车。",
+        "先看圆圈，上面是 V，下面是 W。大众在 2019 年发布扁平化的二维标识，方便在数字屏幕等不同场合清楚呈现。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "lists both"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-vw",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/volkswagen.svg",
+        "alt_text": "Volkswagen 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.vw.com",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-volkswagen-saic-names-a9e7ad3c1522",
+      "stable_key": "global-car-logos-model-volkswagen-saic-names-a9e7ad3c1522",
+      "unit_id": "car-models-vw",
+      "lesson_id": "car-day-volkswagen-saic-names",
+      "day": 2,
+      "order": 2,
+      "english": "In China, the Magotan appears under FAW-Volkswagen.",
+      "chinese": "在中国，迈腾列在一汽-大众名下。",
+      "scene": "你在校对一份中英双语车型表。既要认出上汽大众的车名，又要保留名称里的字母和数字。",
+      "difficulty": "elementary",
+      "core_words": [
+        "appears under"
+      ],
+      "core_patterns": [
+        "under 后接清单中的栏目名。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "appears under"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-vw",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-volkswagen-saic-names-f7729778aeb6",
+      "stable_key": "global-car-logos-model-volkswagen-saic-names-f7729778aeb6",
+      "unit_id": "car-models-vw",
+      "lesson_id": "car-day-volkswagen-saic-names",
+      "day": 2,
+      "order": 3,
+      "english": "Keep the L in Lamando L.",
+      "chinese": "保留凌渡 L 车名里的 L。",
+      "scene": "你在校对一份中英双语车型表。既要认出上汽大众的车名，又要保留名称里的字母和数字。",
+      "difficulty": "elementary",
+      "core_words": [
+        "Keep the L"
+      ],
+      "core_patterns": [
+        "转录车名时，提醒同事不要漏掉字母。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "Keep the L"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-vw",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-volkswagen-saic-names-3b01fb794060",
+      "stable_key": "global-car-logos-model-volkswagen-saic-names-3b01fb794060",
+      "unit_id": "car-models-vw",
+      "lesson_id": "car-day-volkswagen-saic-names",
+      "day": 2,
+      "order": 4,
+      "english": "The number in ID.3 is part of the name.",
+      "chinese": "ID.3 里的数字是车名的一部分。",
+      "scene": "你在校对一份中英双语车型表。既要认出上汽大众的车名，又要保留名称里的字母和数字。",
+      "difficulty": "elementary",
+      "core_words": [
+        "part of the name"
+      ],
+      "core_patterns": [
+        "读到数字时，先判断它是否属于车名。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "part of the name"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-vw",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-volkswagen-hatchback-suv-509ce0c77eaf",
+      "stable_key": "global-car-logos-model-volkswagen-hatchback-suv-509ce0c77eaf",
+      "unit_id": "car-models-vw",
+      "lesson_id": "car-day-volkswagen-hatchback-suv",
+      "day": 3,
+      "order": 1,
+      "english": "The Volkswagen Golf shown here is a hatchback.",
+      "chinese": "这里展示的大众高尔夫是一辆掀背车。",
+      "scene": "两份租车清单都列了大众品牌。你要找一辆 SUV，先看车身类型，再确认交付时能否拿到指定车型。",
+      "difficulty": "elementary",
+      "core_words": [
+        "shown here"
+      ],
+      "core_patterns": [
+        "把判断限定在眼前展示的车。",
+        "先看圆圈，上面是 V，下面是 W。大众在 2019 年发布扁平化的二维标识，方便在数字屏幕等不同场合清楚呈现。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "shown here"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-vw",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/volkswagen.svg",
+        "alt_text": "Volkswagen 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.vw.com",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-volkswagen-hatchback-suv-060b4f0612b1",
+      "stable_key": "global-car-logos-model-volkswagen-hatchback-suv-060b4f0612b1",
+      "unit_id": "car-models-vw",
+      "lesson_id": "car-day-volkswagen-hatchback-suv",
+      "day": 3,
+      "order": 2,
+      "english": "The Tiguan L and the Tayron are both SUVs.",
+      "chinese": "途观 L 和探岳都是 SUV。",
+      "scene": "两份租车清单都列了大众品牌。你要找一辆 SUV，先看车身类型，再确认交付时能否拿到指定车型。",
+      "difficulty": "elementary",
+      "core_words": [
+        "are both SUVs"
+      ],
+      "core_patterns": [
+        "说两种车型都属于某一类别。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "are both SUVs"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-vw",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-volkswagen-hatchback-suv-5b4d25c9032a",
+      "stable_key": "global-car-logos-model-volkswagen-hatchback-suv-5b4d25c9032a",
+      "unit_id": "car-models-vw",
+      "lesson_id": "car-day-volkswagen-hatchback-suv",
+      "day": 3,
+      "order": 3,
+      "english": "I'd like to rent a Tiguan L.",
+      "chinese": "我想租一辆途观 L。",
+      "scene": "两份租车清单都列了大众品牌。你要找一辆 SUV，先看车身类型，再确认交付时能否拿到指定车型。",
+      "difficulty": "elementary",
+      "core_words": [
+        "I'd like to rent"
+      ],
+      "core_patterns": [
+        "向租车行说明想租的具体车型。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "I'd like to rent"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-vw",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-volkswagen-hatchback-suv-3f1743257d42",
+      "stable_key": "global-car-logos-model-volkswagen-hatchback-suv-3f1743257d42",
+      "unit_id": "car-models-vw",
+      "lesson_id": "car-day-volkswagen-hatchback-suv",
+      "day": 3,
+      "order": 4,
+      "english": "Can you confirm the exact model?",
+      "chinese": "你能确认具体车型吗？",
+      "scene": "两份租车清单都列了大众品牌。你要找一辆 SUV，先看车身类型，再确认交付时能否拿到指定车型。",
+      "difficulty": "elementary",
+      "core_words": [
+        "the exact model"
+      ],
+      "core_patterns": [
+        "在同级车辆和指定车型之间做区分。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "the exact model"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-vw",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "content_version": "0.1.0",
+  "status": "draft"
+}

@@ -1,0 +1,1 @@
+The service has received the unstaking request, but it's still in the exit queue. The six-hour estimate covers the queue alone. Once the request is processed, the tokens will remain locked for another two days.

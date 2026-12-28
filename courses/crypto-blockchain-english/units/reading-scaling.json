@@ -1,0 +1,1108 @@
+{
+  "specification_version": "1.0",
+  "content_version": "0.1.0",
+  "unit_id": "crypto-topics-scaling",
+  "stable_key": "crypto-blockchain-english-topic-scaling",
+  "course_id": "crypto-blockchain-english",
+  "level_id": "crypto-path-protocol",
+  "order": 8,
+  "title": "从 L1 到 L2 · 网络状态与结算",
+  "description": "读懂不同层上执行、发布、等待与最终完成的区别。",
+  "difficulty": "intermediate",
+  "estimated_days": 6,
+  "learning_goals": [
+    "读懂不同层上执行、发布、等待与最终完成的区别。",
+    "读模拟报价、协议文档和月报，从限定词判断适用范围。"
+  ],
+  "core_vocabulary": [
+    "mainnet",
+    "testnet",
+    "block production",
+    "unaffected",
+    "Layer 1",
+    "Layer 2",
+    "execution",
+    "settlement",
+    "sequencer",
+    "batch",
+    "queued",
+    "backlog",
+    "source",
+    "destination",
+    "estimated arrival",
+    "delivered",
+    "compatible with",
+    "as of",
+    "earlier versions",
+    "untested",
+    "back online",
+    "pending settlement",
+    "in transit",
+    "as of noon"
+  ],
+  "core_patterns": [
+    "by default",
+    "describes its Layer 2 network as",
+    "puts incoming transactions in order",
+    "from L2 to L1",
+    "switch to"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 5,
+    "unit_days": 6,
+    "review_day": 6,
+    "assessment_day": 6
+  },
+  "lessons": [
+    {
+      "lesson_id": "crypto-read-network-scope",
+      "stable_key": "crypto-blockchain-english-read-network-scope",
+      "unit_id": "crypto-topics-scaling",
+      "day": 1,
+      "order": 1,
+      "title": "看清维护通知针对哪个网络",
+      "lesson_type": "new_content",
+      "description": "同事在状态页看到暂停出块的提示，你要核对受影响的网络和服务。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 mainnet、testnet 等在本场景里的意思。",
+        "用 10 分钟逐句练习。维护改为只影响主网浏览器，测试网浏览器仍可用。用一句英文对比两者。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-network-scope-9356c1838e6f",
+        "crypto-line-network-scope-ccd07a2552f8",
+        "crypto-line-network-scope-1425ba6b271f",
+        "crypto-line-network-scope-0df8ddc8d1d4"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-network-scope-9356c1838e6f",
+            "crypto-line-network-scope-ccd07a2552f8",
+            "crypto-line-network-scope-1425ba6b271f",
+            "crypto-line-network-scope-0df8ddc8d1d4"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-network-scope-9356c1838e6f",
+            "crypto-line-network-scope-ccd07a2552f8",
+            "crypto-line-network-scope-1425ba6b271f",
+            "crypto-line-network-scope-0df8ddc8d1d4"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-rollup-stages",
+      "stable_key": "crypto-blockchain-english-read-rollup-stages",
+      "unit_id": "crypto-topics-scaling",
+      "day": 2,
+      "order": 2,
+      "title": "分开读二层执行和一层结算",
+      "lesson_type": "new_content",
+      "description": "整理一份 Rollup 项目简介时，你要把图上的两个用时分别写在执行栏和结算栏。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 Layer 1、Layer 2 等在本场景里的意思。",
+        "用 10 分钟逐句练习。改为说明图中第二列只显示等待一层结算的时间。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-rollup-stages-7bcde48c9ddd",
+        "crypto-line-rollup-stages-ca45339789b9",
+        "crypto-line-rollup-stages-86462f92f971",
+        "crypto-line-rollup-stages-9cd06b130171",
+        "crypto-line-rollup-stages-f284d54a3a33"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-rollup-stages-7bcde48c9ddd",
+            "crypto-line-rollup-stages-ca45339789b9",
+            "crypto-line-rollup-stages-86462f92f971",
+            "crypto-line-rollup-stages-9cd06b130171",
+            "crypto-line-rollup-stages-f284d54a3a33"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-rollup-stages-7bcde48c9ddd",
+            "crypto-line-rollup-stages-ca45339789b9",
+            "crypto-line-rollup-stages-86462f92f971",
+            "crypto-line-rollup-stages-9cd06b130171",
+            "crypto-line-rollup-stages-f284d54a3a33"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-sequencer-backlog",
+      "stable_key": "crypto-blockchain-english-read-sequencer-backlog",
+      "unit_id": "crypto-topics-scaling",
+      "day": 3,
+      "order": 3,
+      "title": "排序器恢复后，批次都提交了吗",
+      "lesson_type": "new_content",
+      "description": "看到排序器已恢复运行，你要对照批次列表，说明还有多少批次排队等候提交。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 sequencer、batch 等在本场景里的意思。",
+        "用 10 分钟逐句练习。原本有三个批次排队，现在其中两个已经提交到一层。用一句话报告还剩几个排队。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-sequencer-backlog-e856dfecbffd",
+        "crypto-line-sequencer-backlog-cee9e2a45048",
+        "crypto-line-sequencer-backlog-d36a008f5fa9",
+        "crypto-line-sequencer-backlog-37a8cedb1305",
+        "crypto-line-sequencer-backlog-38c3debed2dc"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-sequencer-backlog-e856dfecbffd",
+            "crypto-line-sequencer-backlog-cee9e2a45048",
+            "crypto-line-sequencer-backlog-d36a008f5fa9",
+            "crypto-line-sequencer-backlog-37a8cedb1305",
+            "crypto-line-sequencer-backlog-38c3debed2dc"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-sequencer-backlog-e856dfecbffd",
+            "crypto-line-sequencer-backlog-cee9e2a45048",
+            "crypto-line-sequencer-backlog-d36a008f5fa9",
+            "crypto-line-sequencer-backlog-37a8cedb1305",
+            "crypto-line-sequencer-backlog-38c3debed2dc"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-message-delivery",
+      "stable_key": "crypto-blockchain-english-read-message-delivery",
+      "unit_id": "crypto-topics-scaling",
+      "day": 4,
+      "order": 4,
+      "title": "区分跨层消息的预计和实际到达时间",
+      "lesson_type": "new_content",
+      "description": "你在整理跨层消息的时间线，需要分清消息方向、预计等待时间和目标层的送达记录。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 source、destination 等在本场景里的意思。",
+        "用 10 分钟逐句练习。消息方向反过来。用一句英文说明页面只跟踪一层发往二层的消息。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-message-delivery-25df56796587",
+        "crypto-line-message-delivery-f347e15b6b40",
+        "crypto-line-message-delivery-500a9cda9590",
+        "crypto-line-message-delivery-eb0a56977666",
+        "crypto-line-message-delivery-096e092a08b2"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-message-delivery-25df56796587",
+            "crypto-line-message-delivery-f347e15b6b40",
+            "crypto-line-message-delivery-500a9cda9590",
+            "crypto-line-message-delivery-eb0a56977666",
+            "crypto-line-message-delivery-096e092a08b2"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-message-delivery-25df56796587",
+            "crypto-line-message-delivery-f347e15b6b40",
+            "crypto-line-message-delivery-500a9cda9590",
+            "crypto-line-message-delivery-eb0a56977666",
+            "crypto-line-message-delivery-096e092a08b2"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-upgrade-compatibility",
+      "stable_key": "crypto-blockchain-english-read-upgrade-compatibility",
+      "unit_id": "crypto-topics-scaling",
+      "day": 5,
+      "order": 5,
+      "title": "核对升级前后的版本支持范围",
+      "lesson_type": "new_content",
+      "description": "区块链浏览器团队即将调整批次报告格式，你要核对升级日期、导出时间以及哪些阅读器版本能打开报告。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 compatible with、as of 等在本场景里的意思。",
+        "用 10 分钟逐句练习。改成只有第 4 版支持两种格式，后续版本只支持新格式。用英文说明这一限制。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-upgrade-compatibility-a0bb621d7378",
+        "crypto-line-upgrade-compatibility-6b3438dc125e",
+        "crypto-line-upgrade-compatibility-cf47646357c1",
+        "crypto-line-upgrade-compatibility-243731d3c7d7",
+        "crypto-line-upgrade-compatibility-351d6794b9c9"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-upgrade-compatibility-a0bb621d7378",
+            "crypto-line-upgrade-compatibility-6b3438dc125e",
+            "crypto-line-upgrade-compatibility-cf47646357c1",
+            "crypto-line-upgrade-compatibility-243731d3c7d7",
+            "crypto-line-upgrade-compatibility-351d6794b9c9"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-upgrade-compatibility-a0bb621d7378",
+            "crypto-line-upgrade-compatibility-6b3438dc125e",
+            "crypto-line-upgrade-compatibility-cf47646357c1",
+            "crypto-line-upgrade-compatibility-243731d3c7d7",
+            "crypto-line-upgrade-compatibility-351d6794b9c9"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-scaling-review",
+      "stable_key": "crypto-blockchain-english-read-scaling-review",
+      "unit_id": "crypto-topics-scaling",
+      "day": 6,
+      "order": 6,
+      "title": "综合交接网络状态和消息进度",
+      "lesson_type": "review",
+      "description": "交班前，你要把升级范围、出块恢复、批次提交和消息送达情况整理成一段简报。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 back online、pending settlement 等在本场景里的意思。",
+        "用 10 分钟逐句练习。测试网升级后所有批次都已提交到一层，其中两个还在等结算。用英文向同事说明两个阶段的进度。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "crypto-line-network-scope-9356c1838e6f",
+        "crypto-line-rollup-stages-7bcde48c9ddd",
+        "crypto-line-sequencer-backlog-e856dfecbffd",
+        "crypto-line-message-delivery-25df56796587",
+        "crypto-line-upgrade-compatibility-a0bb621d7378"
+      ],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-network-scope-9356c1838e6f",
+            "crypto-line-rollup-stages-7bcde48c9ddd",
+            "crypto-line-sequencer-backlog-e856dfecbffd",
+            "crypto-line-message-delivery-25df56796587",
+            "crypto-line-upgrade-compatibility-a0bb621d7378"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-network-scope-9356c1838e6f",
+            "crypto-line-rollup-stages-7bcde48c9ddd",
+            "crypto-line-sequencer-backlog-e856dfecbffd",
+            "crypto-line-message-delivery-25df56796587",
+            "crypto-line-upgrade-compatibility-a0bb621d7378"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "crypto-line-network-scope-9356c1838e6f",
+      "stable_key": "crypto-blockchain-english-line-network-scope-9356c1838e6f",
+      "unit_id": "crypto-topics-scaling",
+      "lesson_id": "crypto-read-network-scope",
+      "day": 1,
+      "order": 1,
+      "english": "The status page shows mainnet data by default.",
+      "chinese": "状态页默认显示主网数据。",
+      "scene": "同事在状态页看到暂停出块的提示，你要核对受影响的网络和服务。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "by default"
+      ],
+      "core_patterns": [
+        "说明初次打开页面时显示什么。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-scaling",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-network-scope-ccd07a2552f8",
+      "stable_key": "crypto-blockchain-english-line-network-scope-ccd07a2552f8",
+      "unit_id": "crypto-topics-scaling",
+      "lesson_id": "crypto-read-network-scope",
+      "day": 1,
+      "order": 2,
+      "english": "Does the maintenance window apply to both networks?",
+      "chinese": "这个维护时段适用于两个网络吗？",
+      "scene": "同事在状态页看到暂停出块的提示，你要核对受影响的网络和服务。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "apply to"
+      ],
+      "core_patterns": [
+        "用来核实一条通知的适用范围。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-scaling",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-network-scope-1425ba6b271f",
+      "stable_key": "crypto-blockchain-english-line-network-scope-1425ba6b271f",
+      "unit_id": "crypto-topics-scaling",
+      "lesson_id": "crypto-read-network-scope",
+      "day": 1,
+      "order": 3,
+      "english": "Block production will pause briefly on the testnet.",
+      "chinese": "测试网会短暂停止出块。",
+      "scene": "同事在状态页看到暂停出块的提示，你要核对受影响的网络和服务。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "pause briefly"
+      ],
+      "core_patterns": [
+        "描述计划中的短暂停顿，未给出具体时长。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-scaling",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-network-scope-0df8ddc8d1d4",
+      "stable_key": "crypto-blockchain-english-line-network-scope-0df8ddc8d1d4",
+      "unit_id": "crypto-topics-scaling",
+      "lesson_id": "crypto-read-network-scope",
+      "day": 1,
+      "order": 4,
+      "english": "The mainnet explorer will remain available throughout the update.",
+      "chinese": "更新期间，主网的区块链浏览器将一直可用。",
+      "scene": "同事在状态页看到暂停出块的提示，你要核对受影响的网络和服务。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "remain available"
+      ],
+      "core_patterns": [
+        "说明某项服务继续可用，注意主语是哪个服务。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-scaling",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-rollup-stages-7bcde48c9ddd",
+      "stable_key": "crypto-blockchain-english-line-rollup-stages-7bcde48c9ddd",
+      "unit_id": "crypto-topics-scaling",
+      "lesson_id": "crypto-read-rollup-stages",
+      "day": 2,
+      "order": 1,
+      "english": "The project describes its Layer 2 network as a rollup.",
+      "chinese": "该项目将自己的二层网络称为 Rollup。",
+      "scene": "整理一份 Rollup 项目简介时，你要把图上的两个用时分别写在执行栏和结算栏。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "describes its Layer 2 network as"
+      ],
+      "core_patterns": [
+        "用 describe A as B 转述项目介绍，这里的 rollup 指一种二层扩容方案。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-scaling",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-rollup-stages-ca45339789b9",
+      "stable_key": "crypto-blockchain-english-line-rollup-stages-ca45339789b9",
+      "unit_id": "crypto-topics-scaling",
+      "lesson_id": "crypto-read-rollup-stages",
+      "day": 2,
+      "order": 2,
+      "english": "This rollup executes transactions on L2 and settles them on L1.",
+      "chinese": "这个 Rollup 在二层执行交易，在一层结算。",
+      "scene": "整理一份 Rollup 项目简介时，你要把图上的两个用时分别写在执行栏和结算栏。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "settles them on L1"
+      ],
+      "core_patterns": [
+        "them 指前面提到的 transactions，on L1 交代结算发生在哪一层。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-scaling",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-rollup-stages-86462f92f971",
+      "stable_key": "crypto-blockchain-english-line-rollup-stages-86462f92f971",
+      "unit_id": "crypto-topics-scaling",
+      "lesson_id": "crypto-read-rollup-stages",
+      "day": 2,
+      "order": 3,
+      "english": "The first column shows how long execution took.",
+      "chinese": "第一列显示执行耗时。",
+      "scene": "整理一份 Rollup 项目简介时，你要把图上的两个用时分别写在执行栏和结算栏。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "how long execution took"
+      ],
+      "core_patterns": [
+        "how long 在这里问时长，不能当成发生时间。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-scaling",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-rollup-stages-9cd06b130171",
+      "stable_key": "crypto-blockchain-english-line-rollup-stages-9cd06b130171",
+      "unit_id": "crypto-topics-scaling",
+      "lesson_id": "crypto-read-rollup-stages",
+      "day": 2,
+      "order": 4,
+      "english": "The timer stops when the L2 result appears.",
+      "chinese": "二层结果一出现，计时就结束。",
+      "scene": "整理一份 Rollup 项目简介时，你要把图上的两个用时分别写在执行栏和结算栏。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "stops when"
+      ],
+      "core_patterns": [
+        "读耗时数据时，用 when 后的事件确定计时终点。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-scaling",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-rollup-stages-f284d54a3a33",
+      "stable_key": "crypto-blockchain-english-line-rollup-stages-f284d54a3a33",
+      "unit_id": "crypto-topics-scaling",
+      "lesson_id": "crypto-read-rollup-stages",
+      "day": 2,
+      "order": 5,
+      "english": "Does that figure include the wait for settlement?",
+      "chinese": "那个数字包含等待结算的时间吗？",
+      "scene": "整理一份 Rollup 项目简介时，你要把图上的两个用时分别写在执行栏和结算栏。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "include the wait for"
+      ],
+      "core_patterns": [
+        "核实某个阶段的等待时间是否计入总数。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-scaling",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-sequencer-backlog-e856dfecbffd",
+      "stable_key": "crypto-blockchain-english-line-sequencer-backlog-e856dfecbffd",
+      "unit_id": "crypto-topics-scaling",
+      "lesson_id": "crypto-read-sequencer-backlog",
+      "day": 3,
+      "order": 1,
+      "english": "The sequencer puts incoming transactions in order on this rollup.",
+      "chinese": "在这个 Rollup 上，排序器负责给收到的交易排序。",
+      "scene": "看到排序器已恢复运行，你要对照批次列表，说明还有多少批次排队等候提交。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "puts incoming transactions in order"
+      ],
+      "core_patterns": [
+        "put ... in order 在这里指确定先后顺序。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-scaling",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-sequencer-backlog-cee9e2a45048",
+      "stable_key": "crypto-blockchain-english-line-sequencer-backlog-cee9e2a45048",
+      "unit_id": "crypto-topics-scaling",
+      "lesson_id": "crypto-read-sequencer-backlog",
+      "day": 3,
+      "order": 2,
+      "english": "The sequencer stopped producing blocks for six minutes.",
+      "chinese": "排序器有六分钟没有出块。",
+      "scene": "看到排序器已恢复运行，你要对照批次列表，说明还有多少批次排队等候提交。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "for six minutes"
+      ],
+      "core_patterns": [
+        "for 后接中断持续的时长，since 后常接起点。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-scaling",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-sequencer-backlog-d36a008f5fa9",
+      "stable_key": "crypto-blockchain-english-line-sequencer-backlog-d36a008f5fa9",
+      "unit_id": "crypto-topics-scaling",
+      "lesson_id": "crypto-read-sequencer-backlog",
+      "day": 3,
+      "order": 3,
+      "english": "New blocks started appearing again just before noon.",
+      "chinese": "临近中午时，又开始有新区块出现。",
+      "scene": "看到排序器已恢复运行，你要对照批次列表，说明还有多少批次排队等候提交。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "just before noon"
+      ],
+      "core_patterns": [
+        "用 just before 描述接近某个时间但略早于它。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-scaling",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-sequencer-backlog-37a8cedb1305",
+      "stable_key": "crypto-blockchain-english-line-sequencer-backlog-37a8cedb1305",
+      "unit_id": "crypto-topics-scaling",
+      "lesson_id": "crypto-read-sequencer-backlog",
+      "day": 3,
+      "order": 4,
+      "english": "Which batches have already been posted to L1?",
+      "chinese": "哪些批次已经提交到一层了？",
+      "scene": "看到排序器已恢复运行，你要对照批次列表，说明还有多少批次排队等候提交。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "posted to L1"
+      ],
+      "core_patterns": [
+        "这里的 posted 说的是已提交，结算情况要另看。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-scaling",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-sequencer-backlog-38c3debed2dc",
+      "stable_key": "crypto-blockchain-english-line-sequencer-backlog-38c3debed2dc",
+      "unit_id": "crypto-topics-scaling",
+      "lesson_id": "crypto-read-sequencer-backlog",
+      "day": 3,
+      "order": 5,
+      "english": "Two older batches are still waiting in the queue.",
+      "chinese": "还有两个较早的批次在排队。",
+      "scene": "看到排序器已恢复运行，你要对照批次列表，说明还有多少批次排队等候提交。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "still waiting in the queue"
+      ],
+      "core_patterns": [
+        "和列表标签 Queued 对照，说明等待尚未结束。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-scaling",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-message-delivery-25df56796587",
+      "stable_key": "crypto-blockchain-english-line-message-delivery-25df56796587",
+      "unit_id": "crypto-topics-scaling",
+      "lesson_id": "crypto-read-message-delivery",
+      "day": 4,
+      "order": 1,
+      "english": "This page tracks messages from L2 to L1.",
+      "chinese": "这个页面跟踪从二层发往一层的消息。",
+      "scene": "你在整理跨层消息的时间线，需要分清消息方向、预计等待时间和目标层的送达记录。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "from L2 to L1"
+      ],
+      "core_patterns": [
+        "先找 from，再找 to，就能读出消息方向。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-scaling",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-message-delivery-f347e15b6b40",
+      "stable_key": "crypto-blockchain-english-line-message-delivery-f347e15b6b40",
+      "unit_id": "crypto-topics-scaling",
+      "lesson_id": "crypto-read-message-delivery",
+      "day": 4,
+      "order": 2,
+      "english": "The source network has already recorded the message.",
+      "chinese": "来源网络已经记录了这条消息。",
+      "scene": "你在整理跨层消息的时间线，需要分清消息方向、预计等待时间和目标层的送达记录。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "source network"
+      ],
+      "core_patterns": [
+        "指消息发出的一端，和 destination network 对应。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-scaling",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-message-delivery-500a9cda9590",
+      "stable_key": "crypto-blockchain-english-line-message-delivery-500a9cda9590",
+      "unit_id": "crypto-topics-scaling",
+      "lesson_id": "crypto-read-message-delivery",
+      "day": 4,
+      "order": 3,
+      "english": "The tracker estimates a wait of about ten minutes.",
+      "chinese": "跟踪页面预计要等大约十分钟。",
+      "scene": "你在整理跨层消息的时间线，需要分清消息方向、预计等待时间和目标层的送达记录。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "estimates a wait of"
+      ],
+      "core_patterns": [
+        "后接预计要等多久，不能当作实际用时。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-scaling",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-message-delivery-eb0a56977666",
+      "stable_key": "crypto-blockchain-english-line-message-delivery-eb0a56977666",
+      "unit_id": "crypto-topics-scaling",
+      "lesson_id": "crypto-read-message-delivery",
+      "day": 4,
+      "order": 4,
+      "english": "The status changes to Delivered when the destination receives the message.",
+      "chinese": "目标端收到消息时，状态会变为已送达。",
+      "scene": "你在整理跨层消息的时间线，需要分清消息方向、预计等待时间和目标层的送达记录。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "changes to Delivered"
+      ],
+      "core_patterns": [
+        "to 后面是变化后的状态标签。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-scaling",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-message-delivery-096e092a08b2",
+      "stable_key": "crypto-blockchain-english-line-message-delivery-096e092a08b2",
+      "unit_id": "crypto-topics-scaling",
+      "lesson_id": "crypto-read-message-delivery",
+      "day": 4,
+      "order": 5,
+      "english": "When did the message actually arrive on L1?",
+      "chinese": "这条消息实际是什么时候到达一层的？",
+      "scene": "你在整理跨层消息的时间线，需要分清消息方向、预计等待时间和目标层的送达记录。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "actually arrive"
+      ],
+      "core_patterns": [
+        "用 actually 把实际到达时间和预计时间区分开来。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-scaling",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-upgrade-compatibility-a0bb621d7378",
+      "stable_key": "crypto-blockchain-english-line-upgrade-compatibility-a0bb621d7378",
+      "unit_id": "crypto-topics-scaling",
+      "lesson_id": "crypto-read-upgrade-compatibility",
+      "day": 5,
+      "order": 1,
+      "english": "The explorer will switch to a new report format on Monday.",
+      "chinese": "区块链浏览器将于周一改用新的报告格式。",
+      "scene": "区块链浏览器团队即将调整批次报告格式，你要核对升级日期、导出时间以及哪些阅读器版本能打开报告。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "switch to"
+      ],
+      "core_patterns": [
+        "后接即将采用的新格式或版本。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-scaling",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-upgrade-compatibility-6b3438dc125e",
+      "stable_key": "crypto-blockchain-english-line-upgrade-compatibility-6b3438dc125e",
+      "unit_id": "crypto-topics-scaling",
+      "lesson_id": "crypto-read-upgrade-compatibility",
+      "day": 5,
+      "order": 2,
+      "english": "The change applies to batch reports exported after the upgrade.",
+      "chinese": "这项变更适用于升级后导出的批次报告。",
+      "scene": "区块链浏览器团队即将调整批次报告格式，你要核对升级日期、导出时间以及哪些阅读器版本能打开报告。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "exported after the upgrade"
+      ],
+      "core_patterns": [
+        "限定导出时间，和批次本身的生成时间有区别。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-scaling",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-upgrade-compatibility-cf47646357c1",
+      "stable_key": "crypto-blockchain-english-line-upgrade-compatibility-cf47646357c1",
+      "unit_id": "crypto-topics-scaling",
+      "lesson_id": "crypto-read-upgrade-compatibility",
+      "day": 5,
+      "order": 3,
+      "english": "Is the new format compatible with older readers?",
+      "chinese": "新格式能兼容旧版阅读器吗？",
+      "scene": "区块链浏览器团队即将调整批次报告格式，你要核对升级日期、导出时间以及哪些阅读器版本能打开报告。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "compatible with"
+      ],
+      "core_patterns": [
+        "用 with 引出要核对的另一方。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-scaling",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-upgrade-compatibility-243731d3c7d7",
+      "stable_key": "crypto-blockchain-english-line-upgrade-compatibility-243731d3c7d7",
+      "unit_id": "crypto-topics-scaling",
+      "lesson_id": "crypto-read-upgrade-compatibility",
+      "day": 5,
+      "order": 4,
+      "english": "Version 4 and later can open both formats.",
+      "chinese": "第 4 版及后续版本都能打开这两种格式。",
+      "scene": "区块链浏览器团队即将调整批次报告格式，你要核对升级日期、导出时间以及哪些阅读器版本能打开报告。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "and later"
+      ],
+      "core_patterns": [
+        "包括列出的版本本身，later than 则不包括它。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-scaling",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-upgrade-compatibility-351d6794b9c9",
+      "stable_key": "crypto-blockchain-english-line-upgrade-compatibility-351d6794b9c9",
+      "unit_id": "crypto-topics-scaling",
+      "lesson_id": "crypto-read-upgrade-compatibility",
+      "day": 5,
+      "order": 5,
+      "english": "We haven't tested earlier versions with the new format.",
+      "chinese": "我们还没用新格式测试过早期版本。",
+      "scene": "区块链浏览器团队即将调整批次报告格式，你要核对升级日期、导出时间以及哪些阅读器版本能打开报告。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "haven't tested"
+      ],
+      "core_patterns": [
+        "说明测试覆盖范围有限，不能直接推断不兼容。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-scaling",
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "status": "draft"
+}

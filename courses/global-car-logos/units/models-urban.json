@@ -1,0 +1,898 @@
+{
+  "specification_version": "1.1",
+  "unit_id": "car-models-urban",
+  "stable_key": "global-car-logos-unit-urban",
+  "course_id": "global-car-logos",
+  "level_id": "car-stage-china",
+  "order": 8,
+  "title": "五菱、零跑、埃安与腾势",
+  "description": "用车型和车身类别核对租车、看车需求。",
+  "difficulty": "elementary",
+  "estimated_days": 5,
+  "learning_goals": [
+    "用车型和车身类别核对租车、看车需求。",
+    "读英文资料，能区分已知事实和仍需核对的信息。"
+  ],
+  "core_vocabulary": [
+    "model name",
+    "spec sheet",
+    "plug-in hybrid",
+    "first letter",
+    "end in the same number",
+    "a six-seat SUV",
+    "brand badge",
+    "model code",
+    "next to",
+    "body type",
+    "the first letter",
+    "a model ending in nine"
+  ],
+  "core_patterns": [
+    "Which brand makes ...?",
+    "What does ... mean here?",
+    "Does the listing say ...?"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 4,
+    "unit_days": 5,
+    "review_day": 5,
+    "assessment_day": 5
+  },
+  "lessons": [
+    {
+      "lesson_id": "car-day-wuling-full-name",
+      "stable_key": "global-car-logos-lesson-wuling-full-name",
+      "unit_id": "car-models-urban",
+      "day": 1,
+      "order": 1,
+      "title": "同样写着宏光，怎么找对车",
+      "lesson_type": "new_content",
+      "description": "同事给了你两份英文资料，一份写 Hongguang，另一份写 Hong Guang MINIEV。找到要看的电动车资料，别只凭前半截名字判断。　Hong Guang MINIEV 宏光MINIEV · Hongguang 五菱宏光 · Bin Guo 五菱缤果 · Xing Guang 五菱星光",
+      "learning_goals": [
+        "回想 5 分钟　车型名称、规格表，参数表用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　这次想找星光的插混版，请同事核对参数表。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-wuling-full-name-8d474e9580c3",
+        "car-line-wuling-full-name-15935a1ac7ad",
+        "car-line-wuling-full-name-faaeaebe5121",
+        "car-line-wuling-full-name-f5372b3a2fa8"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-wuling-full-name-8d474e9580c3",
+            "car-line-wuling-full-name-15935a1ac7ad",
+            "car-line-wuling-full-name-faaeaebe5121",
+            "car-line-wuling-full-name-f5372b3a2fa8"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-wuling-full-name-8d474e9580c3",
+            "car-line-wuling-full-name-15935a1ac7ad",
+            "car-line-wuling-full-name-faaeaebe5121",
+            "car-line-wuling-full-name-f5372b3a2fa8"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-leapmotor-letter",
+      "stable_key": "global-car-logos-lesson-leapmotor-letter",
+      "unit_id": "car-models-urban",
+      "day": 2,
+      "order": 2,
+      "title": "零跑 B10 和 C10，先听清字母",
+      "lesson_type": "new_content",
+      "description": "有人把照片只标成了“10”。你要对照车展名单补全车型，再核对一张六座车的照片。　B10 零跑 B10 · C10 零跑 C10 · C11 零跑 C11 · C16 零跑 C16 · T03 零跑 T03",
+      "learning_goals": [
+        "回想 5 分钟　首字母、以相同的数字结尾用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　请对方在照片下方补全零跑 T03 的代号，保留数字 0。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-leapmotor-letter-3344a1a7ce52",
+        "car-line-leapmotor-letter-cfe22f803ff7",
+        "car-line-leapmotor-letter-a10856194132",
+        "car-line-leapmotor-letter-1c68029cb58f"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-leapmotor-letter-3344a1a7ce52",
+            "car-line-leapmotor-letter-cfe22f803ff7",
+            "car-line-leapmotor-letter-a10856194132",
+            "car-line-leapmotor-letter-1c68029cb58f"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-leapmotor-letter-3344a1a7ce52",
+            "car-line-leapmotor-letter-cfe22f803ff7",
+            "car-line-leapmotor-letter-a10856194132",
+            "car-line-leapmotor-letter-1c68029cb58f"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-aion-badge",
+      "stable_key": "global-car-logos-lesson-aion-badge",
+      "unit_id": "car-models-urban",
+      "day": 3,
+      "order": 3,
+      "title": "从埃安字母标读到车名",
+      "lesson_type": "new_content",
+      "description": "照片上能看到品牌的四个字母，但旁边的车型字母有点模糊。你要把一张 SUV 照片与一张小型电动车照片分开。　AION S 埃安 S · AION Y 埃安 Y · AION V 埃安 V · AION UT 埃安 UT · AION RT 埃安 RT",
+      "learning_goals": [
+        "回想 5 分钟　品牌标志、车型代号用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　照片只拍到了品牌标志，请对方再拍一张能看清车型代号的照片。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-aion-badge-51cbd0bd5969",
+        "car-line-aion-badge-16e0c1d8f479",
+        "car-line-aion-badge-12e0ca22c02e",
+        "car-line-aion-badge-95cb09e2b9c1"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-aion-badge-51cbd0bd5969",
+            "car-line-aion-badge-16e0c1d8f479",
+            "car-line-aion-badge-12e0ca22c02e",
+            "car-line-aion-badge-95cb09e2b9c1"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-aion-badge-51cbd0bd5969",
+            "car-line-aion-badge-16e0c1d8f479",
+            "car-line-aion-badge-12e0ca22c02e",
+            "car-line-aion-badge-95cb09e2b9c1"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-denza-codes",
+      "stable_key": "global-car-logos-lesson-denza-codes",
+      "unit_id": "car-models-urban",
+      "day": 4,
+      "order": 4,
+      "title": "名字都带 9，哪辆车是 MPV",
+      "lesson_type": "new_content",
+      "description": "车展照片旁的展签只剩一个 9。你要从腾势的几款不同车型里找出 MPV，再把展签补完整。　D9 腾势 D9 · N7 腾势 N7 · N9 腾势 N9 · Z9 腾势 Z9 · Z9GT 腾势 Z9GT",
+      "learning_goals": [
+        "回想 5 分钟　车身类别、首字母用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　把询问对象从 MPV 换成 SUV，问 N7 和 N9 哪辆出现在照片里。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-denza-codes-bbca4c03a3ba",
+        "car-line-denza-codes-bf4e08a70d9d",
+        "car-line-denza-codes-087a0f295626",
+        "car-line-denza-codes-a30717cb9fb3"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-denza-codes-bbca4c03a3ba",
+            "car-line-denza-codes-bf4e08a70d9d",
+            "car-line-denza-codes-087a0f295626",
+            "car-line-denza-codes-a30717cb9fb3"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-denza-codes-bbca4c03a3ba",
+            "car-line-denza-codes-bf4e08a70d9d",
+            "car-line-denza-codes-087a0f295626",
+            "car-line-denza-codes-a30717cb9fb3"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-review-urban",
+      "stable_key": "global-car-logos-recap-urban",
+      "unit_id": "car-models-urban",
+      "day": 5,
+      "order": 5,
+      "title": "综合复习 · seat count / up to",
+      "lesson_type": "review",
+      "description": "用车型和车身类别核对租车、看车需求。 复习原句后，练一整段新任务。",
+      "learning_goals": [
+        "用 5 分钟回想 座位数、最多、已经确认 的英文。",
+        "花 10 分钟读懂原句和车名，10 分钟练变体与整段跟打。",
+        "余下 5 分钟不看参考，读新资料并写出下一步。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "car-line-wuling-full-name-8d474e9580c3",
+        "car-line-leapmotor-letter-3344a1a7ce52",
+        "car-line-aion-badge-51cbd0bd5969",
+        "car-line-denza-codes-bbca4c03a3ba"
+      ],
+      "activities": [
+        {
+          "activity_type": "reinforcement",
+          "sentence_ids": [
+            "car-line-wuling-full-name-8d474e9580c3",
+            "car-line-leapmotor-letter-3344a1a7ce52",
+            "car-line-aion-badge-51cbd0bd5969",
+            "car-line-denza-codes-bbca4c03a3ba"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-wuling-full-name-8d474e9580c3",
+            "car-line-leapmotor-letter-3344a1a7ce52",
+            "car-line-aion-badge-51cbd0bd5969",
+            "car-line-denza-codes-bbca4c03a3ba"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "car-line-wuling-full-name-8d474e9580c3",
+      "stable_key": "global-car-logos-model-wuling-full-name-8d474e9580c3",
+      "unit_id": "car-models-urban",
+      "lesson_id": "car-day-wuling-full-name",
+      "day": 1,
+      "order": 1,
+      "english": "I need the full name of this Wuling model.",
+      "chinese": "我需要这款五菱车的完整车型名。",
+      "scene": "同事给了你两份英文资料，一份写 Hongguang，另一份写 Hong Guang MINIEV。找到要看的电动车资料，别只凭前半截名字判断。",
+      "difficulty": "elementary",
+      "core_words": [
+        "full name"
+      ],
+      "core_patterns": [
+        "在两份名字相似的资料中，先要到完整名称。",
+        "上汽通用五菱把红标和银标分别列为两个产品系列，红标强调劳动和创业，银标侧重日常出行品质。看见两种颜色都可以先想到五菱，单凭颜色无法确定车型。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "full name"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-urban",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-wuling-full-name-15935a1ac7ad",
+      "stable_key": "global-car-logos-model-wuling-full-name-15935a1ac7ad",
+      "unit_id": "car-models-urban",
+      "lesson_id": "car-day-wuling-full-name",
+      "day": 1,
+      "order": 2,
+      "english": "The older sheet says Wuling Hongguang.",
+      "chinese": "较早的那份参数表上写着五菱宏光。",
+      "scene": "同事给了你两份英文资料，一份写 Hongguang，另一份写 Hong Guang MINIEV。找到要看的电动车资料，别只凭前半截名字判断。",
+      "difficulty": "elementary",
+      "core_words": [
+        "older sheet"
+      ],
+      "core_patterns": [
+        "sheet 在这里指一张参数表。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "older sheet"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-urban",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-wuling-full-name-faaeaebe5121",
+      "stable_key": "global-car-logos-model-wuling-full-name-faaeaebe5121",
+      "unit_id": "car-models-urban",
+      "lesson_id": "car-day-wuling-full-name",
+      "day": 1,
+      "order": 3,
+      "english": "The electric car is the Wuling Hong Guang MINIEV.",
+      "chinese": "这辆电动车是五菱宏光MINIEV。",
+      "scene": "同事给了你两份英文资料，一份写 Hongguang，另一份写 Hong Guang MINIEV。找到要看的电动车资料，别只凭前半截名字判断。",
+      "difficulty": "elementary",
+      "core_words": [
+        "electric car"
+      ],
+      "core_patterns": [
+        "指认这辆车时，把 MINIEV 也读出来。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "electric car"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-urban",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-wuling-full-name-f5372b3a2fa8",
+      "stable_key": "global-car-logos-model-wuling-full-name-f5372b3a2fa8",
+      "unit_id": "car-models-urban",
+      "lesson_id": "car-day-wuling-full-name",
+      "day": 1,
+      "order": 4,
+      "english": "The Wuling Bin Guo is a five-door hatchback.",
+      "chinese": "五菱缤果是一辆五门两厢车。",
+      "scene": "同事给了你两份英文资料，一份写 Hongguang，另一份写 Hong Guang MINIEV。找到要看的电动车资料，别只凭前半截名字判断。",
+      "difficulty": "elementary",
+      "core_words": [
+        "five-door hatchback"
+      ],
+      "core_patterns": [
+        "five-door 描述车门数，hatchback 表示尾门向上开启的两厢车。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "five-door hatchback"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-urban",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-leapmotor-letter-3344a1a7ce52",
+      "stable_key": "global-car-logos-model-leapmotor-letter-3344a1a7ce52",
+      "unit_id": "car-models-urban",
+      "lesson_id": "car-day-leapmotor-letter",
+      "day": 2,
+      "order": 1,
+      "english": "Two Leapmotor models have names ending in 10.",
+      "chinese": "零跑有两款车型的名字都以 10 结尾。",
+      "scene": "有人把照片只标成了“10”。你要对照车展名单补全车型，再核对一张六座车的照片。",
+      "difficulty": "elementary",
+      "core_words": [
+        "ending in"
+      ],
+      "core_patterns": [
+        "描述拼写末尾时用 ending in。",
+        "零跑 T03 英文车型手册封面将图形标志和全大写 LEAPMOTOR 放在一起。先用这串字母认品牌，再看车型代号的首字母。此处只作识别提示。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "ending in"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-urban",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-leapmotor-letter-cfe22f803ff7",
+      "stable_key": "global-car-logos-model-leapmotor-letter-cfe22f803ff7",
+      "unit_id": "car-models-urban",
+      "lesson_id": "car-day-leapmotor-letter",
+      "day": 2,
+      "order": 2,
+      "english": "The Leapmotor B10 belongs to the B series.",
+      "chinese": "零跑 B10 属于 B 系列。",
+      "scene": "有人把照片只标成了“10”。你要对照车展名单补全车型，再核对一张六座车的照片。",
+      "difficulty": "elementary",
+      "core_words": [
+        "belongs to"
+      ],
+      "core_patterns": [
+        "用 belongs to 说明一款车归入哪个系列。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "belongs to"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-urban",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-leapmotor-letter-a10856194132",
+      "stable_key": "global-car-logos-model-leapmotor-letter-a10856194132",
+      "unit_id": "car-models-urban",
+      "lesson_id": "car-day-leapmotor-letter",
+      "day": 2,
+      "order": 3,
+      "english": "Did you mean the Leapmotor B10 or the C10?",
+      "chinese": "你指的是零跑 B10 还是 C10？",
+      "scene": "有人把照片只标成了“10”。你要对照车展名单补全车型，再核对一张六座车的照片。",
+      "difficulty": "elementary",
+      "core_words": [
+        "Did you mean"
+      ],
+      "core_patterns": [
+        "没听清对方所指的车型时，给出两个选项。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "Did you mean"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-urban",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-leapmotor-letter-1c68029cb58f",
+      "stable_key": "global-car-logos-model-leapmotor-letter-1c68029cb58f",
+      "unit_id": "car-models-urban",
+      "lesson_id": "car-day-leapmotor-letter",
+      "day": 2,
+      "order": 4,
+      "english": "The Leapmotor C16 in this photo has six seats.",
+      "chinese": "这张照片里的零跑 C16 有六个座位。",
+      "scene": "有人把照片只标成了“10”。你要对照车展名单补全车型，再核对一张六座车的照片。",
+      "difficulty": "elementary",
+      "core_words": [
+        "in this photo"
+      ],
+      "core_patterns": [
+        "把描述限定在眼前的这辆车上。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "in this photo"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-urban",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-aion-badge-51cbd0bd5969",
+      "stable_key": "global-car-logos-model-aion-badge-51cbd0bd5969",
+      "unit_id": "car-models-urban",
+      "lesson_id": "car-day-aion-badge",
+      "day": 3,
+      "order": 1,
+      "english": "The four letters on the badge spell AION.",
+      "chinese": "标志上的四个字母拼成 AION。",
+      "scene": "照片上能看到品牌的四个字母，但旁边的车型字母有点模糊。你要把一张 SUV 照片与一张小型电动车照片分开。",
+      "difficulty": "elementary",
+      "core_words": [
+        "letters on the badge"
+      ],
+      "core_patterns": [
+        "先描述能够看清的字母。",
+        "广汽在 2024 年北京车展宣布埃安全面启用 AION 字母标，2026 年又公布了新标志。读旧照片时，先找品牌字母，再找车型信息。不同年份的标志可能有变化。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "letters on the badge"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-urban",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-aion-badge-16e0c1d8f479",
+      "stable_key": "global-car-logos-model-aion-badge-16e0c1d8f479",
+      "unit_id": "car-models-urban",
+      "lesson_id": "car-day-aion-badge",
+      "day": 3,
+      "order": 2,
+      "english": "The second-generation AION V is an SUV.",
+      "chinese": "第二代埃安 V 是一款 SUV。",
+      "scene": "照片上能看到品牌的四个字母，但旁边的车型字母有点模糊。你要把一张 SUV 照片与一张小型电动车照片分开。",
+      "difficulty": "elementary",
+      "core_words": [
+        "second-generation"
+      ],
+      "core_patterns": [
+        "放在车型名前，限定这句话描述的是哪一代。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "second-generation"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-urban",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-aion-badge-12e0ca22c02e",
+      "stable_key": "global-car-logos-model-aion-badge-12e0ca22c02e",
+      "unit_id": "car-models-urban",
+      "lesson_id": "car-day-aion-badge",
+      "day": 3,
+      "order": 3,
+      "english": "The AION UT is a small electric car.",
+      "chinese": "埃安 UT 是一款小型电动车。",
+      "scene": "照片上能看到品牌的四个字母，但旁边的车型字母有点模糊。你要把一张 SUV 照片与一张小型电动车照片分开。",
+      "difficulty": "elementary",
+      "core_words": [
+        "small electric car"
+      ],
+      "core_patterns": [
+        "连用 small 和 electric 描述大小与动力。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "small electric car"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-urban",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-aion-badge-95cb09e2b9c1",
+      "stable_key": "global-car-logos-model-aion-badge-95cb09e2b9c1",
+      "unit_id": "car-models-urban",
+      "lesson_id": "car-day-aion-badge",
+      "day": 3,
+      "order": 4,
+      "english": "Look closely at the first letter in UT and RT.",
+      "chinese": "仔细看看 UT 和 RT 的首字母。",
+      "scene": "照片上能看到品牌的四个字母，但旁边的车型字母有点模糊。你要把一张 SUV 照片与一张小型电动车照片分开。",
+      "difficulty": "elementary",
+      "core_words": [
+        "Look closely at"
+      ],
+      "core_patterns": [
+        "提醒别人核对容易混淆的细节。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "Look closely at"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-urban",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-denza-codes-bbca4c03a3ba",
+      "stable_key": "global-car-logos-model-denza-codes-bbca4c03a3ba",
+      "unit_id": "car-models-urban",
+      "lesson_id": "car-day-denza-codes",
+      "day": 4,
+      "order": 1,
+      "english": "Several DENZA model names include the number nine.",
+      "chinese": "腾势有好几个车型名都带数字 9。",
+      "scene": "车展照片旁的展签只剩一个 9。你要从腾势的几款不同车型里找出 MPV，再把展签补完整。",
+      "difficulty": "elementary",
+      "core_words": [
+        "include the number nine"
+      ],
+      "core_patterns": [
+        "说 include 时，数字可以出现在名称中间。",
+        "腾势对品牌标志的说明中，银色双翼在中央汇合，代表团结与力量。中间的蓝色与可持续发展的愿景相关。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "include the number nine"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-urban",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-denza-codes-bf4e08a70d9d",
+      "stable_key": "global-car-logos-model-denza-codes-bf4e08a70d9d",
+      "unit_id": "car-models-urban",
+      "lesson_id": "car-day-denza-codes",
+      "day": 4,
+      "order": 2,
+      "english": "The DENZA D9 is an MPV, while the N9 is an SUV.",
+      "chinese": "腾势 D9 是 MPV，而 N9 是 SUV。",
+      "scene": "车展照片旁的展签只剩一个 9。你要从腾势的几款不同车型里找出 MPV，再把展签补完整。",
+      "difficulty": "elementary",
+      "core_words": [
+        "while the N9"
+      ],
+      "core_patterns": [
+        "用 while 对照两种车身类别。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "while the N9"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-urban",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-denza-codes-087a0f295626",
+      "stable_key": "global-car-logos-model-denza-codes-087a0f295626",
+      "unit_id": "car-models-urban",
+      "lesson_id": "car-day-denza-codes",
+      "day": 4,
+      "order": 3,
+      "english": "The DENZA Z9 is a sedan.",
+      "chinese": "腾势 Z9 是一款轿车。",
+      "scene": "车展照片旁的展签只剩一个 9。你要从腾势的几款不同车型里找出 MPV，再把展签补完整。",
+      "difficulty": "elementary",
+      "core_words": [
+        "a sedan"
+      ],
+      "core_patterns": [
+        "把 sedan 和图注中的 MPV、SUV 分开辨认。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "a sedan"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-urban",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-denza-codes-a30717cb9fb3",
+      "stable_key": "global-car-logos-model-denza-codes-a30717cb9fb3",
+      "unit_id": "car-models-urban",
+      "lesson_id": "car-day-denza-codes",
+      "day": 4,
+      "order": 4,
+      "english": "Keep the last two letters in DENZA Z9GT.",
+      "chinese": "写腾势 Z9GT 时保留最后两个字母。",
+      "scene": "车展照片旁的展签只剩一个 9。你要从腾势的几款不同车型里找出 MPV，再把展签补完整。",
+      "difficulty": "elementary",
+      "core_words": [
+        "last two letters"
+      ],
+      "core_patterns": [
+        "核对车型名末尾时用。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "last two letters"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-urban",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "content_version": "0.1.0",
+  "status": "draft"
+}

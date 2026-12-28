@@ -1,0 +1,1 @@
+The translation request timed out before I got a reply. Check the task log to see which pages are ready. Keep the completed translations. If the task has stopped, resume from the first unfinished page.

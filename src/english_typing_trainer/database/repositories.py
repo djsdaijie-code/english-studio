@@ -12,13 +12,16 @@ from english_typing_trainer.models.vocabulary import PracticeSet, PracticeSetIte
 from english_typing_trainer.statistics.metrics import MIN_EFFECTIVE_CHARACTERS, MIN_EFFECTIVE_SECONDS
 
 ARTICLE_PRACTICE_TYPES = ("article", "article_section", "chinese_article")
+SAVED_SENTENCE_PRACTICE_TYPES = ("saved_sentence", "saved_sentence_chinese")
 SPECIAL_PRACTICE_TYPES = (
     "error_words",
     "error_characters",
     "context_sentences",
     "vocabulary_review",
     "mixed_review",
+    *SAVED_SENTENCE_PRACTICE_TYPES,
 )
+_SPECIAL_PRACTICE_PLACEHOLDERS = ", ".join("?" for _ in SPECIAL_PRACTICE_TYPES)
 
 
 def now_iso() -> str:
@@ -335,8 +338,9 @@ class PracticeRepository:
                 article_id, section_id, started_at, finished_at, active_seconds, paused_seconds,
                 total_keystrokes, correct_keystrokes, error_keystrokes, correct_characters,
                 wpm, cpm, accuracy, completion_rate, completed, practice_type,
-                longest_correct_streak, average_wpm, app_version, practice_set_id, created_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                longest_correct_streak, average_wpm, app_version, practice_set_id, created_at,
+                total_elapsed_seconds, learning_seconds, idle_seconds, manual_paused_seconds
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 record.article_id,
@@ -360,6 +364,10 @@ class PracticeRepository:
                 record.app_version,
                 record.practice_set_id,
                 now_iso(),
+                record.total_elapsed_seconds,
+                record.learning_seconds,
+                record.idle_seconds,
+                record.manual_paused_seconds,
             ),
         )
         session_id = int(cursor.lastrowid)
@@ -432,10 +440,14 @@ class PracticeRepository:
             sql += " AND ps.article_id = ?"
             params.append(query.article_id)
         if query.practice_type:
-            if query.practice_type == "article":
-                placeholders = ", ".join("?" for _ in ARTICLE_PRACTICE_TYPES)
+            grouped_types = {
+                "article": ARTICLE_PRACTICE_TYPES,
+                "saved_sentence": SAVED_SENTENCE_PRACTICE_TYPES,
+            }.get(query.practice_type)
+            if grouped_types:
+                placeholders = ", ".join("?" for _ in grouped_types)
                 sql += f" AND ps.practice_type IN ({placeholders})"
-                params.extend(ARTICLE_PRACTICE_TYPES)
+                params.extend(grouped_types)
             else:
                 sql += " AND ps.practice_type = ?"
                 params.append(query.practice_type)
@@ -519,23 +531,24 @@ class PracticeRepository:
                 COUNT(CASE WHEN date(created_at) = date(?) THEN 1 END) AS today_sessions,
                 COUNT(CASE WHEN completed = 1 THEN 1 END) AS completed_sessions,
                 COALESCE(SUM(correct_characters), 0) AS total_correct_characters,
-                COUNT(CASE WHEN practice_type IN ('error_words', 'error_characters', 'context_sentences', 'vocabulary_review', 'mixed_review') THEN 1 END) AS special_session_count,
+                COUNT(CASE WHEN practice_type IN ({_SPECIAL_PRACTICE_PLACEHOLDERS}) THEN 1 END) AS special_session_count,
                 COUNT(CASE WHEN practice_type = 'vocabulary_review' THEN 1 END) AS vocabulary_review_sessions
             FROM practice_sessions
             WHERE {non_automated_filter}
             """,
-            (ranges["today"], ranges["last_7"], ranges["last_30"], ranges["today"]),
+            (ranges["today"], ranges["last_7"], ranges["last_30"], ranges["today"], *SPECIAL_PRACTICE_TYPES),
         ).fetchone()
         averages = connection.execute(
             f"""
             SELECT
                 AVG(CASE WHEN {formal_any_filter} THEN wpm END) AS average_wpm,
                 AVG(CASE WHEN {formal_any_filter} THEN accuracy END) AS average_accuracy,
-                AVG(CASE WHEN practice_type IN ('error_words', 'error_characters', 'context_sentences', 'vocabulary_review', 'mixed_review')
+                AVG(CASE WHEN practice_type IN ({_SPECIAL_PRACTICE_PLACEHOLDERS})
                          AND {formal_any_filter} THEN accuracy END) AS special_average_accuracy
             FROM practice_sessions
             WHERE {non_automated_filter}
-            """
+            """,
+            SPECIAL_PRACTICE_TYPES,
         ).fetchone()
         highest = connection.execute(
             f"""
@@ -593,7 +606,8 @@ class PracticeRepository:
         if practice_group == "article":
             sql += " AND practice_type IN ('article', 'article_section')"
         elif practice_group == "special":
-            sql += " AND practice_type IN ('error_words', 'error_characters', 'context_sentences', 'vocabulary_review', 'mixed_review')"
+            sql += f" AND practice_type IN ({_SPECIAL_PRACTICE_PLACEHOLDERS})"
+            params.extend(SPECIAL_PRACTICE_TYPES)
         if days is not None:
             start = (date.today() - timedelta(days=days - 1)).isoformat()
             sql += " AND date(created_at) >= date(?)"
@@ -745,7 +759,7 @@ class PracticeRepository:
         practice_scope = (
             f"{alias}.practice_type IN ('article', 'article_section') AND "
             if article_only
-            else f"{alias}.practice_type != 'chinese_article' AND "
+            else f"{alias}.practice_type NOT IN ('chinese_article', 'saved_sentence_chinese') AND "
         )
         return (
             f"{practice_scope}{alias}.completed = 1"

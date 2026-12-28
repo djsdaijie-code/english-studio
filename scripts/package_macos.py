@@ -15,6 +15,10 @@ sys.path.insert(0, str(ROOT / "src"))
 from english_typing_trainer import __version__
 
 
+# Keep audit_bundle importable for cross-platform tests during the freeze.
+MACOS_PACKAGING_PAUSED = True
+
+
 def run(*args, env=None):
     subprocess.run([str(arg) for arg in args], cwd=ROOT, env=env, check=True)
 
@@ -60,6 +64,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Build an Apple Silicon macOS test distribution.")
     parser.add_argument("--skip-tests", action="store_true")
     options = parser.parse_args()
+    if MACOS_PACKAGING_PAUSED:
+        raise SystemExit("macOS packaging is paused. See docs/macos-build.md for the restart procedure.")
     if sys.platform != "darwin" or platform.machine() != "arm64":
         raise SystemExit("Build this package on native Apple Silicon macOS.")
     if sys.version_info[:2] != (3, 14):

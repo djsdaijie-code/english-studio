@@ -2,10 +2,12 @@ from __future__ import annotations
 
 from datetime import datetime
 
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QDialog, QLabel, QTableWidget, QTableWidgetItem, QVBoxLayout, QHeaderView
 
 from english_typing_trainer.services.statistics_service import ERROR_TYPE_LABELS
 from english_typing_trainer.typing_engine.text_analysis import humanize_character
+from english_typing_trainer.ui.history_page import CHINESE_PRACTICE_TYPES, practice_type_label
 
 
 def _local_text(value: str | None) -> str:
@@ -24,11 +26,26 @@ class SessionDetailDialog(QDialog):
         self.resize(900, 640)
 
         layout = QVBoxLayout(self)
-        lines = [
-            f"练习类型：{session_row['practice_type']}",
-            f"练习集：{session_row['practice_set_title'] or '暂无'}",
-            f"文章：{session_row['article_title'] or '已删除内容'}",
-            f"段落：{(session_row['section_index'] or 0) + 1 if session_row['section_index'] is not None else '-'}",
+        mode = session_row["practice_type"]
+        lines = [f"练习类型：{practice_type_label(mode)}"]
+        if mode in {"saved_sentence", "saved_sentence_chinese"}:
+            lines.append(f"句子：{session_row['practice_set_title'] or '暂无'}")
+        else:
+            lines.extend([
+                f"练习集：{session_row['practice_set_title'] or '暂无'}",
+                f"文章：{session_row['article_title'] or '已删除内容'}",
+                f"段落：{(session_row['section_index'] or 0) + 1 if session_row['section_index'] is not None else '-'}",
+            ])
+        if mode in CHINESE_PRACTICE_TYPES:
+            speed_lines = [
+                f"速度：{session_row['cpm']:.1f} 字/分钟" if session_row["is_effective_result"] else "速度：数据不足",
+            ]
+        else:
+            speed_lines = [
+                f"WPM：{session_row['wpm']:.1f}" if session_row["is_effective_result"] else "WPM：数据不足",
+                f"CPM：{session_row['cpm']:.1f}" if session_row["is_effective_result"] else "CPM：数据不足",
+            ]
+        lines.extend([
             f"开始时间：{_local_text(session_row['started_at'])}",
             f"结束时间：{_local_text(session_row['finished_at'])}",
             f"有效时长：{session_row['active_seconds']:.1f} 秒",
@@ -39,13 +56,13 @@ class SessionDetailDialog(QDialog):
             f"总按键：{session_row['total_keystrokes']}",
             f"正确按键：{session_row['correct_keystrokes']}",
             f"错误按键：{session_row['error_keystrokes']}",
-            f"WPM：{session_row['wpm']:.1f}" if session_row["is_effective_result"] else "WPM：数据不足",
-            f"CPM：{session_row['cpm']:.1f}" if session_row["is_effective_result"] else "CPM：数据不足",
+            *speed_lines,
             f"正确率：{session_row['accuracy']:.1f}%" if session_row["is_effective_result"] else "正确率：数据不足",
             f"最长连续正确：{session_row['longest_correct_streak']}",
-        ]
+        ])
         for line in lines:
             label = QLabel(line)
+            label.setTextFormat(Qt.TextFormat.PlainText)
             label.setWordWrap(True)
             layout.addWidget(label)
 

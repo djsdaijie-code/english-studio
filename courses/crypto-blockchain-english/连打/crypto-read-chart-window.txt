@@ -1,0 +1,1 @@
+For yesterday's report, please use the revised export for the full UTC day. The first file was missing two hourly snapshots. The chart uses a rolling window, so its last 24 hours may cover a different period.

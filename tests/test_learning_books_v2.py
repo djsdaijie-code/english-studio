@@ -1,0 +1,279 @@
+"""Books and lesson notes on an isolated database. No external services."""
+import pytest
+from PySide6.QtCore import Qt, QEvent
+from PySide6.QtPdf import QPdfDocument
+from PySide6.QtTest import QTest
+from PySide6.QtWidgets import QApplication, QPushButton
+
+from english_typing_trainer.application.context import build_app_context
+from english_typing_trainer.services.credential_store import MemoryCredentialStore
+from english_typing_trainer.services.lesson_notes import NoteStore, local_note, summarize
+from english_typing_trainer.services.study_notebook import Topic
+from english_typing_trainer.services.study_words import study_words
+from english_typing_trainer.services.translation_provider import DeepSeekTranslationProvider, TranslationResult
+from english_typing_trainer.services.word_books import WordBooks
+from english_typing_trainer.ui.main_window import MainWindow
+from english_typing_trainer.ui.notebook_pdf import export_book
+from english_typing_trainer.ui.paragraph_review import ParagraphReview
+from english_typing_trainer.ui.word_review import WordReview
+
+LESSON = ("ai-large-models", "ai-l1-u01-d01")
+
+
+def settle():
+    for _ in range(4):
+        QApplication.processEvents()
+
+
+@pytest.fixture()
+def context(tmp_path):
+    app = QApplication.instance() or QApplication([])
+    ctx = build_app_context(data_dir=tmp_path / "data", credential_store=MemoryCredentialStore("test"))
+    yield ctx
+    ctx.database.close()
+    app.processEvents()
+
+
+@pytest.fixture()
+def window(context, monkeypatch):
+    w = MainWindow(context)
+    w.settings.vocabulary_auto_enrich = False
+    w.sentence_practice_view.content_preparation_requested.disconnect()
+    monkeypatch.setattr(w, "_request_speech_internal", lambda *a, **kw: None)
+    w.resize(1280, 720)
+    w.show()
+    settle()
+    yield w
+    w.current_practice_saved = True
+    w.close()
+    w.deleteLater()
+    QApplication.sendPostedEvents(None, QEvent.DeferredDelete)
+    QTest.qWait(10)
+
+
+def test_books_share_history_across_forms_and_resume_forgotten(context):
+    vocab = context.vocabulary_learning_service
+    a = vocab.collect_dictionary_word("responding", "回应")
+    vocab.collect("respond")
+    vocab.collect("responded", sentence="They responded.")
+    books = WordBooks(context)
+    assert books.rows("daily")[0]["root"] == "respond"
+    assert books.rows("other")[0]["forms"].count("responded") == 1
+    assert len(books.rows()) == 1
+    service = context.fsrs_review_service
+    cards = service.build_today_queue().items
+    assert len(cards) == 2
+    service.rate(cards[0].card.id, "good")
+    service.defer(cards[1].card.id)
+    books.set_mastered([a.entry.id], True)
+    assert service.preview_today_count() == 0
+    assert not WordBooks(context).rows("daily", status="active")
+    assert not study_words("responds", context.database, paragraph=True)[0].highlight
+    books.set_mastered([a.entry.id], False)
+    assert len(service.build_today_queue().items) == 2
+    assert service.repository.get_card(cards[0].card.id).last_reviewed_at_utc
+    assert study_words("responds", context.database, paragraph=True)[0].highlight
+
+
+def test_old_forms_remain_intact_and_share_mastery_across_two_courses(context, tmp_path):
+    vocab = context.vocabulary_learning_service
+    first, other = context.course_repository.list_courses()[:2]
+    for course, term in ((first, "responding"), (other, "respond")):
+        lesson = course.levels[0].units[0].lessons[0]
+        item = context.course_capability_service.lesson_items(course.course_id, lesson.lesson_id)[0]
+        if term == "responding":
+            # Simulate a pre-upgrade spelling being the entry key.
+            row = vocab.collect(term, content_ref=item.ref)
+            with context.database.transaction() as db:
+                db.execute("UPDATE vocabulary_entries SET normalized_word='responding' WHERE id=?", (row.entry.id,))
+        else:
+            vocab.collect(term, content_ref=item.ref)
+    text = tmp_path / "article.txt"
+    text.write_text("It will respond.", encoding="utf-8")
+    article = context.article_library.import_txt_file(text, 500).article
+    vocab.collect("respond", article_id=article.id, sentence="It will respond.")
+    book = WordBooks(context)
+    assert len(book.rows()) == 1
+    assert set(book.entries["respond"]["books"]) == {
+        "course:" + first.stable_key, "course:" + other.stable_key, f"article:{article.id}"}
+    book.set_mastered([row.entry.id], True)
+    assert len(WordBooks(context).rows(status="mastered")) == 1
+    assert vocab.repository.get_by_word("responding").id == row.entry.id
+    assert len(vocab.detail(row.entry.id)[1]) == 3
+
+
+def test_drills_and_due_round_keep_course_context(window, context):
+    vocab = context.vocabulary_learning_service
+    vocab.collect("coffee")
+    vocab.collect_dictionary_word("chat", "聊天")
+    item = context.course_capability_service.lesson_items(*LESSON)[0]
+    word = item.text.split()[-1].rstrip(".")
+    saved = vocab.collect(word, content_ref=item.ref)
+    page = window.vocabulary_page
+    window._show_vocabulary()
+    page.shelf.select("course:" + item.ref.course_stable_key)
+    settle()
+    assert page.lesson_combo.count() == 2
+    assert len(page._rows) == 1
+    page.review_book.click()
+    settle()
+    drill = window.word_learning_page
+    assert len(drill.queue) == 1 and drill.current_context.id == saved.context.id
+    drill.mastery_button.click()
+    assert drill.state.status == "mastered"
+    drill.mastery_button.click()
+    assert drill.state.status == "learning"
+    drill.back_button.click()
+    settle()
+    page.today_review_button.click()
+    settle()
+    assert len(window.fsrs_review_page.items) == 2
+    assert all(i.context.id == saved.context.id for i in window.fsrs_review_page.items)
+    assert not context.fsrs_review_service.build_today_queue(scope={}).items
+
+
+def test_drawer_archive_undo_and_add_again_leave_input_untouched(window, context):
+    w = window
+    w._start_course_lesson(*LESSON, "manual")
+    settle()
+    v = w.sentence_practice_view
+    QTest.keyClicks(v.input_edit, v.current_sentence.text)
+    settle()
+    word = v.review.words[-1]
+    v.review.buttons[len(v.review.words)-1][1].click()
+    saved = context.vocabulary_learning_service.collect_dictionary_word(word.text, "测试")
+    settle()
+    assert len(WordBooks(context).by_id[saved.entry.id]["books"]) == 2
+    original = v.input_edit.toPlainText()
+    w._open_dictionary_card()
+    settle()
+    d = w.dictionary_card
+    d.triangle.click()
+    settle()
+    assert d.drawer.books.currentData() == v.notebook.topic.book
+    assert d.drawer.list.count() == 1
+    def master():
+        group = d.drawer.list.itemWidget(d.drawer.list.item(0))
+        group.findChild(QPushButton).click()
+        settle()
+        assert not WordBooks(context).rows(status="active")
+    master()
+    d.drawer.undo_bar.undo.click()
+    settle()
+    assert len(WordBooks(context).rows(status="active")) == 1
+    master()
+    QTest.keyClick(d.input, Qt.Key_Escape)
+    settle()
+    assert v.input_edit.toPlainText() == original
+    assert v.input_edit.hasFocus() and v.review.words[-1].mastered
+    v.review.buttons[len(v.review.words)-1][1].click()
+    settle()
+    assert not WordBooks(context).rows(status="mastered")
+    assert len(WordBooks(context).by_id[saved.entry.id]["sources"]) == 2
+
+
+def test_phrase_positions_local_senses_and_saved_only(context):
+    v = WordReview()
+    text = "The app is not responding."
+    v.display(text, context.database, translation="应用没有响应。")
+    group = v.groups[-1][2]
+    assert group.meaning == "没有响应"
+    assert text[group.start:group.end] == "not responding"
+    assert len(v.buttons) == 5
+    v.collect.connect(lambda term, a, b: context.vocabulary_learning_service.collect(term))
+    v._save(group)
+    v.display(text, context.database, paragraph=True)
+    assert not v.buttons and [g.text for _, _, g in v.groups if g.highlight] == ["not responding"]
+    assert study_words("Save money.", translation="节省开支。")[0].meaning == "节省"
+    assert study_words("Save it.", translation="保存文件。")[0].meaning == "保存"
+    v.close()
+
+
+def test_ai_cached_and_late_completion_does_not_replace_next_sentence(window, context, monkeypatch):
+    calls = []
+    def translate(provider, text, **kw):
+        calls.append((text, kw["previous"], kw["following"]))
+        return TranslationResult("句型用法|Test|离线模拟", [])
+    monkeypatch.setattr(DeepSeekTranslationProvider, "translate", translate)
+    window._start_course_lesson(*LESSON, "manual")
+    v = window.sentence_practice_view
+    settle()
+    first = v.current_sentence
+    QTest.keyClicks(v.input_edit, first.text)
+    settle()
+    assert v.notes.isVisible() and not calls
+    topic = v.notebook.topic
+    v.notes.generate.click()
+    v.notes.request()
+    QTest.keyClick(v.input_edit, Qt.Key_Return)
+    settle()
+    QTest.keyClicks(v.input_edit, v.current_sentence.text)
+    assert window._thread_pool.waitForDone(2000)
+    settle()
+    assert len(calls) == 1 and calls[0] == (first.normalized_text, "", "")
+    assert not v.notes.current.ai and v.notes.current.number == 2
+    store = v.notes.store
+    old = store.notes(topic)[0]
+    assert old.ai
+    repeat = local_note(old.key, 1, old.text)
+    store.save(topic, repeat)
+    assert repeat.ai and repeat.rows == old.rows
+    changed = local_note(old.key, 1, "Other text.")
+    store.save(topic, changed)
+    assert not store.save(topic, old, asynchronous=True)
+    assert store.notes(topic)[0].text == "Other text."
+
+
+def test_manual_daily_and_dictionary_phrase_share_membership(window, context, monkeypatch):
+    window._show_vocabulary()
+    page = window.vocabulary_page
+    page.manual_word_input.setText("not responding")
+    QTest.keyClick(page.manual_word_input, Qt.Key_Return)
+    assert page.shelf.key() == "daily"
+    assert len(WordBooks(context).rows("daily")) == 1
+    monkeypatch.setattr(DeepSeekTranslationProvider, "translate",
+                        lambda *a, **kw: TranslationResult("立即", []))
+    window._open_dictionary_card()
+    d = window.dictionary_card
+    d.input.setPlainText("right away")
+    d.lookup()
+    assert window._thread_pool.waitForDone(2000)
+    settle()
+    assert d.save_word_button.isVisible() and d.save_word_button.text() == "收藏词组"
+    d.save_word_button.click()
+    settle()
+    assert len(WordBooks(context).rows("daily")) == 2
+    assert not d.save_word_button.isVisible()
+    d.close()
+
+
+def test_summary_links_library_backup_and_pdf(window, context, tmp_path):
+    course = context.course_repository.get_course(LESSON[0])
+    lesson = context.course_repository.get_lesson(*LESSON)
+    topic = Topic("course:" + course.stable_key, course.title, lesson.stable_key, lesson.title)
+    store = NoteStore(context.database)
+    for i, line in enumerate(("The app is not responding.", "It is not responding."), 1):
+        store.save(topic, local_note(str(i), i, line, "没有响应。"))
+    assert summarize(store.notes(topic))["常用表达"][0][-1] == [1, 2]
+    service = context.data_management_service
+    backup = service.backup_database(tmp_path / "backups")
+    store.save(topic, local_note("3", 3, "Leave it untouched."))
+    service.restore_database(backup)
+    assert len(store.notes(topic)) == 2
+    review = ParagraphReview(context, LESSON, "Test.", 1.0, lambda *args: None)
+    review.notes.open_line("line:2")
+    assert "It is not responding" in review.notes.detail.text()
+    review.notes.collapse.click()
+    assert not store.option("summary") and store.option("sentence")
+    window._show_vocabulary()
+    window.vocabulary_page.set_section("notes")
+    settle()
+    page = window.vocabulary_page.notes_page
+    assert page.isVisible() and "respond → responding" in page.viewer.toPlainText()
+    out = tmp_path / "notes.pdf"
+    export_book(out, topic.title, store.pages([topic]), label="学习笔记")
+    pdf = QPdfDocument()
+    assert pdf.load(str(out)) == QPdfDocument.Error.None_
+    assert pdf.pageCount() > 0 and "respond" in pdf.getAllText(0).text()
+    pdf.close()
+    review.close()

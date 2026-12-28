@@ -82,8 +82,8 @@ class ReadingPage(QWidget):
         self.progress.setTextVisible(False)
         self.progress.setFixedHeight(8)
         self.progress.setStyleSheet(
-            "QProgressBar { border:0; border-radius:4px; background:#dbe4f0; }"
-            "QProgressBar::chunk { border-radius:4px; background:#537bbb; }"
+            "QProgressBar { border:0; border-radius:4px; background:#deede5; }"
+            "QProgressBar::chunk { border-radius:4px; background:#0b6623; }"
         )
         progress_row.addWidget(self.position_label)
         progress_row.addWidget(self.progress, stretch=1)
@@ -113,7 +113,7 @@ class ReadingPage(QWidget):
         self.source_text.setFont(font)
         self.source_text.setStyleSheet("font-size:24px;")
         source_layout.addWidget(self.source_text, stretch=1)
-        hint = QLabel("选中或双击单词可加入单词本。")
+        hint = QLabel("选中或双击单词可加入学习本。")
         hint.setProperty("role", "muted")
         source_layout.addWidget(hint)
         self.splitter.addWidget(source)

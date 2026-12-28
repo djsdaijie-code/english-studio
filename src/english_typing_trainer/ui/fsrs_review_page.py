@@ -33,7 +33,7 @@ class FsrsReviewPage(QWidget):
         root.setContentsMargins(32, 24, 32, 24)
         root.setSpacing(16)
         top = QHBoxLayout()
-        back = QPushButton("返回单词本")
+        back = QPushButton("返回学习本")
         back.setProperty("variant", "ghost")
         back.clicked.connect(self.back_requested.emit)
         self.title = QLabel("今日复习")
@@ -180,7 +180,7 @@ class FsrsReviewPage(QWidget):
                 self.learning_activity.emit("typing_activity", item.entry.id)
             return
         text = event.text()
-        if len(text) != 1 or not text.isprintable() or text.isspace():
+        if len(text) != 1 or not text.isprintable() or (text.isspace() and " " not in item.target_word):
             return
         self.learning_activity.emit("typing_activity", item.entry.id)
         self.typed += text

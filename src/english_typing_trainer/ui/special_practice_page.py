@@ -1,12 +1,11 @@
 from __future__ import annotations
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
     QFormLayout,
     QFrame,
-    QGridLayout,
     QHBoxLayout,
     QLabel,
     QListWidget,
@@ -16,6 +15,8 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
+
+from english_typing_trainer.ui.scrollable_page import ScrollablePage
 
 
 class PracticeGeneratorDialog(QDialog):
@@ -70,7 +71,7 @@ class PracticeGeneratorDialog(QDialog):
         }
 
 
-class SpecialPracticePage(QWidget):
+class SpecialPracticePage(ScrollablePage):
     generate_requested = Signal(dict)
     start_preview_requested = Signal()
     start_saved_requested = Signal(int)
@@ -78,23 +79,16 @@ class SpecialPracticePage(QWidget):
     start_today_review_requested = Signal()
 
     def __init__(self, parent: QWidget | None = None) -> None:
-        super().__init__(parent)
+        super().__init__("专项练习", "围绕错词、错字和生词，生成更聚焦的练习。", parent)
         self._dialogs: dict[str, PracticeGeneratorDialog] = {}
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(24, 24, 24, 24)
-        layout.setSpacing(16)
-
-        title = QLabel("专项练习")
-        title.setProperty("role", "page-title")
-        subtitle = QLabel("围绕错词、错字和生词，生成更聚焦的练习。")
-        subtitle.setProperty("role", "subtitle")
-        layout.addWidget(title)
-        layout.addWidget(subtitle)
+        layout = self.content_layout
 
         self.summary_card = QFrame()
         self.summary_card.setObjectName("CardAccent")
-        summary_layout = QVBoxLayout(self.summary_card)
+        summary_layout = QHBoxLayout(self.summary_card)
         summary_layout.setContentsMargins(18, 16, 18, 16)
+        summary_text = QVBoxLayout()
+        summary_text.setSpacing(4)
         summary_title = QLabel("今日复习")
         summary_title.setProperty("role", "page-title")
         summary_title.setStyleSheet("font-size: 18px;")
@@ -103,13 +97,13 @@ class SpecialPracticePage(QWidget):
         self.summary_label.setProperty("role", "subtitle")
         self.today_review_button = QPushButton("开始今日复习")
         self.today_review_button.setProperty("variant", "primary")
-        summary_layout.addWidget(summary_title)
-        summary_layout.addWidget(self.summary_label)
-        summary_layout.addWidget(self.today_review_button, alignment=Qt.AlignmentFlag.AlignLeft)
+        summary_text.addWidget(summary_title)
+        summary_text.addWidget(self.summary_label)
+        summary_layout.addLayout(summary_text, stretch=1)
+        summary_layout.addWidget(self.today_review_button)
         layout.addWidget(self.summary_card)
 
-        cards_layout = QGridLayout()
-        cards_layout.setSpacing(12)
+        entries_widgets = []
         self.entry_cards: dict[str, QLabel] = {}
         entries = [
             ("error_words", "错词练习", "根据历史中反复输入错误的单词生成练习。"),
@@ -117,11 +111,12 @@ class SpecialPracticePage(QWidget):
             ("context_sentences", "原句复习", "回到原文语境，重新练习错误单词所在句子。"),
             ("vocabulary_review", "生词复习", "按到期时间和熟练度安排重点单词复习。"),
         ]
-        for index, (key, title_text, body_text) in enumerate(entries):
+        for key, title_text, body_text in entries:
             card = QFrame()
             card.setObjectName("Card")
             card_layout = QVBoxLayout(card)
             card_layout.setContentsMargins(16, 16, 16, 16)
+            card_layout.setSpacing(8)
             title_label = QLabel(title_text)
             title_label.setProperty("role", "page-title")
             title_label.setStyleSheet("font-size: 18px;")
@@ -129,23 +124,28 @@ class SpecialPracticePage(QWidget):
             body_label.setWordWrap(True)
             body_label.setProperty("role", "subtitle")
             count_label = QLabel("可练数量：-")
+            count_label.setWordWrap(True)
             count_label.setProperty("role", "metric-title")
             start_button = QPushButton("开始")
-            start_button.setProperty("variant", "primary")
+            start_button.setProperty("variant", "home-outline")
+            start_button.setMinimumWidth(64)
+            start_button.setAccessibleName(f"开始{title_text}")
             start_button.clicked.connect(lambda checked=False, mode=key: self._open_generator(mode))
-            card_layout.addWidget(title_label)
+            card_header = QHBoxLayout()
+            card_header.addWidget(title_label, stretch=1)
+            card_header.addWidget(start_button)
+            card_layout.addLayout(card_header)
             card_layout.addWidget(body_label)
             card_layout.addStretch(1)
             card_layout.addWidget(count_label)
-            card_layout.addWidget(start_button, alignment=Qt.AlignmentFlag.AlignLeft)
-            cards_layout.addWidget(card, index // 2, index % 2)
+            entries_widgets.append(card)
             self.entry_cards[key] = count_label
-        layout.addLayout(cards_layout)
+        self.card_grid(entries_widgets, 230, (4, 2))
 
         self.status_label = QLabel("")
         self.status_label.setProperty("role", "subtitle")
         self.status_label.setWordWrap(True)
-        layout.addWidget(self.status_label)
+        self.status_label.hide()
 
         preview_card = QFrame()
         preview_card.setObjectName("Card")
@@ -156,17 +156,15 @@ class SpecialPracticePage(QWidget):
         preview_title.setStyleSheet("font-size: 18px;")
         self.preview = QTextEdit()
         self.preview.setReadOnly(True)
+        self.preview.setMinimumHeight(150)
         self.preview.setPlaceholderText("选择一种专项练习后，再生成预览。")
-        preview_actions = QHBoxLayout()
+        preview_heading = QHBoxLayout()
         self.start_preview_button = QPushButton("开始当前预览")
-        self.refresh_button = QPushButton("刷新已保存练习")
-        preview_actions.addWidget(self.start_preview_button)
-        preview_actions.addWidget(self.refresh_button)
-        preview_actions.addStretch(1)
-        preview_layout.addWidget(preview_title)
+        preview_heading.addWidget(preview_title, stretch=1)
+        preview_heading.addWidget(self.start_preview_button)
+        preview_layout.addLayout(preview_heading)
+        preview_layout.addWidget(self.status_label)
         preview_layout.addWidget(self.preview)
-        preview_layout.addLayout(preview_actions)
-        layout.addWidget(preview_card, stretch=1)
 
         saved_card = QFrame()
         saved_card.setObjectName("Card")
@@ -176,11 +174,20 @@ class SpecialPracticePage(QWidget):
         saved_title.setProperty("role", "page-title")
         saved_title.setStyleSheet("font-size: 18px;")
         self.saved_sets = QListWidget()
+        self.saved_sets.setMinimumHeight(150)
+        self.saved_sets.setSpacing(4)
+        self.saved_sets.setWordWrap(True)
+        self.saved_sets.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.start_saved_button = QPushButton("开始所选练习")
-        saved_layout.addWidget(saved_title)
+        self.refresh_button = QPushButton("刷新已保存练习")
+        self.refresh_button.setProperty("variant", "ghost")
+        saved_heading = QHBoxLayout()
+        saved_heading.addWidget(saved_title, stretch=1)
+        saved_heading.addWidget(self.start_saved_button)
+        saved_layout.addLayout(saved_heading)
         saved_layout.addWidget(self.saved_sets)
-        saved_layout.addWidget(self.start_saved_button, alignment=Qt.AlignmentFlag.AlignLeft)
-        layout.addWidget(saved_card, stretch=1)
+        saved_layout.addWidget(self.refresh_button, alignment=Qt.AlignmentFlag.AlignRight)
+        self.card_grid([preview_card, saved_card], 390, (2,), stretch=1)
 
         self.start_preview_button.clicked.connect(self.start_preview_requested.emit)
         self.refresh_button.clicked.connect(self.refresh_requested.emit)
@@ -197,6 +204,9 @@ class SpecialPracticePage(QWidget):
     def set_preview(self, text: str, message: str) -> None:
         self.preview.setPlainText(text)
         self.status_label.setText(message)
+        self.status_label.setVisible(bool(message))
+        if self.isVisible() and (text or message):
+            QTimer.singleShot(0, self, lambda: self.ensureWidgetVisible(self.start_preview_button, 0, 80))
 
     def populate_saved_sets(self, sets) -> None:
         self.saved_sets.clear()

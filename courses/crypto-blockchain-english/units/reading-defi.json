@@ -1,0 +1,1038 @@
+{
+  "specification_version": "1.0",
+  "content_version": "0.1.0",
+  "unit_id": "crypto-topics-defi",
+  "stable_key": "crypto-blockchain-english-topic-defi",
+  "course_id": "crypto-blockchain-english",
+  "level_id": "crypto-path-protocol",
+  "order": 9,
+  "title": "DeFi · 借贷、激励与数据更新",
+  "description": "理解抵押、利率、流动性、质押与数据说明。",
+  "difficulty": "intermediate",
+  "estimated_days": 6,
+  "learning_goals": [
+    "理解抵押、利率、流动性、质押与数据说明。",
+    "读模拟报价、协议文档和月报，从限定词判断适用范围。"
+  ],
+  "core_vocabulary": [
+    "total supplied",
+    "back a loan",
+    "outstanding debt",
+    "accrued interest",
+    "borrow APR",
+    "supply APR",
+    "variable rate",
+    "trailing average",
+    "pool share",
+    "trading fees",
+    "bonus rewards",
+    "through Friday",
+    "unstaking request",
+    "in the exit queue",
+    "estimated wait",
+    "available for withdrawal",
+    "price feed",
+    "as of",
+    "last refreshed",
+    "stale",
+    "current borrow APR",
+    "still in the queue"
+  ],
+  "core_patterns": [
+    "supplied and borrowed amounts",
+    "borrow APR",
+    "share of the liquidity pool",
+    "has received",
+    "reference price"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 5,
+    "unit_days": 6,
+    "review_day": 6,
+    "assessment_day": 6
+  },
+  "lessons": [
+    {
+      "lesson_id": "crypto-read-loan-balances",
+      "stable_key": "crypto-blockchain-english-read-loan-balances",
+      "unit_id": "crypto-topics-defi",
+      "day": 1,
+      "order": 1,
+      "title": "分清存入总额、抵押品和未偿债务",
+      "lesson_type": "new_content",
+      "description": "同事把借贷页的存入总额写成了抵押品价值，你要对照字段说明核实两者差在哪儿。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 total supplied、back a loan 等在本场景里的意思。",
+        "用 10 分钟逐句练习。改成核对欠款一栏，问未偿债务是否包含今天累计的利息。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-loan-balances-fefb330df14e",
+        "crypto-line-loan-balances-6ac69a757b3d",
+        "crypto-line-loan-balances-863fe53d9f75",
+        "crypto-line-loan-balances-31cef44f9dbb"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-loan-balances-fefb330df14e",
+            "crypto-line-loan-balances-6ac69a757b3d",
+            "crypto-line-loan-balances-863fe53d9f75",
+            "crypto-line-loan-balances-31cef44f9dbb"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-loan-balances-fefb330df14e",
+            "crypto-line-loan-balances-6ac69a757b3d",
+            "crypto-line-loan-balances-863fe53d9f75",
+            "crypto-line-loan-balances-31cef44f9dbb"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-variable-borrow-rate",
+      "stable_key": "crypto-blockchain-english-read-variable-borrow-rate",
+      "unit_id": "crypto-topics-defi",
+      "day": 2,
+      "order": 2,
+      "title": "分清当前借款利率和一周均值",
+      "lesson_type": "new_content",
+      "description": "借贷页的主卡片和周报图表各有一个百分比，给图表写说明时要交代利率种类和时间范围。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 borrow APR、supply APR 等在本场景里的意思。",
+        "用 10 分钟逐句练习。把图表改为显示过去三十天的均值，明确这是存入资金的年利率。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-variable-borrow-rate-13896491e56a",
+        "crypto-line-variable-borrow-rate-de8f357d9bdb",
+        "crypto-line-variable-borrow-rate-5c9f05c4d74d",
+        "crypto-line-variable-borrow-rate-53bbecd9f447"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-variable-borrow-rate-13896491e56a",
+            "crypto-line-variable-borrow-rate-de8f357d9bdb",
+            "crypto-line-variable-borrow-rate-5c9f05c4d74d",
+            "crypto-line-variable-borrow-rate-53bbecd9f447"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-variable-borrow-rate-13896491e56a",
+            "crypto-line-variable-borrow-rate-de8f357d9bdb",
+            "crypto-line-variable-borrow-rate-5c9f05c4d74d",
+            "crypto-line-variable-borrow-rate-53bbecd9f447"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-pool-incentive-period",
+      "stable_key": "crypto-blockchain-english-read-pool-incentive-period",
+      "unit_id": "crypto-topics-defi",
+      "day": 3,
+      "order": 3,
+      "title": "看清资金池份额和奖励截止日",
+      "lesson_type": "new_content",
+      "description": "同事在资金池周报里看到一个百分比和一个截止日，你要分别核对它们指向哪一项。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 pool share、trading fees 等在本场景里的意思。",
+        "用 10 分钟逐句练习。活动改为只有西池持续到周五，写一句话交代限制范围和截止时间。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-pool-incentive-period-7574b5336e23",
+        "crypto-line-pool-incentive-period-0b791ac95e86",
+        "crypto-line-pool-incentive-period-f6b755c96dd1",
+        "crypto-line-pool-incentive-period-0f9a6ed65b7e"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-pool-incentive-period-7574b5336e23",
+            "crypto-line-pool-incentive-period-0b791ac95e86",
+            "crypto-line-pool-incentive-period-f6b755c96dd1",
+            "crypto-line-pool-incentive-period-0f9a6ed65b7e"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-pool-incentive-period-7574b5336e23",
+            "crypto-line-pool-incentive-period-0b791ac95e86",
+            "crypto-line-pool-incentive-period-f6b755c96dd1",
+            "crypto-line-pool-incentive-period-0f9a6ed65b7e"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-staking-exit-queue",
+      "stable_key": "crypto-blockchain-english-read-staking-exit-queue",
+      "unit_id": "crypto-topics-defi",
+      "day": 4,
+      "order": 4,
+      "title": "读懂质押退出队列和解锁状态",
+      "lesson_type": "new_content",
+      "description": "质押页提示已收到退出申请，余额却仍显示锁定，你需要根据进度说明回复同事。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 unstaking request、in the exit queue 等在本场景里的意思。",
+        "用 10 分钟逐句练习。说明新规则下，申请处理后还要锁定十二小时。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-staking-exit-queue-c593ed2b5752",
+        "crypto-line-staking-exit-queue-b16d24b6d6eb",
+        "crypto-line-staking-exit-queue-8c30c2d33f7a",
+        "crypto-line-staking-exit-queue-e2813d83f256",
+        "crypto-line-staking-exit-queue-18fde9055082"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-staking-exit-queue-c593ed2b5752",
+            "crypto-line-staking-exit-queue-b16d24b6d6eb",
+            "crypto-line-staking-exit-queue-8c30c2d33f7a",
+            "crypto-line-staking-exit-queue-e2813d83f256",
+            "crypto-line-staking-exit-queue-18fde9055082"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-staking-exit-queue-c593ed2b5752",
+            "crypto-line-staking-exit-queue-b16d24b6d6eb",
+            "crypto-line-staking-exit-queue-8c30c2d33f7a",
+            "crypto-line-staking-exit-queue-e2813d83f256",
+            "crypto-line-staking-exit-queue-18fde9055082"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-oracle-price-time",
+      "stable_key": "crypto-blockchain-english-read-oracle-price-time",
+      "unit_id": "crypto-topics-defi",
+      "day": 5,
+      "order": 5,
+      "title": "给参考价标上来源和报价时间",
+      "lesson_type": "new_content",
+      "description": "同一张截图上的页面刷新时间和价格时间不一致，你要给报告中的参考价补一条准确的图注。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 price feed、as of 等在本场景里的意思。",
+        "用 10 分钟逐句练习。改写页面说明，把标记数据过时的时限缩短到十五分钟。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-oracle-price-time-a87484b03d5b",
+        "crypto-line-oracle-price-time-a596d2b74631",
+        "crypto-line-oracle-price-time-c2a14aba6f7a",
+        "crypto-line-oracle-price-time-17afdd68ef5e",
+        "crypto-line-oracle-price-time-dd5721add0d9"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-oracle-price-time-a87484b03d5b",
+            "crypto-line-oracle-price-time-a596d2b74631",
+            "crypto-line-oracle-price-time-c2a14aba6f7a",
+            "crypto-line-oracle-price-time-17afdd68ef5e",
+            "crypto-line-oracle-price-time-dd5721add0d9"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-oracle-price-time-a87484b03d5b",
+            "crypto-line-oracle-price-time-a596d2b74631",
+            "crypto-line-oracle-price-time-c2a14aba6f7a",
+            "crypto-line-oracle-price-time-17afdd68ef5e",
+            "crypto-line-oracle-price-time-dd5721add0d9"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-defi-review",
+      "stable_key": "crypto-blockchain-english-read-defi-review",
+      "unit_id": "crypto-topics-defi",
+      "day": 6,
+      "order": 6,
+      "title": "复核协议周报里的数字和时间",
+      "lesson_type": "review",
+      "description": "你在核对一份协议周报，需要把资金池份额、借款利率、报价时间和状态变化分别写清楚。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 pool share、current borrow APR 等在本场景里的意思。",
+        "用 10 分钟逐句练习。同事把七天均值写成了当前借款年利率。用一句英文请他把图例改为七天平均借款年利率。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "crypto-line-loan-balances-fefb330df14e",
+        "crypto-line-variable-borrow-rate-13896491e56a",
+        "crypto-line-pool-incentive-period-7574b5336e23",
+        "crypto-line-staking-exit-queue-c593ed2b5752",
+        "crypto-line-oracle-price-time-a87484b03d5b"
+      ],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-loan-balances-fefb330df14e",
+            "crypto-line-variable-borrow-rate-13896491e56a",
+            "crypto-line-pool-incentive-period-7574b5336e23",
+            "crypto-line-staking-exit-queue-c593ed2b5752",
+            "crypto-line-oracle-price-time-a87484b03d5b"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-loan-balances-fefb330df14e",
+            "crypto-line-variable-borrow-rate-13896491e56a",
+            "crypto-line-pool-incentive-period-7574b5336e23",
+            "crypto-line-staking-exit-queue-c593ed2b5752",
+            "crypto-line-oracle-price-time-a87484b03d5b"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "crypto-line-loan-balances-fefb330df14e",
+      "stable_key": "crypto-blockchain-english-line-loan-balances-fefb330df14e",
+      "unit_id": "crypto-topics-defi",
+      "lesson_id": "crypto-read-loan-balances",
+      "day": 1,
+      "order": 1,
+      "english": "The lending page lists supplied and borrowed amounts separately.",
+      "chinese": "借贷页分别列出存入金额和借入金额。",
+      "scene": "同事把借贷页的存入总额写成了抵押品价值，你要对照字段说明核实两者差在哪儿。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "supplied and borrowed amounts"
+      ],
+      "core_patterns": [
+        "supplied 对应存入，borrowed 对应借入。注意两个词共用后面的 amounts。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-defi",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-loan-balances-6ac69a757b3d",
+      "stable_key": "crypto-blockchain-english-line-loan-balances-6ac69a757b3d",
+      "unit_id": "crypto-topics-defi",
+      "lesson_id": "crypto-read-loan-balances",
+      "day": 1,
+      "order": 2,
+      "english": "Only some of the deposited assets count as collateral.",
+      "chinese": "存入的资产中，只有一部分计作抵押品。",
+      "scene": "同事把借贷页的存入总额写成了抵押品价值，你要对照字段说明核实两者差在哪儿。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "count as collateral"
+      ],
+      "core_patterns": [
+        "count as 表示计作，only some of 说明只计入了一部分。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-defi",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-loan-balances-863fe53d9f75",
+      "stable_key": "crypto-blockchain-english-line-loan-balances-863fe53d9f75",
+      "unit_id": "crypto-topics-defi",
+      "lesson_id": "crypto-read-loan-balances",
+      "day": 1,
+      "order": 3,
+      "english": "Which assets are excluded from the collateral total?",
+      "chinese": "哪些资产没有计入抵押品总额？",
+      "scene": "同事把借贷页的存入总额写成了抵押品价值，你要对照字段说明核实两者差在哪儿。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "excluded from"
+      ],
+      "core_patterns": [
+        "核对统计范围时，用 excluded from 询问排除了哪些项目。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-defi",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-loan-balances-31cef44f9dbb",
+      "stable_key": "crypto-blockchain-english-line-loan-balances-31cef44f9dbb",
+      "unit_id": "crypto-topics-defi",
+      "lesson_id": "crypto-read-loan-balances",
+      "day": 1,
+      "order": 4,
+      "english": "The outstanding debt includes interest accrued since the last payment.",
+      "chinese": "未偿债务包括上次还款以来累计的利息。",
+      "scene": "同事把借贷页的存入总额写成了抵押品价值，你要对照字段说明核实两者差在哪儿。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "outstanding debt"
+      ],
+      "core_patterns": [
+        "outstanding 在账目中指尚未清偿，since 指出计息的起点。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-defi",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-variable-borrow-rate-13896491e56a",
+      "stable_key": "crypto-blockchain-english-line-variable-borrow-rate-13896491e56a",
+      "unit_id": "crypto-topics-defi",
+      "lesson_id": "crypto-read-variable-borrow-rate",
+      "day": 2,
+      "order": 1,
+      "english": "The card shows the borrow APR in larger type.",
+      "chinese": "卡片用较大的字号显示借款年利率。",
+      "scene": "借贷页的主卡片和周报图表各有一个百分比，给图表写说明时要交代利率种类和时间范围。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "borrow APR"
+      ],
+      "core_patterns": [
+        "借贷页常把 borrow APR 和 supply APR 并列，先看对应的是哪一方。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-defi",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-variable-borrow-rate-de8f357d9bdb",
+      "stable_key": "crypto-blockchain-english-line-variable-borrow-rate-de8f357d9bdb",
+      "unit_id": "crypto-topics-defi",
+      "lesson_id": "crypto-read-variable-borrow-rate",
+      "day": 2,
+      "order": 2,
+      "english": "The note says the variable rate can change throughout the day.",
+      "chinese": "说明里提到，可变利率在一天内也可能变动。",
+      "scene": "借贷页的主卡片和周报图表各有一个百分比，给图表写说明时要交代利率种类和时间范围。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "can change"
+      ],
+      "core_patterns": [
+        "can 表示可能，不能由此推断当天已经发生变化。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-defi",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-variable-borrow-rate-5c9f05c4d74d",
+      "stable_key": "crypto-blockchain-english-line-variable-borrow-rate-5c9f05c4d74d",
+      "unit_id": "crypto-topics-defi",
+      "lesson_id": "crypto-read-variable-borrow-rate",
+      "day": 2,
+      "order": 3,
+      "english": "Does the chart show a daily rate or an annual rate?",
+      "chinese": "图表显示的是日利率还是年利率？",
+      "scene": "借贷页的主卡片和周报图表各有一个百分比，给图表写说明时要交代利率种类和时间范围。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "an annual rate"
+      ],
+      "core_patterns": [
+        "问利率按什么周期表示时，可把 daily 和 annual 放在一起比较。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-defi",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-variable-borrow-rate-53bbecd9f447",
+      "stable_key": "crypto-blockchain-english-line-variable-borrow-rate-53bbecd9f447",
+      "unit_id": "crypto-topics-defi",
+      "lesson_id": "crypto-read-variable-borrow-rate",
+      "day": 2,
+      "order": 4,
+      "english": "Each point represents the average APR over the previous seven days.",
+      "chinese": "每个点代表此前七天的平均年利率。",
+      "scene": "借贷页的主卡片和周报图表各有一个百分比，给图表写说明时要交代利率种类和时间范围。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "over the previous seven days"
+      ],
+      "core_patterns": [
+        "over 引出计算均值的时间范围，APR 仍然按年表示。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-defi",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-pool-incentive-period-7574b5336e23",
+      "stable_key": "crypto-blockchain-english-line-pool-incentive-period-7574b5336e23",
+      "unit_id": "crypto-topics-defi",
+      "lesson_id": "crypto-read-pool-incentive-period",
+      "day": 3,
+      "order": 1,
+      "english": "This percentage shows the provider's share of the liquidity pool.",
+      "chinese": "这个百分比表示该流动性提供者在池中所占的份额。",
+      "scene": "同事在资金池周报里看到一个百分比和一个截止日，你要分别核对它们指向哪一项。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "share of the liquidity pool"
+      ],
+      "core_patterns": [
+        "share of 后面的名词说明这个比例以什么整体为准。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-defi",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-pool-incentive-period-0b791ac95e86",
+      "stable_key": "crypto-blockchain-english-line-pool-incentive-period-0b791ac95e86",
+      "unit_id": "crypto-topics-defi",
+      "lesson_id": "crypto-read-pool-incentive-period",
+      "day": 3,
+      "order": 2,
+      "english": "The report lists trading fees separately from bonus rewards.",
+      "chinese": "报告把交易手续费和额外奖励分开列出。",
+      "scene": "同事在资金池周报里看到一个百分比和一个截止日，你要分别核对它们指向哪一项。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "separately from"
+      ],
+      "core_patterns": [
+        "核对两项是否合并统计时，留意 separately from。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-defi",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-pool-incentive-period-f6b755c96dd1",
+      "stable_key": "crypto-blockchain-english-line-pool-incentive-period-f6b755c96dd1",
+      "unit_id": "crypto-topics-defi",
+      "lesson_id": "crypto-read-pool-incentive-period",
+      "day": 3,
+      "order": 3,
+      "english": "The current incentive program runs through the end of June.",
+      "chinese": "本期激励计划持续到六月底。",
+      "scene": "同事在资金池周报里看到一个百分比和一个截止日，你要分别核对它们指向哪一项。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "runs through"
+      ],
+      "core_patterns": [
+        "读活动期限时，through 表示包含所说的最后一个时间段。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-defi",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-pool-incentive-period-0f9a6ed65b7e",
+      "stable_key": "crypto-blockchain-english-line-pool-incentive-period-0f9a6ed65b7e",
+      "unit_id": "crypto-topics-defi",
+      "lesson_id": "crypto-read-pool-incentive-period",
+      "day": 3,
+      "order": 4,
+      "english": "Does the end date apply to both pools?",
+      "chinese": "这个截止日期对两个资金池都适用吗？",
+      "scene": "同事在资金池周报里看到一个百分比和一个截止日，你要分别核对它们指向哪一项。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "apply to both"
+      ],
+      "core_patterns": [
+        "有多个资金池时，用 both 核对说明是否同时适用于两个池。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-defi",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-staking-exit-queue-c593ed2b5752",
+      "stable_key": "crypto-blockchain-english-line-staking-exit-queue-c593ed2b5752",
+      "unit_id": "crypto-topics-defi",
+      "lesson_id": "crypto-read-staking-exit-queue",
+      "day": 4,
+      "order": 1,
+      "english": "The service has received the unstaking request for this account.",
+      "chinese": "服务方已收到这个账户的解除质押申请。",
+      "scene": "质押页提示已收到退出申请，余额却仍显示锁定，你需要根据进度说明回复同事。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "has received"
+      ],
+      "core_patterns": [
+        "has received 只确认收到申请，处理进度要另看状态。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-defi",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-staking-exit-queue-b16d24b6d6eb",
+      "stable_key": "crypto-blockchain-english-line-staking-exit-queue-b16d24b6d6eb",
+      "unit_id": "crypto-topics-defi",
+      "lesson_id": "crypto-read-staking-exit-queue",
+      "day": 4,
+      "order": 2,
+      "english": "The request is still in the exit queue.",
+      "chinese": "申请还在退出队列中。",
+      "scene": "质押页提示已收到退出申请，余额却仍显示锁定，你需要根据进度说明回复同事。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "still in the exit queue"
+      ],
+      "core_patterns": [
+        "still 表示截至现在仍在排队，可与已处理的 processed 区分。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-defi",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-staking-exit-queue-8c30c2d33f7a",
+      "stable_key": "crypto-blockchain-english-line-staking-exit-queue-8c30c2d33f7a",
+      "unit_id": "crypto-topics-defi",
+      "lesson_id": "crypto-read-staking-exit-queue",
+      "day": 4,
+      "order": 3,
+      "english": "The estimated wait covers only the time in the queue.",
+      "chinese": "预计等待时间只涵盖排队时间。",
+      "scene": "质押页提示已收到退出申请，余额却仍显示锁定，你需要根据进度说明回复同事。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "covers only"
+      ],
+      "core_patterns": [
+        "看预计时长时，用 covers only 找出估计涵盖的阶段。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-defi",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-staking-exit-queue-e2813d83f256",
+      "stable_key": "crypto-blockchain-english-line-staking-exit-queue-e2813d83f256",
+      "unit_id": "crypto-topics-defi",
+      "lesson_id": "crypto-read-staking-exit-queue",
+      "day": 4,
+      "order": 4,
+      "english": "The tokens remain locked for two days after the request is processed.",
+      "chinese": "申请处理完毕后，代币还会锁定两天。",
+      "scene": "质押页提示已收到退出申请，余额却仍显示锁定，你需要根据进度说明回复同事。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "remain locked"
+      ],
+      "core_patterns": [
+        "remain 后接状态，after 从句说明这段时间从何时算起。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-defi",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-staking-exit-queue-18fde9055082",
+      "stable_key": "crypto-blockchain-english-line-staking-exit-queue-18fde9055082",
+      "unit_id": "crypto-topics-defi",
+      "lesson_id": "crypto-read-staking-exit-queue",
+      "day": 4,
+      "order": 5,
+      "english": "When will the tokens be available for withdrawal?",
+      "chinese": "这些代币什么时候可以提取？",
+      "scene": "质押页提示已收到退出申请，余额却仍显示锁定，你需要根据进度说明回复同事。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "available for withdrawal"
+      ],
+      "core_patterns": [
+        "询问何时可提取，和询问何时处理申请是两个不同的问题。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-defi",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-oracle-price-time-a87484b03d5b",
+      "stable_key": "crypto-blockchain-english-line-oracle-price-time-a87484b03d5b",
+      "unit_id": "crypto-topics-defi",
+      "lesson_id": "crypto-read-oracle-price-time",
+      "day": 5,
+      "order": 1,
+      "english": "The dashboard gets its reference price from an oracle.",
+      "chinese": "看板的参考价来自预言机。",
+      "scene": "同一张截图上的页面刷新时间和价格时间不一致，你要给报告中的参考价补一条准确的图注。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "reference price"
+      ],
+      "core_patterns": [
+        "reference 标出价格用途，from 引出数据来源。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-defi",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-oracle-price-time-a596d2b74631",
+      "stable_key": "crypto-blockchain-english-line-oracle-price-time-a596d2b74631",
+      "unit_id": "crypto-topics-defi",
+      "lesson_id": "crypto-read-oracle-price-time",
+      "day": 5,
+      "order": 2,
+      "english": "Which price feed does the weekly report use?",
+      "chinese": "周报用的是哪个价格数据源？",
+      "scene": "同一张截图上的页面刷新时间和价格时间不一致，你要给报告中的参考价补一条准确的图注。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "price feed"
+      ],
+      "core_patterns": [
+        "同一资产可能有多处报价，用 which 核对具体来源。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-defi",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-oracle-price-time-c2a14aba6f7a",
+      "stable_key": "crypto-blockchain-english-line-oracle-price-time-c2a14aba6f7a",
+      "unit_id": "crypto-topics-defi",
+      "lesson_id": "crypto-read-oracle-price-time",
+      "day": 5,
+      "order": 3,
+      "english": "The timestamp shows when the price was recorded.",
+      "chinese": "这个时间戳表示记录价格的时间。",
+      "scene": "同一张截图上的页面刷新时间和价格时间不一致，你要给报告中的参考价补一条准确的图注。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "when the price was recorded"
+      ],
+      "core_patterns": [
+        "when 引出时间戳对应的那次事件，注意后面的动词。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-defi",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-oracle-price-time-17afdd68ef5e",
+      "stable_key": "crypto-blockchain-english-line-oracle-price-time-17afdd68ef5e",
+      "unit_id": "crypto-topics-defi",
+      "lesson_id": "crypto-read-oracle-price-time",
+      "day": 5,
+      "order": 4,
+      "english": "The dashboard last refreshed ten minutes after the price was recorded.",
+      "chinese": "看板上次刷新的时间比价格记录时间晚十分钟。",
+      "scene": "同一张截图上的页面刷新时间和价格时间不一致，你要给报告中的参考价补一条准确的图注。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "last refreshed"
+      ],
+      "core_patterns": [
+        "last 在这里表示最近一次，after 则标出两个事件的先后。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-defi",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-oracle-price-time-dd5721add0d9",
+      "stable_key": "crypto-blockchain-english-line-oracle-price-time-dd5721add0d9",
+      "unit_id": "crypto-topics-defi",
+      "lesson_id": "crypto-read-oracle-price-time",
+      "day": 5,
+      "order": 5,
+      "english": "This page marks prices as stale after an hour.",
+      "chinese": "这个页面会把超过一小时的价格数据标为过时。",
+      "scene": "同一张截图上的页面刷新时间和价格时间不一致，你要给报告中的参考价补一条准确的图注。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "marks prices as stale"
+      ],
+      "core_patterns": [
+        "mark A as B 表示给 A 标上 B 状态，具体时限以页面说明为准。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-defi",
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "status": "draft"
+}

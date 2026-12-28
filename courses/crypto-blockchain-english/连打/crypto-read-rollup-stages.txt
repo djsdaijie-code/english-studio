@@ -1,0 +1,1 @@
+Our chart shows two stages for this rollup. The first bar shows how long execution took on L2. We stopped the timer when the result appeared. The second bar shows how much longer we waited for settlement on L1.

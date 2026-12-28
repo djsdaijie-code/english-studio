@@ -1,0 +1,930 @@
+{
+  "specification_version": "1.1",
+  "unit_id": "car-models-north",
+  "stable_key": "global-car-logos-unit-north",
+  "course_id": "global-car-logos",
+  "level_id": "car-stage-europe",
+  "order": 16,
+  "title": "沃尔沃、MINI、路虎与名爵",
+  "description": "核对厂商使用的品牌层级、历史名称和车型。",
+  "difficulty": "elementary",
+  "estimated_days": 5,
+  "learning_goals": [
+    "核对厂商使用的品牌层级、历史名称和车型。",
+    "读英文资料，能区分已知事实和仍需核对的信息。"
+  ],
+  "core_vocabulary": [
+    "rental car",
+    "model name",
+    "end in",
+    "world debut",
+    "in the MINI range",
+    "sits between",
+    "oval badge",
+    "full model name",
+    "family of vehicles",
+    "in Britain",
+    "body style",
+    "an electric estate"
+  ],
+  "core_patterns": [
+    "Which brand makes ...?",
+    "What does ... mean here?",
+    "Does the listing say ...?"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 4,
+    "unit_days": 5,
+    "review_day": 5,
+    "assessment_day": 5
+  },
+  "lessons": [
+    {
+      "lesson_id": "car-day-volvo-model-letters",
+      "stable_key": "global-car-logos-lesson-volvo-model-letters",
+      "unit_id": "car-models-north",
+      "day": 1,
+      "order": 1,
+      "title": "看清数字前的字母，分辨 S60 和 XC60",
+      "lesson_type": "new_content",
+      "description": "租车单上只抄了数字 60。先读全车名，再确认预订的是轿车还是 SUV。　S60 沃尔沃 S60 · XC60 沃尔沃 XC60 · S90 沃尔沃 S90 · XC90 沃尔沃 XC90 · XC40 沃尔沃 XC40 · XC70 沃尔沃 XC70",
+      "learning_goals": [
+        "回想 5 分钟　租来的车、车型名称用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　把车名换成 S90 和 XC90，问哪一款是轿车。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-volvo-model-letters-367973ce6f57",
+        "car-line-volvo-model-letters-415cfa8ea17c",
+        "car-line-volvo-model-letters-27f778c8cb73",
+        "car-line-volvo-model-letters-38a8cbb05386"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-volvo-model-letters-367973ce6f57",
+            "car-line-volvo-model-letters-415cfa8ea17c",
+            "car-line-volvo-model-letters-27f778c8cb73",
+            "car-line-volvo-model-letters-38a8cbb05386"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-volvo-model-letters-367973ce6f57",
+            "car-line-volvo-model-letters-415cfa8ea17c",
+            "car-line-volvo-model-letters-27f778c8cb73",
+            "car-line-volvo-model-letters-38a8cbb05386"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-mini-model-family",
+      "stable_key": "global-car-logos-lesson-mini-model-family",
+      "unit_id": "car-models-north",
+      "day": 2,
+      "order": 2,
+      "title": "从北京车展介绍读懂 MINI 的三款车",
+      "lesson_type": "new_content",
+      "description": "给北京车展的照片配英文说明。先找全球首发的那款，再读懂展台上另外两款车与它的关系。　Cooper MINI Cooper · Aceman MINI Aceman · Countryman MINI Countryman",
+      "learning_goals": [
+        "回想 5 分钟　全球首发、在 MINI 车型阵容中用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　换成核对另外两款车，问照片里的是 Cooper 还是 Countryman。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-mini-model-family-c6e3a00ce0bc",
+        "car-line-mini-model-family-16c021358793",
+        "car-line-mini-model-family-1b25e753165b",
+        "car-line-mini-model-family-c3eae7cdc984"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-mini-model-family-c6e3a00ce0bc",
+            "car-line-mini-model-family-16c021358793",
+            "car-line-mini-model-family-1b25e753165b",
+            "car-line-mini-model-family-c3eae7cdc984"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-mini-model-family-c6e3a00ce0bc",
+            "car-line-mini-model-family-16c021358793",
+            "car-line-mini-model-family-1b25e753165b",
+            "car-line-mini-model-family-c3eae7cdc984"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-land-rover-families",
+      "stable_key": "global-car-logos-lesson-land-rover-families",
+      "unit_id": "car-models-north",
+      "day": 3,
+      "order": 3,
+      "title": "读懂路虎、揽胜与揽胜运动的关系",
+      "lesson_type": "new_content",
+      "description": "英文介绍里出现了 Land Rover、Range Rover 和 Range Rover Sport。先看它们是在讲徽标、家族，还是具体的车名。　Range Rover 揽胜 · Range Rover Sport 揽胜运动 · Range Rover Velar 揽胜星脉 · Range Rover Evoque 揽胜极光 · Defender 卫士 · Discovery 发现",
+      "learning_goals": [
+        "回想 5 分钟　椭圆形车标、车型全名用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　把揽胜运动换成揽胜星脉，问它是否同属揽胜家族。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-land-rover-families-d91c3f53f081",
+        "car-line-land-rover-families-93b2ec7d335d",
+        "car-line-land-rover-families-b3d24e6e8bba",
+        "car-line-land-rover-families-568e06cb6aca"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-land-rover-families-d91c3f53f081",
+            "car-line-land-rover-families-93b2ec7d335d",
+            "car-line-land-rover-families-b3d24e6e8bba",
+            "car-line-land-rover-families-568e06cb6aca"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-land-rover-families-d91c3f53f081",
+            "car-line-land-rover-families-93b2ec7d335d",
+            "car-line-land-rover-families-b3d24e6e8bba",
+            "car-line-land-rover-families-568e06cb6aca"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-mg-market-names",
+      "stable_key": "global-car-logos-lesson-mg-market-names",
+      "unit_id": "car-models-north",
+      "day": 4,
+      "order": 4,
+      "title": "同样写着 MG5，先看是哪国的资料",
+      "lesson_type": "new_content",
+      "description": "你在中国车型页和英国旧车评里都看到 MG5。先核对市场、年份、车身形式和完整车名，再判断两份介绍能否放在一起。　MG4 名爵 MG4 · MG5 名爵 MG5 · MG7 名爵 MG7 · MG 07 名爵 MG 07 · MG ZS 名爵 ZS",
+      "learning_goals": [
+        "回想 5 分钟　在英国、车身形式用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　请对方核实图上的车是中国官网的 MG4 两厢车，还是英国资料里的 MG5 EV 旅行车。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-mg-market-names-b231e0cb3ef1",
+        "car-line-mg-market-names-8b37abfc907c",
+        "car-line-mg-market-names-782a1d4caf62",
+        "car-line-mg-market-names-1bf5d9fd3389"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-mg-market-names-b231e0cb3ef1",
+            "car-line-mg-market-names-8b37abfc907c",
+            "car-line-mg-market-names-782a1d4caf62",
+            "car-line-mg-market-names-1bf5d9fd3389"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-mg-market-names-b231e0cb3ef1",
+            "car-line-mg-market-names-8b37abfc907c",
+            "car-line-mg-market-names-782a1d4caf62",
+            "car-line-mg-market-names-1bf5d9fd3389"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-review-north",
+      "stable_key": "global-car-logos-recap-north",
+      "unit_id": "car-models-north",
+      "day": 5,
+      "order": 5,
+      "title": "综合复习 · brand history / origin",
+      "lesson_type": "review",
+      "description": "核对厂商使用的品牌层级、历史名称和车型。 复习原句后，练一整段新任务。",
+      "learning_goals": [
+        "用 5 分钟回想 品牌沿革、起源、装配厂 的英文。",
+        "花 10 分钟读懂原句和车名，10 分钟练变体与整段跟打。",
+        "余下 5 分钟不看参考，读新资料并写出下一步。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "car-line-volvo-model-letters-367973ce6f57",
+        "car-line-mini-model-family-c6e3a00ce0bc",
+        "car-line-land-rover-families-d91c3f53f081",
+        "car-line-mg-market-names-b231e0cb3ef1"
+      ],
+      "activities": [
+        {
+          "activity_type": "reinforcement",
+          "sentence_ids": [
+            "car-line-volvo-model-letters-367973ce6f57",
+            "car-line-mini-model-family-c6e3a00ce0bc",
+            "car-line-land-rover-families-d91c3f53f081",
+            "car-line-mg-market-names-b231e0cb3ef1"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-volvo-model-letters-367973ce6f57",
+            "car-line-mini-model-family-c6e3a00ce0bc",
+            "car-line-land-rover-families-d91c3f53f081",
+            "car-line-mg-market-names-b231e0cb3ef1"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "car-line-volvo-model-letters-367973ce6f57",
+      "stable_key": "global-car-logos-model-volvo-model-letters-367973ce6f57",
+      "unit_id": "car-models-north",
+      "lesson_id": "car-day-volvo-model-letters",
+      "day": 1,
+      "order": 1,
+      "english": "The Volvo S60 is a sedan.",
+      "chinese": "沃尔沃 S60 是一款轿车。",
+      "scene": "租车单上只抄了数字 60。先读全车名，再确认预订的是轿车还是 SUV。",
+      "difficulty": "elementary",
+      "core_words": [
+        "a sedan"
+      ],
+      "core_patterns": [
+        "sedan 在这里指轿车。",
+        "圆圈右上方有一支斜箭头。沃尔沃采用了古老的铁元素符号，借它让人联想到瑞典钢铁工业的传统和力量感。早期格栅上的斜带用于固定徽标。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "a sedan"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-north",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/volvo.svg",
+        "alt_text": "Volvo 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.media.volvocars.com/global/en-gb/logos",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-volvo-model-letters-415cfa8ea17c",
+      "stable_key": "global-car-logos-model-volvo-model-letters-415cfa8ea17c",
+      "unit_id": "car-models-north",
+      "lesson_id": "car-day-volvo-model-letters",
+      "day": 1,
+      "order": 2,
+      "english": "The Volvo XC60 is an SUV.",
+      "chinese": "沃尔沃 XC60 是一款 SUV。",
+      "scene": "租车单上只抄了数字 60。先读全车名，再确认预订的是轿车还是 SUV。",
+      "difficulty": "elementary",
+      "core_words": [
+        "an SUV"
+      ],
+      "core_patterns": [
+        "SUV 开头的字母 S 读音以元音开头，前面用 an。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "an SUV"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-north",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-volvo-model-letters-27f778c8cb73",
+      "stable_key": "global-car-logos-model-volvo-model-letters-27f778c8cb73",
+      "unit_id": "car-models-north",
+      "lesson_id": "car-day-volvo-model-letters",
+      "day": 1,
+      "order": 3,
+      "english": "The S60 and the XC60 end in the same number.",
+      "chinese": "S60 和 XC60 都以同一个数字结尾。",
+      "scene": "租车单上只抄了数字 60。先读全车名，再确认预订的是轿车还是 SUV。",
+      "difficulty": "elementary",
+      "core_words": [
+        "end in"
+      ],
+      "core_patterns": [
+        "用 end in 指明名字的结尾。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "end in"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-north",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-volvo-model-letters-38a8cbb05386",
+      "stable_key": "global-car-logos-model-volvo-model-letters-38a8cbb05386",
+      "unit_id": "car-models-north",
+      "lesson_id": "car-day-volvo-model-letters",
+      "day": 1,
+      "order": 4,
+      "english": "Could you check the letters before the number?",
+      "chinese": "能请你核对一下数字前的字母吗？",
+      "scene": "租车单上只抄了数字 60。先读全车名，再确认预订的是轿车还是 SUV。",
+      "difficulty": "elementary",
+      "core_words": [
+        "before the number"
+      ],
+      "core_patterns": [
+        "预订记录缺少前缀时，用这句话追问。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "before the number"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-north",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-mini-model-family-c6e3a00ce0bc",
+      "stable_key": "global-car-logos-model-mini-model-family-c6e3a00ce0bc",
+      "unit_id": "car-models-north",
+      "lesson_id": "car-day-mini-model-family",
+      "day": 2,
+      "order": 1,
+      "english": "MINI showed the electric Cooper in Beijing.",
+      "chinese": "MINI 在北京展出了纯电动 Cooper。",
+      "scene": "给北京车展的照片配英文说明。先找全球首发的那款，再读懂展台上另外两款车与它的关系。",
+      "difficulty": "elementary",
+      "core_words": [
+        "showed"
+      ],
+      "core_patterns": [
+        "过去式 showed 表示展出过，不能据此判断今天的供应。",
+        "圆圈内写着 MINI，两侧伸出线条组成的双翼。后来的平面设计简化了图形，强调驾驶乐趣和鲜明设计等品牌价值。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "showed"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-north",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/mini.svg",
+        "alt_text": "MINI 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://mini.com",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-mini-model-family-16c021358793",
+      "stable_key": "global-car-logos-model-mini-model-family-16c021358793",
+      "unit_id": "car-models-north",
+      "lesson_id": "car-day-mini-model-family",
+      "day": 2,
+      "order": 2,
+      "english": "The MINI Aceman made its world debut there in 2024.",
+      "chinese": "MINI Aceman 于 2024 年在北京全球首发。",
+      "scene": "给北京车展的照片配英文说明。先找全球首发的那款，再读懂展台上另外两款车与它的关系。",
+      "difficulty": "elementary",
+      "core_words": [
+        "world debut"
+      ],
+      "core_patterns": [
+        "world debut 指首次在全球公开亮相。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "world debut"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-north",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-mini-model-family-1b25e753165b",
+      "stable_key": "global-car-logos-model-mini-model-family-1b25e753165b",
+      "unit_id": "car-models-north",
+      "lesson_id": "car-day-mini-model-family",
+      "day": 2,
+      "order": 3,
+      "english": "It sits between the Cooper and the Countryman in the MINI range.",
+      "chinese": "在 MINI 的车型阵容中，它的定位介于 Cooper 和 Countryman 之间。",
+      "scene": "给北京车展的照片配英文说明。先找全球首发的那款，再读懂展台上另外两款车与它的关系。",
+      "difficulty": "elementary",
+      "core_words": [
+        "sits between"
+      ],
+      "core_patterns": [
+        "读车评时，sits between 可以描述产品定位。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "sits between"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-north",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-mini-model-family-c3eae7cdc984",
+      "stable_key": "global-car-logos-model-mini-model-family-c3eae7cdc984",
+      "unit_id": "car-models-north",
+      "lesson_id": "car-day-mini-model-family",
+      "day": 2,
+      "order": 4,
+      "english": "Which model is in the photo?",
+      "chinese": "照片里是哪款车？",
+      "scene": "给北京车展的照片配英文说明。先找全球首发的那款，再读懂展台上另外两款车与它的关系。",
+      "difficulty": "elementary",
+      "core_words": [
+        "in the photo"
+      ],
+      "core_patterns": [
+        "给展车照片配说明前，用这句话核对车型。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "in the photo"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-north",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-land-rover-families-d91c3f53f081",
+      "stable_key": "global-car-logos-model-land-rover-families-d91c3f53f081",
+      "unit_id": "car-models-north",
+      "lesson_id": "car-day-land-rover-families",
+      "day": 3,
+      "order": 1,
+      "english": "Look for the oval Land Rover badge.",
+      "chinese": "找一下椭圆形的路虎车标。",
+      "scene": "英文介绍里出现了 Land Rover、Range Rover 和 Range Rover Sport。先看它们是在讲徽标、家族，还是具体的车名。",
+      "difficulty": "elementary",
+      "core_words": [
+        "oval"
+      ],
+      "core_patterns": [
+        "oval 指椭圆形，用来描述徽标轮廓。",
+        "先认椭圆框内的 LAND ROVER。JLR 在 2023 年报中把 Range Rover（揽胜）、Defender（卫士）、Discovery（发现）和 Jaguar（捷豹）分别列为品牌。前三者继续使用路虎作为信任标识。中国路虎官网也按揽胜、卫士、发现三个家族导航。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "oval"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-north",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/landrover.svg",
+        "alt_text": "Land Rover 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Land_Rover_2023.svg",
+        "rights_note": "Wikimedia Commons marks this simple text/logo as public domain for copyright-threshold purposes; trademark rights may still apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-land-rover-families-93b2ec7d335d",
+      "stable_key": "global-car-logos-model-land-rover-families-93b2ec7d335d",
+      "unit_id": "car-models-north",
+      "lesson_id": "car-day-land-rover-families",
+      "day": 3,
+      "order": 2,
+      "english": "Range Rover can refer to a whole family of vehicles.",
+      "chinese": "Range Rover 可以指一整个车型家族。",
+      "scene": "英文介绍里出现了 Land Rover、Range Rover 和 Range Rover Sport。先看它们是在讲徽标、家族，还是具体的车名。",
+      "difficulty": "elementary",
+      "core_words": [
+        "refer to"
+      ],
+      "core_patterns": [
+        "介绍名称的含义时用 refer to。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "refer to"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-north",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-land-rover-families-b3d24e6e8bba",
+      "stable_key": "global-car-logos-model-land-rover-families-b3d24e6e8bba",
+      "unit_id": "car-models-north",
+      "lesson_id": "car-day-land-rover-families",
+      "day": 3,
+      "order": 3,
+      "english": "The Range Rover Sport is a model in that family.",
+      "chinese": "揽胜运动是这个家族中的一款车型。",
+      "scene": "英文介绍里出现了 Land Rover、Range Rover 和 Range Rover Sport。先看它们是在讲徽标、家族，还是具体的车名。",
+      "difficulty": "elementary",
+      "core_words": [
+        "in that family"
+      ],
+      "core_patterns": [
+        "family 在这里把相关车型归为一组。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "in that family"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-north",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-land-rover-families-568e06cb6aca",
+      "stable_key": "global-car-logos-model-land-rover-families-568e06cb6aca",
+      "unit_id": "car-models-north",
+      "lesson_id": "car-day-land-rover-families",
+      "day": 3,
+      "order": 4,
+      "english": "The Defender and the Discovery belong to different families.",
+      "chinese": "卫士和发现分属不同家族。",
+      "scene": "英文介绍里出现了 Land Rover、Range Rover 和 Range Rover Sport。先看它们是在讲徽标、家族，还是具体的车名。",
+      "difficulty": "elementary",
+      "core_words": [
+        "belong to"
+      ],
+      "core_patterns": [
+        "说清一款车属于哪个家族时，用 belong to。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "belong to"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-north",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-mg-market-names-b231e0cb3ef1",
+      "stable_key": "global-car-logos-model-mg-market-names-b231e0cb3ef1",
+      "unit_id": "car-models-north",
+      "lesson_id": "car-day-mg-market-names",
+      "day": 4,
+      "order": 1,
+      "english": "MG began in Britain and is now part of SAIC Motor.",
+      "chinese": "名爵源自英国，如今属于上汽集团。",
+      "scene": "你在中国车型页和英国旧车评里都看到 MG5。先核对市场、年份、车身形式和完整车名，再判断两份介绍能否放在一起。",
+      "difficulty": "elementary",
+      "core_words": [
+        "part of"
+      ],
+      "core_patterns": [
+        "part of 用来说明现在的集团归属。",
+        "八角框内是 MG。英国品牌史将名称追溯到牛津的 Morris Garages，上汽的品牌资料把八角造型与英国教堂的八角穹顶联系起来。MG 源自英国，2007 年归入中国上汽集团。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "part of"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-north",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/mg.svg",
+        "alt_text": "MG 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.mg.co.uk/themes/custom/mg/assets/images/svg/mg-logo-desktop.svg",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-mg-market-names-8b37abfc907c",
+      "stable_key": "global-car-logos-model-mg-market-names-8b37abfc907c",
+      "unit_id": "car-models-north",
+      "lesson_id": "car-day-mg-market-names",
+      "day": 4,
+      "order": 2,
+      "english": "The MG5 on the Chinese website is a sedan.",
+      "chinese": "中国官网上的 MG5 是一款轿车。",
+      "scene": "你在中国车型页和英国旧车评里都看到 MG5。先核对市场、年份、车身形式和完整车名，再判断两份介绍能否放在一起。",
+      "difficulty": "elementary",
+      "core_words": [
+        "on the Chinese website"
+      ],
+      "core_patterns": [
+        "把判断限定在这份中国市场介绍。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "on the Chinese website"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-north",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-mg-market-names-782a1d4caf62",
+      "stable_key": "global-car-logos-model-mg-market-names-782a1d4caf62",
+      "unit_id": "car-models-north",
+      "lesson_id": "car-day-mg-market-names",
+      "day": 4,
+      "order": 3,
+      "english": "An older UK article describes the MG5 EV as an electric estate.",
+      "chinese": "英国一篇旧文把 MG5 EV 介绍为一款电动旅行车。",
+      "scene": "你在中国车型页和英国旧车评里都看到 MG5。先核对市场、年份、车身形式和完整车名，再判断两份介绍能否放在一起。",
+      "difficulty": "elementary",
+      "core_words": [
+        "an electric estate"
+      ],
+      "core_patterns": [
+        "英式英语里，estate 在汽车语境中指旅行车。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "an electric estate"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-north",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-mg-market-names-1bf5d9fd3389",
+      "stable_key": "global-car-logos-model-mg-market-names-1bf5d9fd3389",
+      "unit_id": "car-models-north",
+      "lesson_id": "car-day-mg-market-names",
+      "day": 4,
+      "order": 4,
+      "english": "The Chinese website lists the MG7 and the MG 07 separately.",
+      "chinese": "中国官网把 MG7 和 MG 07 分开列出。",
+      "scene": "你在中国车型页和英国旧车评里都看到 MG5。先核对市场、年份、车身形式和完整车名，再判断两份介绍能否放在一起。",
+      "difficulty": "elementary",
+      "core_words": [
+        "lists"
+      ],
+      "core_patterns": [
+        "list 在这里是动词，表示把车型列入目录。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "lists"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-north",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "content_version": "0.1.0",
+  "status": "draft"
+}

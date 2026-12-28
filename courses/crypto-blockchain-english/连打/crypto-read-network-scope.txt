@@ -1,0 +1,1 @@
+The maintenance notice you saw applies only to the testnet. Block production there will pause briefly on Friday. The mainnet will be unaffected, so the mainnet chart on our status page should look normal.

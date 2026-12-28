@@ -1,0 +1,1 @@
+This form asks for the brand on the car. A Lexus belongs in the Lexus column even when the company profile mentions Toyota. Write the model in a separate box.

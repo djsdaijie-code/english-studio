@@ -1,0 +1,1 @@
+Schedule a daily draft of the shipment report for eight each morning. If yesterday's figures are missing, stop the workflow and notify me. Otherwise, save the draft with its completion time and wait for human approval before publishing it.

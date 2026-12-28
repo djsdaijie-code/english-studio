@@ -164,7 +164,7 @@ def test_article_preview_context_menu_collects_only_selected_words(tmp_path: Pat
         window.preview_content.setTextCursor(cursor)
         menu, add_action = window._build_article_preview_menu()
         labels = [action.text() for action in menu.actions()]
-        assert add_action.text() == "加入单词本"
+        assert add_action.text() == "加入学习本"
         assert add_action.isEnabled()
         assert "重新提取文章单词" not in labels
         assert context.article_word_index_service.list_words(article.id) == []

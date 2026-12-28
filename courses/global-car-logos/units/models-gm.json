@@ -1,0 +1,748 @@
+{
+  "specification_version": "1.1",
+  "unit_id": "car-models-gm",
+  "stable_key": "global-car-logos-unit-gm",
+  "course_id": "global-car-logos",
+  "level_id": "car-stage-west",
+  "order": 14,
+  "title": "别克、雪佛兰与凯迪拉克",
+  "description": "同一集团下按车标与车系分别归类。",
+  "difficulty": "elementary",
+  "estimated_days": 4,
+  "learning_goals": [
+    "同一集团下按车标与车系分别归类。",
+    "读英文资料，能区分已知事实和仍需核对的信息。"
+  ],
+  "core_vocabulary": [
+    "Buick badge",
+    "sedan",
+    "label a photo",
+    "bowtie",
+    "pickup truck",
+    "full model name",
+    "first letter",
+    "last two characters",
+    "from the same brand"
+  ],
+  "core_patterns": [
+    "Which brand makes ...?",
+    "What does ... mean here?",
+    "Does the listing say ...?"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 5,
+    "unit_days": 4,
+    "review_day": 4,
+    "assessment_day": 4
+  },
+  "lessons": [
+    {
+      "lesson_id": "car-day-buick-sedans-and-mpvs",
+      "stable_key": "global-car-logos-lesson-buick-sedans-and-mpvs",
+      "unit_id": "car-models-gm",
+      "day": 1,
+      "order": 1,
+      "title": "别克双君与 GL8，车名怎么对上",
+      "lesson_type": "new_content",
+      "description": "同事在整理中国市场的旧车图片。两张轿车照片都写着别克，怎么把君威、君越对上英文，又不把 GL8 混进来？　Regal 君威 · LaCrosse 君越 · GL8 · Envision Plus 昂科威 Plus · Enclave 昂科旗 · Envista",
+      "learning_goals": [
+        "回想 5 分钟　别克车标、轿车用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　同事已经认出品牌，想知道哪张照片拍的是君越。用英语问一句。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-buick-sedans-and-mpvs-7c75f165a3f5",
+        "car-line-buick-sedans-and-mpvs-df7edadac3a2",
+        "car-line-buick-sedans-and-mpvs-ddca53e8b465",
+        "car-line-buick-sedans-and-mpvs-a3c0d6143e06"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-buick-sedans-and-mpvs-7c75f165a3f5",
+            "car-line-buick-sedans-and-mpvs-df7edadac3a2",
+            "car-line-buick-sedans-and-mpvs-ddca53e8b465",
+            "car-line-buick-sedans-and-mpvs-a3c0d6143e06"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-buick-sedans-and-mpvs-7c75f165a3f5",
+            "car-line-buick-sedans-and-mpvs-df7edadac3a2",
+            "car-line-buick-sedans-and-mpvs-ddca53e8b465",
+            "car-line-buick-sedans-and-mpvs-a3c0d6143e06"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-chevrolet-body-styles",
+      "stable_key": "global-car-logos-lesson-chevrolet-body-styles",
+      "unit_id": "car-models-gm",
+      "day": 2,
+      "order": 2,
+      "title": "雪佛兰，从迈锐宝 XL 认到索罗德",
+      "lesson_type": "new_content",
+      "description": "整理两份雪佛兰资料，分别是 2021 年在华销售报告和美国车型清单。先看市场与日期，再核对 XL 和 1500。　Malibu XL 迈锐宝 XL · Equinox 探界者 · Blazer 开拓者 · Cruze 科鲁兹 · Silverado 1500 索罗德 1500 · Corvette 科尔维特",
+      "learning_goals": [
+        "回想 5 分钟　领结、皮卡用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　把关注点换到跑车，用一句英语说明科尔维特属于哪个品牌、是什么车。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-chevrolet-body-styles-e50630600fc0",
+        "car-line-chevrolet-body-styles-9414a0538ab9",
+        "car-line-chevrolet-body-styles-b44427b1abb7",
+        "car-line-chevrolet-body-styles-f4fad85ce8e4",
+        "car-line-chevrolet-body-styles-c42a464c4ab3"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-chevrolet-body-styles-e50630600fc0",
+            "car-line-chevrolet-body-styles-9414a0538ab9",
+            "car-line-chevrolet-body-styles-b44427b1abb7",
+            "car-line-chevrolet-body-styles-f4fad85ce8e4",
+            "car-line-chevrolet-body-styles-c42a464c4ab3"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-chevrolet-body-styles-e50630600fc0",
+            "car-line-chevrolet-body-styles-9414a0538ab9",
+            "car-line-chevrolet-body-styles-b44427b1abb7",
+            "car-line-chevrolet-body-styles-f4fad85ce8e4",
+            "car-line-chevrolet-body-styles-c42a464c4ab3"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-cadillac-letters-and-numbers",
+      "stable_key": "global-car-logos-lesson-cadillac-letters-and-numbers",
+      "unit_id": "car-models-gm",
+      "day": 3,
+      "order": 3,
+      "title": "凯迪拉克，CT5 与 XT5 只差一个字母",
+      "lesson_type": "new_content",
+      "description": "朋友发来一张裁掉了首字母的车型标签，只剩 T5。用车身类别辅助辨认，再请他发完整名称。　CT5 · XT5 · CT6 · XT6 · LYRIQ 锐歌 · Escalade 凯雷德",
+      "learning_goals": [
+        "回想 5 分钟　首字母、最后两个字符用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　换成另外两款车，用一句话指出 CT6 与 XT6 的车身类别差别。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-cadillac-letters-and-numbers-937b13fea815",
+        "car-line-cadillac-letters-and-numbers-8705c54c1bf4",
+        "car-line-cadillac-letters-and-numbers-ae67839836d1",
+        "car-line-cadillac-letters-and-numbers-46710be9256e"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-cadillac-letters-and-numbers-937b13fea815",
+            "car-line-cadillac-letters-and-numbers-8705c54c1bf4",
+            "car-line-cadillac-letters-and-numbers-ae67839836d1",
+            "car-line-cadillac-letters-and-numbers-46710be9256e"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-cadillac-letters-and-numbers-937b13fea815",
+            "car-line-cadillac-letters-and-numbers-8705c54c1bf4",
+            "car-line-cadillac-letters-and-numbers-ae67839836d1",
+            "car-line-cadillac-letters-and-numbers-46710be9256e"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-review-gm",
+      "stable_key": "global-car-logos-recap-gm",
+      "unit_id": "car-models-gm",
+      "day": 4,
+      "order": 4,
+      "title": "综合复习 · parent company / separate entries",
+      "lesson_type": "review",
+      "description": "同一集团下按车标与车系分别归类。 复习原句后，练一整段新任务。",
+      "learning_goals": [
+        "用 5 分钟回想 母公司、分开记录的条目、车标 的英文。",
+        "花 10 分钟读懂原句和车名，10 分钟练变体与整段跟打。",
+        "余下 5 分钟不看参考，读新资料并写出下一步。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "car-line-buick-sedans-and-mpvs-7c75f165a3f5",
+        "car-line-chevrolet-body-styles-e50630600fc0",
+        "car-line-cadillac-letters-and-numbers-937b13fea815"
+      ],
+      "activities": [
+        {
+          "activity_type": "reinforcement",
+          "sentence_ids": [
+            "car-line-buick-sedans-and-mpvs-7c75f165a3f5",
+            "car-line-chevrolet-body-styles-e50630600fc0",
+            "car-line-cadillac-letters-and-numbers-937b13fea815"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-buick-sedans-and-mpvs-7c75f165a3f5",
+            "car-line-chevrolet-body-styles-e50630600fc0",
+            "car-line-cadillac-letters-and-numbers-937b13fea815"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "car-line-buick-sedans-and-mpvs-7c75f165a3f5",
+      "stable_key": "global-car-logos-model-buick-sedans-and-mpvs-7c75f165a3f5",
+      "unit_id": "car-models-gm",
+      "lesson_id": "car-day-buick-sedans-and-mpvs",
+      "day": 1,
+      "order": 1,
+      "english": "Look for the three shields on the Buick badge.",
+      "chinese": "留意别克车标上的三面盾。",
+      "scene": "同事在整理中国市场的旧车图片。两张轿车照片都写着别克，怎么把君威、君越对上英文，又不把 GL8 混进来？",
+      "difficulty": "elementary",
+      "core_words": [
+        "three shields"
+      ],
+      "core_patterns": [
+        "找车标上的识别线索时说 look for。",
+        "别克最早的盾形车标取材于创始人家族的纹章。1959 年出现三盾标志，后来的新版把三面盾排在同一水平线上。先认三面盾，再看车名。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "three shields"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-gm",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-buick-sedans-and-mpvs-df7edadac3a2",
+      "stable_key": "global-car-logos-model-buick-sedans-and-mpvs-df7edadac3a2",
+      "unit_id": "car-models-gm",
+      "lesson_id": "car-day-buick-sedans-and-mpvs",
+      "day": 1,
+      "order": 2,
+      "english": "The Buick Regal and LaCrosse are two different sedans.",
+      "chinese": "别克君威和君越是两款不同的轿车。",
+      "scene": "同事在整理中国市场的旧车图片。两张轿车照片都写着别克，怎么把君威、君越对上英文，又不把 GL8 混进来？",
+      "difficulty": "elementary",
+      "core_words": [
+        "two different sedans"
+      ],
+      "core_patterns": [
+        "用 different 提醒对方不要把两款车当作同一款。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "two different sedans"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-gm",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-buick-sedans-and-mpvs-ddca53e8b465",
+      "stable_key": "global-car-logos-model-buick-sedans-and-mpvs-ddca53e8b465",
+      "unit_id": "car-models-gm",
+      "lesson_id": "car-day-buick-sedans-and-mpvs",
+      "day": 1,
+      "order": 3,
+      "english": "The GL8 is an MPV in China.",
+      "chinese": "在中国，GL8 是一款 MPV。",
+      "scene": "同事在整理中国市场的旧车图片。两张轿车照片都写着别克，怎么把君威、君越对上英文，又不把 GL8 混进来？",
+      "difficulty": "elementary",
+      "core_words": [
+        "an MPV"
+      ],
+      "core_patterns": [
+        "按字母读 MPV，开头的 M 发音以元音开头，前面用 an。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "an MPV"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-gm",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-buick-sedans-and-mpvs-a3c0d6143e06",
+      "stable_key": "global-car-logos-model-buick-sedans-and-mpvs-a3c0d6143e06",
+      "unit_id": "car-models-gm",
+      "lesson_id": "car-day-buick-sedans-and-mpvs",
+      "day": 1,
+      "order": 4,
+      "english": "Check the model name before you label each photo.",
+      "chinese": "给每张照片加标签前，先核对车型名称。",
+      "scene": "同事在整理中国市场的旧车图片。两张轿车照片都写着别克，怎么把君威、君越对上英文，又不把 GL8 混进来？",
+      "difficulty": "elementary",
+      "core_words": [
+        "model name"
+      ],
+      "core_patterns": [
+        "model name 指车型名。品牌名相同还需要继续核对。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "model name"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-gm",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-chevrolet-body-styles-e50630600fc0",
+      "stable_key": "global-car-logos-model-chevrolet-body-styles-e50630600fc0",
+      "unit_id": "car-models-gm",
+      "lesson_id": "car-day-chevrolet-body-styles",
+      "day": 2,
+      "order": 1,
+      "english": "The bowtie badge identifies Chevrolet.",
+      "chinese": "领结车标可以帮你认出雪佛兰。",
+      "scene": "整理两份雪佛兰资料，分别是 2021 年在华销售报告和美国车型清单。先看市场与日期，再核对 XL 和 1500。",
+      "difficulty": "elementary",
+      "core_words": [
+        "bowtie badge"
+      ],
+      "core_patterns": [
+        "bowtie 在这里形容车标的外形。",
+        "雪佛兰把横向延伸的标志称作 bowtie，意思是领结。官方品牌史说，1914 年它已出现在车上。设计灵感有多种说法，无法把其中一种当成定论。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "bowtie badge"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-gm",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/chevrolet.svg",
+        "alt_text": "Chevrolet 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.chevrolet.com/content/dam/chevrolet/na/us/english/index/shopping-tools/download-catalog/02-pdf/2019-chevrolet-corvette-catalog.pdf",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-chevrolet-body-styles-9414a0538ab9",
+      "stable_key": "global-car-logos-model-chevrolet-body-styles-9414a0538ab9",
+      "unit_id": "car-models-gm",
+      "lesson_id": "car-day-chevrolet-body-styles",
+      "day": 2,
+      "order": 2,
+      "english": "A 2021 report lists the Malibu XL as a sedan.",
+      "chinese": "2021 年的报告把迈锐宝 XL 列为轿车。",
+      "scene": "整理两份雪佛兰资料，分别是 2021 年在华销售报告和美国车型清单。先看市场与日期，再核对 XL 和 1500。",
+      "difficulty": "elementary",
+      "core_words": [
+        "a sedan"
+      ],
+      "core_patterns": [
+        "介绍车身类别时可用 a sedan。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "a sedan"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-gm",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-chevrolet-body-styles-b44427b1abb7",
+      "stable_key": "global-car-logos-model-chevrolet-body-styles-b44427b1abb7",
+      "unit_id": "car-models-gm",
+      "lesson_id": "car-day-chevrolet-body-styles",
+      "day": 2,
+      "order": 3,
+      "english": "Both the Equinox and the Blazer are SUVs.",
+      "chinese": "探界者和开拓者都是 SUV。",
+      "scene": "整理两份雪佛兰资料，分别是 2021 年在华销售报告和美国车型清单。先看市场与日期，再核对 XL 和 1500。",
+      "difficulty": "elementary",
+      "core_words": [
+        "Both the Equinox and the Blazer"
+      ],
+      "core_patterns": [
+        "both ... and ... 表示两者都符合后面的描述。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "Both the Equinox and the Blazer"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-gm",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-chevrolet-body-styles-f4fad85ce8e4",
+      "stable_key": "global-car-logos-model-chevrolet-body-styles-f4fad85ce8e4",
+      "unit_id": "car-models-gm",
+      "lesson_id": "car-day-chevrolet-body-styles",
+      "day": 2,
+      "order": 4,
+      "english": "The US list includes the Silverado 1500 pickup truck.",
+      "chinese": "美国清单中有索罗德 1500 皮卡。",
+      "scene": "整理两份雪佛兰资料，分别是 2021 年在华销售报告和美国车型清单。先看市场与日期，再核对 XL 和 1500。",
+      "difficulty": "elementary",
+      "core_words": [
+        "pickup truck"
+      ],
+      "core_patterns": [
+        "在车型名后加 pickup truck，说明它是一款皮卡。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "pickup truck"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-gm",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-chevrolet-body-styles-c42a464c4ab3",
+      "stable_key": "global-car-logos-model-chevrolet-body-styles-c42a464c4ab3",
+      "unit_id": "car-models-gm",
+      "lesson_id": "car-day-chevrolet-body-styles",
+      "day": 2,
+      "order": 5,
+      "english": "Keep the full model name on each label.",
+      "chinese": "每张标签都保留完整车型名。",
+      "scene": "整理两份雪佛兰资料，分别是 2021 年在华销售报告和美国车型清单。先看市场与日期，再核对 XL 和 1500。",
+      "difficulty": "elementary",
+      "core_words": [
+        "full model name"
+      ],
+      "core_patterns": [
+        "不要漏掉构成车型名的字母或数字。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "full model name"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-gm",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-cadillac-letters-and-numbers-937b13fea815",
+      "stable_key": "global-car-logos-model-cadillac-letters-and-numbers-937b13fea815",
+      "unit_id": "car-models-gm",
+      "lesson_id": "car-day-cadillac-letters-and-numbers",
+      "day": 3,
+      "order": 1,
+      "english": "The photo shows only the last two characters.",
+      "chinese": "照片里只看得到最后两个字符。",
+      "scene": "朋友发来一张裁掉了首字母的车型标签，只剩 T5。用车身类别辅助辨认，再请他发完整名称。",
+      "difficulty": "elementary",
+      "core_words": [
+        "last two characters"
+      ],
+      "core_patterns": [
+        "这里的 characters 包括字母和数字。",
+        "凯迪拉克早期的盾徽以底特律建城者 Antoine de la Mothe Cadillac 的家族纹章为设计灵感。标志经过多次调整，辨认时可留意盾形轮廓和内部条纹。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "last two characters"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-gm",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/cadillac.svg",
+        "alt_text": "Cadillac 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.cadillac.com",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-cadillac-letters-and-numbers-8705c54c1bf4",
+      "stable_key": "global-car-logos-model-cadillac-letters-and-numbers-8705c54c1bf4",
+      "unit_id": "car-models-gm",
+      "lesson_id": "car-day-cadillac-letters-and-numbers",
+      "day": 3,
+      "order": 2,
+      "english": "The Cadillac CT5 is a sedan.",
+      "chinese": "凯迪拉克 CT5 是一款轿车。",
+      "scene": "朋友发来一张裁掉了首字母的车型标签，只剩 T5。用车身类别辅助辨认，再请他发完整名称。",
+      "difficulty": "elementary",
+      "core_words": [
+        "a sedan"
+      ],
+      "core_patterns": [
+        "用车身类别核对车名。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "a sedan"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-gm",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-cadillac-letters-and-numbers-ae67839836d1",
+      "stable_key": "global-car-logos-model-cadillac-letters-and-numbers-ae67839836d1",
+      "unit_id": "car-models-gm",
+      "lesson_id": "car-day-cadillac-letters-and-numbers",
+      "day": 3,
+      "order": 3,
+      "english": "The XT5 is an SUV from the same brand.",
+      "chinese": "XT5 是同一品牌的 SUV。",
+      "scene": "朋友发来一张裁掉了首字母的车型标签，只剩 T5。用车身类别辅助辨认，再请他发完整名称。",
+      "difficulty": "elementary",
+      "core_words": [
+        "from the same brand"
+      ],
+      "core_patterns": [
+        "同一品牌下可以有不同的车型。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "from the same brand"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-gm",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-cadillac-letters-and-numbers-46710be9256e",
+      "stable_key": "global-car-logos-model-cadillac-letters-and-numbers-46710be9256e",
+      "unit_id": "car-models-gm",
+      "lesson_id": "car-day-cadillac-letters-and-numbers",
+      "day": 3,
+      "order": 4,
+      "english": "Could you send me a photo of the full model name?",
+      "chinese": "能发给我一张拍到完整车型名的照片吗？",
+      "scene": "朋友发来一张裁掉了首字母的车型标签，只剩 T5。用车身类别辅助辨认，再请他发完整名称。",
+      "difficulty": "elementary",
+      "core_words": [
+        "full model name"
+      ],
+      "core_patterns": [
+        "看不清首字母时，请对方补拍完整名称。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "full model name"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-gm",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "content_version": "0.1.0",
+  "status": "draft"
+}

@@ -19,6 +19,25 @@ from PySide6.QtWidgets import (
 )
 
 
+PRACTICE_TYPE_LABELS = {
+    "article": "普通文章",
+    "article_section": "普通文章",
+    "chinese_article": "中文五笔",
+    "error_words": "错词练习",
+    "error_characters": "错误字符",
+    "context_sentences": "原句复习",
+    "vocabulary_review": "生词复习",
+    "mixed_review": "混合复习",
+    "saved_sentence": "收藏句子",
+    "saved_sentence_chinese": "收藏句子",
+}
+CHINESE_PRACTICE_TYPES = {"chinese_article", "saved_sentence_chinese"}
+
+
+def practice_type_label(practice_type: str) -> str:
+    return PRACTICE_TYPE_LABELS.get(practice_type, practice_type)
+
+
 def _local_text(value: str | None) -> str:
     if not value:
         return "暂无"
@@ -71,12 +90,10 @@ class HistoryPage(QWidget):
         self.completed_filter.addItem("仅未完成", False)
         self.practice_type_filter = QComboBox()
         self.practice_type_filter.addItem("全部练习", None)
-        self.practice_type_filter.addItem("普通文章", "article")
-        self.practice_type_filter.addItem("错词练习", "error_words")
-        self.practice_type_filter.addItem("错误字符", "error_characters")
-        self.practice_type_filter.addItem("原句复习", "context_sentences")
-        self.practice_type_filter.addItem("生词复习", "vocabulary_review")
-        self.practice_type_filter.addItem("混合复习", "mixed_review")
+        for mode, label in PRACTICE_TYPE_LABELS.items():
+            # Language variants share their parent filter.
+            if mode != "article_section" and mode not in CHINESE_PRACTICE_TYPES:
+                self.practice_type_filter.addItem(label, mode)
         self.sort_filter = QComboBox()
         self.sort_filter.addItem("按时间", "created_at")
         self.sort_filter.addItem("按 WPM", "wpm")
@@ -109,7 +126,7 @@ class HistoryPage(QWidget):
         self.table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
         self.table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         self.table.setHorizontalHeaderLabels(
-            ["时间", "练习类型", "文章 / 练习", "段落", "状态", "时长", "WPM", "CPM", "正确率", "错误数"]
+            ["时间", "练习类型", "文章 / 练习", "段落", "状态", "时长", "速度", "CPM", "正确率", "错误数"]
         )
         header = self.table.horizontalHeader()
         header.setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
@@ -149,15 +166,15 @@ class HistoryPage(QWidget):
         self.empty_label.setVisible(len(rows) == 0)
         for row_index, row in enumerate(rows):
             is_effective = bool(row["is_effective_result"])
-            chinese_typing = row["practice_type"] == "chinese_article"
+            chinese_typing = row["practice_type"] in CHINESE_PRACTICE_TYPES
             speed_text = (
                 f"{row['cpm']:.1f} 字/分"
                 if chinese_typing and is_effective
-                else (f"{row['wpm']:.1f}" if is_effective else "数据不足")
+                else (f"{row['wpm']:.1f} WPM" if is_effective else "数据不足")
             )
             values = [
                 _local_text(row["created_at"]),
-                self._humanize_practice_type(row["practice_type"]),
+                practice_type_label(row["practice_type"]),
                 row["article_title"] or row["practice_set_title"] or "已删除内容",
                 str((row["section_index"] or 0) + 1) if row["section_index"] is not None else "-",
                 "已完成" if row["completed"] else "未完成",
@@ -195,16 +212,3 @@ class HistoryPage(QWidget):
         session_id = self.selected_session_id()
         if session_id is not None:
             self.delete_session_requested.emit(session_id)
-
-    def _humanize_practice_type(self, practice_type: str) -> str:
-        mapping = {
-            "article": "普通文章",
-            "article_section": "普通文章",
-            "chinese_article": "中文五笔",
-            "error_words": "错词练习",
-            "error_characters": "错误字符",
-            "context_sentences": "原句复习",
-            "vocabulary_review": "生词复习",
-            "mixed_review": "混合复习",
-        }
-        return mapping.get(practice_type, practice_type)

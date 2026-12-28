@@ -1,0 +1,1137 @@
+{
+  "specification_version": "1.1",
+  "unit_id": "car-models-euro",
+  "stable_key": "global-car-logos-unit-euro",
+  "course_id": "global-car-logos",
+  "level_id": "car-stage-europe",
+  "order": 15,
+  "title": "法国、意大利、西班牙与捷克",
+  "description": "结合本地与海外旧目录辨认车型，分清历史记录与现状。",
+  "difficulty": "elementary",
+  "estimated_days": 6,
+  "learning_goals": [
+    "结合本地与海外旧目录辨认车型，分清历史记录与现状。",
+    "读英文资料，能区分已知事实和仍需核对的信息。"
+  ],
+  "core_vocabulary": [
+    "locally built",
+    "go on sale",
+    "later that year",
+    "model name",
+    "listed as",
+    "check the digits",
+    "model index",
+    "separate entries",
+    "hybrid powertrain",
+    "model page",
+    "no longer available to order",
+    "a used car",
+    "an old list",
+    "both SUVs",
+    "at the time"
+  ],
+  "core_patterns": [
+    "Which brand makes ...?",
+    "What does ... mean here?",
+    "Does the listing say ...?"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 4,
+    "unit_days": 6,
+    "review_day": 6,
+    "assessment_day": 6
+  },
+  "lessons": [
+    {
+      "lesson_id": "car-day-renault-wuhan",
+      "stable_key": "global-car-logos-lesson-renault-wuhan",
+      "unit_id": "car-models-euro",
+      "day": 1,
+      "order": 1,
+      "title": "国产科雷嘉和科雷傲，哪款先开售",
+      "lesson_type": "new_content",
+      "description": "翻到一篇回顾武汉工厂的英文访谈。对照两个相近的中文车名，找出两款国产车型在中国开售的先后顺序。　Kadjar 科雷嘉 · Koleos 科雷傲 · Clio · Captur · Megane",
+      "learning_goals": [
+        "回想 5 分钟　当地生产的、开始销售用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　换成问工厂地点。两款 SUV 是在哪里生产的？ 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-renault-wuhan-3d2eee9ed363",
+        "car-line-renault-wuhan-56ebc20ee821",
+        "car-line-renault-wuhan-a996affc305a",
+        "car-line-renault-wuhan-e477c1985aa5"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-renault-wuhan-3d2eee9ed363",
+            "car-line-renault-wuhan-56ebc20ee821",
+            "car-line-renault-wuhan-a996affc305a",
+            "car-line-renault-wuhan-e477c1985aa5"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-renault-wuhan-3d2eee9ed363",
+            "car-line-renault-wuhan-56ebc20ee821",
+            "car-line-renault-wuhan-a996affc305a",
+            "car-line-renault-wuhan-e477c1985aa5"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-peugeot-digits",
+      "stable_key": "global-car-logos-lesson-peugeot-digits",
+      "unit_id": "car-models-euro",
+      "day": 2,
+      "order": 2,
+      "title": "标致 408 和 4008，相差一个零",
+      "lesson_type": "new_content",
+      "description": "整理一份中国车展的旧车型清单。按英文里的 sedan 和 SUV 给资料分类，复核每个车名有几个零。　408 标致 408 · 4008 标致 4008 · 508L 标致 508L · 3008 标致 3008 · 5008 标致 5008 · 208 标致 208",
+      "learning_goals": [
+        "回想 5 分钟　车型名称、被列为用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　请对方核对照片说明里写的是 408 还是 4008。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-peugeot-digits-58f00cd36c98",
+        "car-line-peugeot-digits-e2f5cbcccb8d",
+        "car-line-peugeot-digits-84fb07ddd273",
+        "car-line-peugeot-digits-1db8d410aa50"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-peugeot-digits-58f00cd36c98",
+            "car-line-peugeot-digits-e2f5cbcccb8d",
+            "car-line-peugeot-digits-84fb07ddd273",
+            "car-line-peugeot-digits-1db8d410aa50"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-peugeot-digits-58f00cd36c98",
+            "car-line-peugeot-digits-e2f5cbcccb8d",
+            "car-line-peugeot-digits-84fb07ddd273",
+            "car-line-peugeot-digits-1db8d410aa50"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-fiat-nameplates",
+      "stable_key": "global-car-logos-lesson-fiat-nameplates",
+      "unit_id": "car-models-euro",
+      "day": 3,
+      "order": 3,
+      "title": "读懂菲翔、致悦和菲亚特 500 的写法",
+      "lesson_type": "new_content",
+      "description": "给旧车资料做中英文索引。先找菲翔和致悦对应的英文名，再看英国目录里车名后面多出的 Hybrid 说明什么。　Viaggio 菲翔 · Ottimo 致悦 · 500 菲亚特 500 · 600 菲亚特 600",
+      "learning_goals": [
+        "回想 5 分钟　车型索引、分开的条目用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　请同事在索引里把菲翔和致悦分成两条。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-fiat-nameplates-161e26f6597e",
+        "car-line-fiat-nameplates-5a516b557dd4",
+        "car-line-fiat-nameplates-56520fda9221",
+        "car-line-fiat-nameplates-787914269642"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-fiat-nameplates-161e26f6597e",
+            "car-line-fiat-nameplates-5a516b557dd4",
+            "car-line-fiat-nameplates-56520fda9221",
+            "car-line-fiat-nameplates-787914269642"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-fiat-nameplates-161e26f6597e",
+            "car-line-fiat-nameplates-5a516b557dd4",
+            "car-line-fiat-nameplates-56520fda9221",
+            "car-line-fiat-nameplates-787914269642"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-seat-uk-range",
+      "stable_key": "global-car-logos-lesson-seat-uk-range",
+      "unit_id": "car-models-euro",
+      "day": 4,
+      "order": 4,
+      "title": "从 Ibiza、Leon 读到已停订的 Tarraco",
+      "lesson_type": "new_content",
+      "description": "在英国官网找到一辆 SUV 的页面。看懂 discontinued 和 used，判断页面是在介绍新车订购还是二手车。　Ibiza · Leon · Arona · Ateca · Tarraco",
+      "learning_goals": [
+        "回想 5 分钟　车型页面、已不能再订购用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　请朋友核实照片里的 Tarraco 是否为二手车。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-seat-uk-range-1b2d8e9ee20a",
+        "car-line-seat-uk-range-9f119baa7473",
+        "car-line-seat-uk-range-ef9b2a350c0d",
+        "car-line-seat-uk-range-06060aaef6ca"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-seat-uk-range-1b2d8e9ee20a",
+            "car-line-seat-uk-range-9f119baa7473",
+            "car-line-seat-uk-range-ef9b2a350c0d",
+            "car-line-seat-uk-range-06060aaef6ca"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-seat-uk-range-1b2d8e9ee20a",
+            "car-line-seat-uk-range-9f119baa7473",
+            "car-line-seat-uk-range-ef9b2a350c0d",
+            "car-line-seat-uk-range-06060aaef6ca"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-skoda-china-archive",
+      "stable_key": "global-car-logos-lesson-skoda-china-archive",
+      "unit_id": "car-models-euro",
+      "day": 5,
+      "order": 5,
+      "title": "读懂斯柯达的中国旧目录",
+      "lesson_type": "new_content",
+      "description": "翻到一页旧车展资料，先认 Octavia 和 Superb，再分清两个以 K 开头的 SUV 名字。旧资料能说明当时展出的车，今天能否买到还要另查。　Octavia 明锐 · Superb 速派 · Kodiaq 柯迪亚克 · Kamiq 柯米克",
+      "learning_goals": [
+        "回想 5 分钟　一份旧清单、两款都是 SUV用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　换成询问这份清单是哪一年的。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-skoda-china-archive-0a6891261d6a",
+        "car-line-skoda-china-archive-72b24b6837cc",
+        "car-line-skoda-china-archive-53b8a7627c94",
+        "car-line-skoda-china-archive-e794565fecf0"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-skoda-china-archive-0a6891261d6a",
+            "car-line-skoda-china-archive-72b24b6837cc",
+            "car-line-skoda-china-archive-53b8a7627c94",
+            "car-line-skoda-china-archive-e794565fecf0"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-skoda-china-archive-0a6891261d6a",
+            "car-line-skoda-china-archive-72b24b6837cc",
+            "car-line-skoda-china-archive-53b8a7627c94",
+            "car-line-skoda-china-archive-e794565fecf0"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-review-euro",
+      "stable_key": "global-car-logos-recap-euro",
+      "unit_id": "car-models-euro",
+      "day": 6,
+      "order": 6,
+      "title": "综合复习 · regional version / at the time",
+      "lesson_type": "review",
+      "description": "结合本地与海外旧目录辨认车型，分清历史记录与现状。 复习原句后，练一整段新任务。",
+      "learning_goals": [
+        "用 5 分钟回想 地区版本、在当时、较早的目录 的英文。",
+        "花 10 分钟读懂原句和车名，10 分钟练变体与整段跟打。",
+        "余下 5 分钟不看参考，读新资料并写出下一步。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "car-line-renault-wuhan-3d2eee9ed363",
+        "car-line-peugeot-digits-58f00cd36c98",
+        "car-line-fiat-nameplates-161e26f6597e",
+        "car-line-seat-uk-range-1b2d8e9ee20a",
+        "car-line-skoda-china-archive-0a6891261d6a"
+      ],
+      "activities": [
+        {
+          "activity_type": "reinforcement",
+          "sentence_ids": [
+            "car-line-renault-wuhan-3d2eee9ed363",
+            "car-line-peugeot-digits-58f00cd36c98",
+            "car-line-fiat-nameplates-161e26f6597e",
+            "car-line-seat-uk-range-1b2d8e9ee20a",
+            "car-line-skoda-china-archive-0a6891261d6a"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-renault-wuhan-3d2eee9ed363",
+            "car-line-peugeot-digits-58f00cd36c98",
+            "car-line-fiat-nameplates-161e26f6597e",
+            "car-line-seat-uk-range-1b2d8e9ee20a",
+            "car-line-skoda-china-archive-0a6891261d6a"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "car-line-renault-wuhan-3d2eee9ed363",
+      "stable_key": "global-car-logos-model-renault-wuhan-3d2eee9ed363",
+      "unit_id": "car-models-euro",
+      "lesson_id": "car-day-renault-wuhan",
+      "day": 1,
+      "order": 1,
+      "english": "Renault built the Kadjar and the Koleos in Wuhan.",
+      "chinese": "雷诺曾在武汉生产科雷嘉和科雷傲。",
+      "scene": "翻到一篇回顾武汉工厂的英文访谈。对照两个相近的中文车名，找出两款国产车型在中国开售的先后顺序。",
+      "difficulty": "elementary",
+      "core_words": [
+        "built"
+      ],
+      "core_patterns": [
+        "built 是 build 的过去式，用来回顾生产历史。",
+        "雷诺的 diamond 在这里指菱形。早期的圆形标志逐渐有了棱角，以适应中间有棱线、两侧分开的发动机盖。雷诺在 1925 年正式采用菱形。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "built"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-euro",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/renault.svg",
+        "alt_text": "Renault 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://media.renaultgroup.com",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-renault-wuhan-56ebc20ee821",
+      "stable_key": "global-car-logos-model-renault-wuhan-56ebc20ee821",
+      "unit_id": "car-models-euro",
+      "lesson_id": "car-day-renault-wuhan",
+      "day": 1,
+      "order": 2,
+      "english": "Which locally built SUV went on sale first?",
+      "chinese": "哪款国产 SUV 先开售？",
+      "scene": "翻到一篇回顾武汉工厂的英文访谈。对照两个相近的中文车名，找出两款国产车型在中国开售的先后顺序。",
+      "difficulty": "elementary",
+      "core_words": [
+        "went on sale"
+      ],
+      "core_patterns": [
+        "介绍新车时，go on sale 常表示开始销售。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "went on sale"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-euro",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-renault-wuhan-a996affc305a",
+      "stable_key": "global-car-logos-model-renault-wuhan-a996affc305a",
+      "unit_id": "car-models-euro",
+      "lesson_id": "car-day-renault-wuhan",
+      "day": 1,
+      "order": 3,
+      "english": "The Kadjar went on sale in March 2016.",
+      "chinese": "科雷嘉在 2016 年 3 月开售。",
+      "scene": "翻到一篇回顾武汉工厂的英文访谈。对照两个相近的中文车名，找出两款国产车型在中国开售的先后顺序。",
+      "difficulty": "elementary",
+      "core_words": [
+        "in March"
+      ],
+      "core_patterns": [
+        "月份前用 in，年份紧跟在月份之后。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "in March"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-euro",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-renault-wuhan-e477c1985aa5",
+      "stable_key": "global-car-logos-model-renault-wuhan-e477c1985aa5",
+      "unit_id": "car-models-euro",
+      "lesson_id": "car-day-renault-wuhan",
+      "day": 1,
+      "order": 4,
+      "english": "The locally built Koleos followed in November.",
+      "chinese": "国产科雷傲随后在 11 月开售。",
+      "scene": "翻到一篇回顾武汉工厂的英文访谈。对照两个相近的中文车名，找出两款国产车型在中国开售的先后顺序。",
+      "difficulty": "elementary",
+      "core_words": [
+        "followed"
+      ],
+      "core_patterns": [
+        "followed 承接前文的开售动作，表示随后推出。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "followed"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-euro",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-peugeot-digits-58f00cd36c98",
+      "stable_key": "global-car-logos-model-peugeot-digits-58f00cd36c98",
+      "unit_id": "car-models-euro",
+      "lesson_id": "car-day-peugeot-digits",
+      "day": 2,
+      "order": 1,
+      "english": "The Peugeot 408 was a sedan in this Chinese lineup.",
+      "chinese": "在这份中国市场车型清单里，标致 408 是一款三厢轿车。",
+      "scene": "整理一份中国车展的旧车型清单。按英文里的 sedan 和 SUV 给资料分类，复核每个车名有几个零。",
+      "difficulty": "elementary",
+      "core_words": [
+        "a sedan"
+      ],
+      "core_patterns": [
+        "sedan 在这份资料中指三厢轿车。",
+        "标致早年生产锯子。厂商用狮子的牙齿比喻锯齿的强度，用灵活的脊背比喻锯片的柔韧，用飞扑的速度比喻切割之快。狮子图案在 1858 年注册。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "a sedan"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-euro",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/peugeot.svg",
+        "alt_text": "Peugeot 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.peugeot.co.uk",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-peugeot-digits-e2f5cbcccb8d",
+      "stable_key": "global-car-logos-model-peugeot-digits-e2f5cbcccb8d",
+      "unit_id": "car-models-euro",
+      "lesson_id": "car-day-peugeot-digits",
+      "day": 2,
+      "order": 2,
+      "english": "The Peugeot 4008 was listed as an SUV.",
+      "chinese": "标致 4008 被列为 SUV。",
+      "scene": "整理一份中国车展的旧车型清单。按英文里的 sedan 和 SUV 给资料分类，复核每个车名有几个零。",
+      "difficulty": "elementary",
+      "core_words": [
+        "listed as"
+      ],
+      "core_patterns": [
+        "看清某个车名在清单里的分类。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "listed as"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-euro",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-peugeot-digits-84fb07ddd273",
+      "stable_key": "global-car-logos-model-peugeot-digits-84fb07ddd273",
+      "unit_id": "car-models-euro",
+      "lesson_id": "car-day-peugeot-digits",
+      "day": 2,
+      "order": 3,
+      "english": "One extra zero changes the model name.",
+      "chinese": "多一个零，车型名称就变了。",
+      "scene": "整理一份中国车展的旧车型清单。按英文里的 sedan 和 SUV 给资料分类，复核每个车名有几个零。",
+      "difficulty": "elementary",
+      "core_words": [
+        "One extra zero"
+      ],
+      "core_patterns": [
+        "读相近数字车名时，特别留意多出来的零。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "One extra zero"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-euro",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-peugeot-digits-1db8d410aa50",
+      "stable_key": "global-car-logos-model-peugeot-digits-1db8d410aa50",
+      "unit_id": "car-models-euro",
+      "lesson_id": "car-day-peugeot-digits",
+      "day": 2,
+      "order": 4,
+      "english": "Please keep the L in Peugeot 508L.",
+      "chinese": "请保留标致 508L 中的 L。",
+      "scene": "整理一份中国车展的旧车型清单。按英文里的 sedan 和 SUV 给资料分类，复核每个车名有几个零。",
+      "difficulty": "elementary",
+      "core_words": [
+        "keep the L"
+      ],
+      "core_patterns": [
+        "录入具体车型时，不要漏掉名称中的字母。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "keep the L"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-euro",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-fiat-nameplates-161e26f6597e",
+      "stable_key": "global-car-logos-model-fiat-nameplates-161e26f6597e",
+      "unit_id": "car-models-euro",
+      "lesson_id": "car-day-fiat-nameplates",
+      "day": 3,
+      "order": 1,
+      "english": "Fiat introduced the Viaggio at the Beijing auto show.",
+      "chinese": "菲亚特在北京车展上发布了菲翔。",
+      "scene": "给旧车资料做中英文索引。先找菲翔和致悦对应的英文名，再看英国目录里车名后面多出的 Hybrid 说明什么。",
+      "difficulty": "elementary",
+      "core_words": [
+        "introduced"
+      ],
+      "core_patterns": [
+        "介绍新车型发布时，可以用 introduced。",
+        "FIAT 的四个字母来自意大利语厂名 Fabbrica Italiana Automobili Torino。看早期与后来的字标时，可以比较字母 A 右侧特有的转折。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "introduced"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-euro",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/fiat.svg",
+        "alt_text": "Fiat 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.fcaci.com/x/FIATv15",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-fiat-nameplates-5a516b557dd4",
+      "stable_key": "global-car-logos-model-fiat-nameplates-5a516b557dd4",
+      "unit_id": "car-models-euro",
+      "lesson_id": "car-day-fiat-nameplates",
+      "day": 3,
+      "order": 2,
+      "english": "The report lists the Fiat Viaggio and the Fiat Ottimo separately.",
+      "chinese": "报告将菲亚特菲翔和致悦分开列出。",
+      "scene": "给旧车资料做中英文索引。先找菲翔和致悦对应的英文名，再看英国目录里车名后面多出的 Hybrid 说明什么。",
+      "difficulty": "elementary",
+      "core_words": [
+        "lists"
+      ],
+      "core_patterns": [
+        "读报表时，list 作动词表示列出。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "lists"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-euro",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-fiat-nameplates-56520fda9221",
+      "stable_key": "global-car-logos-model-fiat-nameplates-56520fda9221",
+      "unit_id": "car-models-euro",
+      "lesson_id": "car-day-fiat-nameplates",
+      "day": 3,
+      "order": 3,
+      "english": "The UK page lists the Fiat 500 Hybrid.",
+      "chinese": "英国网页列出了菲亚特 500 Hybrid。",
+      "scene": "给旧车资料做中英文索引。先找菲翔和致悦对应的英文名，再看英国目录里车名后面多出的 Hybrid 说明什么。",
+      "difficulty": "elementary",
+      "core_words": [
+        "The UK page"
+      ],
+      "core_patterns": [
+        "先说市场，再引用当地页面上的完整车名。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "The UK page"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-euro",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-fiat-nameplates-787914269642",
+      "stable_key": "global-car-logos-model-fiat-nameplates-787914269642",
+      "unit_id": "car-models-euro",
+      "lesson_id": "car-day-fiat-nameplates",
+      "day": 3,
+      "order": 4,
+      "english": "In Fiat 600 Hybrid, the word Hybrid describes the powertrain.",
+      "chinese": "在菲亚特 600 Hybrid 这个名称中，Hybrid 描述的是动力系统。",
+      "scene": "给旧车资料做中英文索引。先找菲翔和致悦对应的英文名，再看英国目录里车名后面多出的 Hybrid 说明什么。",
+      "difficulty": "elementary",
+      "core_words": [
+        "the powertrain"
+      ],
+      "core_patterns": [
+        "powertrain 指动力系统，Hybrid 表示混合动力。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "the powertrain"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-euro",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-seat-uk-range-1b2d8e9ee20a",
+      "stable_key": "global-car-logos-model-seat-uk-range-1b2d8e9ee20a",
+      "unit_id": "car-models-euro",
+      "lesson_id": "car-day-seat-uk-range",
+      "day": 4,
+      "order": 1,
+      "english": "SEAT showed the Ibiza and the Leon in Shanghai in 2011.",
+      "chinese": "西雅特在 2011 年的上海车展展出了 Ibiza 和 Leon。",
+      "scene": "在英国官网找到一辆 SUV 的页面。看懂 discontinued 和 used，判断页面是在介绍新车订购还是二手车。",
+      "difficulty": "elementary",
+      "core_words": [
+        "showed"
+      ],
+      "core_patterns": [
+        "showed 说明展出过，销售情况要另查。",
+        "观察这版西雅特车标，外轮廓是棱角分明的大写 S，中间有一道切口。可以把它和 SEAT 的首字母联系起来记。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "showed"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-euro",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/seat.svg",
+        "alt_text": "SEAT 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.seat.es",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-seat-uk-range-9f119baa7473",
+      "stable_key": "global-car-logos-model-seat-uk-range-9f119baa7473",
+      "unit_id": "car-models-euro",
+      "lesson_id": "car-day-seat-uk-range",
+      "day": 4,
+      "order": 2,
+      "english": "The UK site lists the SEAT Arona.",
+      "chinese": "英国官网列出了西雅特 Arona。",
+      "scene": "在英国官网找到一辆 SUV 的页面。看懂 discontinued 和 used，判断页面是在介绍新车订购还是二手车。",
+      "difficulty": "elementary",
+      "core_words": [
+        "UK site"
+      ],
+      "core_patterns": [
+        "从当地官网确认该市场使用的车名。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "UK site"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-euro",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-seat-uk-range-ef9b2a350c0d",
+      "stable_key": "global-car-logos-model-seat-uk-range-ef9b2a350c0d",
+      "unit_id": "car-models-euro",
+      "lesson_id": "car-day-seat-uk-range",
+      "day": 4,
+      "order": 3,
+      "english": "The SEAT Tarraco is no longer available to order in the UK.",
+      "chinese": "在英国，西雅特 Tarraco 已经不能再订购新车。",
+      "scene": "在英国官网找到一辆 SUV 的页面。看懂 discontinued 和 used，判断页面是在介绍新车订购还是二手车。",
+      "difficulty": "elementary",
+      "core_words": [
+        "no longer available"
+      ],
+      "core_patterns": [
+        "no longer 表示情况发生变化，现在已经不再提供。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "no longer available"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-euro",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-seat-uk-range-06060aaef6ca",
+      "stable_key": "global-car-logos-model-seat-uk-range-06060aaef6ca",
+      "unit_id": "car-models-euro",
+      "lesson_id": "car-day-seat-uk-range",
+      "day": 4,
+      "order": 4,
+      "english": "You can still look for a used Tarraco.",
+      "chinese": "你仍可以找一找二手 Tarraco。",
+      "scene": "在英国官网找到一辆 SUV 的页面。看懂 discontinued 和 used，判断页面是在介绍新车订购还是二手车。",
+      "difficulty": "elementary",
+      "core_words": [
+        "a used Tarraco"
+      ],
+      "core_patterns": [
+        "used 放在车名前，表示这是一辆二手车。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "a used Tarraco"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-euro",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-skoda-china-archive-0a6891261d6a",
+      "stable_key": "global-car-logos-model-skoda-china-archive-0a6891261d6a",
+      "unit_id": "car-models-euro",
+      "lesson_id": "car-day-skoda-china-archive",
+      "day": 5,
+      "order": 1,
+      "english": "This old Skoda list includes the Octavia and the Superb.",
+      "chinese": "这张斯柯达旧清单列有明锐和速派。",
+      "scene": "翻到一页旧车展资料，先认 Octavia 和 Superb，再分清两个以 K 开头的 SUV 名字。旧资料能说明当时展出的车，今天能否买到还要另查。",
+      "difficulty": "elementary",
+      "core_words": [
+        "list includes"
+      ],
+      "core_patterns": [
+        "读旧名录时，先找具体列出了什么。",
+        "斯柯达解释过飞箭图形。向前的箭头代表先进的制造过程和效率，像眼睛的小圆圈让人想到精确与远见。欧洲品牌的正式拼写 Škoda 在本课键入为 Skoda。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "list includes"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-euro",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-skoda-china-archive-72b24b6837cc",
+      "stable_key": "global-car-logos-model-skoda-china-archive-72b24b6837cc",
+      "unit_id": "car-models-euro",
+      "lesson_id": "car-day-skoda-china-archive",
+      "day": 5,
+      "order": 2,
+      "english": "The Kodiaq and the Kamiq are both SUVs.",
+      "chinese": "柯迪亚克和柯米克都是 SUV。",
+      "scene": "翻到一页旧车展资料，先认 Octavia 和 Superb，再分清两个以 K 开头的 SUV 名字。旧资料能说明当时展出的车，今天能否买到还要另查。",
+      "difficulty": "elementary",
+      "core_words": [
+        "both SUVs"
+      ],
+      "core_patterns": [
+        "用 both 说两款车的共同点。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "both SUVs"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-euro",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-skoda-china-archive-53b8a7627c94",
+      "stable_key": "global-car-logos-model-skoda-china-archive-53b8a7627c94",
+      "unit_id": "car-models-euro",
+      "lesson_id": "car-day-skoda-china-archive",
+      "day": 5,
+      "order": 3,
+      "english": "Check the market and the date on the list.",
+      "chinese": "查看清单上的市场和日期。",
+      "scene": "翻到一页旧车展资料，先认 Octavia 和 Superb，再分清两个以 K 开头的 SUV 名字。旧资料能说明当时展出的车，今天能否买到还要另查。",
+      "difficulty": "elementary",
+      "core_words": [
+        "the market"
+      ],
+      "core_patterns": [
+        "对照市场资料时先确认时间与地区。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "the market"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-euro",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-skoda-china-archive-e794565fecf0",
+      "stable_key": "global-car-logos-model-skoda-china-archive-e794565fecf0",
+      "unit_id": "car-models-euro",
+      "lesson_id": "car-day-skoda-china-archive",
+      "day": 5,
+      "order": 4,
+      "english": "Which models were available in China at the time?",
+      "chinese": "当时中国市场有哪些车型？",
+      "scene": "翻到一页旧车展资料，先认 Octavia 和 Superb，再分清两个以 K 开头的 SUV 名字。旧资料能说明当时展出的车，今天能否买到还要另查。",
+      "difficulty": "elementary",
+      "core_words": [
+        "at the time"
+      ],
+      "core_patterns": [
+        "用过去时问历史情况。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "at the time"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-euro",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "content_version": "0.1.0",
+  "status": "draft"
+}
