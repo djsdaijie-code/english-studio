@@ -145,6 +145,8 @@ def study_words(text, database=None, *, paragraph=False, core=(), expressions=()
         if not paragraph and not word.meaning and not word.mastered:
             key = lemma(word.text)
             word.meaning = hints.get(word.text.lower()) or _BASIC.get(key, "")
+            if key == "closes" and "关" in translation:
+                word.meaning = "关闭"
             if key == "save":
                 word.meaning = next((s for s in ("节省", "挽救", "拯救", "保存", "救", "省") if s in translation), "保存")
             if key == "respond" and "回复" in translation:

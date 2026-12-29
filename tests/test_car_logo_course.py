@@ -167,7 +167,7 @@ def test_car_logo_session_reuses_course_progress_without_article_rows(tmp_path: 
         assert [item.text for item in session.typing_sentences] == FIRST_DAY_PROFILES
         assert len(session.visual_prompts) == 5
         assert all(prompt is not None for prompt in session.visual_prompts)
-        assert session.has_vocabulary_by_item == (False,) * 5
+        assert session.core_words_by_item == ((),) * 5
         assert all(session.core_patterns_by_item)
         assert session.item_stable_keys[0] == FIRST_ITEM
         connection = context.database.connect()

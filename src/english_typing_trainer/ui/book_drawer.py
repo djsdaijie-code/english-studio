@@ -1,6 +1,7 @@
 from PySide6.QtCore import Qt, Signal, QSignalBlocker, QSize
-from PySide6.QtWidgets import QComboBox, QFrame, QHBoxLayout, QLabel, QLineEdit, QListWidget, QListWidgetItem, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QLineEdit, QListWidget, QListWidgetItem, QVBoxLayout, QWidget
 
+from english_typing_trainer.ui.controls import ChoiceBox
 from english_typing_trainer.ui.book_widgets import UndoBar, mastery_button
 from english_typing_trainer.ui.segmented_control import SegmentedControl
 
@@ -18,8 +19,8 @@ class BookDrawer(QFrame):
         title = QLabel("单词本")
         title.setProperty("role", "section-title")
         layout.addWidget(title)
-        self.books = QComboBox()
-        self.books.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+        self.books = ChoiceBox()
+        self.books.setSizeAdjustPolicy(ChoiceBox.AdjustToMinimumContentsLengthWithIcon)
         self.books.setAccessibleName("选择单词本")
         layout.addWidget(self.books)
         self.tabs = SegmentedControl([("学习中", "active"), ("已掌握", "mastered")])

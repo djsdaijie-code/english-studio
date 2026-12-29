@@ -6,7 +6,6 @@ from PySide6.QtCore import QTimer, QItemSelection, QItemSelectionModel, QModelIn
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QCheckBox,
-    QComboBox,
     QDialog,
     QFormLayout,
     QFrame,
@@ -25,10 +24,13 @@ from PySide6.QtWidgets import (
     QStyleOptionButton,
 )
 
+from english_typing_trainer.ui.controls import ChoiceBox
 from english_typing_trainer.database.manager import DatabaseManager
 from english_typing_trainer.services.saved_sentences import SavedSentenceService
 from english_typing_trainer.ui.saved_sentences import SavedSentencesPage
 from english_typing_trainer.ui.segmented_control import SegmentedControl
+from english_typing_trainer.ui.study_art import StudyArt
+from english_typing_trainer.ui.navigation_icons import navigation_icon
 from english_typing_trainer.ui.lesson_notes import NotesLibrary
 from english_typing_trainer.ui.book_widgets import BookList, Sources, UndoBar, mastery_button, sound_button
 
@@ -143,8 +145,8 @@ class VocabularyPage(QWidget):
         self._editor = VocabularyEditorDialog(self)
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(24, 24, 24, 24)
-        layout.setSpacing(16)
+        layout.setContentsMargins(18, 14, 18, 12)
+        layout.setSpacing(10)
 
         header = QHBoxLayout()
         title = QLabel("学习本")
@@ -167,7 +169,46 @@ class VocabularyPage(QWidget):
         self.content_stack.addWidget(self.notes_page)
         layout.addWidget(self.content_stack, stretch=1)
         self.section_control.value_changed.connect(self.set_section)
-        shell = QHBoxLayout(words)
+        body = QVBoxLayout(words)
+        body.setContentsMargins(0,0,0,0)
+        body.setSpacing(12)
+        self.banner = QFrame()
+        self.banner.setObjectName("StudyReview")
+        line = QHBoxLayout(self.banner)
+        line.setContentsMargins(18,5,24,5)
+        line.setSpacing(22)
+        line.addWidget(StudyArt("cards",142,94))
+        rule = QFrame()
+        rule.setFixedSize(1, 66)
+        rule.setStyleSheet("background:rgba(93,154,125,100)")
+        line.addWidget(rule)
+        info = QVBoxLayout()
+        info.setSpacing(7)
+        info.addStretch()
+        caption = QHBoxLayout()
+        today = QLabel("今日复习")
+        today.setStyleSheet("font-size:26px; font-weight:bold;")
+        caption.addWidget(today)
+        self.review_scope = ChoiceBox()
+        self.review_scope.setObjectName("StudyScope")
+        self.review_scope.setAccessibleName("今日复习范围")
+        self.review_scope.addItem("全部单词本", "all")
+        self.review_scope.addItem("当前列表", "filtered")
+        caption.addWidget(self.review_scope)
+        caption.addStretch()
+        info.addLayout(caption)
+        self.review_detail = QLabel()
+        self.review_detail.setStyleSheet("font-size:18px;")
+        info.addWidget(self.review_detail)
+        info.addStretch()
+        line.addLayout(info,1)
+        self.today_review_button = QPushButton("开始复习  →")
+        self.today_review_button.setObjectName("StudyStart")
+        self.today_review_button.setMinimumWidth(166)
+        line.addWidget(self.today_review_button)
+        body.addWidget(self.banner)
+        shell = QHBoxLayout()
+        body.addLayout(shell,1)
         shell.setContentsMargins(0, 0, 0, 0)
         shell.setSpacing(12)
         self.shelf = BookList()
@@ -191,29 +232,27 @@ class VocabularyPage(QWidget):
         self.book_count = QLabel()
         self.book_count.setProperty("role", "subtitle")
         heading.addWidget(self.book_count)
-        self.review_book = QPushButton("复习列表")
-        self.review_book.setProperty("variant", "primary")
+        self.review_book = QPushButton("自由练习")
+        self.review_book.setProperty("variant", "home-outline")
         self.review_book.clicked.connect(self.practice_book)
         heading.addWidget(self.review_book)
-        self.today_review_button = QPushButton("今日复习")
-        self.today_review_button.setToolTip("仅复习当前列表内的到期卡和今日新词")
-        heading.addWidget(self.today_review_button)
         filter_layout.addLayout(heading)
         top_filters = QHBoxLayout()
-        self.scope_combo = QComboBox()
+        self.scope_combo = ChoiceBox()
         self.scope_combo.addItem("待学习", "learning")
         self.scope_combo.addItem("已掌握", "mastered")
         self.scope_combo.addItem("全部状态", "all")
         self.scope_combo.addItem("当前文章已收藏", "article")
-        self.lesson_combo = QComboBox()
+        self.lesson_combo = ChoiceBox()
         self.lesson_combo.setMinimumContentsLength(6)
-        self.lesson_combo.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+        self.lesson_combo.setSizeAdjustPolicy(ChoiceBox.AdjustToMinimumContentsLengthWithIcon)
         self.lesson_combo.currentIndexChanged.connect(lambda _:self.refresh_requested.emit())
         self.search_input = QLineEdit()
+        self.search_input.addAction(navigation_icon("search"), QLineEdit.LeadingPosition)
         self.search_input.setPlaceholderText("搜索单词、词组或释义")
-        self.status_combo = QComboBox(self)
+        self.status_combo = ChoiceBox(self)
         self.status_combo.addItem("全部状态", "all")
-        self.sort_combo = QComboBox()
+        self.sort_combo = ChoiceBox()
         self.sort_combo.addItem("最近加入","first")
         self.sort_combo.addItem("出现次数","frequency")
         self.sort_combo.addItem("字母顺序","alpha")
@@ -233,6 +272,7 @@ class VocabularyPage(QWidget):
         add_row = QHBoxLayout(self.add_panel)
         add_row.setContentsMargins(0,0,0,0)
         self.manual_word_input = QLineEdit()
+        self.manual_word_input.addAction(navigation_icon("pen"), QLineEdit.LeadingPosition)
         self.manual_word_input.setPlaceholderText("随手记一个词或词组，按 Enter 加入日常生词")
         self.manual_word_input.returnPressed.connect(self._emit_add)
         self.add_button = QPushButton("加入日常生词")
@@ -250,13 +290,15 @@ class VocabularyPage(QWidget):
         self.table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         self.table.setHorizontalHeaderLabels(["单词", "出现次数", "音标", "中文意思", "词性", "来源", "状态", "最近练习", "发音", "操作"])
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
-        for col in (1,2,4,7):
+        for col in (1,2,6,7):
             self.table.setColumnHidden(col, True)
-        for col, width in ((6,78),(8,54),(9,90)):
+        for col, width in ((4,68),(8,60),(9,90)):
             self.table.horizontalHeader().setSectionResizeMode(col, QHeaderView.Fixed)
             self.table.setColumnWidth(col, width)
         self.table.verticalHeader().setDefaultSectionSize(42)
         self.table.setShowGrid(False)
+        self.table.setStyleSheet("QTableWidget::item { padding: 3px 8px; border-bottom: 1px solid rgba(123,156,139,60); }")
+        self.table.horizontalHeader().setDefaultAlignment(Qt.AlignLeft | Qt.AlignVCenter)
         layout.addWidget(self.table, stretch=1)
         self.sources = Sources()
         layout.addWidget(self.sources)
@@ -282,6 +324,10 @@ class VocabularyPage(QWidget):
         footer.addWidget(self.select_all_button)
         footer.addWidget(self.selected_count_label)
         footer.addStretch(1)
+        self.show_source = QPushButton("查看来源")
+        self.show_source.setCheckable(True)
+        self.show_source.toggled.connect(self._update_action_state)
+        footer.addWidget(self.show_source)
         footer.addWidget(self.edit_button)
         footer.addWidget(self.archive_button)
         footer.addWidget(self.restore_button)
@@ -353,13 +399,16 @@ class VocabularyPage(QWidget):
             rows.sort(key=lambda r:-r["occurrence_count"])
         elif self.sort_combo.currentData() == "alpha":
             rows.sort(key=lambda r:r["root"])
-        self.review_book.setText("复习本课" if key.startswith("course:") else "复习列表")
         active = any(r["status"] != "mastered" for r in rows)
         self.review_book.setEnabled(active)
-        self.today_review_button.setEnabled(active)
         self.book_count.setText(f"{len(rows)} 个词")
         self.populate_items(rows)
         self.set_status_message("")
+
+    def set_review_state(self, state):
+        self.review_detail.setText(state.detail)
+        self.today_review_button.setEnabled(bool(state.available))
+        self.today_review_button.setText(state.action + ("  →" if state.available else ""))
 
     def current_section(self) -> str:
         return self.section_control.value()
@@ -436,7 +485,7 @@ class VocabularyPage(QWidget):
                 row.get("occurrence_count") or "-",
                 row.get("phonetic") or "暂无",
                 row.get("meaning_zh") or row.get("meaning") or "待获取",
-                row.get("primary_part_of_speech") or "暂无",
+                row.get("primary_part_of_speech") or "—",
                 row.get("article_title") or "手动添加",
                 self._status_label(str(row["status"])),
                 _local_text(row.get("last_practiced_at") or row.get("last_reviewed_at") or None),
@@ -445,6 +494,9 @@ class VocabularyPage(QWidget):
                 item = QTableWidgetItem(str(value))
                 if column == 0:
                     item.setData(32, row["id"])
+                    font = self.table.font()
+                    font.setBold(True)
+                    item.setFont(font)
                 item.setToolTip(str(value))
                 self.table.setItem(row_index, column, item)
             play = sound_button()
@@ -479,6 +531,7 @@ class VocabularyPage(QWidget):
 
     def set_status_message(self, text: str) -> None:
         self.status_label.setText(text)
+        self.status_label.setVisible(bool(text))
 
     def _selected_row(self) -> dict[str, object] | None:
         row = self.table.currentRow()
@@ -491,7 +544,10 @@ class VocabularyPage(QWidget):
         selected_count = len(selected_rows)
         has_selection = selected_count > 0
         single_selection = selected_count == 1
-        self.sources.fill(selected_rows[0] if single_selection else None)
+        self.show_source.setVisible(single_selection)
+        expanded = self.show_source.isChecked()
+        self.show_source.setText("收起来源" if expanded else "查看来源")
+        self.sources.fill(selected_rows[0] if single_selection and expanded else None)
         self.selected_count_label.setText(f"已选 {selected_count} 项")
         all_selected = bool(self._rows) and selected_count == len(self._rows)
         self.select_all_button.setText("取消全选" if all_selected else "全选")

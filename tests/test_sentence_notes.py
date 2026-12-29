@@ -184,7 +184,7 @@ def test_course_notes_are_optional_and_hidden_translations_do_not_offer_notes(pr
     view._show_translation = False
     _finish(view)
     assert view.note_button.isHidden()
-    view.start_course_practice(view.material, view.sentences, ("你好",), (), (), (), (), (), window.settings)
+    view.start_course_practice(view.material, view.sentences, ("你好",), (), (), (), window.settings)
     view.material.article_title = "普通课程"
     _finish(view)
     assert view.note_button.isVisible() and view.translation_text.text() == "你好"

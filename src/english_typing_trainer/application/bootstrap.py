@@ -127,6 +127,7 @@ def main() -> int:
     configure_https_certificates()
     app = QApplication(sys.argv)
     app.setApplicationName("English Studio")
+    app.setApplicationVersion(__version__)
     app.setApplicationDisplayName(APP_NAME)
     app.setWindowIcon(QIcon(str(resource_root() / "icons" / "shiju.svg")))
     context = None

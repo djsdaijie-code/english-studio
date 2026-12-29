@@ -2,8 +2,9 @@ from __future__ import annotations
 
 from PySide6.QtCore import Signal
 from PySide6.QtGui import QIcon
-from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QToolButton, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QToolButton, QWidget
 
+from english_typing_trainer.ui.controls import ChoiceBox
 from english_typing_trainer.ui.theme import resource_root
 
 
@@ -18,7 +19,7 @@ class SpeechControls(QWidget):
 
         self.status_label = QLabel("")
         self.status_label.setProperty("role", "muted")
-        self.speed_combo = QComboBox()
+        self.speed_combo = ChoiceBox()
         self.speed_combo.setMinimumWidth(72)
         for label, value in (("0.8×", 0.8), ("1.0×", 1.0), ("1.2×", 1.2)):
             self.speed_combo.addItem(label, value)

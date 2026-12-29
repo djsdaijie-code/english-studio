@@ -1,6 +1,7 @@
 """Books and lesson notes on an isolated database. No external services."""
 import pytest
 from PySide6.QtCore import Qt, QEvent
+from PySide6.QtGui import QFont
 from PySide6.QtPdf import QPdfDocument
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QPushButton
@@ -109,6 +110,8 @@ def test_drills_and_due_round_keep_course_context(window, context):
     item = context.course_capability_service.lesson_items(*LESSON)[0]
     word = item.text.split()[-1].rstrip(".")
     saved = vocab.collect(word, content_ref=item.ref)
+    with context.database.transaction() as db:
+        db.execute("UPDATE vocabulary_entries SET created_at=date('now','localtime','-1 day')")
     page = window.vocabulary_page
     window._show_vocabulary()
     page.shelf.select("course:" + item.ref.course_stable_key)
@@ -125,6 +128,7 @@ def test_drills_and_due_round_keep_course_context(window, context):
     assert drill.state.status == "learning"
     drill.back_button.click()
     settle()
+    page.review_scope.setCurrentIndex(1)
     page.today_review_button.click()
     settle()
     assert len(window.fsrs_review_page.items) == 2
@@ -189,7 +193,89 @@ def test_phrase_positions_local_senses_and_saved_only(context):
     v.close()
 
 
+def test_course_explanation_is_automatic_once_and_independent_of_notes(window, monkeypatch):
+    calls = []
+
+    def translate(provider, text, **kw):
+        calls.append((text, kw["previous"], kw["following"]))
+        return TranslationResult("先看这个词。\n再看整句。", [])
+
+    monkeypatch.setattr(DeepSeekTranslationProvider, "translate", translate)
+    window._start_course_lesson(*LESSON, "manual")
+    v = window.sentence_practice_view
+    settle()
+    first = v.current_sentence
+    assert v.auto_explain.isChecked() and not calls
+    QTest.keyClicks(v.input_edit, first.text)
+    assert window._thread_pool.waitForDone(2000)
+    settle()
+    assert calls == [(first.normalized_text, "", "")]
+    assert v.input_edit.hasFocus() and v.translation_status.isHidden()
+    assert v.translation_body.isVisible() and v.note_text.isVisible()
+    gap = v.explanation_card.y() - v.translation_body.geometry().bottom() - 1
+    assert gap == v.translation_text.fontMetrics().lineSpacing()
+    assert v.note_text._font.styleStrategy() & QFont.NoSubpixelAntialias
+    assert v.note_text.text() == "先看这个词。\n再看整句。"
+    assert v.notes.entries.isVisible() and not v.notes.current.ai
+    v.notes.collapse.click()
+    assert not v.notes.entries.isVisible() and v.note_text.isVisible()
+    QTest.keyClick(v.input_edit, Qt.Key_F2)
+    assert not v.note_text.isVisible()
+    QTest.keyClick(v.input_edit, Qt.Key_F2)
+    assert v.note_text.isVisible() and not v.notes.entries.isVisible()
+    assert len(calls) == 1
+    QTest.mouseClick(v.auto_explain, Qt.LeftButton)
+    assert not v.notes.store.option("auto_explain")
+    QTest.keyClick(v.input_edit, Qt.Key_Return)
+    settle()
+    QTest.keyClicks(v.input_edit, v.current_sentence.text)
+    assert window._thread_pool.waitForDone(2000)
+    settle()
+    assert len(calls) == 1 and v.note_text.isHidden()
+    v.auto_explain.click()
+    assert window._thread_pool.waitForDone(2000)
+    settle()
+    assert len(calls) == 2 and v.note_text.isVisible()
+    assert v.notes.store.option("auto_explain")
+
+
+def test_course_explanation_skips_paragraph_and_keeps_legacy_cache(window, monkeypatch):
+    calls = []
+    monkeypatch.setattr(DeepSeekTranslationProvider, "translate", lambda *a, **kw: calls.append(a))
+    window._start_course_lesson(*LESSON, "manual")
+    v = window.sentence_practice_view
+    settle()
+    from hashlib import sha256
+    from english_typing_trainer.ui.sentence_notes import NOTE_PROMPT
+
+    raw = "\0".join((NOTE_PROMPT, v.note_model, v.current_sentence.normalized_text))
+    path = window.sentence_notes.directory / (sha256(raw.encode()).hexdigest() + ".txt")
+    path.parent.mkdir(exist_ok=True)
+    path.write_text("原来的讲解。第二点。", encoding="utf8")
+    QTest.keyClicks(v.input_edit, v.current_sentence.text)
+    settle()
+    assert v.note_text.isVisible() and v.note_text.text() == "原来的讲解。第二点。"
+    QTest.keyClick(v.input_edit, Qt.Key_Return)
+    v.review_indices.add(v.learning.current_index)
+    QTest.keyClicks(v.input_edit, v.current_sentence.text)
+    assert window._thread_pool.waitForDone(2000)
+    settle()
+    assert v.notes.summary and not v.explanation_card.isVisible() and not calls
+
+
+def test_explanation_lines_and_local_usage():
+    from english_typing_trainer.ui.review_widgets import explanation_points
+
+    assert explanation_points("这句里的“保存。”是引用。再看 when；最后看动词。") == [
+        "这句里的“保存。”是引用。", "再看 when；", "最后看动词。"]
+    assert explanation_points("1. 第一行。\n• 第二行。") == ["第一行。", "第二行。"]
+    note = local_note("a", 1, "The app closes when I click Save.", core=("closes", "Save"))
+    assert [r[1] for r in note.rows] == ["close → closes", "click Save"]
+
+
 def test_ai_cached_and_late_completion_does_not_replace_next_sentence(window, context, monkeypatch):
+    # Exercise the independent notebook supplement with automatic explanations off.
+    window.sentence_practice_view.notes.store.set_option("auto_explain", False)
     calls = []
     def translate(provider, text, **kw):
         calls.append((text, kw["previous"], kw["following"]))
@@ -261,6 +347,7 @@ def test_summary_links_library_backup_and_pdf(window, context, tmp_path):
     service.restore_database(backup)
     assert len(store.notes(topic)) == 2
     review = ParagraphReview(context, LESSON, "Test.", 1.0, lambda *args: None)
+    assert review.notes.body.font().styleStrategy() & QFont.NoSubpixelAntialias
     review.notes.open_line("line:2")
     assert "It is not responding" in review.notes.detail.text()
     review.notes.collapse.click()

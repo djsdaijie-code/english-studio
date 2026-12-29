@@ -2,13 +2,13 @@
 from html import escape
 
 from PySide6.QtCore import Qt, Signal, QSignalBlocker, QTimer
-from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (
-    QComboBox, QFrame, QHBoxLayout, QLabel, QListWidget, QListWidgetItem, QPushButton,
+    QFrame, QHBoxLayout, QLabel, QListWidget, QListWidgetItem, QPushButton,
     QSizePolicy, QStackedWidget, QTextBrowser, QToolButton, QVBoxLayout, QWidget,
 )
 
-from english_typing_trainer.ui.theme import resource_root
+from english_typing_trainer.ui.controls import ChoiceBox
+from english_typing_trainer.ui.navigation_icons import navigation_icon
 
 
 class UndoBar(QFrame):
@@ -75,9 +75,8 @@ class BookList(QFrame):
         current = self.key()
         with QSignalBlocker(self.list):
             self.list.clear()
-            for group, keys in [("", ["all"]),
+            for group, keys in [("", ["all", "daily"]),
                                 ("课程单词本", [k for k in catalog.books if k.startswith("course:")]),
-                                ("自定义单词本", ["daily"]),
                                 ("文章与其他", [k for k in catalog.books if k.startswith("article:") or k == "other"])]:
                 if not keys:
                     continue
@@ -89,6 +88,7 @@ class BookList(QFrame):
                     title = catalog.books[k]
                     brief = self.list.fontMetrics().elidedText(title, Qt.ElideRight, 131)
                     item = QListWidgetItem(f"{brief}   {catalog.counts[k]}")
+                    item.setIcon(navigation_icon("reading"))
                     item.setToolTip(title)
                     item.setData(Qt.UserRole, k)
                     self.list.addItem(item)
@@ -121,8 +121,8 @@ class Sources(QFrame):
         self.word = QLabel()
         self.word.setTextFormat(Qt.PlainText)
         self.word.setProperty("role", "section-title")
-        self.combo = QComboBox()
-        self.combo.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+        self.combo = ChoiceBox()
+        self.combo.setSizeAdjustPolicy(ChoiceBox.AdjustToMinimumContentsLengthWithIcon)
         self.combo.setMinimumContentsLength(3)
         self.combo.currentIndexChanged.connect(self.display)
         self.jump = QPushButton("回到原课")
@@ -177,7 +177,7 @@ def mastery_button(row, signal):
 
 def sound_button():
     play = QToolButton()
-    play.setIcon(QIcon(str(resource_root() / "icons" / "speaker.svg")))
+    play.setIcon(navigation_icon("audio"))
     play.setAccessibleName("朗读")
     play.setFocusPolicy(Qt.NoFocus)
     play.setStyleSheet("QToolButton{border:0;padding:2px;background:transparent}")

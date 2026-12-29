@@ -43,6 +43,9 @@ def local_note(key, number, text, translation="", core=(), patterns=(), expressi
     note = LessonNote(key, number, text, translation)
     lower = text.lower()
     for word in dict.fromkeys(re.findall(r"[a-zA-Z]+", lower)):
+        if word == "closes" and re.search(r"\bthe app closes\b", lower):
+            note.add("单词变化", "close → closes", "主语是单数 the app，动词加 s。")
+            continue
         reason = form_note(word, translation)
         if not reason:
             continue
@@ -55,6 +58,8 @@ def local_note(key, number, text, translation="", core=(), patterns=(), expressi
         note.add("单词变化", lemma(word) + " → " + word, reason)
     for phrase, meaning in local_phrases(text, translation, core):
         note.add("常用表达", phrase, meaning)
+    if match := re.search(r"\b[Cc]lick Save\b", text):
+        note.add("常用表达", match.group(), "点击保存")
     for item in expressions:
         term, gloss = item.get("expression", ""), item.get("meaning", "")
         if term and term.casefold() in lower and gloss:

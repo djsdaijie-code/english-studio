@@ -141,7 +141,7 @@ def test_crypto_day_page_exposes_text_learning_without_speaking(tmp_path: Path) 
         assert "跟读" not in page.lesson_counts_label.text()
         assert "speaking" not in page.capability_buttons
         assert not page.capability_buttons["tts"].isVisibleTo(page)
-        assert page.capability_buttons["vocabulary"].isVisibleTo(page)
+        assert "vocabulary" not in page.capability_buttons
     finally:
         page.close()
         context.database.close()

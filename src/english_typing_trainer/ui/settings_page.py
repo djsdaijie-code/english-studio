@@ -5,22 +5,42 @@ from english_typing_trainer.services.credential_store import credential_storage_
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
-    QCheckBox,
-    QComboBox,
-    QDoubleSpinBox,
     QFormLayout,
     QFrame,
     QHBoxLayout,
     QLabel,
     QPushButton,
-    QSpinBox,
     QLineEdit,
     QScrollArea,
     QVBoxLayout,
     QWidget,
 )
 
+from english_typing_trainer.ui.controls import ChoiceBox, DecimalField, IntegerField, SettingSwitch
 from english_typing_trainer.models.settings import AppSettings
+from english_typing_trainer.ui.navigation_icons import navigation_icon
+
+
+def _form():
+    form = QFormLayout()
+    form.setHorizontalSpacing(14)
+    form.setVerticalSpacing(9)
+    form.setFieldGrowthPolicy(QFormLayout.AllNonFixedFieldsGrow)
+    form.setRowWrapPolicy(QFormLayout.WrapLongRows)
+    return form
+
+
+def _heading(layout, label, icon):
+    row = QHBoxLayout()
+    badge = QLabel()
+    badge.setPixmap(navigation_icon(icon, "#198650", 21).pixmap(21, 21))
+    title = QLabel(label)
+    title.setProperty("role", "page-title")
+    title.setStyleSheet("font-size: 18px;")
+    row.addWidget(badge)
+    row.addWidget(title, 1)
+    layout.addLayout(row)
+    layout.setSpacing(12)
 
 
 class SettingsPage(QWidget):
@@ -28,7 +48,7 @@ class SettingsPage(QWidget):
         super().__init__(parent)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(24, 24, 24, 24)
-        layout.setSpacing(24)
+        layout.setSpacing(10)
 
         title = QLabel("设置")
         title.setProperty("role", "page-title")
@@ -38,9 +58,9 @@ class SettingsPage(QWidget):
         layout.addWidget(subtitle)
 
         content_row = QHBoxLayout()
-        content_row.addStretch(1)
+        content_row.addStretch()
         content = QWidget()
-        content.setMaximumWidth(960)
+        content.setMaximumWidth(760)
         content_layout = QVBoxLayout(content)
         content_layout.setContentsMargins(0, 0, 0, 0)
         content_layout.setSpacing(16)
@@ -52,6 +72,12 @@ class SettingsPage(QWidget):
         vocabulary_card = self._build_vocabulary_card()
         daily_learning_card = self._build_daily_learning_card()
         data_card = self._build_data_card(data_dir)
+        for card in (practice_card, appearance_card, translation_card, speech_card, vocabulary_card, daily_learning_card):
+            form = card.findChild(QFormLayout)
+            for row in range(form.rowCount()):
+                label = form.itemAt(row, QFormLayout.LabelRole)
+                if label:
+                    label.widget().setMinimumWidth(126)
         content_layout.addWidget(practice_card)
         content_layout.addWidget(appearance_card)
         content_layout.addWidget(translation_card)
@@ -71,7 +97,7 @@ class SettingsPage(QWidget):
         content_layout.addLayout(footer)
 
         content_row.addWidget(content, stretch=1)
-        content_row.addStretch(1)
+        content_row.addStretch()
         scroll_host = QWidget()
         scroll_host.setLayout(content_row)
         scroll = QScrollArea()
@@ -111,30 +137,28 @@ class SettingsPage(QWidget):
         card.setObjectName("Card")
         layout = QVBoxLayout(card)
         layout.setContentsMargins(20, 20, 20, 20)
-        title = QLabel("练习")
-        title.setProperty("role", "page-title")
-        title.setStyleSheet("font-size: 18px;")
-        layout.addWidget(title)
+        _heading(layout, "练习", "pen")
 
-        form = QFormLayout()
-        self.section_target_combo = QComboBox()
+        form = _form()
+        self.section_target_combo = ChoiceBox()
         for value in (300, 500, 800, 1000):
             self.section_target_combo.addItem(str(value), value)
-        self.case_sensitive_checkbox = QCheckBox("区分大小写")
-        self.live_stats_checkbox = QCheckBox("显示实时统计")
-        self.target_wpm_spin = QSpinBox()
+        self.case_sensitive_checkbox = SettingSwitch("区分大小写")
+        self.live_stats_checkbox = SettingSwitch("显示实时统计")
+        self.target_wpm_spin = IntegerField()
         self.target_wpm_spin.setRange(10, 300)
-        self.target_accuracy_spin = QDoubleSpinBox()
+        self.target_accuracy_spin = DecimalField()
         self.target_accuracy_spin.setRange(50.0, 100.0)
         self.target_accuracy_spin.setDecimals(1)
+        self.target_accuracy_spin.setSuffix(" %")
         self.target_accuracy_spin.setSingleStep(0.5)
         form.addRow("手动分段字数", self.section_target_combo)
         form.addRow("输入规则", self.case_sensitive_checkbox)
         form.addRow("实时统计", self.live_stats_checkbox)
         form.addRow("目标 WPM", self.target_wpm_spin)
         form.addRow("目标正确率", self.target_accuracy_spin)
-        self.show_translation_checkbox = QCheckBox("完成句子后显示翻译")
-        self.idle_pause_combo = QComboBox()
+        self.show_translation_checkbox = SettingSwitch("完成句子后显示翻译")
+        self.idle_pause_combo = ChoiceBox()
         for label, value in (("关闭", 0), ("2 秒", 2), ("3 秒", 3), ("5 秒", 5), ("10 秒", 10)):
             self.idle_pause_combo.addItem(label, value)
         form.addRow("句后翻译", self.show_translation_checkbox)
@@ -147,17 +171,14 @@ class SettingsPage(QWidget):
         card.setObjectName("Card")
         layout = QVBoxLayout(card)
         layout.setContentsMargins(20, 20, 20, 20)
-        title = QLabel("外观")
-        title.setProperty("role", "page-title")
-        title.setStyleSheet("font-size: 18px;")
-        layout.addWidget(title)
+        _heading(layout, "外观", "display")
 
-        form = QFormLayout()
-        self.theme_combo = QComboBox()
-        self.theme_combo.addItem("浅色", "light")
-        self.theme_combo.addItem("深色", "dark")
-        self.theme_combo.addItem("跟随系统", "system")
-        self.font_size_spin = QSpinBox()
+        form = _form()
+        self.theme_combo = ChoiceBox()
+        self.theme_combo.addItem(navigation_icon("sun"), "浅色", "light")
+        self.theme_combo.addItem(navigation_icon("moon"), "深色", "dark")
+        self.theme_combo.addItem(navigation_icon("display"), "跟随系统", "system")
+        self.font_size_spin = IntegerField()
         self.font_size_spin.setRange(12, 36)
         form.addRow("主题", self.theme_combo)
         form.addRow("字体大小", self.font_size_spin)
@@ -169,16 +190,13 @@ class SettingsPage(QWidget):
         card.setObjectName("Card")
         layout = QVBoxLayout(card)
         layout.setContentsMargins(20, 20, 20, 20)
-        title = QLabel("翻译服务")
-        title.setProperty("role", "page-title")
-        title.setStyleSheet("font-size: 18px;")
-        layout.addWidget(title)
-        form = QFormLayout()
+        _heading(layout, "翻译服务", "layers")
+        form = _form()
         provider = QLabel("DeepSeek")
-        self.translation_model_combo = QComboBox()
+        self.translation_model_combo = ChoiceBox()
         self.translation_model_combo.addItem("DeepSeek V4 Flash", "deepseek-v4-flash")
         self.translation_model_combo.addItem("DeepSeek V4 Pro", "deepseek-v4-pro")
-        self.translation_auto_checkbox = QCheckBox("按需自动翻译当前句")
+        self.translation_auto_checkbox = SettingSwitch("按需自动翻译当前句")
         self.api_key_input = QLineEdit()
         self.api_key_input.setEchoMode(QLineEdit.EchoMode.Password)
         self.api_key_input.setPlaceholderText("输入 API Key（不会保存到数据库）")
@@ -194,6 +212,7 @@ class SettingsPage(QWidget):
         self.save_api_key_button = QPushButton("保存 Key")
         self.delete_api_key_button = QPushButton("删除 Key")
         self.test_api_button = QPushButton("测试连接")
+        self.save_api_key_button.setProperty("variant", "primary")
         actions.addWidget(self.save_api_key_button)
         actions.addWidget(self.delete_api_key_button)
         actions.addWidget(self.test_api_button)
@@ -207,22 +226,23 @@ class SettingsPage(QWidget):
     def _build_speech_card(self) -> QFrame:
         card = QFrame(); card.setObjectName("Card")
         layout = QVBoxLayout(card); layout.setContentsMargins(20,20,20,20); layout.setSpacing(12)
-        title = QLabel("语音服务"); title.setProperty("role","page-title"); title.setStyleSheet("font-size: 18px;"); layout.addWidget(title)
-        form = QFormLayout()
+        _heading(layout, "语音服务", "audio")
+        form = _form()
         form.addRow("服务商", QLabel("MiniMax"))
-        self.tts_model_combo = QComboBox()
+        self.tts_model_combo = ChoiceBox()
         self.tts_model_combo.addItem("Speech-2.8-HD", "speech-2.8-hd")
         self.tts_model_combo.addItem("Speech-2.8-Turbo", "speech-2.8-turbo")
-        self.tts_voice_combo = QComboBox()
+        self.tts_voice_combo = ChoiceBox()
         for label, value in (("英语 · 表现力旁白","English_expressive_narrator"),("英语 · 磁性男声","English_magnetic_voiced_man"),("英语 · 明亮女声","English_radiant_girl")):
             self.tts_voice_combo.addItem(label, value)
-        self.tts_speed_combo = QComboBox()
+        self.tts_speed_combo = ChoiceBox()
         for label,value in (("0.8×",0.8),("1.0×",1.0),("1.2×",1.2)): self.tts_speed_combo.addItem(label,value)
         self.tts_api_key_input = QLineEdit(); self.tts_api_key_input.setEchoMode(QLineEdit.EchoMode.Password); self.tts_api_key_input.setPlaceholderText("输入 MiniMax API Key（不会写入数据库）")
         form.addRow("模型", self.tts_model_combo); form.addRow("音色",self.tts_voice_combo); form.addRow("默认语速",self.tts_speed_combo); form.addRow("API Key",self.tts_api_key_input)
         layout.addLayout(form)
         self.tts_api_key_status=QLabel("凭据状态：尚未读取"); self.tts_api_key_status.setProperty("role","muted"); layout.addWidget(self.tts_api_key_status)
         actions=QHBoxLayout(); self.save_tts_key_button=QPushButton("保存 Key"); self.delete_tts_key_button=QPushButton("删除 Key"); self.test_tts_button=QPushButton("测试连接")
+        self.save_tts_key_button.setProperty("variant", "primary")
         actions.addWidget(self.save_tts_key_button); actions.addWidget(self.delete_tts_key_button); actions.addWidget(self.test_tts_button); actions.addStretch(1); layout.addLayout(actions)
         self.tts_cache_label=QLabel("语音缓存：0 个文件 · 0 B"); self.tts_cache_label.setProperty("role","subtitle")
         self.clear_tts_cache_button=QPushButton("清理缓存")
@@ -239,10 +259,10 @@ class SettingsPage(QWidget):
 
     def _build_vocabulary_card(self) -> QFrame:
         card=QFrame(); card.setObjectName("Card"); layout=QVBoxLayout(card); layout.setContentsMargins(20,20,20,20)
-        title=QLabel("单词学习"); title.setProperty("role","page-title"); title.setStyleSheet("font-size: 18px;"); layout.addWidget(title)
-        form=QFormLayout(); self.vocabulary_typing_combo=QComboBox()
+        _heading(layout, "单词学习", "words")
+        form=_form(); self.vocabulary_typing_combo=ChoiceBox()
         for value in (3,5,10): self.vocabulary_typing_combo.addItem(f"{value} 次",value)
-        self.vocabulary_auto_checkbox=QCheckBox("收藏后自动获取词典和中文讲解")
+        self.vocabulary_auto_checkbox=SettingSwitch("收藏后自动获取词典和中文讲解")
         self.vocabulary_audio_label=QLabel("优先词典音频，无音频时使用 MiniMax")
         form.addRow("每个单词打字次数",self.vocabulary_typing_combo); form.addRow("自动获取讲解",self.vocabulary_auto_checkbox); form.addRow("发音优先级",self.vocabulary_audio_label)
         layout.addLayout(form); return card
@@ -250,19 +270,19 @@ class SettingsPage(QWidget):
     def _build_daily_learning_card(self) -> QFrame:
         card=QFrame(); card.setObjectName("Card")
         layout=QVBoxLayout(card); layout.setContentsMargins(20,20,20,20)
-        title=QLabel("每日学习"); title.setProperty("role","page-title"); title.setStyleSheet("font-size: 18px;"); layout.addWidget(title)
-        form=QFormLayout(); self.daily_goal_combo=QComboBox()
+        _heading(layout, "每日学习", "practice")
+        form=_form(); self.daily_goal_combo=ChoiceBox()
         for value in (15,30,45,60):self.daily_goal_combo.addItem(f"{value} 分钟",value)
-        self.learning_idle_combo=QComboBox()
+        self.learning_idle_combo=ChoiceBox()
         for value in (60,90,120):self.learning_idle_combo.addItem(f"{value} 秒",value)
-        self.checkin_animation_checkbox=QCheckBox("达到目标时播放轻量动画")
-        self.health_reminders_checkbox=QCheckBox("显示 120 / 180 / 240 分钟健康提醒")
-        self.reduce_motion_checkbox=QCheckBox("减少动画")
+        self.checkin_animation_checkbox=SettingSwitch("达到目标时播放轻量动画")
+        self.health_reminders_checkbox=SettingSwitch("显示 120 / 180 / 240 分钟健康提醒")
+        self.reduce_motion_checkbox=SettingSwitch("减少动画")
         form.addRow("每日目标",self.daily_goal_combo); form.addRow("空闲截止",self.learning_idle_combo)
         form.addRow("打卡动画",self.checkin_animation_checkbox); form.addRow("健康提醒",self.health_reminders_checkbox); form.addRow("辅助选项",self.reduce_motion_checkbox)
-        self.fsrs_retention_combo=QComboBox()
+        self.fsrs_retention_combo=ChoiceBox()
         for label,value in (("85%",0.85),("90%（推荐）",0.90),("93%",0.93)): self.fsrs_retention_combo.addItem(label,value)
-        self.fsrs_new_cards_combo=QComboBox()
+        self.fsrs_new_cards_combo=ChoiceBox()
         for value in (10,20,30): self.fsrs_new_cards_combo.addItem(f"{value} 个",value)
         form.addRow("FSRS 期望保持率",self.fsrs_retention_combo); form.addRow("每日新词上限",self.fsrs_new_cards_combo)
         layout.addLayout(form); return card
@@ -271,9 +291,7 @@ class SettingsPage(QWidget):
         card.setObjectName("Card")
         layout = QVBoxLayout(card)
         layout.setContentsMargins(20, 20, 20, 20)
-        title = QLabel("数据")
-        title.setProperty("role", "page-title")
-        title.setStyleSheet("font-size: 18px;")
+        _heading(layout, "数据", "blocks")
         self.data_dir_label = QLabel(data_dir)
         self.data_dir_label.setWordWrap(True)
         self.data_dir_label.setProperty("role", "subtitle")
@@ -284,7 +302,6 @@ class SettingsPage(QWidget):
         self.about_button = QPushButton(f"关于{APP_NAME}")
         self.backup_hint = QLabel(f"备份、恢复和诊断文件均不会包含{credential_storage_label()}中的 API Key。")
         self.backup_hint.setProperty("role", "subtitle")
-        layout.addWidget(title)
         layout.addWidget(self.data_dir_label)
         actions = QHBoxLayout()
         actions.addWidget(self.open_data_dir_button)

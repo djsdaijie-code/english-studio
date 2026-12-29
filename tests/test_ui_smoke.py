@@ -244,7 +244,7 @@ def test_home_dashboard_matches_learning_routes_and_supported_width(tmp_path: Pa
         assert window.home_page.weekly_card.isVisible()
         assert window.home_page.recent_card.isVisible()
         assert window.home_page.continue_card.width() > window.home_page.daily_learning_card.width()
-        assert len(window.home_page.weekly_card.bars.values) == 7
+        assert [len(row) for row in window.home_page.weekly_card.marks] == [7, 7]
 
         window.home_page.history_card.action_button.click()
         app.processEvents()

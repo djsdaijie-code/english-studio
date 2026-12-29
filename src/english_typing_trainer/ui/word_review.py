@@ -7,6 +7,7 @@ from PySide6.QtWidgets import QSizePolicy, QToolButton, QWidget, QMenu
 
 from english_typing_trainer.services.study_words import StudyWord, study_words, saved_terms
 from english_typing_trainer.services.lexicon import lemma, local_phrases
+from english_typing_trainer.ui.review_widgets import smooth_font
 from english_typing_trainer.ui.theme import resource_root
 
 
@@ -40,9 +41,9 @@ class WordReview(QWidget):
         self.groups = self._group_words(translation, expressions, book)
         self.group_boxes = []
         self.setAccessibleName(text)
-        self.font_en = self.font()
+        self.font_en = smooth_font(self.font())
         self.font_en.setPixelSize(size)
-        self.font_zh = self.font()
+        self.font_zh = smooth_font(self.font())
         self.font_zh.setPixelSize(max(13, round(size * 0.64)))
         self.en = QFontMetrics(self.font_en)
         self.zh = QFontMetrics(self.font_zh)
@@ -231,6 +232,7 @@ class WordReview(QWidget):
 
     def paintEvent(self, event):
         painter = QPainter(self)
+        painter.setRenderHint(QPainter.TextAntialiasing)
         dark = self.palette().window().color().lightness() < 128
         ink = QColor("#e6f2ec" if dark else "#192f27")
         red = QColor("#ff8585" if dark else "#cb3238")

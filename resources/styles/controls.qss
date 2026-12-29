@@ -1,0 +1,29 @@
+/* Shared geometry. Theme-specific colors live in light.qss and dark.qss. */
+QComboBox, QDateEdit { padding-right: 4px; border-radius: 9px; }
+QComboBox { combobox-popup: 0; }
+QComboBox::drop-down, QDateEdit::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: center right;
+    width: 32px;
+    background: transparent;
+    border: none;
+}
+QComboBox::down-arrow, QDateEdit::down-arrow { image: none; width: 0; height: 0; }
+QListView#ChoiceList { border-radius: 9px; padding: 4px 0; outline: none; }
+QSpinBox, QDoubleSpinBox { padding-right: 76px; }
+QToolButton#StepButton {
+    padding: 0; border: none; border-radius: 6px;
+    font: 20px "Segoe UI";
+}
+QScrollBar { border: none; background: transparent; margin: 0; }
+QScrollBar:vertical { width: 14px; }
+QScrollBar:horizontal { height: 14px; }
+QScrollBar::handle:vertical { min-height: 28px; margin: 0 4px; border-radius: 3px; }
+QScrollBar::handle:horizontal { min-width: 28px; margin: 4px 0; border-radius: 3px; }
+QScrollBar::handle:vertical:hover, QScrollBar::handle:vertical:pressed { margin: 0 2px; border-radius: 5px; }
+QScrollBar::handle:horizontal:hover, QScrollBar::handle:horizontal:pressed { margin: 2px 0; border-radius: 5px; }
+QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::up-arrow, QScrollBar::down-arrow,
+QScrollBar::left-arrow, QScrollBar::right-arrow {
+    width: 0; height: 0; border: none; background: transparent; image: none;
+}
+QScrollBar::add-page, QScrollBar::sub-page { background: transparent; border: none; }

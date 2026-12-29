@@ -6,10 +6,20 @@ from PySide6.QtSvg import QSvgRenderer
 
 
 _SHAPES = {
+    "display": '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17V21M8 21H16"/>',
+    "layers": '<path d="M2 7 12 2 22 7 12 12ZM2 12 12 17 22 12M2 17 12 22 22 17"/>',
+    "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>',
+    "moon": '<path d="M20 15A9 9 0 0 1 9 3 9.3 9.3 0 1 0 20 15Z"/>',
+    "coffee": '<path d="M3 9H17V13A7 7 0 0 1 3 13ZM17 10H19A3 3 0 0 1 19 16H17M3 22H19M7 6C9 4 5 4 7 2M12 6C14 4 10 4 12 2"/>',
+    "audio": '<path d="M3 9H7L13 4V20L7 15H3ZM16 8Q20 12 16 16M19 5Q25 12 19 19"/>',
+    "return": '<path d="M8 3 3 8l5 5M3 8h11a6 6 0 0 1 0 12H6"/>',
+    "export": '<path d="M12 3v12M7 10l5 5 5-5M3 15v5h18v-5"/>',
+    "check": '<path d="M4 12l5 5L20 6"/>',
     "refresh": '<path d="M20 10a8 8 0 1 0-.5 6M20 4v6h-6"/>',
     "chip": '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M8 2v3M12 2v3M16 2v3M8 19v3M12 19v3M16 19v3M2 8h3M2 12h3M2 16h3M19 8h3M19 12h3M19 16h3"/>',
     "car": '<path d="M4 10 6.2 5.5Q6.5 5 8 5H16Q17.5 5 17.8 5.5L20 10M4 10H20L22 13V18H2V13ZM4 18V20H6V18M18 18V20H20V18M5 14H8M16 14H19M2 9 4 10M22 9 20 10"/>',
     "blocks": '<path d="M12 2 17 5V11L12 14 7 11V5ZM7 11 2 14V20L7 23 12 20V14M17 11 22 14V20L17 23 12 20"/>',
+    "pen": '<path d="M4 16 16 4Q18 2 20 4T20 8L8 20L3 21ZM14 6L18 10"/>',
     "search": '<circle cx="10" cy="10" r="7"/><path d="M15 15 21 21"/>',
     "chevron-up": '<path d="M5 15 12 8 19 15"/>',
     "chevron-down": '<path d="M5 9 12 16 19 9"/>',

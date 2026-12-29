@@ -89,7 +89,6 @@ class CourseLearningSession:
     typing_sentences: tuple[ArticleSentence, ...]
     chinese_translations: tuple[str, ...]
     activity_types_by_item: tuple[tuple[str, ...], ...]
-    has_vocabulary_by_item: tuple[bool, ...]
     core_words_by_item: tuple[tuple[str, ...], ...]
     core_patterns_by_item: tuple[tuple[str, ...], ...]
     visual_prompts: tuple[CourseVisualPrompt | None, ...]
@@ -198,7 +197,6 @@ class CourseLearningService:
                 self._activity_types(lesson, sentence.sentence_id)
                 for sentence in selected
             ),
-            has_vocabulary_by_item=tuple(bool(sentence.core_words) for sentence in selected),
             core_words_by_item=tuple(sentence.core_words for sentence in selected),
             core_patterns_by_item=tuple(sentence.core_patterns for sentence in selected),
             visual_prompts=tuple(sentence.visual_prompt for sentence in selected),

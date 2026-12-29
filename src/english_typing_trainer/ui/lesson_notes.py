@@ -8,13 +8,15 @@ import sqlite3
 
 from PySide6.QtCore import Qt, QSignalBlocker, Signal, Slot
 from PySide6.QtWidgets import (
-    QCheckBox, QComboBox, QFileDialog, QFrame, QHBoxLayout, QLabel, QMessageBox, QPushButton,
+    QGridLayout, QMenu, QFileDialog, QFrame, QHBoxLayout, QLabel, QMessageBox, QPushButton,
     QSizePolicy, QTextBrowser, QVBoxLayout, QWidget,
 )
+from english_typing_trainer.ui.controls import ChoiceBox
 from english_typing_trainer.services.lesson_notes import (
     CATEGORIES, NoteStore, PROMPT, local_note, enrich, summarize,
 )
 from english_typing_trainer.services.translation_provider import DeepSeekTranslationProvider
+from english_typing_trainer.ui.review_widgets import ReviewIcon, smooth_font
 from english_typing_trainer.ui.notebook_pdf import export_book
 from english_typing_trainer.ui.translation_tasks import TranslationWorker
 
@@ -25,7 +27,7 @@ def note_html(note, color):
         lines = []
         for kind, term, description in note.rows:
             if kind == label:
-                lines.append(f"<b>{escape(term)}</b>　{escape(description)}")
+                lines.append(f"{escape(term)}　{escape(description)}")
         if lines:
             rows.append(f'<tr><td width="90" valign="top"><b style="color:{color}">{label}</b></td>'
                         '<td>' + "<br>".join(lines) + "</td></tr>")
@@ -40,8 +42,12 @@ def summary_html(notes, color):
         rows = []
         for term, meaning, numbers in records:
             links = "　".join(f'<a style="color:{color}" href="line:{n}">第 {n} 句 ›</a>' for n in numbers)
-            rows.append(f'<tr><td width="40%"><b>{escape(term)}</b></td>'
-                        f'<td>{escape(meaning)}</td><td align="right" width="24%">{links}</td></tr>')
+            # Sentence-pattern notes may already include their Chinese explanation.
+            if meaning:
+                text = f'<td width="40%">{escape(term)}</td><td>{escape(meaning)}</td>'
+            else:
+                text = f'<td colspan="2">{escape(term)}</td>'
+            rows.append(f'<tr>{text}<td align="right" width="20%">{links}</td></tr>')
         sections.append(f'<div style="color:{color}"><b>▎{kind}</b></div>'
                         '<table width="100%" cellpadding="2">' + "".join(rows) + "</table>")
     return "<br>".join(sections) or "暂无可汇总的笔记。完成单句练习后，笔记会保存在这里。"
@@ -53,6 +59,7 @@ def color(widget):
 
 def rich_label():
     widget = QLabel()
+    widget.setFont(smooth_font(widget.font()))
     widget.setTextFormat(Qt.RichText)
     widget.setWordWrap(True)
     widget.setTextInteractionFlags(Qt.LinksAccessibleByMouse | Qt.TextSelectableByMouse)
@@ -66,7 +73,8 @@ class NotePanel(QFrame):
 
     def __init__(self):
         super().__init__()
-        self.setObjectName("Card")
+        self.setObjectName("LessonNotes")
+        self.setFont(smooth_font(self.font()))
         self.store = None
         self.current = None
         self.topic = None
@@ -79,32 +87,47 @@ class NotePanel(QFrame):
         self.notes = []
         self.token = None
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(11, 7, 11, 9)
+        layout.setContentsMargins(15, 6, 12, 10)
         layout.setSpacing(4)
         head = QHBoxLayout()
         self.title = QLabel()
+        self.title.setFont(smooth_font(self.title.font()))
         self.title.setProperty("role", "section-title")
+        head.addWidget(ReviewIcon("notes"))
         head.addWidget(self.title)
         head.addStretch()
-        self.auto = QCheckBox("本课自动生成")
-        self.auto.setToolTip("仅本次学习。每个完成的单句首次发送给 DeepSeek，可能产生费用。")
-        self.auto.clicked.connect(self.confirm_auto)
+        self.options = QPushButton("∨")
+        self.options.setFixedWidth(26)
+        self.options.setAccessibleName("笔记补充选项")
+        self.options.setToolTip("设置本次练习是否自动补充笔记")
+        self.options.setObjectName("NoteOptions")
+        menu = QMenu(self.options)
+        self.auto = menu.addAction("本课自动补充笔记")
+        self.auto.setCheckable(True)
+        self.auto.triggered.connect(self.confirm_auto)
+        self.options.setMenu(menu)
         self.generate = QPushButton("AI 补充")
         self.generate.setToolTip("仅将本句英文提交给 DeepSeek，结果随笔记保存在本机。")
         self.generate.clicked.connect(self.request)
         self.collapse = QPushButton("收起")
         self.collapse.clicked.connect(self.toggle)
-        for w in (self.auto, self.generate, self.collapse):
+        for w in (self.generate, self.options, self.collapse):
             w.setFocusPolicy(Qt.NoFocus)
-            if w is not self.auto:
-                w.setProperty("variant", "ghost")
-                w.setStyleSheet("padding:3px 7px;min-height:20px;")
+            w.setProperty("variant", "ghost")
             head.addWidget(w)
         layout.addLayout(head)
         self.info = QLabel()
         self.info.setProperty("role", "subtitle")
         self.info.setWordWrap(True)
         layout.addWidget(self.info)
+        self.entries = QWidget()
+        self.entries.setObjectName("NoteRows")
+        self.grid = QGridLayout(self.entries)
+        self.grid.setContentsMargins(2, 1, 0, 0)
+        self.grid.setColumnStretch(1, 1)
+        self.grid.setHorizontalSpacing(15)
+        self.grid.setVerticalSpacing(5)
+        layout.addWidget(self.entries)
         self.body = rich_label()
         self.body.linkActivated.connect(self.open_line)
         layout.addWidget(self.body)
@@ -169,10 +192,42 @@ class NotePanel(QFrame):
     def preference(self):
         return "summary" if self.summary else "sentence"
 
+    def _render_rows(self):
+        while self.grid.count():
+            widget = self.grid.takeAt(0).widget()
+            widget.hide()
+            widget.deleteLater()
+        row = 0
+        for category in CATEGORIES:
+            lines = ["　".join(filter(None, (term, meaning)))
+                     for kind, term, meaning in self.current.rows if kind == category]
+            if not lines:
+                continue
+            tag = QLabel(category)
+            tag.setObjectName("NoteTag")
+            tag.setAlignment(Qt.AlignCenter)
+            tag.setFont(smooth_font(tag.font()))
+            self.grid.addWidget(tag, row, 0, Qt.AlignTop)
+            value = QLabel()
+            value.setObjectName("NoteEntry")
+            value.setTextFormat(Qt.PlainText)
+            value.setFont(smooth_font(value.font()))
+            value.setWordWrap(True)
+            value.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+            value.setTextInteractionFlags(Qt.TextSelectableByMouse)
+            value.setText("\n".join(lines))
+            self.grid.addWidget(value, row, 1)
+            row += 1
+        if not row:
+            self.grid.addWidget(QLabel("暂无补充用法，可按需生成本句笔记。"), 0, 0, 1, 2)
+
     def render(self):
         self.detail.hide()
         self.title.setText("本课笔记汇总" if self.summary else "本句笔记")
-        self.body.setText(summary_html(self.notes,color(self)) if self.summary else note_html(self.current,color(self)))
+        if self.summary:
+            self.body.setText(summary_html(self.notes, color(self)))
+        else:
+            self._render_rows()
         self.show()
         try:
             self.set_expanded(self.store.option(self.preference))
@@ -180,10 +235,12 @@ class NotePanel(QFrame):
             self.set_expanded(True)
 
     def set_expanded(self, show):
-        self.body.setVisible(show)
+        self.expanded = show
+        self.body.setVisible(show and self.summary)
+        self.entries.setVisible(show and not self.summary)
         self.detail.hide()
         self.generate.setVisible(show and not self.summary)
-        self.auto.setVisible(show and not self.summary)
+        self.options.setVisible(show and not self.summary)
         pending = self.token in self.pending
         ready = self.current and self.current.ai
         self.generate.setText("已缓存" if ready else "生成中…" if pending else "AI 补充")
@@ -191,7 +248,7 @@ class NotePanel(QFrame):
         self.collapse.setText("收起  ∧" if show else "展开  ∨")
 
     def toggle(self):
-        show = self.body.isHidden()
+        show = not self.expanded
         self.set_expanded(show)
         try:
             self.store.set_option(self.preference, show)
@@ -204,7 +261,7 @@ class NotePanel(QFrame):
             return
         note = next((n for n in self.notes if url == f"line:{n.number}"), None)
         if note:
-            self.detail.setText(f'<b>第 {note.number} 句　{escape(note.text)}</b>　'
+            self.detail.setText(f'<b>第 {note.number} 句</b>　{escape(note.text)}　'
                                 f'<a style="color:{color(self)}" href="close">收起原句</a>'
                                 f'<br>{escape(note.translation)}<br>{note_html(note,color(self))}')
             self.detail.show()
@@ -245,7 +302,7 @@ class NotePanel(QFrame):
         worker.signals.completed.connect(self.completed)
         worker.signals.failed.connect(self.failed)
         self.info.hide()
-        self.set_expanded(not self.body.isHidden())
+        self.set_expanded(self.expanded)
         self.pool.start(worker)
 
     @Slot(object,object)
@@ -276,7 +333,7 @@ class NotePanel(QFrame):
         if token == self.token:
             self.auto.setChecked(False)
             self.status("AI 补充暂时不可用，已保留本地笔记。可点按重试。")
-            self.set_expanded(not self.body.isHidden())
+            self.set_expanded(self.expanded)
 
 
 class NotesLibrary(QWidget):
@@ -285,9 +342,9 @@ class NotesLibrary(QWidget):
         self.store = NoteStore(database) if database else None
         layout = QVBoxLayout(self)
         row = QHBoxLayout()
-        self.course, self.lesson = QComboBox(), QComboBox()
+        self.course, self.lesson = ChoiceBox(), ChoiceBox()
         for widget in (self.course,self.lesson):
-            widget.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+            widget.setSizeAdjustPolicy(ChoiceBox.AdjustToMinimumContentsLengthWithIcon)
             widget.setMinimumContentsLength(6)
             row.addWidget(widget,1)
         self.course.setAccessibleName("选择笔记课程")
@@ -301,6 +358,7 @@ class NotesLibrary(QWidget):
         row.addWidget(self.export_all)
         layout.addLayout(row)
         self.viewer = QTextBrowser()
+        self.viewer.setFont(smooth_font(self.viewer.font()))
         self.viewer.setOpenLinks(False)
         self.viewer.anchorClicked.connect(lambda url:self.viewer.scrollToAnchor(url.toString()))
         layout.addWidget(self.viewer, 1)

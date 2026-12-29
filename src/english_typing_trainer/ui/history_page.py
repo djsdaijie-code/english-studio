@@ -5,8 +5,6 @@ from datetime import date, datetime
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
     QCheckBox,
-    QComboBox,
-    QDateEdit,
     QFrame,
     QHBoxLayout,
     QLabel,
@@ -17,6 +15,8 @@ from PySide6.QtWidgets import (
     QWidget,
     QHeaderView,
 )
+
+from english_typing_trainer.ui.controls import CalendarField, ChoiceBox
 
 
 PRACTICE_TYPE_LABELS = {
@@ -66,35 +66,35 @@ class HistoryPage(QWidget):
 
         filter_card = QFrame()
         filter_card.setObjectName("Card")
-        filters = QHBoxLayout(filter_card)
+        filters = QVBoxLayout(filter_card)
         filters.setContentsMargins(16, 16, 16, 16)
         filters.setSpacing(10)
 
-        self.article_filter = QComboBox()
+        self.article_filter = ChoiceBox()
         self.article_filter.addItem("全部文章", None)
-        self.range_filter = QComboBox()
+        self.range_filter = ChoiceBox()
         self.range_filter.addItem("全部时间", "all")
         self.range_filter.addItem("今天", "today")
         self.range_filter.addItem("最近 7 天", "7d")
         self.range_filter.addItem("最近 30 天", "30d")
         self.range_filter.addItem("自定义", "custom")
-        self.start_date = QDateEdit()
+        self.start_date = CalendarField()
         self.start_date.setCalendarPopup(True)
         self.start_date.setDate(date.today())
-        self.end_date = QDateEdit()
+        self.end_date = CalendarField()
         self.end_date.setCalendarPopup(True)
         self.end_date.setDate(date.today())
-        self.completed_filter = QComboBox()
+        self.completed_filter = ChoiceBox()
         self.completed_filter.addItem("全部状态", None)
         self.completed_filter.addItem("仅已完成", True)
         self.completed_filter.addItem("仅未完成", False)
-        self.practice_type_filter = QComboBox()
+        self.practice_type_filter = ChoiceBox()
         self.practice_type_filter.addItem("全部练习", None)
         for mode, label in PRACTICE_TYPE_LABELS.items():
             # Language variants share their parent filter.
             if mode != "article_section" and mode not in CHINESE_PRACTICE_TYPES:
                 self.practice_type_filter.addItem(label, mode)
-        self.sort_filter = QComboBox()
+        self.sort_filter = ChoiceBox()
         self.sort_filter.addItem("按时间", "created_at")
         self.sort_filter.addItem("按 WPM", "wpm")
         self.sort_filter.addItem("按正确率", "accuracy")
@@ -106,19 +106,22 @@ class HistoryPage(QWidget):
         self.refresh_button = QPushButton("刷新")
         self.refresh_button.setProperty("variant", "primary")
 
-        for widget in (
-            self.article_filter,
-            self.range_filter,
-            self.start_date,
-            self.end_date,
-            self.completed_filter,
-            self.practice_type_filter,
-            self.sort_filter,
-            self.desc_checkbox,
-            self.valid_only_checkbox,
-            self.refresh_button,
-        ):
-            filters.addWidget(widget)
+        self.article_filter.setSizeAdjustPolicy(ChoiceBox.AdjustToMinimumContentsLengthWithIcon)
+        self.article_filter.setMinimumContentsLength(6)
+        source_row = QHBoxLayout()
+        source_row.addWidget(self.article_filter, 1)
+        source_row.addWidget(self.range_filter)
+        source_row.addWidget(self.start_date)
+        source_row.addWidget(QLabel("至"))
+        source_row.addWidget(self.end_date)
+        filters.addLayout(source_row)
+        result_row = QHBoxLayout()
+        for widget in (self.completed_filter, self.practice_type_filter, self.sort_filter,
+                       self.desc_checkbox, self.valid_only_checkbox):
+            result_row.addWidget(widget)
+        result_row.addStretch(1)
+        result_row.addWidget(self.refresh_button)
+        filters.addLayout(result_row)
         layout.addWidget(filter_card)
 
         self.table = QTableWidget(0, 10)
@@ -144,6 +147,7 @@ class HistoryPage(QWidget):
         footer.addStretch(1)
         footer.addWidget(self.detail_button)
         footer.addWidget(self.delete_button)
+        footer.addSpacing(56)
         layout.addLayout(footer)
 
         self.table.itemSelectionChanged.connect(self._update_action_state)

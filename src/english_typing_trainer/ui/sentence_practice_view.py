@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 from dataclasses import replace
+import sqlite3
 
 from PySide6.QtCore import QEvent, QRectF, QTimer, Qt, Signal
 from PySide6.QtGui import (
     QColor,
+    QIcon,
     QKeyEvent,
     QKeySequence,
     QPainter,
@@ -26,8 +28,10 @@ from english_typing_trainer.courses.models import CourseVisualPrompt
 from english_typing_trainer.services.sentence_learning import SentenceLearningSession, SentenceLearningState
 from english_typing_trainer.statistics.metrics import calculate_cpm, calculate_wpm
 from english_typing_trainer.typing_engine.session import SessionSnapshot, TypingSession
+from english_typing_trainer.ui.theme import resource_root
 from english_typing_trainer.ui.study_notebook import StudyNotebook
 from english_typing_trainer.ui.lesson_notes import NotePanel
+from english_typing_trainer.ui.review_widgets import ExplanationText, ExplainSwitch, ReviewIcon, smooth_font
 from english_typing_trainer.ui.word_review import WordReview
 from english_typing_trainer.ui.practice_view import FocusTextBrowser, PracticeInputEdit, input_clock_hint
 
@@ -55,7 +59,6 @@ class SentencePracticeView(QWidget):
     word_collection_requested = Signal(str, int, int)
     learning_activity = Signal(str)
     learning_paused = Signal()
-    course_words_requested = Signal()
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -70,8 +73,6 @@ class SentencePracticeView(QWidget):
         self._course_mode = False
         self.note_model = ""
         self._course_translations: tuple[str, ...] = ()
-        self._course_activity_types: tuple[tuple[str, ...], ...] = ()
-        self._course_has_vocabulary: tuple[bool, ...] = ()
         self._course_core_words: tuple[tuple[str, ...], ...] = ()
         self._course_core_patterns: tuple[tuple[str, ...], ...] = ()
         self._course_visual_prompts: tuple[CourseVisualPrompt | None, ...] = ()
@@ -117,16 +118,6 @@ class SentencePracticeView(QWidget):
         row.addStretch(1); layout.addWidget(self.stats_frame)
         self.state_label = QLabel(); self.state_label.setProperty("role", "subtitle"); self.state_label.setWordWrap(True); layout.addWidget(self.state_label)
 
-        self.course_actions = QWidget()
-        course_actions_layout = QHBoxLayout(self.course_actions)
-        course_actions_layout.setContentsMargins(0, 0, 0, 0)
-        self.course_words_button = QPushButton("查看单词")
-        self.course_words_button.clicked.connect(self.course_words_requested.emit)
-        course_actions_layout.addWidget(self.course_words_button)
-        course_actions_layout.addStretch(1)
-        self.course_actions.hide()
-        top.insertWidget(2, self.course_actions)
-
         self.main_splitter = QSplitter(Qt.Orientation.Horizontal)
         self.main_splitter.setChildrenCollapsible(False); self.main_splitter.setHandleWidth(10)
         self.main_splitter.addWidget(self._build_practice_panel())
@@ -146,6 +137,7 @@ class SentencePracticeView(QWidget):
 
         self.speech_controls = SpeechControls()
         self.speech_controls.play_requested.connect(self._request_speech)
+        self.source_title.setFont(smooth_font(self.source_title.font()))
         source_heading.addWidget(self.source_title)
         source_heading.addStretch(1)
         source_heading.addWidget(self.speech_controls)
@@ -174,6 +166,7 @@ class SentencePracticeView(QWidget):
         input_card = QFrame(); input_card.setObjectName("PracticeInputCard"); input_card.setMinimumHeight(154)
         input_layout = QVBoxLayout(input_card); input_layout.setContentsMargins(16, 8, 16, 10); input_layout.setSpacing(5)
         heading = QHBoxLayout(); title = QLabel("我的输入"); title.setProperty("role", "section-title"); self.input_feedback = QLabel("等待输入"); self.input_feedback.setProperty("role", "muted")
+        title.setFont(smooth_font(title.font()))
         heading.addWidget(title); heading.addStretch(1); heading.addWidget(self.input_feedback); input_layout.addLayout(heading)
         self.input_edit = PracticeInputEdit(); self.input_edit.key_received.connect(self._handle_key); self.input_edit.clicked.connect(lambda: QTimer.singleShot(0, self._restore_focus)); input_layout.addWidget(self.input_edit, stretch=1)
         self.next_button = QPushButton("下一句（Enter）")
@@ -192,9 +185,11 @@ class SentencePracticeView(QWidget):
         self.translation_scroll.setFocusPolicy(Qt.NoFocus)
         self.translation_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         body = QWidget()
+        body.setObjectName("SentenceReviewSurface")
+        body.setFont(smooth_font(body.font()))
         content = QVBoxLayout(body)
         content.setContentsMargins(2, 0, 8, 6)
-        content.setSpacing(8)
+        content.setSpacing(11)
         self.translation_scroll.setWidget(body)
         self.translation_scroll.hide()
         self.review = WordReview()
@@ -206,29 +201,60 @@ class SentencePracticeView(QWidget):
         self.translation_body = QFrame()
         self.translation_body.setObjectName("SentenceTranslationBody")
         row = QHBoxLayout(self.translation_body)
-        row.setContentsMargins(10, 8, 10, 8)
+        row.setContentsMargins(8, 7, 10, 7)
+        row.setSpacing(11)
+        accent = QFrame()
+        accent.setObjectName("TranslationAccent")
+        accent.setFixedWidth(4)
+        row.addWidget(accent)
         self.translation_status = QLabel("完成当前句后显示翻译")
         self.translation_status.setObjectName("SentenceTranslationStatus")
         row.addWidget(self.translation_status)
         self.translation_text = QLabel("翻译尚未显示")
         self.translation_text.setObjectName("SentenceTranslationText")
+        self.translation_text.setFont(smooth_font(self.translation_text.font()))
         self.translation_text.setTextFormat(Qt.PlainText)
         self.translation_text.setWordWrap(True)
         self.translation_text.setTextInteractionFlags(Qt.TextSelectableByMouse)
         row.addWidget(self.translation_text, 1)
-        content.addWidget(self.translation_body)
+        self.copy_button = QPushButton("复制中文")
+        self.copy_button.setIcon(QIcon(str(resource_root() / "icons" / "review-copy.svg")))
+        self.copy_button.setProperty("variant", "ghost")
+        self.copy_button.setFocusPolicy(Qt.NoFocus)
+        self.copy_button.clicked.connect(self._copy_translation)
+        row.addWidget(self.copy_button)
+        self.translation_stack = QVBoxLayout()
+        self.translation_stack.addWidget(self.translation_body)
+        content.addLayout(self.translation_stack)
+
+        self.explanation_card = QFrame()
+        self.explanation_card.setObjectName("SentenceExplanation")
+        box = QVBoxLayout(self.explanation_card)
+        box.setContentsMargins(15, 7, 12, 10)
+        box.setSpacing(5)
+        header = QHBoxLayout()
+        header.addWidget(ReviewIcon("chat"))
+        title = QLabel("本句讲解")
+        title.setFont(smooth_font(title.font()))
+        title.setProperty("role", "section-title")
+        header.addWidget(title)
+        header.addStretch()
+        self.auto_explain = ExplainSwitch()
+        self.auto_explain.clicked.connect(self._auto_explain_changed)
+        header.addWidget(self.auto_explain)
+        header.addSpacing(14)
         self.note_button = QPushButton("这句怎么讲  F2")
-        self.note_button.setProperty("variant", "home-outline")
+        self.note_button.setProperty("variant", "ghost")
         self.note_button.setCheckable(True)
         self.note_button.setFocusPolicy(Qt.NoFocus)
         self.note_button.setToolTip("仅发送当前英文句给 DeepSeek，已有讲解直接从本机读取")
         self.note_button.clicked.connect(self._toggle_note)
         self.note_button.hide()
-        self.note_text = QLabel()
-        self.note_text.setObjectName("SentenceExpressionsText")
-        self.note_text.setTextFormat(Qt.PlainText)
-        self.note_text.setWordWrap(True)
+        header.addWidget(self.note_button)
+        box.addLayout(header)
+        self.note_text = ExplanationText()
         self.note_text.hide()
+        box.addWidget(self.note_text)
         self.whole_translation = QPushButton("展开整段译文")
         self.whole_translation.setCheckable(True)
         self.whole_translation.setFocusPolicy(Qt.NoFocus)
@@ -243,16 +269,14 @@ class SentencePracticeView(QWidget):
         self.retry_button.clicked.connect(lambda: self._request_translation(True))
         self.edit_button = QPushButton("编辑翻译")
         self.edit_button.clicked.connect(lambda: self.edit_translation_requested.emit(self.current_sentence))
-        self.copy_button = QPushButton("复制中文")
-        self.copy_button.clicked.connect(self._copy_translation)
-        for btn in (self.note_button, self.whole_translation, self.again):
+        for btn in (self.whole_translation, self.again):
             actions.addWidget(btn)
         actions.addStretch()
-        for btn in (self.retry_button, self.edit_button, self.copy_button):
+        for btn in (self.retry_button, self.edit_button):
             btn.setProperty("variant", "ghost")
             actions.addWidget(btn)
-        content.addLayout(actions)
-        content.addWidget(self.note_text)
+        self.translation_stack.addLayout(actions)
+        self.translation_stack.addWidget(self.explanation_card)
         self.expression_title = QLabel("重点表达")
         self.expression_title.setObjectName("SentenceExpressionsTitle")
         content.addWidget(self.expression_title)
@@ -277,12 +301,9 @@ class SentencePracticeView(QWidget):
         self.notes.begin()
         self.review_indices = set()
         self._course_translations = ()
-        self._course_activity_types = ()
-        self._course_has_vocabulary = ()
         self._course_core_words = ()
         self._course_core_patterns = ()
         self._course_visual_prompts = ()
-        self.course_actions.hide()
         self.translate_article_button.setVisible(True)
         self.speech_controls.show()
         self.text_browser.set_word_collection_enabled(True)
@@ -293,8 +314,6 @@ class SentencePracticeView(QWidget):
         material: PracticeMaterial,
         sentences: list[ArticleSentence],
         translations: tuple[str, ...],
-        activity_types: tuple[tuple[str, ...], ...],
-        has_vocabulary: tuple[bool, ...],
         core_words: tuple[tuple[str, ...], ...],
         core_patterns: tuple[tuple[str, ...], ...],
         visual_prompts: tuple[CourseVisualPrompt | None, ...],
@@ -304,17 +323,18 @@ class SentencePracticeView(QWidget):
         source_numbers=None,
     ) -> None:
         self.notes.begin(source_keys, source_numbers)
+        try:
+            self.auto_explain.setChecked(bool(self.notes.store and self.notes.store.option("auto_explain")))
+        except sqlite3.Error:
+            self.auto_explain.setChecked(False)
         self.review_indices = set(review_indices)
         self._course_mode = True
         self._course_translations = translations
-        self._course_activity_types = activity_types
-        self._course_has_vocabulary = has_vocabulary
         self._course_core_words = core_words
         self._course_core_patterns = core_patterns
         self._course_visual_prompts = visual_prompts
         self.translate_article_button.setVisible(False)
         self.text_browser.set_word_collection_enabled(True)
-        self.course_actions.show()
         self.speech_controls.show()
         self._start_session(material, sentences, settings)
 
@@ -393,6 +413,8 @@ class SentencePracticeView(QWidget):
                     self.retry_button.show()
                 self.next_button.setVisible(True)
             self._completed_review(self._expressions)
+            if self._can_auto_explain() and self.auto_explain.isChecked():
+                self.note_button.click()
             self._auto_read_completed_sentence()
 
     def _event_text(self, event: QKeyEvent) -> str:
@@ -476,10 +498,12 @@ class SentencePracticeView(QWidget):
         self.whole_translation.hide()
         self.again.hide()
         self.translation_body.show()
+        self.translation_status.setVisible(not self._course_mode)
+        self.explanation_card.hide()
         self.next_button.setText("下一句（Enter）")
         self.note_button.hide()
         self.note_button.setChecked(False)
-        self.note_button.setText("这句怎么讲  F2")
+        self.note_button.setText("展开  F2  ∨" if self._course_mode else "这句怎么讲  F2")
         self.note_text.clear()
         self.note_text.hide()
         self.translation_scroll.verticalScrollBar().setValue(0)
@@ -496,16 +520,6 @@ class SentencePracticeView(QWidget):
         ); self.translation_status.setText("完成当前句后显示课程译文" if self._course_mode else "完成当前句后显示翻译")
         self.translation_text.setText("翻译尚未显示"); self.expressions_label.setText("暂无"); self._set_translation_actions(False); self._refresh()
         self.speech_sentence_changed.emit(sentence.normalized_text)
-        if self._course_mode:
-            activity_types = (
-                self._course_activity_types[self.learning.current_index]
-                if self.learning.current_index < len(self._course_activity_types)
-                else ()
-            )
-            self.course_words_button.setVisible(
-                self.learning.current_index < len(self._course_has_vocabulary)
-                and self._course_has_vocabulary[self.learning.current_index]
-            )
 
     def _completed_review(self, expressions=()) -> None:
         index = self.learning.current_index
@@ -516,7 +530,11 @@ class SentencePracticeView(QWidget):
         self.whole_translation.setVisible(paragraph)
         self.again.setVisible(paragraph)
         self.translation_body.setVisible(self.whole_translation.isChecked() if paragraph else self._course_mode or self._show_translation)
-        self.note_button.setVisible(not paragraph and (self._course_mode or self._show_translation))
+        show_note = not paragraph and (self._course_mode or self._show_translation)
+        self.explanation_card.setVisible(show_note)
+        self._space_translation()
+        self.auto_explain.setVisible(self._can_auto_explain())
+        self.note_button.setVisible(show_note)
         if paragraph:
             self.next_button.setText("继续（Enter）")
             self.copy_button.hide()
@@ -543,11 +561,32 @@ class SentencePracticeView(QWidget):
                             book=topic.book if topic else "", size=self._font_size)
         self.translation_scroll.verticalScrollBar().setValue(0)
 
+    def _space_translation(self) -> None:
+        # Keep normal control spacing on paragraph reviews and article toolbars.
+        separate = self._course_mode and not self.explanation_card.isHidden()
+        self.translation_stack.setSpacing(self.translation_text.fontMetrics().lineSpacing() if separate else -1)
+
+    def _can_auto_explain(self) -> bool:
+        if not self._course_mode or not self.learning:
+            return False
+        index = self.learning.current_index
+        return (index not in self.review_indices and index < len(self.notes.source_keys)
+                and bool(self.notes.source_keys[index]))
+
+    def _auto_explain_changed(self, enabled: bool) -> None:
+        try:
+            if self.notes.store:
+                self.notes.store.set_option("auto_explain", enabled)
+        except sqlite3.Error:
+            self.notes.status("自动讲解设置未能保存，本次练习仍然生效。")
+        if enabled and self._can_auto_explain() and not self.note_button.isChecked():
+            self.note_button.click()
+
     def _toggle_note(self, checked: bool) -> None:
         if not self.learning or self.learning.state != SentenceLearningState.LEARNING_PAUSED:
             self.note_button.setChecked(not checked)
             return
-        self.note_button.setText("收起讲解  F2" if checked else "这句怎么讲  F2")
+        self.note_button.setText("收起  F2  ∧" if checked else "展开  F2  ∨")
         self.note_text.setVisible(checked)
         self.translation_scroll.verticalScrollBar().setValue(0)
         if checked:
@@ -555,8 +594,6 @@ class SentencePracticeView(QWidget):
 
     def show_note(self, text: str, *, retry: bool = False) -> None:
         self.note_text.setText(text)
-        QTimer.singleShot(0, self, lambda: self.translation_scroll.ensureWidgetVisible(self.note_text, 0, 6)
-                          if self.note_text.isVisible() else None)
         if retry:
             self.note_button.setChecked(False)
             self.note_button.setText("重试讲解  F2")
@@ -649,6 +686,8 @@ class SentencePracticeView(QWidget):
         self._request_speech(float(self.speech_controls.speed_combo.currentData()))
 
     def eventFilter(self, watched, event) -> bool:  # type: ignore[override]
+        if event.type() == QEvent.Type.FontChange and watched is self.translation_text:
+            self._space_translation()
         if event.type() == QEvent.Type.KeyPress and event.key() == Qt.Key.Key_F2 and self.note_button.isVisible():
             if not event.isAutoRepeat() and not self._lookup_active and not event.modifiers():
                 self.note_button.click()

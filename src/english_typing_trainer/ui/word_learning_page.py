@@ -5,7 +5,6 @@ from time import monotonic
 from PySide6.QtCore import Qt, Signal, QTimer
 from PySide6.QtGui import QColor, QIcon, QKeyEvent, QTextCharFormat, QTextCursor
 from PySide6.QtWidgets import (
-    QComboBox,
     QFrame,
     QHBoxLayout,
     QLabel,
@@ -17,6 +16,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from english_typing_trainer.ui.controls import ChoiceBox
 from english_typing_trainer.models.vocabulary import VocabularyAttempt, VocabularyContext, VocabularyEntry, VocabularyLearningState
 from english_typing_trainer.services.vocabulary_learning import DICTIONARY_PUNCTUATION
 from english_typing_trainer.ui.practice_view import PracticeInputEdit
@@ -104,7 +104,7 @@ class WordLearningPage(QWidget):
         self.collocation=QLabel(""); self.collocation.setObjectName("WordCollocationText"); self.collocation.setWordWrap(True); rl.addWidget(self.collocation)
 
         source_title=QLabel("来源原句"); source_title.setObjectName("WordDetailSectionTitle"); rl.addWidget(source_title)
-        self.context_combo=QComboBox(); self.context_combo.currentIndexChanged.connect(self._context_index_changed)
+        self.context_combo=ChoiceBox(); self.context_combo.currentIndexChanged.connect(self._context_index_changed)
         self.context_combo.activated.connect(lambda _index: self.learning_activity.emit("source_changed")); rl.addWidget(self.context_combo)
         self.sentence=QLabel(""); self.sentence.setObjectName("WordSourceSentence"); self.sentence.setWordWrap(True); rl.addWidget(self.sentence)
         self.play_sentence=QPushButton("播放来源句"); self.play_sentence.clicked.connect(lambda:self.play_sentence_requested.emit(self.current_context.source_sentence if self.current_context else "")); self.play_sentence.clicked.connect(lambda:self.learning_activity.emit("audio_started")); rl.addWidget(self.play_sentence,alignment=Qt.AlignmentFlag.AlignLeft); rl.addStretch(1)

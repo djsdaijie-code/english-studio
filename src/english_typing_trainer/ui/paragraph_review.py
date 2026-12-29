@@ -6,6 +6,7 @@ from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QScrollA
 
 from english_typing_trainer.services.study_notebook import Topic
 from english_typing_trainer.ui.lesson_notes import NotePanel
+from english_typing_trainer.ui.review_widgets import smooth_font
 from english_typing_trainer.ui.speech_controls import SpeechControls
 from english_typing_trainer.ui.word_review import WordReview
 
@@ -32,6 +33,7 @@ def course_translation(context, source, passage):
 class ParagraphReview(QWidget):
     def __init__(self, context, source, text, speed, request):
         super().__init__()
+        self.setFont(smooth_font(self.font()))
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         row = QHBoxLayout()

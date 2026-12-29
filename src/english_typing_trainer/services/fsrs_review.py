@@ -127,7 +127,11 @@ class FsrsReviewService:
                         assert card.id is not None
                         plan.card_ids.append(card.id)
         overdue, due, learning = self.repository.count_due(now)
-        rows = self.repository.load_cards(plan.card_ids[:plan.size])
+        items = self.load_items(plan.card_ids[:plan.size], scope)
+        return ReviewQueue(items, overdue, due, learning, plan.new_count)
+
+    def load_items(self, card_ids, scope=None):
+        rows = self.repository.load_cards(card_ids)
         items = []
         preferred = {}
         for card, entry, context in rows:
@@ -137,7 +141,7 @@ class FsrsReviewService:
                     preferred[entry.id] = next((c for c in contexts if c.id == scope[entry.id]), None)
                 context = preferred[entry.id]
             items.append(ReviewQueueItem(card, entry, self._resolve_context(context)))
-        return ReviewQueue(items, overdue, due, learning, plan.new_count)
+        return items
 
     def rate(self, card_id: int, rating: str) -> VocabularyReviewCard:
         if rating not in RATINGS:

@@ -2,8 +2,10 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from PySide6.QtCore import QRectF, QSize, Qt, Signal
-from PySide6.QtGui import QColor, QPainter
+from PySide6.QtCore import QRectF, Qt, Signal
+from PySide6.QtGui import QColor, QPainter, QPen
+from datetime import date
+from english_typing_trainer.ui.study_art import StudyArt
 from PySide6.QtWidgets import (
     QFrame,
     QGridLayout,
@@ -18,7 +20,6 @@ from PySide6.QtWidgets import (
 )
 
 from english_typing_trainer.models.learning import LearningDashboard
-from english_typing_trainer.branding import APP_NAME
 from english_typing_trainer.services.home_learning import LearningTarget
 from english_typing_trainer.ui.navigation_icons import navigation_icon
 from english_typing_trainer.ui.daily_learning_card import DailyLearningCard
@@ -49,238 +50,196 @@ class ElidedLabel(QLabel):
         self.setToolTip(self._full_text if visible != self._full_text else "")
 
 
+def heading(text, size=21):
+    label = QLabel(text)
+    label.setStyleSheet(f"font-size:{size}px;font-weight:700;background:transparent")
+    return label
+
+
 class HomeActionCard(QFrame):
-    def __init__(self, title: str, hint: str, icon: str) -> None:
+    def __init__(self, title, hint, icon):
         super().__init__()
-        self.setObjectName("HomeQuickCard")
-        layout = QHBoxLayout(self)
-        layout.setContentsMargins(0, 0, 0, 0)
-        self.action_button = QPushButton(navigation_icon(icon), title)
-        self.action_button.setIconSize(QSize(19, 19))
-        self.action_button.setToolTip(hint)
-        self.action_button.setProperty("variant", "home-quick")
-        self.action_button.setCursor(Qt.CursorShape.PointingHandCursor)
-        layout.addWidget(self.action_button)
+        colors = {"article":"#28a047","reading":"#3889e4","typing":"#9968ef","course":"#eea51c",
+                  "practice":"#ea5260","words":"#239347","history":"#398aee"}
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0,0,0,0)
+        button = self.action_button = QPushButton()
+        button.setObjectName("QuickDestination")
+        button.setToolTip(hint)
+        button.setAccessibleName(title)
+        button.setCursor(Qt.PointingHandCursor)
+        inner = QVBoxLayout(button)
+        inner.setContentsMargins(2, 7, 2, 7)
+        inner.setSpacing(3)
+        symbol = QLabel()
+        symbol.setPixmap(navigation_icon(icon, colors[icon], 30).pixmap(30,30))
+        for label in (symbol, heading(title, 15)):
+            label.setAttribute(Qt.WA_TransparentForMouseEvents)
+            inner.addWidget(label, alignment=Qt.AlignCenter)
+        layout.addWidget(button)
 
 
 class ContinueLearningCard(QFrame):
     requested = Signal()
 
-    def __init__(self, parent: QWidget | None = None) -> None:
-        super().__init__(parent)
+    def __init__(self):
+        super().__init__()
         self.target = None
-        self.setObjectName("HomeContinueCard")
-        self.setMinimumHeight(236)
-        self.setMaximumHeight(252)
-
-        root = QHBoxLayout(self)
-        root.setContentsMargins(20, 20, 20, 20)
-        root.setSpacing(20)
-
-        self.cover = QFrame()
-        self.cover.setObjectName("HomeCourseCover")
-        self.cover.setFixedWidth(142)
-        cover_layout = QVBoxLayout(self.cover)
-        cover_layout.setContentsMargins(16, 18, 16, 18)
-        self.cover_icon = QLabel()
-        cover_layout.addWidget(self.cover_icon)
-        cover_layout.addStretch(1)
-        self.cover_title = QLabel(APP_NAME)
-        self.cover_title.setProperty("role", "home-cover-title")
-        self.cover_title.setWordWrap(True)
-        self.cover_meta = QLabel("每日学习")
-        self.cover_meta.setProperty("role", "home-cover-meta")
-        cover_layout.addWidget(self.cover_title)
-        cover_layout.addWidget(self.cover_meta)
-        cover_layout.addStretch(1)
-        root.addWidget(self.cover)
-
+        self.setObjectName("HomePanel")
+        root = QVBoxLayout(self)
+        root.setContentsMargins(17,12,17,12)
+        root.addWidget(heading("继续学习"))
+        body = QHBoxLayout()
+        body.setSpacing(13)
+        body.addWidget(StudyArt("cover",118,100))
+        body.addWidget(divider())
         details = QVBoxLayout()
-        details.setSpacing(7)
-        self.kicker = QLabel("继续上次学习")
-        self.kicker.setProperty("role", "home-kicker")
+        details.addStretch()
         self.course_title = ElidedLabel("home-course-title")
-        self.location = QLabel("文章与内置课程都可以从这里继续")
-        self.location.setProperty("role", "home-meta")
-        self.lesson_title = ElidedLabel("home-lesson-title")
-        details.addWidget(self.kicker, alignment=Qt.AlignmentFlag.AlignLeft)
+        self.course_title.setStyleSheet("font-size:20px;font-weight:bold;")
+        self.lesson_title = ElidedLabel("home-meta")
         details.addWidget(self.course_title)
-        details.addWidget(self.location)
         details.addWidget(self.lesson_title)
-        details.addStretch(1)
-
-        progress_row = QHBoxLayout()
-        progress_row.setSpacing(10)
-        progress_label = QLabel("完成进度")
-        progress_label.setProperty("role", "home-meta")
-        self.progress = QProgressBar()
-        self.progress.setObjectName("HomeCourseProgress")
-        self.progress.setRange(0, 100)
-        self.progress.setValue(0)
-        self.progress.setTextVisible(False)
-        self.progress.setFixedHeight(7)
-        self.progress_percent = QLabel("0%")
-        self.progress_percent.setProperty("role", "home-meta")
-        progress_row.addWidget(progress_label)
-        progress_row.addWidget(self.progress, stretch=1)
-        progress_row.addWidget(self.progress_percent)
-        details.addLayout(progress_row)
-
-        footer = QHBoxLayout()
-        self.remaining = QLabel("从任意内容开始")
-        self.remaining.setProperty("role", "home-meta")
+        bar = QHBoxLayout()
+        self.progress = progress_bar(100)
+        self.progress_percent = QLabel()
+        bar.addWidget(self.progress, 1)
+        bar.addWidget(self.progress_percent)
+        details.addLayout(bar)
+        details.addStretch()
+        body.addLayout(details, 1)
         self.action_button = QPushButton("继续学习")
-        self.action_button.setMinimumWidth(112)
-        self.action_button.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.action_button.setProperty("variant", "primary")
+        self.action_button.setProperty("variant", "home-outline")
         self.action_button.clicked.connect(self.requested.emit)
-        footer.addWidget(self.remaining)
-        footer.addStretch(1)
-        footer.addWidget(self.action_button)
-        details.addLayout(footer)
-        root.addLayout(details, stretch=1)
+        body.addWidget(self.action_button)
+        root.addLayout(body)
 
-    def set_target(self, target: LearningTarget | None) -> None:
+    def set_target(self, target):
         self.target = target
-        kind = target.kind if target else "reading"
-        self.cover_icon.setPixmap(navigation_icon(kind, "#ffffff", 52).pixmap(52, 52))
-        self.cover_title.setText(target.label if target else APP_NAME)
-        self.cover_meta.setText({"reading": "READING", "typing": "TYPING", "course": "COURSE"}[kind])
-        self.kicker.setText("上次学习" if target and target.studied_at else "推荐开始")
-        self.course_title.setText(target.title if target else "选择一项学习内容")
-        stamp = target.studied_at.strftime("%m-%d %H:%M") if target and target.studied_at else None
-        self.location.setText(f"上次学习于 {stamp}" if stamp else "从第一课开始" if target else "文章与内置课程")
-        self.lesson_title.setText(target.location if target else "打开文章库，开始今天的练习")
-        progress = target.progress if target else 0
-        self.progress.setValue(progress)
-        self.progress_percent.setText(f"{progress}%")
-        self.remaining.setText(target.detail if target else "可导入本地文章")
-        if target and target.studied_at and target.resumable:
-            self.action_button.setText("继续学习")
-        else:
-            self.action_button.setText(target.action if target else "打开文章库")
-        self.action_button.setAccessibleName(
-            f"{self.action_button.text()} {target.label} {target.title} {target.location}"
-            if target else self.action_button.text()
-        )
+        self.course_title.setText(target.title if target else "选择学习内容")
+        self.lesson_title.setText(target.location if target else "打开文章库，开始练习")
+        value = target.progress if target else 0
+        self.progress.setValue(value)
+        self.progress_percent.setText(f"{value}%")
+        self.action_button.setText(("继续学习" if target.studied_at and target.resumable else target.action)
+                                   if target else "打开文章库")
+        self.action_button.setToolTip(target.detail if target else "可导入本地文章")
+
+
+def divider():
+    line = QFrame()
+    line.setFixedSize(1, 55)
+    line.setStyleSheet("background:rgba(93,154,125,100)")
+    return line
+
+
+def progress_bar(maximum):
+    bar = QProgressBar()
+    bar.setObjectName("StudyProgress")
+    bar.setRange(0,maximum)
+    bar.setTextVisible(False)
+    bar.setFixedHeight(9)
+    return bar
 
 
 class HomeTaskRow(QFrame):
     requested = Signal()
 
-    def __init__(self, badge: str, title: str, detail: str, action: str, tone: str, parent: QWidget | None = None) -> None:
-        super().__init__(parent)
-        self.setObjectName("HomeTaskRow")
-        root = QHBoxLayout(self)
-        root.setContentsMargins(0, 7, 0, 7)
-        root.setSpacing(12)
-        self.badge = QLabel(badge)
-        self.badge.setObjectName("HomeTaskBadge")
-        self.badge.setProperty("tone", tone)
-        self.badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.badge.setFixedSize(36, 36)
+    def __init__(self, title, art):
+        super().__init__()
+        self.setObjectName("StudyReview" if art=="cards" else "StudyLesson")
+        body = QHBoxLayout(self)
+        body.setContentsMargins(9,5,12,5)
+        body.setSpacing(13)
+        body.addWidget(StudyArt(art,113,77))
+        body.addWidget(divider())
         text = QVBoxLayout()
-        text.setSpacing(1)
-        self.title_label = QLabel(title)
-        self.title_label.setProperty("role", "home-task-title")
-        self.detail_label = ElidedLabel("home-meta")
-        self.detail_label.setText(detail)
-        text.addWidget(self.title_label)
-        text.addWidget(self.detail_label)
-        self.status_label = QLabel("")
-        self.status_label.setProperty("role", "home-task-status")
-        self.action_button = QPushButton(action)
-        self.action_button.setProperty("variant", "home-outline")
+        text.setSpacing(3)
+        text.addStretch()
+        text.addWidget(heading(title,20))
+        self.detail = ElidedLabel("study-detail")
+        text.addWidget(self.detail)
+        text.addStretch()
+        body.addLayout(text,1)
+        self.action_button = QPushButton()
+        self.action_button.setObjectName("StudyStart")
         self.action_button.clicked.connect(self.requested.emit)
-        root.addWidget(self.badge)
-        root.addLayout(text, stretch=1)
-        root.addWidget(self.status_label)
-        root.addWidget(self.action_button)
+        body.addWidget(self.action_button)
+        self.check = WeekMark()
+        self.check.value = 2
+        body.addWidget(self.check)
+        self.status = QLabel()
+        self.status.setObjectName("StudyDone")
+        body.addWidget(self.status)
 
-    def set_detail(self, detail: str, status: str, action: str) -> None:
-        self.detail_label.setText(detail)
-        self.status_label.setText(status)
-        self.action_button.setText(action)
-        self.action_button.setVisible(bool(action))
+    def display(self, detail, action, active):
+        self.detail.setText(detail)
+        self.action_button.setVisible(active)
+        self.action_button.setText(action + "  →")
+        self.status.setText(action)
+        self.status.setVisible(not active)
+        self.check.setVisible(not active and action == "已完成")
 
 
-class WeeklyBarsWidget(QWidget):
-    def __init__(self, parent: QWidget | None = None) -> None:
-        super().__init__(parent)
-        self.values = [0.0] * 7
-        self.setMinimumHeight(148)
-        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+class WeekMark(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.setFixedSize(24,24)
+        self.value = 0
 
-    def set_values(self, values: Sequence[float]) -> None:
-        normalized = [max(0.0, float(value)) for value in values[:7]]
-        self.values = normalized + [0.0] * (7 - len(normalized))
-        self.update()
-
-    def paintEvent(self, event) -> None:  # type: ignore[override]
-        del event
-        painter = QPainter(self)
-        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        dark = self.palette().window().color().lightness() < 128
-        muted = QColor("#96afa1" if dark else "#496555")
-        track = QColor("#2b4738" if dark else "#eaf6ef")
-        fill = QColor("#50c878" if dark else "#3cb043")
-        labels = ("一", "二", "三", "四", "五", "六", "日")
-        maximum = max(max(self.values), 60.0)
-        width = self.width() / 7.0
-        chart_top = 22.0
-        chart_bottom = max(chart_top + 12.0, self.height() - 28.0)
-        usable_height = chart_bottom - chart_top
-        painter.setPen(muted)
-        small = painter.font()
-        small.setPointSize(8)
-        painter.setFont(small)
-        for index, seconds in enumerate(self.values):
-            center = width * index + width / 2.0
-            bar_width = min(24.0, width * 0.34)
-            painter.setBrush(track)
-            painter.setPen(Qt.PenStyle.NoPen)
-            painter.drawRoundedRect(QRectF(center - bar_width / 2, chart_top, bar_width, usable_height), 4, 4)
-            bar_height = usable_height * min(1.0, seconds / maximum)
-            if seconds > 0:
-                painter.setBrush(fill)
-                painter.drawRoundedRect(QRectF(center - bar_width / 2, chart_bottom - bar_height, bar_width, bar_height), 4, 4)
-            painter.setPen(muted)
-            painter.drawText(QRectF(center - width / 2, chart_bottom + 5, width, 20), Qt.AlignmentFlag.AlignCenter, labels[index])
-            if seconds > 0:
-                hours = seconds / 3600.0
-                value_text = f"{hours:.1f}h" if hours >= 1 else f"{int(seconds / 60)}m" if seconds >= 60 else "<1m"
-                painter.drawText(QRectF(center - width / 2, 0, width, 18), Qt.AlignmentFlag.AlignCenter, value_text)
+    def paintEvent(self,event):
+        with QPainter(self) as p:
+            p.setRenderHint(QPainter.Antialiasing)
+            rect = QRectF(2,2,20,20)
+            green = QColor("#198338")
+            p.setPen(QPen(green if self.value else QColor("#b9cbc3"),2))
+            p.drawEllipse(rect)
+            if self.value:
+                p.setPen(Qt.NoPen)
+                p.setBrush(green)
+                if self.value == 1:
+                    p.drawPie(rect,90*16,-180*16)
+                else:
+                    p.drawEllipse(rect)
+                    p.setPen(QPen(Qt.white,2.1,Qt.SolidLine,Qt.RoundCap))
+                    p.drawLine(7,12,11,16)
+                    p.drawLine(11,16,17,9)
 
 
 class WeeklyLearningCard(QFrame):
-    def __init__(self, parent: QWidget | None = None) -> None:
-        super().__init__(parent)
+    def __init__(self):
+        super().__init__()
         self.setObjectName("HomePanel")
-        root = QVBoxLayout(self)
-        root.setContentsMargins(20, 16, 20, 16)
-        root.setSpacing(4)
-        header = QHBoxLayout()
-        title = QLabel("本周学习")
-        title.setProperty("role", "home-section-title")
-        self.total_label = QLabel("本周累计 0 分钟")
-        self.total_label.setProperty("role", "home-meta")
-        header.addWidget(title)
-        header.addStretch(1)
-        header.addWidget(self.total_label)
-        self.bars = WeeklyBarsWidget()
-        self.compare_label = QLabel("开始记录本周的有效学习时间")
-        self.compare_label.setProperty("role", "home-meta")
-        root.addLayout(header)
-        root.addWidget(self.bars, stretch=1)
-        root.addWidget(self.compare_label)
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(16,12,16,12)
+        top = QHBoxLayout()
+        top.addWidget(heading("本周记录"),1)
+        self.weekday = QLabel()
+        top.addWidget(self.weekday)
+        layout.addLayout(top)
+        grid = QGridLayout()
+        grid.setHorizontalSpacing(3)
+        grid.addWidget(QLabel("任务完成"),2,0)
+        grid.addWidget(QLabel("时长打卡"),4,0)
+        for r in (1,3):
+            rule = QFrame()
+            rule.setFixedHeight(1)
+            rule.setStyleSheet("background:rgba(93,154,125,75)")
+            grid.addWidget(rule,r,0,1,8)
+        self.marks = [[],[]]
+        for i,day in enumerate("一二三四五六日",1):
+            grid.addWidget(QLabel(day),0,i,Qt.AlignCenter)
+            for row in range(2):
+                mark = WeekMark()
+                self.marks[row].append(mark)
+                grid.addWidget(mark,2*(row+1),i,Qt.AlignCenter)
+        layout.addLayout(grid)
 
-    def set_values(self, values: Sequence[float]) -> None:
-        values = list(values[:7]) + [0.0] * max(0, 7 - len(values))
-        total = sum(values)
-        self.bars.set_values(values)
-        self.total_label.setText(f"本周累计 {total / 3600:.1f} 小时" if total >= 3600 else f"本周累计 {int(total / 60)} 分钟" if total >= 60 or total == 0 else "本周累计不足 1 分钟")
-        active_days = sum(1 for value in values if value > 0)
-        self.compare_label.setText(f"本周已有 {active_days} 天开始学习" if active_days else "开始记录本周的有效学习时间")
+    def display(self, row, values, seconds=None):
+        for i, mark in enumerate(self.marks[row]):
+            mark.value = values[i] if i<len(values) else 0
+            mark.setToolTip(f"完成 {mark.value}/2 项任务" if row==0 else f"学习 {int(seconds[i]//60)} 分钟")
+            mark.update()
 
 
 class RecentLearningCard(QFrame):
@@ -351,7 +310,6 @@ class RecentLearningCard(QFrame):
 
 class HomePage(QWidget):
     resume_requested = Signal(object)
-    errors_requested = Signal()
     article_library_requested = Signal()
     chinese_typing_requested = Signal()
     reading_requested = Signal()
@@ -367,7 +325,6 @@ class HomePage(QWidget):
         outer = QVBoxLayout(self)
         outer.setContentsMargins(0, 0, 0, 0)
         self.review_count: int | None = None
-        self.error_count: int | None = None
         self.course_target: LearningTarget | None = None
         self.scroll = QScrollArea()
         self.scroll.setObjectName("HomeScroll")
@@ -380,48 +337,46 @@ class HomePage(QWidget):
         content.setObjectName("HomeContent")
         self.scroll.setWidget(content)
         layout = QVBoxLayout(content)
-        layout.setContentsMargins(28, 16, 28, 20)
-        layout.setSpacing(14)
-
-        title = QLabel("学习首页")
-        title.setProperty("role", "page-title")
-        layout.addWidget(title)
-
-        top = QGridLayout()
-        top.setHorizontalSpacing(16)
-        top.setVerticalSpacing(16)
+        layout.setContentsMargins(22,12,22,18)
+        layout.setSpacing(12)
+        layout.addWidget(heading("学习首页", 28))
+        grid = QGridLayout()
+        grid.setSpacing(12)
         self.continue_card = ContinueLearningCard()
         self.daily_learning_card = DailyLearningCard()
-        top.addWidget(self.continue_card, 0, 0)
-        top.addWidget(self.daily_learning_card, 0, 1)
-        top.setColumnStretch(0, 5)
-        top.setColumnStretch(1, 4)
-        layout.addLayout(top)
-
-        middle = QGridLayout()
-        middle.setHorizontalSpacing(16)
-        middle.setVerticalSpacing(16)
-
-        tasks_card = QFrame()
-        tasks_card.setObjectName("HomePanel")
-        tasks_layout = QVBoxLayout(tasks_card)
-        tasks_layout.setContentsMargins(20, 14, 20, 14)
-        tasks_layout.setSpacing(0)
-        tasks_title = QLabel("今日学习任务")
-        tasks_title.setProperty("role", "home-section-title")
-        tasks_layout.addWidget(tasks_title)
-        self.course_task = HomeTaskRow("课", "课程练习", "", "开始课程", "blue")
-        self.review_task = HomeTaskRow("词", "单词复习", "读取今日待复习单词", "开始复习", "green")
-        self.error_task = HomeTaskRow("错", "错键练习", "根据错误记录安排专项练习", "开始练习", "violet")
-        for task in (self.course_task, self.review_task, self.error_task):
-            tasks_layout.addWidget(task)
-        middle.addWidget(tasks_card, 0, 0)
-
         self.weekly_card = WeeklyLearningCard()
-        middle.addWidget(self.weekly_card, 0, 1)
-
+        self.tasks_card = QFrame()
+        self.tasks_card.setObjectName("HomePanel")
+        tasks = QVBoxLayout(self.tasks_card)
+        tasks.setContentsMargins(12,10,12,10)
+        tasks.setSpacing(9)
+        title = QHBoxLayout()
+        title.addWidget(heading("今日任务",23),1)
+        self.task_count = QLabel()
+        self.task_count.setObjectName("StudyPill")
+        self.task_progress = progress_bar(2)
+        self.task_progress.setFixedWidth(116)
+        title.addWidget(self.task_count)
+        title.addWidget(self.task_progress)
+        tasks.addLayout(title)
+        self.review_task = HomeTaskRow("单词复习","cards")
+        self.course_task = HomeTaskRow("课程学习","book")
+        tasks.addWidget(self.review_task)
+        tasks.addWidget(self.course_task)
+        grid.addWidget(self.tasks_card,0,0)
+        grid.addWidget(self.daily_learning_card,0,1)
+        grid.addWidget(self.continue_card,1,0)
+        grid.addWidget(self.weekly_card,1,1)
+        grid.setColumnStretch(0, 59)
+        grid.setColumnStretch(1, 41)
+        layout.addLayout(grid)
+        panel = QFrame()
+        panel.setObjectName("HomePanel")
+        section = QVBoxLayout(panel)
+        section.setContentsMargins(14,10,14,12)
+        section.addWidget(heading("快捷入口"))
         shortcuts = QHBoxLayout()
-        shortcuts.setSpacing(10)
+        shortcuts.setSpacing(9)
         self.article_card = HomeActionCard("文章库", "导入 TXT 或练习文章", "article")
         self.reading_card = HomeActionCard("英文精读", "粘贴英文文章，逐句阅读", "reading")
         self.chinese_typing_card = HomeActionCard("中文打字", "五笔整篇练习", "typing")
@@ -434,10 +389,8 @@ class HomePage(QWidget):
             self.course_card, self.special_card, self.vocabulary_card, self.history_card,
         ):
             shortcuts.addWidget(card, stretch=1)
-        layout.addLayout(shortcuts)
-        middle.setColumnStretch(0, 5)
-        middle.setColumnStretch(1, 4)
-        layout.addLayout(middle)
+        section.addLayout(shortcuts)
+        layout.addWidget(panel)
 
         self.recent_card = RecentLearningCard()
         layout.addWidget(self.recent_card)
@@ -454,11 +407,11 @@ class HomePage(QWidget):
         self.history_card.action_button.clicked.connect(self.history_requested.emit)
         self.course_task.requested.connect(self._resume_course)
         self.review_task.requested.connect(self._open_review)
-        self.error_task.requested.connect(self.errors_requested.emit)
 
-    def update_dashboard(self, data: LearningDashboard, goal_minutes: int, weekly_seconds: Sequence[float]) -> None:
+    def update_dashboard(self, data, goal_minutes, weekly_seconds):
         self.daily_learning_card.update_dashboard(data, goal_minutes)
-        self.weekly_card.set_values(weekly_seconds)
+        self.weekly_card.weekday.setText("周"+"一二三四五六日"[date.fromisoformat(data.date).weekday()])
+        self.weekly_card.display(1, [2*int(v) for v in data.week_track], weekly_seconds)
 
     def _resume_course(self) -> None:
         if self.course_target:
@@ -469,35 +422,20 @@ class HomePage(QWidget):
     def update_content(self, primary: LearningTarget | None, course: LearningTarget | None,
                        recent: Sequence[LearningTarget]) -> None:
         self.continue_card.set_target(primary)
-        self.article_card.setVisible(primary is not None)
         self.course_target = course if course != primary else None
-        self.course_task.setVisible(self.course_target is not None)
-        if (task := self.course_target) is not None:
-            self.course_task.set_detail(
-                f"{task.title} · {task.location}", f"{task.progress}%", task.action
-            )
         # Avoid a second link to either promoted target. Reading and typing
         # bookmarks for the same article remain independent destinations.
         self.recent_card.set_items([item for item in recent if item not in (primary, self.course_target)])
 
-    def _open_review(self) -> None:
-        if self.review_count == 0:
-            self.vocabulary_requested.emit()
-        else:
-            self.fsrs_review_requested.emit()
+    def _open_review(self):
+        self.fsrs_review_requested.emit()
 
-    def update_tasks(self, *, cards: int | None, errors: int | None) -> None:
-        if cards is None:
-            self.review_task.set_detail("复习数量暂不可用", "", "开始复习")
-        elif cards:
-            self.review_task.set_detail("拼写和词义复习", f"{cards} 张卡片", "开始复习")
-        else:
-            self.review_task.set_detail("当前没有待复习卡片", "", "")
-        self.review_count = cards
-        self.error_count = errors
-        if errors is None:
-            self.error_task.set_detail("错误记录暂不可用", "", "专项练习")
-        elif errors:
-            self.error_task.set_detail("用近 7 天的错键生成练习", f"{errors} 次错误", "生成练习")
-        else:
-            self.error_task.set_detail("近 7 天没有错键记录", "", "")
+    def update_tasks(self, state, lessons, week, weekday):
+        self.review_count = state.available
+        self.review_task.display(state.detail, state.action, state.available > 0)
+        self.course_task.display(f"今天已完成 {lessons} 节课" if lessons else "今天至少完整学完一节课",
+                                 "已完成" if lessons else "去学习" if self.course_target else "选课", not lessons)
+        total = week[weekday]
+        self.task_count.setText("今日任务全部完成  2 / 2" if total == 2 else f"已完成 {total} / 2")
+        self.task_progress.setValue(total)
+        self.weekly_card.display(0, week)

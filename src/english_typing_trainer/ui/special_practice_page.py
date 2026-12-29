@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtWidgets import (
-    QComboBox,
     QDialog,
     QFormLayout,
     QFrame,
@@ -16,6 +15,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from english_typing_trainer.ui.controls import ChoiceBox
 from english_typing_trainer.ui.scrollable_page import ScrollablePage
 
 
@@ -28,18 +28,18 @@ class PracticeGeneratorDialog(QDialog):
 
         layout = QVBoxLayout(self)
         form = QFormLayout()
-        self.range_combo = QComboBox()
+        self.range_combo = ChoiceBox()
         self.range_combo.addItem("最近 7 天", "7d")
         self.range_combo.addItem("最近 30 天", "30d")
         self.range_combo.addItem("最近 90 天", "90d")
         self.range_combo.addItem("全部", "all")
-        self.count_combo = QComboBox()
+        self.count_combo = ChoiceBox()
         for label, value in (("5", 5), ("10", 10), ("20", 20), ("30", 30), ("50", 50)):
             self.count_combo.addItem(label, value)
-        self.repeat_combo = QComboBox()
+        self.repeat_combo = ChoiceBox()
         for label, value in (("1", 1), ("3", 3), ("5", 5)):
             self.repeat_combo.addItem(label, value)
-        self.arrangement_combo = QComboBox()
+        self.arrangement_combo = ChoiceBox()
         self.arrangement_combo.addItem("重复排列", "repeat")
         self.arrangement_combo.addItem("轮转混合", "mixed")
         self.arrangement_combo.addItem("单词加原句", "with_context")
@@ -95,7 +95,8 @@ class SpecialPracticePage(ScrollablePage):
         self.summary_label = QLabel("今天还没有复习概览。")
         self.summary_label.setWordWrap(True)
         self.summary_label.setProperty("role", "subtitle")
-        self.today_review_button = QPushButton("开始今日复习")
+        self.today_review_button = QPushButton("加练生词")
+        self.today_review_button.setToolTip("按 FSRS 安排额外练习，包含今天新收藏的词")
         self.today_review_button.setProperty("variant", "primary")
         summary_text.addWidget(summary_title)
         summary_text.addWidget(self.summary_label)

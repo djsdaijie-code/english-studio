@@ -66,8 +66,8 @@ from english_typing_trainer.services.word_books import WordBooks
 from english_typing_trainer.services.lexicon import lemma
 from english_typing_trainer.ui.word_learning_page import WordLearningPage
 from english_typing_trainer.ui.fsrs_review_page import FsrsReviewPage
+from english_typing_trainer.services.daily_study import DailyStudy
 from english_typing_trainer.ui.course_page import CoursePage
-from english_typing_trainer.ui.course_vocabulary_dialog import CourseVocabularyDialog
 from english_typing_trainer.ui.home_page import HomePage
 from english_typing_trainer.ui.navigation_icons import navigation_icon
 from english_typing_trainer.services.home_learning import HomeLearningService, LearningTarget
@@ -154,6 +154,9 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.context = context
         self.settings = self.context.settings_service.get_settings()
+        self.daily_study = DailyStudy(self.context.fsrs_review_service)
+        self._review_scope_key = "all"
+        self._review_day = None
         self.articles: list[Article] = []
         self.current_material: PracticeMaterial | None = None
         self.current_course_session: CourseLearningSession | None = None
@@ -180,6 +183,8 @@ class MainWindow(QMainWindow):
         self.practice_view.learning_activity.connect(self._track_learning_activity)
         self.practice_view.learning_paused.connect(self._pause_learning)
         self.sentence_practice_view = SentencePracticeView()
+        for view in (self.practice_view, self.sentence_practice_view):
+            view.notebook.repository = self.context.course_repository
         self.sentence_practice_view.review.pronounce.connect(self._pronounce_word)
         self.sentence_practice_view.session_completed.connect(self._handle_session_completed)
         self.sentence_practice_view.back_requested.connect(self._leave_practice_view)
@@ -246,7 +251,7 @@ class MainWindow(QMainWindow):
         self.special_practice_page.start_preview_requested.connect(self._start_preview_special_practice)
         self.special_practice_page.start_saved_requested.connect(self._start_saved_special_practice)
         self.special_practice_page.refresh_requested.connect(self._refresh_special_practice_page)
-        self.special_practice_page.start_today_review_requested.connect(self._start_fsrs_review)
+        self.special_practice_page.start_today_review_requested.connect(self._start_extra_review)
         self.vocabulary_page = VocabularyPage(database=self.context.database)
         self.vocabulary_page.sources.visit.connect(self._visit_word_source)
         self.vocabulary_page.undo_bar.requested.connect(self._undo_mastery)
@@ -266,6 +271,7 @@ class MainWindow(QMainWindow):
         self.vocabulary_page.row_learning_requested.connect(self._start_vocabulary_row)
         self.vocabulary_page.scope_changed.connect(lambda _scope:self._refresh_vocabulary_page())
         self.vocabulary_page.today_review_requested.connect(self._start_book_review)
+        self.vocabulary_page.review_scope.currentIndexChanged.connect(self._refresh_review_banner)
         self.current_vocabulary_article_id = None
         self.word_learning_page = WordLearningPage()
         self.word_learning_page.mastery_requested.connect(self._set_vocabulary_mastery)
@@ -282,12 +288,14 @@ class MainWindow(QMainWindow):
         self.word_learning_page.retry_enrichment_requested.connect(self._retry_current_word_enrichment)
         self.word_learning_page.learning_activity.connect(self._track_learning_activity)
         self.fsrs_review_page = FsrsReviewPage()
-        self.fsrs_review_page.back_requested.connect(self._show_vocabulary)
+        self.fsrs_review_page.back_requested.connect(self._finish_review)
+        self.fsrs_review_page.section_requested.connect(self._review_section)
+        self.fsrs_review_page.scope_requested.connect(self._start_fsrs_review)
+        self.fsrs_review_page.play_requested.connect(self._play_review_word)
         self.fsrs_review_page.review_finished.connect(self._pause_learning)
         self.fsrs_review_page.rating_requested.connect(self._rate_fsrs_card)
         self.fsrs_review_page.defer_requested.connect(self._defer_fsrs_card)
         self.fsrs_review_page.learning_activity.connect(self._track_fsrs_learning_activity)
-        self.sentence_practice_view.course_words_requested.connect(self._show_current_course_words)
         self._vocabulary_workers: set[VocabularyTask] = set()
         self._pending_saved_words: dict[str, int] = {}
         self._enrichment_loading: set[tuple[int,str]] = set()
@@ -338,7 +346,6 @@ class MainWindow(QMainWindow):
         self.stack = QStackedWidget()
         self.home_page = HomePage()
         self.home_page.resume_requested.connect(self._resume_target)
-        self.home_page.errors_requested.connect(self._open_recent_errors)
         self.home_page.article_library_requested.connect(self._show_library)
         self.home_page.chinese_typing_requested.connect(self._show_chinese_typing)
         self.home_page.reading_requested.connect(self._show_reading)
@@ -349,7 +356,6 @@ class MainWindow(QMainWindow):
         self.home_page.history_requested.connect(self._show_history)
         self.home_page.statistics_requested.connect(self._show_statistics)
         self.daily_learning_card = self.home_page.daily_learning_card
-        self.daily_learning_card.review_requested.connect(self._start_fsrs_review)
         self.library_page = self._build_library_page()
         self.chinese_typing_page = ChineseTypingPage()
         self.chinese_typing_page.import_requested.connect(self._import_chinese_article)
@@ -437,7 +443,7 @@ class MainWindow(QMainWindow):
         self.vocabulary_quick_access.open_button.clicked.connect(self.vocabulary_page.show_words)
         self.vocabulary_quick_access.open_requested.connect(self._show_vocabulary)
         self.vocabulary_quick_access.geometry_changed.connect(
-            lambda: QTimer.singleShot(0, self._position_vocabulary_quick_access)
+            lambda: QTimer.singleShot(0, self, self._position_vocabulary_quick_access)
         )
         self.vocabulary_quick_access.show()
         self.vocabulary_quick_access.raise_()
@@ -634,10 +640,12 @@ class MainWindow(QMainWindow):
             self.fsrs_review_page, self.vocabulary_page,
             self.special_practice_page, self.statistics_page,
         }
+        on_courses = (self.stack.currentWidget() is self.learning_content_page
+                      and self.learning_content_page.current_section() == "courses")
         self.vocabulary_quick_access.set_shortcut_visible(
-            self.stack.currentWidget() not in focus_pages and not self._reading_is_active()
+            self.stack.currentWidget() not in focus_pages and not self._reading_is_active() and not on_courses
         )
-        QTimer.singleShot(0,self._position_vocabulary_quick_access)
+        QTimer.singleShot(0, self, self._position_vocabulary_quick_access)
 
     def _pause_learning(self) -> None:
         self._handle_learning_update(self.context.learning_time_tracker.stop())
@@ -707,8 +715,22 @@ class MainWindow(QMainWindow):
         now = datetime.now()
         if now.date() != self._dashboard_day or active:
             self._refresh_daily_learning()
-        if self.stack.currentWidget() is self.home_page and now.replace(second=0, microsecond=0) != self._task_minute:
-            self._refresh_home_tasks()
+        if now.replace(second=0, microsecond=0) != self._task_minute:
+            self._task_minute = now.replace(second=0, microsecond=0)
+            if self.stack.currentWidget() is self.home_page:
+                self._refresh_home_tasks()
+            elif self.stack.currentWidget() is self.vocabulary_page:
+                self._refresh_review_banner()
+            elif self.stack.currentWidget() is self.fsrs_review_page and self._review_day:
+                page = self.fsrs_review_page
+                if self._review_day != self.daily_study.today():
+                    self._start_fsrs_review(self._review_scope_key)
+                elif not page.current and page.state and page.state.deferred:
+                    scope = self._book_scope(self._review_scope_key)
+                    state, _ = self.daily_study.review(self.settings, scope=scope)
+                    if state != page.state:
+                        page.refresh_counts(state)
+                        page._load_current()
 
     def _handle_learning_update(self,update) -> None:
         if not update:return
@@ -755,17 +777,9 @@ class MainWindow(QMainWindow):
 
     def _refresh_home_tasks(self) -> None:
         self._task_minute = datetime.now().replace(second=0, microsecond=0)
-        try:
-            errors = self.context.special_practice_service.recent_error_count()
-        except Exception:
-            self._logger.exception("Recent error count unavailable")
-            errors = None
-        self.home_page.update_tasks(cards=self._review_card_count(), errors=errors)
-
-    def _open_recent_errors(self) -> None:
-        self._show_special_practice()
-        if self.home_page.error_count:
-            self._generate_special_preview({"mode": "error_characters", "range_key": "7d", "count": 10})
+        state, _ = self.daily_study.review(self.settings)
+        lessons, week = self.daily_study.week(state)
+        self.home_page.update_tasks(state, lessons, week, self.daily_study.today().weekday())
 
     def _resume_target(self, target: LearningTarget | None) -> None:
         if target is None:
@@ -808,6 +822,8 @@ class MainWindow(QMainWindow):
 
     def _apply_settings(self) -> None:
         apply_theme(self, self.settings.theme, font_size=14)
+        if hasattr(self, "dictionary_card"):
+            self.dictionary_card.setStyleSheet(self.styleSheet())
         self.practice_view.apply_settings(self.settings)
         self.sentence_practice_view.refresh_colors()
         self.settings_page.load_settings(self.settings)
@@ -929,6 +945,7 @@ class MainWindow(QMainWindow):
             self._start_vocabulary_enrichment(result.entry.id, result.context.id)
 
     def _learning_content_section_changed(self, section: str) -> None:
+        self._update_vocabulary_quick_access_visibility()
         if section != "reading":
             self._handle_learning_update(self.context.learning_time_tracker.stop())
             if self._active_speech_control is self.reading_page.speech_controls:
@@ -956,32 +973,98 @@ class MainWindow(QMainWindow):
             return
         self._show_vocabulary()
 
-    def _start_book_review(self):
+    def _book_scope(self, key):
+        if key == "all":
+            return None
+        rows = self._current_vocabulary_rows() if key == "filtered" else self.books.rows(key, status="active")
         scope = {}
-        for row in self._current_vocabulary_rows():
+        for row in rows:
             if row["status"] != "mastered":
                 for source in row["selected_sources"]:
                     scope.setdefault(source.entry_id, source.context_id)
-        self._start_fsrs_review(scope=scope)
+        return scope
 
-    def _start_fsrs_review(self, *, scope=None) -> None:
-        queue = self.context.fsrs_review_service.build_today_queue(
-            scope=scope,
-            new_limit=self.settings.fsrs_new_cards_per_day,
-            soft_limit=self.settings.fsrs_review_soft_limit,
-        )
-        if not queue.items:
-            QMessageBox.information(self, "今日复习", "当前没有到期或可加入的新复习卡。")
-            return
-        self.fsrs_review_page.load_queue(queue.items)
-        self.stack.setCurrentWidget(self.fsrs_review_page)
-        self.sidebar.hide()
+    def _refresh_review_banner(self):
+        scope = self._book_scope(self.vocabulary_page.review_scope.currentData())
+        state, _ = self.daily_study.review(self.settings, scope=scope)
+        self.vocabulary_page.set_review_state(state)
+
+    def _start_book_review(self):
+        self._start_fsrs_review(self.vocabulary_page.review_scope.currentData())
+
+    def _start_extra_review(self):
+        # Special practice can also introduce today's new words.
+        self._start_fsrs_review("extra")
+
+    def _start_fsrs_review(self, key="all"):
+        self.books = WordBooks(self.context)
+        page = self.fsrs_review_page
+        with QSignalBlocker(page.scope):
+            page.scope.clear()
+            page.scope.addItem("全部单词本","all")
+            for book,title in self.books.books.items():
+                if book != "all":
+                    page.scope.addItem(title,book)
+            if key == "filtered":
+                page.scope.addItem("当前列表 · " + self.vocabulary_page.book_title.text(),key)
+            if key == "extra":
+                page.scope.addItem("专项练习 · 含今日新词",key)
+            page.scope.setCurrentIndex(max(0,page.scope.findData(key)))
+        key = self._review_scope_key = page.scope.currentData()
+        self._review_day = self.daily_study.today()
+        if key == "extra":
+            queue = self.context.fsrs_review_service.build_today_queue(
+                new_limit=self.settings.fsrs_new_cards_per_day, soft_limit=self.settings.fsrs_review_soft_limit)
+            items = queue.items
+            state = None
+            page.counts.setText(f"本轮 {len(items)} 张")
+        else:
+            state, items = self.daily_study.review(self.settings,start=True,scope=self._book_scope(key))
+            page.refresh_counts(state)
+        sources = {s.context_id:s for r in self.books.entries.values() for s in r["sources"]}
+        self.stack.setCurrentWidget(page)
+        self.sidebar.show()
+        for index,button in self.nav_buttons.items():
+            button.setProperty("active", "true" if index==self.PAGE_VOCABULARY else "false")
+            button.style().unpolish(button)
+            button.style().polish(button)
+        page.load_queue(items,state=state,sources=sources)
+
+    def _finish_review(self):
+        page = self.fsrs_review_page
+        if page.state and page.state.available:
+            self._start_fsrs_review(self._review_scope_key)
+        else:
+            self._review_section("words")
+
+    def _review_section(self, section):
+        if section != "review":
+            self.vocabulary_page.set_section(section)
+            self._show_vocabulary()
+
+    def _play_review_word(self):
+        page = self.fsrs_review_page
+        item = page.current
+        if item and (item.card.card_type=="meaning" or page._revealed):
+            if item.entry.display_word == item.target_word:
+                self._play_word_from_learning(item.entry, item.context, page)
+            else:
+                self._request_speech(item.target_word,self.settings.tts_speed)
+
+    def _review_updated(self):
+        self._refresh_home_tasks()
+        self._refresh_review_banner()
+        if self._review_scope_key != "extra":
+            state, _ = self.daily_study.review(self.settings,scope=self._book_scope(self._review_scope_key))
+            self.fsrs_review_page.refresh_counts(state)
 
     def _rate_fsrs_card(self, card_id: int, rating: str) -> None:
         self.context.fsrs_review_service.rate(card_id, rating)
+        self._review_updated()
 
     def _defer_fsrs_card(self, card_id: int) -> None:
         self.context.fsrs_review_service.defer(card_id)
+        self._review_updated()
 
     def _show_history(self) -> None:
         self._switch_page(self.PAGE_HISTORY)
@@ -1093,6 +1176,7 @@ class MainWindow(QMainWindow):
         self.vocabulary_page.refresh_sentences()
         self.books = WordBooks(self.context)
         self.vocabulary_page.refresh_books(self.books, self.current_vocabulary_article_id)
+        self._refresh_review_banner()
         card = getattr(self, "dictionary_card", None)
         if card and card.isVisible():
             card.sync_books(self.books)
@@ -1494,8 +1578,6 @@ class MainWindow(QMainWindow):
             self.current_material,
             list(course_session.typing_sentences),
             course_session.chinese_translations,
-            course_session.activity_types_by_item,
-            course_session.has_vocabulary_by_item,
             course_session.core_words_by_item,
             course_session.core_patterns_by_item,
             course_session.visual_prompts,
@@ -1532,12 +1614,6 @@ class MainWindow(QMainWindow):
                     mark_listening=True,
                 )
                 return
-            if capability == "vocabulary":
-                words = self.context.course_capability_service.lesson_words(
-                    course_id, lesson_id
-                )
-                self._open_course_vocabulary(words)
-                return
             raise ValueError(f"不支持的课程能力：{capability}")
         except Exception as exc:
             self._logger.error(
@@ -1565,42 +1641,6 @@ class MainWindow(QMainWindow):
         except Exception as exc:
             self._handle_course_state_error("课程内容已刷新", stable_key, exc)
             return None
-
-    def _show_current_course_words(self) -> None:
-        item = self._current_course_capability_item()
-        if item is not None:
-            words = tuple(
-                (item, occurrence)
-                for occurrence in self.context.course_capability_service.extract_words(
-                    item.ref
-                )
-            )
-            self._open_course_vocabulary(words)
-
-    def _open_course_vocabulary(self, words) -> None:
-        dialog = CourseVocabularyDialog(tuple(words), self)
-        if not dialog.exec() or dialog.selected is None:
-            return
-        item, occurrence = dialog.selected
-        try:
-            result = self.context.course_capability_service.collect_word(
-                item.ref,
-                occurrence.source_word,
-                start_offset=occurrence.start_offset,
-                end_offset=occurrence.end_offset,
-                typing_target_count=self.settings.vocabulary_typing_count,
-            )
-            self._reactivate(result.entry.id)
-            if dialog.action == "review" and result.entry.id is not None:
-                self.context.course_capability_service.ensure_vocabulary_review(
-                    item.ref, result.entry.id, result.context.id
-                )
-            self._refresh_vocabulary_page()
-            if result.entry.id is not None:
-                self._start_vocabulary_enrichment(result.entry.id, result.context.id)
-                self._open_word_learning(result.entry.id)
-        except Exception as exc:
-            QMessageBox.warning(self, "课程词汇不可用", str(exc))
 
     def _active_practice_view(self):
         return self.sentence_practice_view if self.stack.currentWidget() is self.sentence_practice_view else self.practice_view
@@ -2543,6 +2583,7 @@ class MainWindow(QMainWindow):
         )
         self.context.learning_time_tracker.activity("course_lesson_completed")
         self._pause_learning()
+        self._refresh_home_tasks()
 
         next_lesson = None
         extra_lines: list[str] = []
@@ -2700,9 +2741,6 @@ class MainWindow(QMainWindow):
         self._persist_current_practice()
         material = self.context.special_practice_service.get_material_for_set(practice_set_id)
         self._begin_practice(material)
-
-    def _start_today_review(self) -> None:
-        self._start_fsrs_review()
 
     def _add_vocabulary_word(self, word: str) -> None:
         try:
@@ -3053,7 +3091,11 @@ class MainWindow(QMainWindow):
         else:self._request_speech(entry.display_word,playback_speed)
 
     def _dictionary_audio_ready(self,audio,task,focus_widget=None):
-        self._vocabulary_workers.discard(task); self.context.tts_service.mark_played(audio.cache_key); self.audio_playback.toggle(audio.file_path); (focus_widget or self.word_learning_page.input).setFocus()
+        self._vocabulary_workers.discard(task)
+        self.context.tts_service.mark_played(audio.cache_key)
+        self.audio_playback.toggle(audio.file_path)
+        if focus_widget is not self.fsrs_review_page:
+            (focus_widget or self.word_learning_page.input).setFocus()
 
     def _dictionary_audio_fallback(self,word,task,focus_widget=None,speed=None):
         self._vocabulary_workers.discard(task); self._request_speech(word,self.settings.tts_speed if speed is None else speed)

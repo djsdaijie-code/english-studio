@@ -381,7 +381,7 @@ QProgressBar#CourseCardProgress::chunk {
     border-radius: 3px;
 }
 
-QLineEdit#CourseSearch, QComboBox#CourseStage {
+QLineEdit#CourseSearch {
     color: #dbf2e5;
     background: #192e22;
     border: 1px solid #375645;
@@ -389,23 +389,8 @@ QLineEdit#CourseSearch, QComboBox#CourseStage {
     min-height: 36px;
 }
 
-QLineEdit#CourseSearch:focus, QComboBox#CourseStage:focus,
-QComboBox#CourseStage:hover {
+QLineEdit#CourseSearch:focus {
     border-color: #50c878;
-}
-
-QComboBox#CourseStage {
-    padding-right: 30px;
-}
-
-QComboBox#CourseStage::drop-down {
-    border: none;
-    width: 0;
-}
-
-QComboBox#CourseStage:disabled {
-    color: #dbf2e5;
-    background: #213a2c;
 }
 
 QFrame#CourseUnit {
@@ -425,6 +410,7 @@ QToolButton#CourseUnitHeader {
     background: #213a2c;
 }
 
+QToolButton#CourseLesson[current="true"] { border-left: 4px solid #00a86b; }
 QToolButton#CourseLesson[current="true"], QToolButton#CourseUnitHeader:hover {
     background: #174a35;
 }
@@ -588,23 +574,17 @@ QTableWidget {
     gridline-color: #23382c;
 }
 
-QScrollBar:vertical {
-    background: transparent;
-    width: 10px;
-    margin: 4px;
-}
-
-QScrollBar::handle:vertical {
-    background: #416551;
-    border-radius: 5px;
-    min-height: 24px;
-}
-
-QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical,
-QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
-    background: transparent;
-    border: none;
-}
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QDateEdit { border-color: #456551; }
+QLineEdit:focus, QComboBox:focus, QComboBox:on, QSpinBox:focus, QDoubleSpinBox:focus,
+QDateEdit:focus, QTextEdit:focus, QPlainTextEdit:focus { border-color: #50c878; }
+QListView#ChoiceList { background: #192e22; border: 1px solid #456551; }
+QListView#ChoiceList, SettingSwitch { background: #192e22; }
+QToolButton#StepButton { background: #254c38; color: #99edc3; }
+QToolButton#StepButton:hover, QToolButton#StepButton:pressed { background: #116537; color: white; }
+QToolButton#StepButton:disabled { background: #254c38; color: #557565; }
+QScrollBar::handle { background: #557565; }
+QScrollBar::handle:hover { background: #73af8d; }
+QScrollBar::handle:pressed { background: #99edc3; }
 
 QFrame#PracticeSourceCard, QFrame#PracticeInputCard {
     background: #192e22;
@@ -663,10 +643,62 @@ QLabel#SentenceTranslationStatus {
     padding: 4px 9px;
 }
 
+QWidget#SentenceReviewSurface {
+    background: #192e22;
+}
+
 QFrame#SentenceTranslationBody {
-    background: #1f372a;
-    border: 1px solid #3b5c4a;
+    background: #203e2c;
+    border: none;
+    border-radius: 9px;
+}
+
+QFrame#TranslationAccent {
+    background: #7cdea4;
+    border-radius: 2px;
+}
+
+QFrame#SentenceExplanation {
+    background: #253238;
+    border: none;
     border-radius: 10px;
+}
+
+QLabel#ExplanationText {
+    color: #d3dee4;
+}
+
+QFrame#SentenceExplanation QCheckBox, QWidget#NoteRows {
+    background: transparent;
+}
+
+QFrame#LessonNotes {
+    background: #192e22;
+    border: 1px solid #40604e;
+    border-radius: 10px;
+}
+
+QLabel#NoteTag {
+    color: #9eeabd;
+    background: #244832;
+    border-radius: 7px;
+    padding: 2px 10px;
+    font-weight: 500;
+}
+
+QLabel#NoteEntry {
+    font-size: 15px;
+    font-weight: 400;
+}
+
+QFrame#SentenceExplanation QPushButton, QFrame#SentenceTranslationBody QPushButton,
+QFrame#LessonNotes QPushButton {
+    padding: 3px 6px;
+    min-height: 20px;
+}
+
+QPushButton#NoteOptions::menu-indicator {
+    image: none;
 }
 
 QLabel#SentenceTranslationText {
@@ -792,3 +824,40 @@ QLabel[role="vocabulary-popup-message"] {
     color: #97b4a4;
     font-size: 12px;
 }
+
+/* Shared daily tasks and review surfaces. */
+QFrame#StudyReview {
+    border: 1px solid #3a5549;
+    border-radius: 15px;
+    background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #203d30, stop:1 #284e36);
+}
+QFrame#StudyLesson, QPushButton#QuickDestination {
+    background:#192e22;
+    border:1px solid #3a5549;
+    border-radius:13px;
+}
+QPushButton#QuickDestination { padding: 0px; min-width:60px; min-height:71px; }
+QPushButton#QuickDestination:hover { background:#335643; border-color:#55ae78; }
+QPushButton#QuickDestination:pressed { background:#284e36; }
+QLabel#StudyPill, QComboBox#StudyScope {
+    color:#99edc3; background:#284e36; border-radius:14px;
+    border:none; padding:4px 12px; min-height:21px; font-size:14px; font-weight:600;
+}
+QComboBox#StudyScope { padding-right:6px; min-width:95px; border:1px solid #456551; }
+QComboBox#StudyScope:focus, QComboBox#StudyScope:on { border-color:#50c878; }
+QLabel[role="study-detail"] { color:#e7f5eb; font-size:15px; }
+QLabel#StudyDone { color:#99edc3; font-size:17px; font-weight:600; padding:6px; }
+QLabel#StudyMinutes { color:#99edc3; font-size:31px; font-weight:700; }
+QPushButton#StudyStart, QLabel#StudyKind {
+    color:#f7fff9; background:#13724b; font-size:17px;
+    border:none; border-radius:21px; padding:0 18px; min-height:43px; font-weight:600;
+}
+QPushButton#StudyStart:hover { background:#198347; }
+QPushButton#StudyStart:pressed { background:#07502c; }
+QPushButton#StudyStart:disabled { background:#284e36; color:#99edc3; }
+QLabel#StudyKind { font-size:15px; min-height:32px; border-radius:16px; }
+QPushButton#StudyAudio { border:1px solid #99edc3;border-radius:23px; padding:0; background:#192e22; }
+QPushButton#StudyAudio:hover { background:#284e36; }
+QProgressBar#StudyProgress { background:#3a5549; border:none; border-radius:4px; }
+QProgressBar#StudyProgress::chunk { background:#48be7c; border-radius:4px; }
+QWidget#StudyCanvas, QScrollArea#StudyCenter { background:#192e22; border:0; }

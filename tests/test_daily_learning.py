@@ -500,8 +500,8 @@ def test_daily_learning_card_and_settings_fit_supported_sizes_and_themes(tmp_pat
                 assert window.daily_learning_card.width() >= 360
                 assert window.home_page.continue_card.width() > window.daily_learning_card.width()
                 assert window.daily_learning_card.height() <= 252
-                assert window.home_page.continue_card.height() == window.daily_learning_card.height()
-                assert len(window.home_page.weekly_card.bars.values) == 7
+                assert window.home_page.tasks_card.height() == window.daily_learning_card.height()
+                assert [len(row) for row in window.home_page.weekly_card.marks] == [7, 7]
                 assert window.home_page.scroll.horizontalScrollBarPolicy() == Qt.ScrollBarPolicy.ScrollBarAlwaysOff
                 assert window.article_list.height() > 100
         assert window.settings_page.daily_goal_combo.count() == 4

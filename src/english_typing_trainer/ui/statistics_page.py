@@ -4,7 +4,6 @@ from PySide6.QtCharts import QCategoryAxis, QChart, QChartView, QLineSeries, QVa
 from PySide6.QtCore import QEvent, QMargins, QSize, Qt
 from PySide6.QtGui import QColor, QPainter
 from PySide6.QtWidgets import (
-    QComboBox,
     QFrame,
     QHBoxLayout,
     QLabel,
@@ -15,10 +14,11 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from english_typing_trainer.ui.controls import ChoiceBox
 from english_typing_trainer.ui.scrollable_page import ScrollablePage
 
 
-class _RangeCombo(QComboBox):
+class _RangeCombo(ChoiceBox):
     def wheelEvent(self, event) -> None:
         # Scrolling down to the charts must not silently change the selected period.
         event.ignore()
@@ -168,7 +168,7 @@ class StatisticsPage(ScrollablePage):
         self.card_grid(analysis_cards, 225, (4, 2), stretch=2)
 
     @staticmethod
-    def _section_header(title: str, name: str, combo: QComboBox) -> QHBoxLayout:
+    def _section_header(title: str, name: str, combo: ChoiceBox) -> QHBoxLayout:
         row = QHBoxLayout()
         heading = QLabel(title)
         heading.setProperty("role", "section-title")

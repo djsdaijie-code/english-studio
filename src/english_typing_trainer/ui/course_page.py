@@ -6,16 +6,17 @@ from functools import partial
 
 from PySide6.QtCore import QSignalBlocker, QSize, Qt, QTimer, Signal
 from PySide6.QtWidgets import (
-    QAbstractItemView, QComboBox, QFrame, QHBoxLayout, QLabel, QLineEdit,
-    QListView, QListWidget, QListWidgetItem, QMessageBox, QPushButton, QScrollArea,
+    QAbstractItemView, QFrame, QHBoxLayout, QLabel, QLineEdit,
+    QListView, QListWidget, QListWidgetItem, QMessageBox, QProgressBar, QPushButton, QScrollArea,
     QStackedLayout, QStackedWidget, QVBoxLayout, QWidget,
 )
 
-from english_typing_trainer.courses.models import Course, CourseLesson, CourseUnit
+from english_typing_trainer.ui.controls import ChoiceBox
+from english_typing_trainer.courses.models import Course, CourseLesson, CourseSentence, CourseUnit
 from english_typing_trainer.courses.repository import CourseRepository
 from english_typing_trainer.services.course_learning import lesson_typing_paragraph
 from english_typing_trainer.services.course_progress import CourseProgressService
-from english_typing_trainer.ui.course_outline import CourseListCard, LessonRow, UnitPanel
+from english_typing_trainer.ui.course_outline import CourseListCard, LessonRow, StagePanel
 from english_typing_trainer.ui.navigation_icons import navigation_icon
 
 
@@ -62,10 +63,13 @@ class CoursePage(QWidget):
         self.current_course_id: str | None = None
         self.current_lesson_id: str | None = None
         self._courses: dict[str, Course] = {}
+        self._percentages: dict[str, int | None] = {}
         self._recommended: CourseLesson | None = None
-        self._current_panel: UnitPanel | None = None
         self.lesson_rows: dict[str, LessonRow] = {}
-        self.unit_panels: dict[str, UnitPanel] = {}
+        self.stages: dict[str, StagePanel] = {}
+        self._lesson_index: dict[str, tuple[str, str, int, str]] = {}
+        self._unit_labels: dict[str, QLabel] = {}
+        self._expanded: set[str] = set()
         self._build_ui()
         self.reload()
 
@@ -79,7 +83,7 @@ class CoursePage(QWidget):
         self.lesson_view = self._build_lesson_view()
         self.view_stack.addWidget(self.lesson_view)
         layout = QVBoxLayout(self.browser)
-        layout.setContentsMargins(26, 10, 26, 24)
+        layout.setContentsMargins(16, 6, 16, 14)
         layout.setSpacing(10)
         self.catalog_error_label = QLabel()
         self.failure_label = QLabel()
@@ -89,16 +93,16 @@ class CoursePage(QWidget):
             banner.setProperty("role", "course-warning")
             layout.addWidget(banner)
         panels = QHBoxLayout()
-        panels.setSpacing(18)
+        panels.setSpacing(12)
         layout.addLayout(panels, 1)
         index = QFrame()
         index.setObjectName("CoursePanel")
-        index.setMinimumWidth(310)
-        index.setMaximumWidth(410)
-        panels.addWidget(index, 32)
+        index.setMinimumWidth(292)
+        index.setMaximumWidth(380)
+        panels.addWidget(index, 27)
         left = QVBoxLayout(index)
-        left.setContentsMargins(14, 18, 14, 14)
-        left.setSpacing(14)
+        left.setContentsMargins(10, 12, 10, 8)
+        left.setSpacing(9)
         heading = QHBoxLayout()
         heading.setContentsMargins(5, 0, 5, 0)
         title = QLabel("我的课程")
@@ -139,7 +143,7 @@ class CoursePage(QWidget):
 
         right = QFrame()
         right.setObjectName("CoursePanel")
-        panels.addWidget(right, 68)
+        panels.addWidget(right, 73)
         self.detail_stack = QStackedLayout(right)
         self.empty_label = QLabel()
         self.empty_label.setProperty("role", "subtitle")
@@ -149,8 +153,8 @@ class CoursePage(QWidget):
         self.detail_view.setObjectName("CourseDetail")
         self.detail_stack.addWidget(self.detail_view)
         detail = QVBoxLayout(self.detail_view)
-        detail.setContentsMargins(23, 18, 23, 14)
-        detail.setSpacing(12)
+        detail.setContentsMargins(18, 13, 18, 12)
+        detail.setSpacing(8)
         top = QHBoxLayout()
         self.course_title_label = QLabel()
         self.course_title_label.setTextFormat(Qt.TextFormat.PlainText)
@@ -166,23 +170,35 @@ class CoursePage(QWidget):
         self.course_meta = QLabel()
         self.course_meta.setProperty("role", "course-meta")
         detail.addWidget(self.course_meta)
+        progress = QHBoxLayout()
+        self.course_progress = QProgressBar()
+        self.course_progress.setObjectName("StudyProgress")
+        self.course_progress.setTextVisible(False)
+        self.course_progress.setFixedHeight(9)
+        self.course_percent = QLabel()
+        progress.addWidget(self.course_progress, 1)
+        progress.addWidget(self.course_percent)
+        detail.addLayout(progress)
         controls = QHBoxLayout()
-        self.stage = QComboBox()
-        self.stage.setObjectName("CourseStage")
-        self.stage.setAccessibleName("学习阶段")
-        self.stage.setMinimumWidth(236)
-        self.stage_arrow = QLabel(self.stage)
-        self.stage_arrow.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
-        self.stage_arrow.setPixmap(navigation_icon("chevron-down", "#728c69", 17).pixmap(17, 17))
-        arrow_layout = QHBoxLayout(self.stage)
-        arrow_layout.setContentsMargins(0, 0, 12, 0)
-        arrow_layout.addWidget(self.stage_arrow, alignment=Qt.AlignmentFlag.AlignRight)
-        self.stage.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
-        self.stage.currentIndexChanged.connect(self._render_stage)
-        controls.addWidget(self.stage)
+        self.outline_filter = ChoiceBox()
+        self.outline_filter.setAccessibleName("课时状态")
+        self.outline_filter.addItems(["全部目录", "未完成", "已完成"])
+        self.outline_filter.currentIndexChanged.connect(self._filter_outline)
+        controls.addWidget(self.outline_filter)
         controls.addStretch(1)
+        self.lesson_search = QLineEdit()
+        self.lesson_search.setObjectName("CourseSearch")
+        self.lesson_search.setPlaceholderText("搜索课时")
+        self.lesson_search.setAccessibleName("搜索课时")
+        self.lesson_search.setMaxLength(100)
+        self.lesson_search.setMaximumWidth(230)
+        self.lesson_search.setClearButtonEnabled(True)
+        self.lesson_search.addAction(navigation_icon("search", "#728c69"), QLineEdit.LeadingPosition)
+        self.lesson_search.textChanged.connect(self._filter_outline)
+        controls.addWidget(self.lesson_search, 1)
         self.locate_button = QPushButton("定位当前课")
-        self.locate_button.setObjectName("CourseLink")
+        self.locate_button.setProperty("variant", "home-outline")
+        self.locate_button.setIcon(navigation_icon("practice"))
         self.locate_button.setCursor(Qt.CursorShape.PointingHandCursor)
         self.locate_button.clicked.connect(self._locate_current)
         controls.addWidget(self.locate_button)
@@ -214,7 +230,7 @@ class CoursePage(QWidget):
         height = min(56, max(40, (self.height() - 320) // 7))
         for row in self.lesson_rows.values():
             row.setFixedHeight(height)
-        for panel in self.unit_panels.values():
+        for panel in self.stages.values():
             panel.header.setFixedHeight(max(42, height))
 
     def _build_lesson_view(self) -> QWidget:
@@ -238,17 +254,10 @@ class CoursePage(QWidget):
         self.capability_row = QWidget()
         capability_layout = QHBoxLayout(self.capability_row)
         capability_layout.setContentsMargins(0, 0, 0, 0)
-        self.capability_buttons: dict[str, QPushButton] = {}
-        for label, capability in (
-            ("朗读", "tts"),
-            ("查看与收藏单词", "vocabulary"),
-        ):
-            button = QPushButton(label)
-            button.clicked.connect(
-                lambda _checked=False, value=capability: self._emit_capability(value)
-            )
-            capability_layout.addWidget(button)
-            self.capability_buttons[capability] = button
+        read_aloud = QPushButton("朗读")
+        read_aloud.clicked.connect(lambda: self._emit_capability("tts"))
+        capability_layout.addWidget(read_aloud)
+        self.capability_buttons = {"tts": read_aloud}
         self.paragraph_button = QPushButton("整段跟打")
         self.paragraph_button.clicked.connect(self._emit_paragraph)
         capability_layout.addWidget(self.paragraph_button)
@@ -289,6 +298,7 @@ class CoursePage(QWidget):
         self.catalog_error_label.hide()
         self.failure_label.hide()
         self._courses.clear()
+        self._percentages.clear()
         with QSignalBlocker(self.course_list):
             self.course_list.clear()
         try:
@@ -326,12 +336,13 @@ class CoursePage(QWidget):
             except Exception as exc:
                 self._log_progress_error(course, None, exc)
                 status, percentage = "状态不可用", None
+            self._percentages[course.course_id] = percentage
             card = CourseListCard(course, status, percentage)
             item = QListWidgetItem()
             item.setData(Qt.ItemDataRole.UserRole, course.course_id)
             item.setData(Qt.ItemDataRole.AccessibleTextRole, f"{course.title}，{card.statistics_label.text()}")
             item.setToolTip(course.subtitle or course.title)
-            item.setSizeHint(QSize(0, 92 if not card.progress_bar.isHidden() else 82))
+            item.setSizeHint(QSize(0, 80 if not card.progress_bar.isHidden() else 70))
             self.course_list.addItem(item)
             self.course_list.setItemWidget(item, card)
         if selected not in self._courses and recent:
@@ -397,10 +408,11 @@ class CoursePage(QWidget):
         self.current_lesson_id = None
         self.detail_stack.setCurrentWidget(self.detail_view)
         self.course_title_label.setText(course.title)
-        unit_count = sum(len(level.units) for level in course.levels)
-        self.course_meta.setText(
-            f"{len(course.levels)} 个阶段   ·   {unit_count} 个单元   ·   {course.estimated_sentences} 句"
-        )
+        days = course.lesson_days
+        percentage = self._percentages.get(course.course_id)
+        self.course_progress.setValue(percentage or 0)
+        self.course_percent.setText(f"{self.course_progress.value()}%")
+        self.course_progress.setToolTip("按已完成的必修内容计算")
         self._recommended = None
         self._states = {}
         self.recommended_label.hide()
@@ -431,14 +443,13 @@ class CoursePage(QWidget):
             self._log_progress_error(course, None, exc)
             self.recommended_label.setText("学习进度暂时无法读取，仍可浏览课程目录。")
             self.recommended_label.show()
-        with QSignalBlocker(self.stage):
-            self.stage.clear()
-            for level in course.levels:
-                title = re.sub(r"^Level\s*\d+\s*[：:]\s*", "", level.title, flags=re.I)
-                self.stage.addItem(f"第 {level.order} 阶段   {title}", level.level_id)
-        self.stage.setEnabled(len(course.levels) > 1)
-        self.stage_arrow.setVisible(len(course.levels) > 1)
-        self._show_target(focus or (self._recommended.lesson_id if self._recommended else None))
+        done = sum(state == "completed" for state in self._states.values())
+        self.course_meta.setText(f"已完成 {done} / {len(days)} 天   ·   共 {course.estimated_sentences} 句"
+                                 if self._states else f"共 {len(days)} 天   ·   {course.estimated_sentences} 句")
+        self.course_progress.setVisible(percentage is not None)
+        self.course_percent.setVisible(percentage is not None)
+        self.locate_button.setVisible(self._recommended is not None)
+        self._build_outline(course, days, focus)
 
     def _show_info(self) -> None:
         course = self._courses.get(self.current_course_id)
@@ -462,77 +473,114 @@ class CoursePage(QWidget):
 
     def _locate_current(self) -> None:
         if self._recommended:
-            self._show_target(self._recommended.lesson_id)
+            self._reset_filters()
+            key = self._recommended.lesson_id
+            self.stages[self._lesson_index[key][0]].header.setChecked(True)
+            self._filter_outline()
+            self._scroll_to(self.lesson_rows[key])
 
-    def _show_target(self, lesson_id: str | None) -> None:
-        course = self._courses[self.current_course_id]
-        index = next((
-            i for i, level in enumerate(course.levels)
-            if any(lesson.lesson_id == lesson_id for unit in level.units for lesson in unit.lessons)
-        ), 0)
-        with QSignalBlocker(self.stage):
-            self.stage.setCurrentIndex(index)
-        self._render_stage(index, focus=lesson_id)
+    def _reset_filters(self) -> None:
+        with QSignalBlocker(self.lesson_search), QSignalBlocker(self.outline_filter):
+            self.lesson_search.clear()
+            self.outline_filter.setCurrentIndex(0)
 
     def _clear_outline(self) -> None:
         self.lesson_rows.clear()
-        self.unit_panels.clear()
-        self._current_panel = None
+        self.stages.clear()
+        self._expanded.clear()
+        self._lesson_index.clear()
+        self._unit_labels.clear()
+        self._reset_filters()
         old = self.outline.takeWidget()
         if old is not None:
             old.hide()
             old.deleteLater()
 
-    def _render_stage(self, index: int, *, focus: str | None = None) -> None:
+    def _build_outline(self, course: Course, days: dict[str, int], focus: str | None) -> None:
         self._clear_outline()
-        course = self._courses.get(self.current_course_id)
-        if not course or not 0 <= index < len(course.levels):
-            return
         content = QWidget()
         content.setObjectName("CourseUnits")
         layout = QVBoxLayout(content)
-        layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(14)
-        level = course.levels[index]
+        layout.setContentsMargins(0, 0, 4, 0)
+        layout.setSpacing(10)
         target = self._recommended
-        initial = None
-        for unit in level.units:
-            panel = UnitPanel(unit)
-            self.unit_panels[unit.unit_id] = panel
+        wanted = focus if focus in days else (target.lesson_id if target else next(iter(days), None))
+        for level in course.levels:
+            lessons = [lesson for unit in level.units for lesson in unit.lessons]
+            completed = sum(self._states.get(lesson.lesson_id) == "completed" for lesson in lessons)
+            title = re.sub(r"^Level\s*\d+\s*[：:]\s*", "", level.title, flags=re.I)
+            panel = StagePanel(f"{level.order:02d}    {title}", completed, len(lessons))
+            self.stages[level.level_id] = panel
             layout.addWidget(panel)
-            if initial is None and unit.lessons:
-                initial = panel
-            for position, lesson in enumerate(unit.lessons):
-                state = self._states.get(lesson.lesson_id, "unknown")
-                current = lesson == target
-                if current:
-                    self._current_panel = panel
-                if (focus and lesson.lesson_id == focus) or (not focus and current):
-                    initial = panel
-                row = LessonRow(
-                    lesson, state, _ITEM_STATUS_TEXT.get(state, "状态不可用"),
-                    first=position == 0, last=position == len(unit.lessons) - 1,
-                    primary=self._start_label if current else "",
-                )
-                self.lesson_rows[lesson.lesson_id] = row
-                row.clicked.connect(partial(self.show_lesson, course.course_id, lesson.lesson_id))
-                if row.action:
-                    mode = "recommended" if current else "review"
-                    row.action.clicked.connect(partial(
-                        self._start_row, course.course_id, lesson.lesson_id, mode
-                    ))
-                panel.rows.addWidget(row)
-            panel.header.toggled.connect(self._update_location)
-            panel.expanded.connect(partial(self._scroll_to, panel.header))
+            panel.header.toggled.connect(partial(self._remember_stage, level.level_id))
+            for unit in level.units:
+                if len(level.units) > 1 and unit.lessons:
+                    caption = QLabel(f"第 {unit.order} 单元   ·   {unit.title}")
+                    caption.setTextFormat(Qt.PlainText)
+                    caption.setProperty("role", "course-meta")
+                    caption.setContentsMargins(16, 8, 8, 5)
+                    caption.setWordWrap(True)
+                    self._unit_labels[unit.unit_id] = caption
+                    panel.rows.addWidget(caption)
+                for lesson in unit.lessons:
+                    key = lesson.lesson_id
+                    state = self._states.get(key, "unknown")
+                    current = lesson == target
+                    row = LessonRow(
+                        lesson, state, _ITEM_STATUS_TEXT.get(state, "状态不可用"),
+                        day_number=days[key], primary=self._start_label if current else "",
+                    )
+                    self.lesson_rows[key] = row
+                    text = " ".join((title, unit.title, lesson.title)).casefold()
+                    self._lesson_index[key] = (level.level_id, unit.unit_id, days[key], text)
+                    row.clicked.connect(partial(self.show_lesson, course.course_id, key))
+                    mode = "recommended" if current else "review" if state == "completed" else "manual"
+                    row.action.clicked.connect(partial(self._start_row, course.course_id, key, mode))
+                    panel.rows.addWidget(row)
+            # Keep a one-day introductory stage in sight, without opening long completed chapters.
+            if any(lesson.lesson_id == wanted for lesson in lessons) or len(lessons) == completed == 1:
+                panel.header.setChecked(True)
+        self.no_match = QLabel("没有匹配的课时，试试其他关键词或切换到全部目录。")
+        self.no_match.setProperty("role", "course-meta")
+        self.no_match.setAlignment(Qt.AlignCenter)
+        self.no_match.setWordWrap(True)
+        self.no_match.hide()
+        layout.addWidget(self.no_match)
         layout.addStretch(1)
         self._size_rows()
         self.outline.setWidget(content)
-        if initial:
-            initial.header.setChecked(True)
-        self._update_location()
-        wanted = focus or (target.lesson_id if target else None)
         if wanted in self.lesson_rows:
             self._scroll_to(self.lesson_rows[wanted])
+
+    def _remember_stage(self, key: str, opened: bool) -> None:
+        if self.lesson_search.text().strip() or self.outline_filter.currentIndex():
+            return
+        if opened:
+            self._expanded.add(key)
+        else:
+            self._expanded.discard(key)
+
+    def _filter_outline(self) -> None:
+        query = self.lesson_search.text().strip().casefold()
+        day = re.fullmatch(r"(?:day|第)?\s*0*(\d{1,6})\s*天?", query)
+        status = self.outline_filter.currentIndex()
+        filtered = bool(query or status)
+        stages, units = set(), set()
+        for key, (level, unit, number, text) in self._lesson_index.items():
+            matches = number == int(day[1]) if day else query in text
+            completed = self._states.get(key) == "completed"
+            visible = matches and (not status or completed == (status == 2))
+            self.lesson_rows[key].setVisible(visible)
+            if visible:
+                stages.add(level)
+                units.add(unit)
+        for key, label in self._unit_labels.items():
+            label.setVisible(key in units)
+        for key, panel in self.stages.items():
+            panel.setVisible(not filtered or key in stages)
+            panel.header.setChecked(key in stages if filtered else key in self._expanded)
+        self.no_match.setVisible(filtered and not stages)
+        self.outline.verticalScrollBar().setValue(0)
 
     def _scroll_to(self, widget: QWidget) -> None:
         def reveal() -> None:
@@ -540,12 +588,6 @@ class CoursePage(QWidget):
                 self.outline.ensureWidgetVisible(widget, 0, 12)
 
         QTimer.singleShot(0, widget, reveal)
-
-    def _update_location(self) -> None:
-        self.locate_button.setVisible(
-            self._recommended is not None
-            and (self._current_panel is None or not self._current_panel.header.isChecked())
-        )
 
     def _start_row(self, course_id: str, lesson_id: str, mode: str) -> None:
         if course_id != self.current_course_id:
@@ -578,7 +620,7 @@ class CoursePage(QWidget):
         unit, lesson = found
         self.current_course_id = course_id
         self.current_lesson_id = lesson_id
-        self.lesson_title_label.setText(f"第 {unit.order} 单元  ·  第 {lesson.day} 天    {lesson.title}")
+        self.lesson_title_label.setText(f"第 {unit.order} 单元  ·  第 {course.lesson_days[lesson_id]} 天    {lesson.title}")
         self.lesson_description_label.setText(lesson.description or "本课暂无补充说明。")
         self.lesson_goals_label.setText(
             "学习目标：\n" + ("\n".join(f"• {goal}" for goal in lesson.learning_goals) or "• 完成本课句子练习")
@@ -635,7 +677,7 @@ class CoursePage(QWidget):
         self.start_lesson_button.setEnabled(has_content)
         if not referenced_ids:
             self.lesson_error_label.setText("本课还没有可学习的句子。")
-        self._configure_capability_buttons(course, lesson, referenced_ids)
+        self._configure_read_aloud(course, lesson, referenced_ids, sentences)
         paragraph = lesson_typing_paragraph(unit, lesson)
         self.paragraph_button.setVisible(bool(paragraph))
         self.paragraph_button.setEnabled(bool(paragraph))
@@ -670,70 +712,40 @@ class CoursePage(QWidget):
                 self.current_course_id, self.current_lesson_id, capability
             )
 
-    def _configure_capability_buttons(
+    def _configure_read_aloud(
         self,
         course: Course,
         lesson: CourseLesson,
         referenced_ids: tuple[str, ...],
+        sentences: dict[str, CourseSentence],
     ) -> None:
-        configured = {activity.activity_type for activity in lesson.activities}
-        found = self._find_lesson(course, lesson.lesson_id)
-        unit = found[0] if found else None
-        sentences = (
-            {item.sentence_id: item for item in unit.sentences}
-            if unit is not None
-            else {}
-        )
-        referenced_sentences = [
-            sentences[sentence_id]
-            for sentence_id in referenced_ids
-            if sentence_id in sentences
-        ]
-        visible = {
-            "tts": "listening" in configured,
-            "vocabulary": any(item.core_words for item in referenced_sentences),
-        }
-        base_labels = {
-            "tts": "朗读",
-            "vocabulary": "查看与收藏单词",
-        }
-        for capability, button in self.capability_buttons.items():
-            button.setText(base_labels[capability])
-            button.setVisible(visible[capability])
-            button.setEnabled(bool(referenced_ids))
-        progress_type = {
-            "tts": "review",
-            "vocabulary": "vocabulary",
-        }
-        if unit is None:
+        button = self.capability_buttons["tts"]
+        button.setText("朗读")
+        listening = any(activity.activity_type == "listening" for activity in lesson.activities)
+        button.setVisible(listening)
+        button.setEnabled(bool(referenced_ids))
+        if not listening:
             return
-        for capability, activity_type in progress_type.items():
-            button = self.capability_buttons[capability]
-            if not visible[capability]:
-                continue
-            configured_ids = {
-                sentence_id
-                for activity in lesson.activities
-                if self._progress_activity_type(activity.activity_type) == activity_type
-                for sentence_id in activity.sentence_ids
-            }
-            target_ids = configured_ids or set(referenced_ids)
-            try:
-                states = [
-                    self.progress.get_activity_progress(
-                        course.course_id,
-                        sentences[sentence_id].stable_key,
-                        activity_type,  # type: ignore[arg-type]
-                    ).status
-                    for sentence_id in target_ids
-                    if sentence_id in sentences
-                ]
-            except Exception as exc:
-                self._log_progress_error(course, lesson, exc)
-                button.setText(button.text().split(" · ")[0] + " · 状态不可用")
-                continue
-            if states and all(state == "completed" for state in states):
-                button.setText(button.text().split(" · ")[0] + " · 已完成")
+        configured_ids = {
+            sentence_id
+            for activity in lesson.activities
+            if self._progress_activity_type(activity.activity_type) == "review"
+            for sentence_id in activity.sentence_ids
+        }
+        try:
+            states = [
+                self.progress.get_activity_progress(
+                    course.course_id, sentences[sentence_id].stable_key, "review"
+                ).status
+                for sentence_id in (configured_ids or set(referenced_ids))
+                if sentence_id in sentences
+            ]
+        except Exception as exc:
+            self._log_progress_error(course, lesson, exc)
+            button.setText("朗读 · 状态不可用")
+            return
+        if states and all(state == "completed" for state in states):
+            button.setText("朗读 · 已完成")
 
     def _sentence_activity_status(
         self,

@@ -1,15 +1,15 @@
-"""Controls for the course index and per-unit learning timeline."""
+"""Controls for the course index and searchable, continuous outline."""
 
 from __future__ import annotations
 
-from PySide6.QtCore import QPointF, Qt, Signal
-from PySide6.QtGui import QColor, QPainter, QPen
+from PySide6.QtCore import QPointF, Qt
+from PySide6.QtGui import QColor, QPainter, QPen, QPolygonF
 from PySide6.QtWidgets import (
     QFrame, QHBoxLayout, QLabel, QProgressBar, QPushButton, QSizePolicy,
     QToolButton, QVBoxLayout, QWidget,
 )
 
-from english_typing_trainer.courses.models import Course, CourseLesson, CourseUnit
+from english_typing_trainer.courses.models import Course, CourseLesson
 from english_typing_trainer.ui.navigation_icons import navigation_icon
 
 
@@ -36,17 +36,16 @@ class CourseListCard(QFrame):
         self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
         self.setProperty("selected", False)
         row = QHBoxLayout(self)
-        row.setContentsMargins(15, 10, 14, 10)
-        row.setSpacing(14)
+        row.setContentsMargins(11, 7, 10, 7)
+        row.setSpacing(10)
         icon, color = _COVERS.get(course.course_id, ("course", "#728c69"))
         tile = QLabel()
-        tile.setFixedSize(44, 44)
+        tile.setFixedSize(34, 34)
         tile.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        tile.setStyleSheet(f"background:{color}; border-radius:10px;")
-        tile.setPixmap(navigation_icon(icon, "#ffffff", 26).pixmap(26, 26))
+        tile.setPixmap(navigation_icon(icon, color, 29).pixmap(29, 29))
         row.addWidget(tile)
         text = QVBoxLayout()
-        text.setSpacing(5)
+        text.setSpacing(4)
         self.title_label = _title(course.title, "course-card-title")
         self.title_label.setWordWrap(True)
         text.addWidget(self.title_label)
@@ -74,26 +73,20 @@ class CourseListCard(QFrame):
             self.update()
 
 
-class _TimelineNode(QWidget):
-    def __init__(self, state: str, current: bool, first: bool, last: bool) -> None:
+class _LessonMark(QWidget):
+    def __init__(self, state: str, current: bool) -> None:
         super().__init__()
         self.setFixedWidth(24)
         self.setObjectName("CourseNode")
         self.state = state
         self.current = current
-        self.first, self.last = first, last
 
     def paintEvent(self, event) -> None:
         x, y = self.width() / 2, self.height() / 2
         center = QPointF(x, y)
         with QPainter(self) as p:
             p.setRenderHint(QPainter.RenderHint.Antialiasing)
-            p.setPen(QPen(QColor("#9fb9ab"), 1.3))
-            radius = 10 if self.current or self.state == "completed" else 7
-            if not self.first:
-                p.drawLine(QPointF(x, 0), QPointF(x, y - radius))
-            if not self.last:
-                p.drawLine(QPointF(x, y + radius), QPointF(x, self.height()))
+            radius = 10
             if self.state == "completed":
                 p.setPen(Qt.PenStyle.NoPen)
                 p.setBrush(QColor("#00a86b"))
@@ -109,7 +102,7 @@ class _TimelineNode(QWidget):
                 p.drawEllipse(center, radius, radius)
                 p.setPen(Qt.PenStyle.NoPen)
                 p.setBrush(jade)
-                p.drawEllipse(center, radius - 3, radius - 3)
+                p.drawPolygon(QPolygonF([QPointF(x-3, y-5), QPointF(x+5, y), QPointF(x-3, y+5)]))
             else:
                 p.setPen(QPen(QColor("#9ab1a4"), 1.7))
                 p.drawEllipse(center, radius, radius)
@@ -120,14 +113,14 @@ class LessonRow(QToolButton):
 
     def __init__(
         self, lesson: CourseLesson, state: str, status: str, *,
-        first: bool, last: bool, primary: str,
+        day_number: int, primary: str,
     ) -> None:
         super().__init__()
         self.setObjectName("CourseLesson")
         self.setProperty("current", bool(primary))
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-        label = f"第 {lesson.day} 天"
+        label = f"第 {day_number} 天"
         self.setAccessibleName(f"{label} {lesson.title}，{status}，查看详情")
         self.setToolTip(
             f"{lesson.title} · {status}\n新句 {len(lesson.new_sentence_ids)}  ·  "
@@ -135,41 +128,30 @@ class LessonRow(QToolButton):
         )
         layout = QHBoxLayout(self)
         layout.setContentsMargins(12, 0, 14, 0)
-        layout.setSpacing(16)
-        layout.addWidget(_TimelineNode(state, bool(primary), first, last))
+        layout.setSpacing(12)
+        layout.addWidget(_LessonMark(state, bool(primary)))
         day = QLabel(label)
         day.setProperty("role", "course-day")
-        day.setMinimumWidth(57)
+        day.setMinimumWidth(63)
         layout.addWidget(day)
         self.title_label = _title(lesson.title, "course-lesson-title")
         layout.addWidget(self.title_label, 1)
-        self.action = None
-        if primary or state == "completed":
-            self.action = QPushButton(primary or "复习")
-            self.action.setObjectName("CourseStart" if primary else "CourseLink")
-            self.action.setAccessibleName(f"{primary or '复习'} · {lesson.title}")
-            self.action.setCursor(Qt.CursorShape.PointingHandCursor)
-            layout.addWidget(self.action)
-        else:
-            # Reused sentences can give future lessons partial credit. Only
-            # the recommended lesson is highlighted as the current one.
-            if state not in {"not_started", "in_progress"}:
-                badge = QLabel(status)
-                badge.setProperty("role", "course-meta")
-                layout.addWidget(badge)
-            arrow = QLabel()
-            arrow.setPixmap(navigation_icon("chevron-right", "#728c69", 17).pixmap(17, 17))
-            layout.addWidget(arrow)
+        verb = primary or ("复习" if state == "completed" else "开始")
+        self.action = QPushButton(verb)
+        self.action.setObjectName("CourseStart" if primary else "CourseLink")
+        self.action.setAccessibleName(f"{verb} · {lesson.title}")
+        self.action.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.action.setEnabled(bool(lesson.new_sentence_ids or lesson.review_sentence_ids
+                                    or any(a.sentence_ids for a in lesson.activities)))
+        layout.addWidget(self.action)
         for i in range(layout.count()):
             child = layout.itemAt(i).widget()
             if child is not self.action:
                 child.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
 
 
-class UnitPanel(QFrame):
-    expanded = Signal()
-
-    def __init__(self, unit: CourseUnit) -> None:
+class StagePanel(QFrame):
+    def __init__(self, title: str, completed: int, total: int) -> None:
         super().__init__()
         self.setObjectName("CourseUnit")
         layout = QVBoxLayout(self)
@@ -179,26 +161,24 @@ class UnitPanel(QFrame):
         self.header.setObjectName("CourseUnitHeader")
         self.header.setCheckable(True)
         self.header.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.header.setEnabled(bool(unit.lessons))
+        self.header.setEnabled(bool(total))
         self.header.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-        title = f"第 {unit.order} 单元    {unit.title}"
-        if not unit.lessons:
-            title += "  ·  内容待补充"
         self.header.setAccessibleName(title)
-        self.header.setToolTip(unit.description or title)
+        self.header.setToolTip(title)
         heading = QHBoxLayout(self.header)
-        heading.setContentsMargins(18, 0, 16, 0)
-        label = _title(title, "course-unit-title")
-        label.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
-        heading.addWidget(label, 1)
+        heading.setContentsMargins(14, 0, 16, 0)
+        heading.setSpacing(14)
         self.chevron = QLabel()
-        self.chevron.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
-        heading.addWidget(self.chevron)
+        self.label = _title(title, "course-unit-title")
+        self.count = QLabel(f"{completed} / {total}" if total else "内容待补充")
+        for child in (self.chevron, self.label, self.count):
+            child.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+            heading.addWidget(child, int(child is self.label))
         layout.addWidget(self.header)
         self.body = QWidget()
         self.body.setObjectName("CourseUnitBody")
         self.rows = QVBoxLayout(self.body)
-        self.rows.setContentsMargins(6, 6, 6, 6)
+        self.rows.setContentsMargins(1, 0, 1, 1)
         self.rows.setSpacing(0)
         layout.addWidget(self.body)
         self.header.toggled.connect(self._toggle)
@@ -206,7 +186,5 @@ class UnitPanel(QFrame):
 
     def _toggle(self, expanded: bool) -> None:
         self.body.setVisible(expanded)
-        icon = "chevron-up" if expanded else "chevron-down"
+        icon = "chevron-down" if expanded else "chevron-right"
         self.chevron.setPixmap(navigation_icon(icon, "#728c69", 18).pixmap(18, 18))
-        if expanded:
-            self.expanded.emit()
