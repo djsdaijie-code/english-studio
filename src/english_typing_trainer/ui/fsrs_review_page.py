@@ -1,18 +1,19 @@
 from __future__ import annotations
 
-import re
 from html import escape
 from PySide6.QtCore import QSize, Qt, Signal, QTimer
-from PySide6.QtGui import QColor, QKeyEvent, QKeySequence, QShortcut, QTextCharFormat, QTextCursor
+from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (
-    QFrame, QHBoxLayout, QLabel, QProgressBar, QPushButton, QScrollArea, QVBoxLayout, QWidget,
+    QFrame, QGridLayout, QSizePolicy, QHBoxLayout, QLabel, QProgressBar, QPushButton, QScrollArea, QVBoxLayout, QWidget,
 )
 
 from english_typing_trainer.ui.controls import ChoiceBox
 from english_typing_trainer.ui.segmented_control import SegmentedControl
 from english_typing_trainer.ui.navigation_icons import navigation_icon
 from english_typing_trainer.models.fsrs_review import ReviewQueueItem
-from english_typing_trainer.ui.practice_view import PracticeInputEdit
+from english_typing_trainer.services.vocabulary_learning import DICTIONARY_PUNCTUATION
+from english_typing_trainer.ui.recall_widgets import Option, RecallInput, SoundWave
+from english_typing_trainer.services.adaptive_review import ReviewExpired, choices, clean_meaning, word_pattern
 
 
 class FsrsReviewPage(QWidget):
@@ -21,7 +22,9 @@ class FsrsReviewPage(QWidget):
     play_requested = Signal()
     back_requested = Signal()
     review_finished = Signal()
-    rating_requested = Signal(int, str)
+    rated = Signal()
+    stop_requested = Signal()
+    reload_requested = Signal()
     defer_requested = Signal(int)
     learning_activity = Signal(str, object)
 
@@ -29,11 +32,8 @@ class FsrsReviewPage(QWidget):
         super().__init__(parent)
         self.items: list[ReviewQueueItem] = []
         self.index = 0
-        self.typed = ""
-        self.errors = 0
-        self._revealed = False
-        self._deferred = 0
-        self._skipped = 0
+        self.attempt = None
+        self._busy = False
         self._build()
 
     def _build(self):
@@ -86,9 +86,6 @@ class FsrsReviewPage(QWidget):
         self.progress.setFixedHeight(10)
         self.progress.setTextVisible(False)
         layout.addWidget(self.progress)
-        self.position = QLabel()
-        self.position.setProperty("role","subtitle")
-        layout.addWidget(self.position)
         scroll = QScrollArea()
         scroll.setFrameShape(QFrame.NoFrame)
         scroll.setWidgetResizable(True)
@@ -102,289 +99,525 @@ class FsrsReviewPage(QWidget):
         body.setContentsMargins(10,6,10,6)
         body.setSpacing(9)
         body.addStretch()
-        self.kind = QLabel()
-        self.kind.setObjectName("StudyKind")
-        body.addWidget(self.kind,alignment=Qt.AlignHCenter)
+        self.scope.setFocusPolicy(Qt.ClickFocus)
+        self.defer_button.setFocusPolicy(Qt.NoFocus)
+        self.skip_button.setFocusPolicy(Qt.NoFocus)
+        self._build_exercise(body)
+        layout.addWidget(scroll, 1)
+        root.addWidget(card, 1)
+        self.shortcuts = []
+        for key in ("A", "B", "C", "D", "Space"):
+            shortcut = QShortcut(QKeySequence(key), self)
+            shortcut.setContext(Qt.WidgetWithChildrenShortcut)
+            shortcut.setAutoRepeat(False)
+            shortcut.activated.connect(lambda k=key: self._shortcut(k))
+            shortcut.setEnabled(False)
+            self.shortcuts.append(shortcut)
+
+    def _build_exercise(self, body):
+        main = QWidget()
+        main.setObjectName("StudyCanvas")
+        main.setMaximumWidth(860)
+        main.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Maximum)
+        centered = QHBoxLayout()
+        centered.addStretch()
+        centered.addWidget(main, 1)
+        centered.addStretch()
+        body.addLayout(centered)
+        body.addStretch()
+        self.exercise = main
+        box = QVBoxLayout(main)
+        box.setContentsMargins(10, 0, 10, 0)
+        box.setSpacing(12)
+
+        def label(size=17, bold=False):
+            obj = QLabel()
+            obj.setAlignment(Qt.AlignCenter)
+            obj.setWordWrap(True)
+            obj.setTextFormat(Qt.PlainText)
+            obj.setStyleSheet(f"font-size:{size}px;font-weight:{'700' if bold else '400'};background:transparent;")
+            return obj
+
+        def button(name, action, style="RecallHelp"):
+            btn = QPushButton(name)
+            btn.setObjectName(style)
+            btn.setFocusPolicy(Qt.NoFocus)
+            btn.setCursor(Qt.PointingHandCursor)
+            btn.clicked.connect(action)
+            return btn
+
+        self.kind = button("", lambda: None, "RecallKind")
+        self.kind.setAttribute(Qt.WA_TransparentForMouseEvents)
+        self.kind.setIconSize(QSize(21,21))
+        box.addWidget(self.kind, alignment=Qt.AlignHCenter)
         line = QHBoxLayout()
         line.addStretch()
-        self.prompt = QLabel()
-        self.prompt.setMaximumWidth(760)
+        self.prompt = label()
         line.addWidget(self.prompt)
-        self.audio = QPushButton()
-        self.audio.setIcon(navigation_icon("audio",size=25))
-        self.audio.setIconSize(QSize(25,25))
-        self.audio.setFixedSize(46,46)
-        self.audio.setObjectName("StudyAudio")
+        self.audio = button("", self._play, "RecallSmall")
+        self.audio.setFixedSize(50,50)
+        self.audio.setIconSize(QSize(29,29))
         self.audio.setAccessibleName("朗读单词")
-        self.audio.clicked.connect(self.play_requested.emit)
         line.addWidget(self.audio)
         line.addStretch()
-        body.addLayout(line)
-        self.phonetic = QLabel()
-        self.phonetic.setProperty("role", "subtitle")
-        self.phonetic.setStyleSheet("font-size:25px;")
-        self.context = QLabel()
-        self.context.setStyleSheet("font-size:32px;")
-        self.origin = QLabel()
+        box.addLayout(line)
+        self.phonetic = label(23, True)
+        self.phonetic.setProperty("role","subtitle")
+        self.meaning = label(25, True)
+        self.wave = SoundWave()
+        self.wave.button.clicked.connect(self._play)
+        self.sound_hint = label(17)
+        self.sound_hint.setProperty("role","subtitle")
+        self.sound_hint.setText("按空格键再听一次")
+        for widget in (self.phonetic, self.meaning, self.wave, self.sound_hint):
+            box.addWidget(widget)
+        self.example = QFrame()
+        self.example.setObjectName("RecallExample")
+        examples = QVBoxLayout(self.example)
+        examples.setContentsMargins(14, 12, 14, 12)
+        self.context = label(28)
+        self.context.setTextFormat(Qt.RichText)
+        self.translation = label(20)
+        self.translation.setProperty("role","subtitle")
+        examples.addWidget(self.context)
+        examples.addWidget(self.translation)
+        box.addWidget(self.example)
+        self.origin = label(14)
         self.origin.setProperty("role","subtitle")
-        self.origin.setStyleSheet("font-size:17px;")
-        for label in (self.prompt, self.phonetic, self.context, self.origin):
-            label.setTextFormat(Qt.PlainText)
-            label.setAlignment(Qt.AlignCenter)
-            label.setWordWrap(True)
-        body.addWidget(self.phonetic)
-        body.addWidget(self.context)
-        body.addWidget(self.origin)
-        self.input = PracticeInputEdit()
-        self.input.setObjectName("WordLearningInput")
-        self.input.setFixedSize(550,62)
-        self.input.setLineWrapMode(PracticeInputEdit.LineWrapMode.NoWrap)
-        self.input.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        self.input.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        self.input.key_received.connect(self._key)
-        body.addWidget(self.input, alignment=Qt.AlignHCenter)
-        self.feedback = QLabel()
-        self.feedback.setTextFormat(Qt.PlainText)
-        self.feedback.setWordWrap(True)
-        self.feedback.setAlignment(Qt.AlignCenter)
-        self.feedback.setStyleSheet("font-size:21px;font-weight:600;")
-        body.addWidget(self.feedback)
-        body.addStretch()
-        layout.addWidget(scroll,1)
-        self.reveal = QPushButton("显示答案")
-        self.reveal.setObjectName("StudyStart")
-        self.reveal.setMinimumSize(265,56)
-        self.reveal.setStyleSheet("font-size:22px;")
-        self.reveal.clicked.connect(self._reveal)
-        self.hint = QLabel("按空格键显示答案")
+        box.addWidget(self.origin)
+        self.feedback = label(17, True)
+        box.addWidget(self.feedback)
+        self.copy_row = QWidget()
+        self.copy_row.setObjectName("StudyCanvas")
+        row = QHBoxLayout(self.copy_row)
+        row.setContentsMargins(2, 0, 2, 0)
+        self.instruction = label(17, True)
+        self.counter = label(17, True)
+        row.addWidget(self.instruction)
+        row.addStretch()
+        row.addWidget(self.counter)
+        box.addWidget(self.copy_row)
+        self.input = RecallInput()
+        self.input.returnPressed.connect(self._submit)
+        self.input.replay.connect(self._play)
+        self.input.textEdited.connect(self._activity)
+        box.addWidget(self.input)
+        self.options = []
+        grid = QGridLayout()
+        grid.setSpacing(14)
+        for i, letter in enumerate("ABCD"):
+            option = Option(letter)
+            option.clicked.connect(lambda checked=False, index=i: self._choose(index))
+            self.options.append(option)
+            grid.addWidget(option, i//2, i%2)
+        grid.setColumnStretch(0, 1)
+        grid.setColumnStretch(1, 1)
+        box.addLayout(grid)
+        helpers = QHBoxLayout()
+        self.listen = button("再听一次", self._play)
+        self.letter = button("提示下一个字母", self._letter)
+        self.unknown = button("我不会", self._wrong)
+        for obj in (self.listen, self.letter, self.unknown):
+            helpers.addWidget(obj, 1)
+        box.addLayout(helpers)
+        self.confirm = button("确认输入", self._submit, "StudyStart")
+        self.confirm.setIcon(navigation_icon("return","#ffffff",24))
+        self.confirm.setIconSize(QSize(24,24))
+        self.confirm.setLayoutDirection(Qt.RightToLeft)
+        self.confirm.setMinimumSize(285, 48)
+        self.confirm.setStyleSheet("font-size:21px;")
+        box.addWidget(self.confirm, alignment=Qt.AlignHCenter)
+        self.help_button = button("", self._help, "RecallLink")
+        box.addWidget(self.help_button, alignment=Qt.AlignHCenter)
+        self.hint = label(16)
         self.hint.setProperty("role","subtitle")
-        layout.addWidget(self.reveal,alignment=Qt.AlignHCenter)
-        layout.addWidget(self.hint,alignment=Qt.AlignHCenter)
-        self.ratings = QHBoxLayout()
-        self.ratings.addStretch()
-        self.rating_buttons = []
-        for text, value in (("忘记了","again"),("困难","hard"),("记得","good"),("很熟","easy")):
-            button = QPushButton(text)
-            button.setMinimumWidth(120)
-            button.setProperty("variant","primary" if value=="good" else "home-outline")
-            button.clicked.connect(lambda checked=False, rating=value: self._rate(rating))
-            self.ratings.addWidget(button)
-            self.rating_buttons.append(button)
-        self.ratings.addStretch()
-        layout.addLayout(self.ratings)
-        self.finish = QPushButton("返回生词")
-        self.finish.setProperty("variant","home-outline")
-        self.finish.clicked.connect(self.back_requested.emit)
-        layout.addWidget(self.finish,alignment=Qt.AlignHCenter)
-        root.addWidget(card,1)
-        for btn in (self.reveal,self.audio,self.defer_button,self.skip_button):
-            btn.setFocusPolicy(Qt.NoFocus)
-        self.space = QShortcut(QKeySequence(Qt.Key_Space),self)
-        self.space.setContext(Qt.WidgetWithChildrenShortcut)
-        self.space.activated.connect(self._reveal)
-        self.space.setAutoRepeat(False)
+        box.addWidget(self.hint)
+        self.finish = button("返回生词", self.back_requested.emit, "StudyStart")
+        box.addWidget(self.finish, alignment=Qt.AlignHCenter)
 
-    def load_queue(self, items, *, state=None, sources=None):
+    def load_queue(self, items, *, state, books, adaptive):
         self.tabs.set_value("review")
-        self.finish.setText("返回生词")
         self.state = state
-        self.offset = state.rated if state else 0
-        self.sources = sources or {}
+        self.offset = state.rated
+        self.books = books
+        self.adaptive = adaptive
         self.items = list(items)
-        self.index = self._deferred = self._skipped = 0
-        self.progress.setRange(0, max(1,self.offset+len(items)+(state.deferred if state else 0)))
+        self.index = 0
+        self.progress.setRange(0, max(1, self.offset+len(items)+state.deferred))
         self._load_current()
-
-    def refresh_counts(self, state):
-        self.state = state
-        self.counts.setText(f"待复习 {state.due} 张   ·   新卡 {state.new} 张" +
-                            (f"   ·   稍后 {state.deferred} 张" if state.deferred else ""))
 
     @property
     def current(self):
         return self.items[self.index] if self.index < len(self.items) else None
 
+    def refresh_counts(self, state):
+        self.state = state
+
     def _load_current(self):
-        item = self.current
-        self.typed = ""
-        self.errors = 0
-        self._revealed = False
-        self.input.clear()
-        self.feedback.clear()
-        self.feedback.hide()
-        self.origin.clear()
-        self.phonetic.clear()
-        self.context.setTextFormat(Qt.PlainText)
-        self.audio.hide()
-        self.finish.setVisible(not item)
-        for button in self.rating_buttons:
-            button.hide()
-        for button in (self.defer_button,self.skip_button,self.hint,self.reveal):
-            button.setVisible(bool(item))
-        self.space.setEnabled(bool(item and item.card.card_type=="meaning"))
-        self.input.hide()
-        self.progress.setValue(min(self.offset+self.index+1,self.progress.maximum()))
+        self.stop_requested.emit()
         self.scroll.verticalScrollBar().setValue(0)
+        self.notice = ""
+        self.audio_failed = False
+        self.audio_pending = False
+        self.sound_hint.setText("按空格键再听一次")
+        self._busy = False
+        item = self.current
+        self.attempt = None
         if not item:
-            rated = self.index-self._deferred-self._skipped
-            self.position.setText(f"共 {len(self.items)} 张")
-            self.kind.setText("本轮复习已结束")
-            self.prompt.setStyleSheet("font-size:32px;font-weight:bold")
-            self.prompt.setText(f"已评分 {rated} 张")
-            self.context.setText(f"稍后复习 {self._deferred} 张 · 跳过 {self._skipped} 张")
-            if self.state:
-                state = self.state
-                self.kind.setText("今日复习已完成" if state.done and state.rated else
-                                  "今日无需复习" if state.done else "本轮结束")
-                self.prompt.setText(f"已评分 {state.rated} 张")
-                self.context.setText(state.detail if not state.done else "可以返回学习本继续自由练习")
-                self.position.setText(f"已评分 {state.rated} / {state.rated+state.available+state.deferred} 张")
-                self.progress.setValue(state.rated)
-                self.finish.setText("继续复习" if state.available else "返回生词")
+            self._render()
             self.review_finished.emit()
             return
-        self.position.setText(f"第 {self.offset+self.index+1} / {self.progress.maximum()} 张")
-        spelling = item.card.card_type == "spelling"
-        self.kind.setText("回忆拼写" if spelling else "回忆词义")
-        source = self.sources.get(item.context.id) if item.context else None
-        sentence = (item.context.source_sentence or item.context.example_en) if item.context else ""
-        self._sentence = sentence
-        self._source = source
-        self._meaning = (item.context.contextual_meaning_zh if item.context else "") or (source.meaning if source else "")
-        self._pattern = re.compile(r"(?<![a-z])"+re.escape(item.target_word).replace("'", "['‘’]").replace(r"\-", "[-–—]")+r"(?![a-z])", re.I)
-        self.reveal.setText("显示答案")
-        if spelling:
-            self.prompt.setStyleSheet("font-size:30px;font-weight:bold;")
-            masked = self._pattern.sub("___", sentence)
-            hint = self._meaning if self._meaning and not self._pattern.search(self._meaning) else ""
-            self.prompt.setText(hint or "补全原句中的单词" if masked != sentence else hint or "试着回忆拼写")
-            self.context.setText(masked if masked != sentence else "")
-            self.input.setEnabled(True)
-            self.input.show()
-            self.input.setPlaceholderText(f"输入英文原词形，区分大小写，共 {len(item.target_word)} 个字符")
-            self.hint.setText("直接输入拼写，或按空格键显示答案")
-            QTimer.singleShot(0,self,self.input.setFocus)
-        else:
-            self._show_word(item)
-            self.hint.setText("按空格键显示答案")
-            QTimer.singleShot(0,self,self.setFocus)
+        row = self.books.by_id[item.entry.id]
+        self.word = item.target_word.translate(DICTIONARY_PUNCTUATION)
+        self.pattern = word_pattern(self.word)
+        ctx = item.context
+        source = next((s for s in row["sources"] if ctx and s.context_id == ctx.id), row["sources"][0])
+        self.sentence = source.text or (ctx.source_sentence or ctx.example_en if ctx else "")
+        self.zh = source.translation or (ctx.example_zh if ctx and ctx.example_en == self.sentence else "")
+        if ctx and not source.book.startswith("course:") and ctx.example_en and ctx.example_en != self.sentence:
+            self.zh = ""
+        self.source = source
+        self.gloss = clean_meaning(source.meaning, self.word)
+        if not self.gloss:
+            self.gloss = next((m for s in row["sources"] if (m := clean_meaning(s.meaning, self.word))), "")
+        try:
+            self.attempt = self.adaptive.begin(item, row["ids"])
+        except ReviewExpired:
+            self.reload_requested.emit()
+            return
+        a = self.attempt
+        if not a.wrong:
+            self._select_stage()
+        if self._save():
+            self._render()
+            if a.stage != 3 or a.wrong:
+                self._play()
 
-    def _show_word(self,item):
-        word = item.target_word
-        self.prompt.setStyleSheet(f"font-size:{max(26,min(90,760//max(1,len(word))))}px;font-weight:700;")
-        self.prompt.setText(word)
-        self.phonetic.setText(item.entry.phonetic or "")
-        self.audio.show()
-        self.origin.setText(f"来自「{self._source.title}」" if self._source else "")
-        if item.card.card_type == "meaning":
-            color = "#86dfaa" if self.palette().window().color().lightness()<128 else "#14783e"
-            pieces = []
+    def _select_stage(self):
+        a = self.attempt
+        # Keep spelling challenges answerable, including phrases and missing context.
+        if a.stage == 5 and (" " in self.word or self.word != self.word.lower()):
+            self._fallback("保留来源中的大小写和空格，先看词跟打")
+        if a.stage >= 3 and not self.gloss:
+            self._fallback("暂无可靠释义，先看词跟打")
+        if a.stage == 3 and len(self.gloss) > 16:
+            self._fallback("释义较长，先结合原句跟打")
+        if a.stage in (2,3):
+            self.answers = choices(self.word, self.gloss, a.stage, a.seed, self.books.entries,
+                                   self.current.entry.phonetic)
+            if not self.answers:
+                self._fallback("没有足够的不同选项，先看词跟打")
+        if a.stage == 4 and (not 2 <= len(self.word) <= 18 or " " in self.word):
+            self._fallback("这条表达更适合跟打")
+
+    def _fallback(self, message):
+        a = self.attempt
+        a.stage = 1
+        a.fallback = True
+        self.notice = message
+
+    def _save(self):
+        try:
+            self.adaptive.save(self.attempt)
+            return True
+        except ReviewExpired:
+            self.reload_requested.emit()
+            return False
+
+    def _render(self):
+        a = self.attempt
+        stage = (1 if a.wrong else a.stage) if a else 0
+        choice = stage in (2, 3)
+        self.input.prepare("")
+        self.feedback.setText(self.notice)
+        self.feedback.setVisible(bool(self.notice))
+        self.feedback.setProperty("role","subtitle")
+        self.defer_button.setVisible(bool(a))
+        self.skip_button.setVisible(bool(a))
+        self.finish.setVisible(not a)
+        self.copy_row.setVisible(stage == 1)
+        self.input.setVisible(stage in (1,4,5))
+        self.confirm.setVisible(stage in (1,4,5))
+        self.help_button.setVisible(choice or stage == 5)
+        self.hint.setVisible(stage in (1,2,3,4))
+        self.audio.setVisible(stage in (1,3,4))
+        self.wave.setVisible(stage in (2,5))
+        self.sound_hint.setVisible(stage in (2,5))
+        for obj in (self.listen, self.letter, self.unknown):
+            obj.setVisible(stage == 4)
+        for option in self.options:
+            option.setVisible(choice)
+            option.setEnabled(True)
+        for shortcut in self.shortcuts:
+            shortcut.setEnabled(choice)
+        for label in (self.phonetic, self.meaning, self.origin, self.translation, self.context):
+            label.clear()
+            label.hide()
+        self.example.hide()
+        if not a:
+            state = self.state
+            self.kind.hide()
+            self.counts.setText(f"已复习 {state.rated} / {state.rated+state.available+state.deferred} 词")
+            self.progress.setValue(state.rated)
+            self.prompt.setStyleSheet("font-size:32px;font-weight:700;")
+            self.prompt.setText("今日复习已完成" if state.done and state.rated else
+                                "今日无需复习" if state.done else "本轮结束")
+            self.feedback.setText(state.detail)
+            self.feedback.show()
+            self.finish.setText("继续复习" if state.available else "返回生词")
+            return
+        position = self.offset+self.index+1
+        self.counts.setText(f"第 {position} / {self.progress.maximum()} 词")
+        self.progress.setValue(position)
+        self.kind.show()
+        dark = self.palette().window().color().lightness()<128
+        green = "#99edc3" if dark else "#116c35"
+        names = ("", "看词跟打", "听音选词", "看词选义", "辅助拼写", "独立拼写")
+        icon = ("", "typing", "headset", "reading", "bulb", "typing")[stage]
+        self.kind.setText("纠错跟打" if a.wrong else f"阶段 {stage}  ·  {names[stage]}")
+        self.kind.setIcon(navigation_icon(icon,green,21))
+        for obj, symbol in ((self.audio,"audio"), (self.listen,"audio"), (self.letter,"bulb"), (self.unknown,"help")):
+            obj.setIcon(navigation_icon(symbol,green,23))
+        headline = self.word if stage in (1,3) else "你听到的是哪个单词？" if stage == 2 else self.gloss
+        size = 90 if stage in (1,3) else 38 if stage == 2 else 59
+        width = sum(1 if ord(c)>255 else .64 for c in headline)
+        size = max(22,min(size,int(680/max(1,width))))
+        self._headline_size = size
+        self._fit_exercise()
+        self.prompt.setText(headline)
+        if stage in (1,3):
+            phonetic = self.current.entry.phonetic if self.current.entry.display_word.casefold()==self.word.casefold() else ""
+            self.phonetic.setText(phonetic)
+            self.phonetic.setVisible(bool(phonetic))
+            pos = (self.current.context.contextual_part_of_speech if self.current.context else "") or self.current.entry.primary_part_of_speech
+            gloss = (pos+" " if pos and not self.gloss.startswith(pos) else "") + self.gloss
+            self.meaning.setText("请选择正确的中文意思" if stage == 3 else gloss or "暂无中文释义")
+            self.meaning.show()
+        if stage in (1,4):
+            self._example(stage,green)
+        if choice:
+            for option, value in zip(self.options,self.answers):
+                option.set_option(value)
+            self.help_button.setText("我不知道")
+            self.hint.setText("按 A / B / C / D 选择")
+        elif stage == 1:
+            self.instruction.setText("请对照正确答案跟打" if a.wrong else "请照着单词输入")
+            self.counter.setText(f"跟打 {a.copies+1} / 3")
+            self.input.prepare(self.word, placeholder=self.word)
+        elif stage == 4:
+            self.input.prepare(self.word, prefix=self.word[:1+a.hints])
+            self.letter.setEnabled(1+a.hints < len(self.word))
+        else:
+            self.input.prepare(self.word, placeholder="请输入英文单词")
+            self.help_button.setText("想不起来？切换到辅助拼写")
+        if not choice:
+            self.confirm.setText("确认输入" if stage == 1 else "检查拼写")
+            self.hint.setText("按 Enter 确认")
+        self._focus()
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if self.attempt:
+            self._fit_exercise()
+
+    def _fit_exercise(self):
+        compact = self.height() < 750
+        self.exercise.layout().setSpacing(4 if compact else 13)
+        size = min(self._headline_size, 52) if compact else self._headline_size
+        self.prompt.setStyleSheet(f"font-size:{size}px;font-weight:700;")
+
+    def _example(self, stage, color):
+        if stage == 1:
+            parts = []
             end = 0
-            for match in self._pattern.finditer(self._sentence):
-                pieces.extend([escape(self._sentence[end:match.start()]), f'<b style="color:{color}">{escape(match[0])}</b>'])
+            for match in self.pattern.finditer(self.sentence):
+                parts.extend([escape(self.sentence[end:match.start()]), f'<b style="color:{color}">{escape(match[0])}</b>'])
                 end = match.end()
-            self.context.setTextFormat(Qt.RichText)
-            self.context.setText("".join(pieces)+escape(self._sentence[end:]))
+            text = "".join(parts)+escape(self.sentence[end:])
         else:
-            self.context.setText(self._sentence)
+            text = escape(self.pattern.sub("______",self.sentence)) if self.pattern.search(self.sentence) else ""
+        self.context.setText(text)
+        self.context.setVisible(bool(text))
+        zh = self.zh if stage == 1 or not self.pattern.search(self.zh) else ""
+        self.translation.setText(zh)
+        self.translation.setVisible(bool(zh))
+        self.example.setVisible(bool(text))
+        if stage == 1 and self.source.book not in ("daily","other"):
+            self.origin.setText("来自「"+self.source.label+"」")
+            self.origin.show()
 
-    def _key(self, event: QKeyEvent) -> None:
-        item = self.current
-        if item is None or item.card.card_type != "spelling" or self._revealed:
-            return
-        if event.key() == Qt.Key.Key_Backspace:
-            if self.typed:
-                self.typed = self.typed[:-1]
-                self._render()
-                self.learning_activity.emit("typing_activity", item.entry.id)
-            return
-        if event.key() == Qt.Key_Space and (not self.typed or " " not in item.target_word):
-            if not event.isAutoRepeat():
-                self._reveal()
-            return
-        text = event.text()
-        if len(text) != 1 or not text.isprintable() or (text.isspace() and " " not in item.target_word):
-            return
-        self.learning_activity.emit("typing_activity", item.entry.id)
-        self.typed += text
-        expected = item.target_word
-        index = len(self.typed) - 1
-        if index >= len(expected) or text != expected[index]:
-            self.errors += 1
-        self._render()
-        if len(self.typed) >= len(expected):
-            self._reveal()
+    def _focus(self):
+        if self.isVisible():
+            (self if self.input.isHidden() else self.input).setFocus()
+            QTimer.singleShot(0, self, self._ensure_input)
 
-    def _render(self) -> None:
-        item = self.current
-        if item is None:
-            return
-        expected = item.target_word
-        cursor = QTextCursor(self.input.document())
-        self.input.clear()
-        for index, character in enumerate(self.typed):
-            fmt = QTextCharFormat()
-            if index >= len(expected) or character != expected[index]:
-                fmt.setForeground(QColor("#c74444"))
-                fmt.setBackground(QColor("#fee2e2"))
-            cursor.insertText(character, fmt)
-        cursor.movePosition(QTextCursor.MoveOperation.End)
-        self.input.setTextCursor(cursor)
-        self.input.ensureCursorVisible()
+    def _ensure_input(self):
+        if self.input.isVisible() and self.input.hasFocus():
+            self.scroll.ensureWidgetVisible(self.input, 0, 14)
 
-    def _reveal(self) -> None:
-        item = self.current
-        if item is None or self._revealed:
+    def _activity(self, *_):
+        if self.current:
+            self.learning_activity.emit("typing_activity", self.current.entry.id)
+
+    def _shortcut(self, key):
+        if key == "Space":
+            self._play()
+        else:
+            self._choose("ABCD".index(key))
+
+    def _play(self):
+        if self.current and self.isVisible() and not self.audio_pending:
+            self.play_requested.emit()
+
+    def set_state(self, state, message=""):
+        """Speech control used by the shared player; failures never open a dialog."""
+        a = self.attempt
+        if not a or not self.isVisible():
             return
-        self._revealed = True
-        self.space.setEnabled(False)
-        self.hint.hide()
+        if state in ("loading", "playing", "error"):
+            self.audio_pending = state == "loading"
+            if a.stage == 2 and not a.wrong:
+                for option in self.options:
+                    option.setEnabled(not self.audio_pending)
+        if state == "playing":
+            self.audio_failed = False
+            self.sound_hint.setText("按空格键再听一次")
+        elif state == "loading":
+            self.sound_hint.setText("正在准备发音…")
+        elif state == "error":
+            self.audio_failed = True
+            self.sound_hint.setText("暂时无法播放，可切换到辅助拼写")
+            if not a.wrong and a.stage == 2:
+                self._fallback("暂时无法播放，改为看词跟打，保留原阶段")
+                if self._save():
+                    self._render()
+            elif not a.wrong and a.stage == 4:
+                self._message("发音不可用，可点提示查看下一个字母")
+            elif not a.wrong and a.stage in (1,3):
+                self._message("暂时无法播放，可继续练习")
+
+    def _message(self, text):
+        self.feedback.setText(text)
         self.feedback.show()
-        self._show_word(item)
-        if item.card.card_type == "spelling":
-            self.input.setEnabled(False)
-            self.input.setVisible(bool(self.typed))
-            if len(self.typed) < len(item.target_word):
-                self.learning_activity.emit("spelling_revealed", item.entry.id)
-            if item.context and item.context.source_sentence:
-                self.context.setText(item.context.source_sentence)
-            if self.typed == item.target_word:
-                self.feedback.setText("拼写正确，请选择熟悉程度。")
-            else:
-                self.feedback.setText(f"标准拼写为 {item.target_word}")
+
+    def _choose(self, index):
+        a = self.attempt
+        if not a or self._busy or a.wrong or a.stage not in (2,3):
+            return
+        if self.audio_pending and a.stage == 2:
+            return
+        expected = self.word if a.stage == 2 else self.gloss
+        if self.answers[index] == expected:
+            self._complete()
         else:
-            self.learning_activity.emit("meaning_revealed", item.entry.id)
-            meaning = self._meaning
-            self.feedback.setText(meaning or "暂无中文讲解，可根据来源句自评。")
-        self.reveal.hide()
-        for button in self.rating_buttons:
-            button.show()
+            self._wrong()
 
-    def _rate(self, rating: str) -> None:
-        item = self.current
-        if item is None or not self._revealed:
+    def _wrong(self):
+        a = self.attempt
+        if not a or self._busy or a.wrong:
             return
-        self._revealed = False
-        self.learning_activity.emit("self_rated", item.entry.id)
-        self.rating_requested.emit(item.card.id or 0, rating)
+        a.wrong = True
+        a.copies = 0
+        self.notice = "再熟悉一下这个词，请跟打三遍"
+        if self._save():
+            self._render()
+            self._play()
+
+    def _help(self):
+        a = self.attempt
+        if not a or a.wrong:
+            return
+        if a.stage == 2 and self.audio_pending:
+            self._fallback("发音尚未就绪，改为看词跟打，保留原阶段")
+            if self._save():
+                self._render()
+            return
+        if a.stage != 5:
+            self._wrong()
+            return
+        a.helped = True
+        a.stage = 4
+        self.notice = "已切换到辅助拼写，本次按有提示完成记录"
+        self._select_stage()
+        if self._save():
+            self._render()
+
+    def _letter(self):
+        a = self.attempt
+        if not a or a.stage != 4 or a.wrong:
+            return
+        entered = self.input.prefix + self.input.text()
+        correct = 0
+        for actual, expected in zip(entered,self.word):
+            if actual != expected:
+                break
+            correct += 1
+        a.hints = min(len(self.word)-1,correct)
+        a.helped = True
+        self.notice = "已使用提示，本次不计独立答对"
+        if self._save():
+            self._render()
+
+    def _submit(self):
+        a = self.attempt
+        if not a or self._busy or self.input.isHidden():
+            return
+        entered = self.input.prefix + self.input.text()
+        if not self.input.text().strip() and len(self.input.prefix) < len(self.word):
+            self._message("请先输入单词" if not self.input.prefix else "请补全剩余字母")
+            return
+        if entered.translate(DICTIONARY_PUNCTUATION) != self.word:
+            if a.stage == 1 or a.wrong:
+                if not a.wrong:
+                    a.wrong = True
+                    if not self._save():
+                        return
+                    self._render()
+                self._message("请对照上方单词再打一次，注意大小写")
+                self.input.selectAll()
+                self._play()
+            elif self.audio_failed or self.audio_pending:
+                if a.stage == 5:
+                    self._help()
+                else:
+                    self._letter()
+                    self._message("还没听到发音，已提示下一个字母，本次不算答错")
+            else:
+                self._wrong()
+            return
+        if (a.stage == 1 or a.wrong) and a.copies < 2:
+            a.copies += 1
+            if self._save():
+                self.counter.setText(f"跟打 {a.copies+1} / 3")
+                self.input.clear()
+                self._message("正确，再来一次")
+                self._focus()
+            return
+        self._complete()
+
+    def _complete(self):
+        self._busy = True
+        try:
+            self.adaptive.finish(self.current, self.attempt)
+        except ReviewExpired:
+            self.reload_requested.emit()
+            return
+        self.learning_activity.emit("self_rated", self.current.entry.id)
+        self.rated.emit()
         self.index += 1
         self._load_current()
 
-    def _defer(self) -> None:
-        item = self.current
-        if item is None:
-            return
-        self.defer_requested.emit(item.card.id or 0)
-        self.learning_activity.emit("next_item", item.entry.id)
-        self._deferred += 1
-        self.index += 1
-        self._load_current()
+    def _defer(self):
+        if self.current and not self._busy:
+            self.defer_requested.emit(self.current.card.id)
+            self._skip()
 
-    def _skip(self) -> None:
-        item = self.current
-        if item is None:
-            return
-        self.learning_activity.emit("next_item", item.entry.id)
-        self._skipped += 1
-        self.index += 1
-        self._load_current()
+    def _skip(self):
+        if self.current and not self._busy:
+            self.learning_activity.emit("next_item", self.current.entry.id)
+            self.index += 1
+            self._load_current()
+
+    def hideEvent(self, event):
+        self.stop_requested.emit()
+        super().hideEvent(event)

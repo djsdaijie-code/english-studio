@@ -131,7 +131,7 @@ def test_drills_and_due_round_keep_course_context(window, context):
     page.review_scope.setCurrentIndex(1)
     page.today_review_button.click()
     settle()
-    assert len(window.fsrs_review_page.items) == 2
+    assert len(window.fsrs_review_page.items) == 1
     assert all(i.context.id == saved.context.id for i in window.fsrs_review_page.items)
     assert not context.fsrs_review_service.build_today_queue(scope={}).items
 

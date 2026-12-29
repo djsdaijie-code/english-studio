@@ -143,7 +143,7 @@ class FsrsReviewService:
             items.append(ReviewQueueItem(card, entry, self._resolve_context(context)))
         return items
 
-    def rate(self, card_id: int, rating: str) -> VocabularyReviewCard:
+    def rate(self, card_id: int, rating: str, *, before_record=None) -> VocabularyReviewCard:
         if rating not in RATINGS:
             raise ValueError("未知的 FSRS 评分。")
         stored = self.repository.get_card(card_id)
@@ -161,6 +161,8 @@ class FsrsReviewService:
         stored.state = updated.state.name.lower()
         log = VocabularyReviewLog(stored.id or 0, rating, review_log.to_json(), previous_json, now)
         with self.database.transaction() as connection:
+            if before_record is not None:
+                before_record(connection)
             self.repository.update_card(connection, stored, now)
             self.repository.add_log(connection, log, now)
         return stored

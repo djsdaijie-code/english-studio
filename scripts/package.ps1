@@ -13,8 +13,8 @@ Set-Location $ProjectRoot
 $Python = Join-Path $ProjectRoot ".venv\Scripts\python.exe"
 $Spec = Join-Path $ProjectRoot "EnglishStudio.spec"
 $InstallerScript = Join-Path $ProjectRoot "packaging\EnglishStudio.iss"
-$Version = "2.6.0"
-$VersionNumeric = "2.6.0.0"
+$Version = "2.7.0"
+$VersionNumeric = "2.7.0.0"
 $DistRoot = Join-Path $ProjectRoot $(if ($DebugBuild) { "dist-debug" } else { "dist" })
 $WorkRoot = Join-Path $ProjectRoot $(if ($DebugBuild) { "build-debug" } else { "build" })
 $AppDir = Join-Path $DistRoot "EnglishStudio"

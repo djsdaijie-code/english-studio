@@ -197,8 +197,8 @@ class SpecialPracticePage(ScrollablePage):
 
     def set_summary(self, summary: dict[str, int], card_count: int | None = None) -> None:
         self.summary_label.setText(
-            f"本轮可复习 {card_count} 张卡片，包含拼写和词义。" if card_count
-            else "当前没有待复习卡片。" if card_count == 0 else "复习数量暂不可用。"
+            f"本轮可复习 {card_count} 个词，按熟悉程度选择题型。" if card_count
+            else "当前没有待复习的词。" if card_count == 0 else "复习数量暂不可用。"
         )
         self.entry_cards["vocabulary_review"].setText(f"可练数量：{summary['due_count']} 个")
 

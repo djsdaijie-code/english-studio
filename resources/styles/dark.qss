@@ -860,4 +860,24 @@ QPushButton#StudyAudio { border:1px solid #99edc3;border-radius:23px; padding:0;
 QPushButton#StudyAudio:hover { background:#284e36; }
 QProgressBar#StudyProgress { background:#3a5549; border:none; border-radius:4px; }
 QProgressBar#StudyProgress::chunk { background:#48be7c; border-radius:4px; }
+QPushButton#RecallKind, QPushButton#RecallSmall, QPushButton#RecallHelp, QLabel#RecallLetter {
+    background:#254c38; color:#99edc3; border:0; padding:0 14px;
+    font-size:17px; font-weight:600; min-height:36px; border-radius:17px;
+}
+QPushButton#RecallSmall { padding:0; border-radius:25px; }
+QPushButton#RecallListen { background:#087733; border:0; border-radius:47px; padding:0; }
+QPushButton#RecallListen:hover { background:#129145; }
+QFrame#RecallExample { background:#254c38; border-radius:14px; border:0; }
+QPushButton#RecallOption {
+    background:#192e22; color:#ecfaf1; border:1px solid #466653;
+    padding:0; min-height:63px; border-radius:13px;
+}
+QLabel#RecallLetter { padding:0; font-size:23px; border-radius:9px; }
+QPushButton#RecallHelp { min-height:46px; border-radius:12px; }
+QPushButton#RecallHelp:disabled { color:#466653; }
+QPushButton#RecallLink { background:transparent; border:none; color:#99edc3; font-size:18px; font-weight:600; padding:0 14px; min-height:32px; }
+QPushButton#RecallOption:hover, QPushButton#RecallLink:hover, QPushButton#RecallHelp:hover,
+QPushButton#RecallSmall:hover { background:#2f5943; border-color:#99edc3; }
+QLineEdit#RecallInput { font-size:27px; font-weight:600; padding:0 17px; border:2px solid #466653; border-radius:12px; }
+QLineEdit#RecallInput:focus { border-color:#99edc3; }
 QWidget#StudyCanvas, QScrollArea#StudyCenter { background:#192e22; border:0; }

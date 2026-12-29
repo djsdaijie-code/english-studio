@@ -190,12 +190,12 @@ def test_home_shows_exact_fsrs_cards_without_creating_them(context, window):
     with context.database.transaction() as db:
         db.execute("UPDATE vocabulary_entries SET created_at=date('now','localtime','-1 day')")
     window._switch_page(window.PAGE_HOME)
-    assert window.home_page.review_count == 2
+    assert window.home_page.review_count == 1
     assert context.database.connect().execute("SELECT COUNT(*) FROM vocabulary_review_cards").fetchone()[0] == 0
     window.home_page.review_task.action_button.click()
     assert window.stack.currentWidget() is window.fsrs_review_page
-    assert len(window.fsrs_review_page.items) == 2
-    window.fsrs_review_page.skip_button.click()
+    assert len(window.fsrs_review_page.items) == 1
+    window.fsrs_review_page._activity()
     assert context.learning_time_tracker.active
     window.fsrs_review_page.skip_button.click()
     assert not context.learning_time_tracker.active

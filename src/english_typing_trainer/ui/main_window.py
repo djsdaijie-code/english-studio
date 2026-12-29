@@ -67,6 +67,7 @@ from english_typing_trainer.services.lexicon import lemma
 from english_typing_trainer.ui.word_learning_page import WordLearningPage
 from english_typing_trainer.ui.fsrs_review_page import FsrsReviewPage
 from english_typing_trainer.services.daily_study import DailyStudy
+from english_typing_trainer.services.adaptive_review import AdaptiveReview
 from english_typing_trainer.ui.course_page import CoursePage
 from english_typing_trainer.ui.home_page import HomePage
 from english_typing_trainer.ui.navigation_icons import navigation_icon
@@ -293,7 +294,9 @@ class MainWindow(QMainWindow):
         self.fsrs_review_page.scope_requested.connect(self._start_fsrs_review)
         self.fsrs_review_page.play_requested.connect(self._play_review_word)
         self.fsrs_review_page.review_finished.connect(self._pause_learning)
-        self.fsrs_review_page.rating_requested.connect(self._rate_fsrs_card)
+        self.fsrs_review_page.rated.connect(self._review_updated)
+        self.fsrs_review_page.reload_requested.connect(lambda: self._start_fsrs_review(self._review_scope_key))
+        self.fsrs_review_page.stop_requested.connect(self._stop_review_audio)
         self.fsrs_review_page.defer_requested.connect(self._defer_fsrs_card)
         self.fsrs_review_page.learning_activity.connect(self._track_fsrs_learning_activity)
         self._vocabulary_workers: set[VocabularyTask] = set()
@@ -725,7 +728,7 @@ class MainWindow(QMainWindow):
                 page = self.fsrs_review_page
                 if self._review_day != self.daily_study.today():
                     self._start_fsrs_review(self._review_scope_key)
-                elif not page.current and page.state and page.state.deferred:
+                elif self._review_scope_key != "extra" and not page.current and page.state and page.state.deferred:
                     scope = self._book_scope(self._review_scope_key)
                     state, _ = self.daily_study.review(self.settings, scope=scope)
                     if state != page.state:
@@ -767,10 +770,7 @@ class MainWindow(QMainWindow):
 
     def _review_card_count(self) -> int | None:
         try:
-            return self.context.fsrs_review_service.preview_today_count(
-                new_limit=self.settings.fsrs_new_cards_per_day,
-                soft_limit=self.settings.fsrs_review_soft_limit,
-            )
+            return self.daily_study.review(self.settings, extra=True)[0].available
         except Exception:
             self._logger.exception("Review count unavailable")
             return None
@@ -1012,23 +1012,15 @@ class MainWindow(QMainWindow):
             page.scope.setCurrentIndex(max(0,page.scope.findData(key)))
         key = self._review_scope_key = page.scope.currentData()
         self._review_day = self.daily_study.today()
-        if key == "extra":
-            queue = self.context.fsrs_review_service.build_today_queue(
-                new_limit=self.settings.fsrs_new_cards_per_day, soft_limit=self.settings.fsrs_review_soft_limit)
-            items = queue.items
-            state = None
-            page.counts.setText(f"本轮 {len(items)} 张")
-        else:
-            state, items = self.daily_study.review(self.settings,start=True,scope=self._book_scope(key))
-            page.refresh_counts(state)
-        sources = {s.context_id:s for r in self.books.entries.values() for s in r["sources"]}
+        state, items = self.daily_study.review(
+            self.settings, start=True, scope=None if key == "extra" else self._book_scope(key), extra=key == "extra")
         self.stack.setCurrentWidget(page)
         self.sidebar.show()
         for index,button in self.nav_buttons.items():
             button.setProperty("active", "true" if index==self.PAGE_VOCABULARY else "false")
             button.style().unpolish(button)
             button.style().polish(button)
-        page.load_queue(items,state=state,sources=sources)
+        page.load_queue(items, state=state, books=self.books, adaptive=AdaptiveReview(self.daily_study))
 
     def _finish_review(self):
         page = self.fsrs_review_page
@@ -1042,25 +1034,37 @@ class MainWindow(QMainWindow):
             self.vocabulary_page.set_section(section)
             self._show_vocabulary()
 
+    def _stop_review_audio(self):
+        self._review_audio_task = None
+        if self._active_speech_control is self.fsrs_review_page:
+            self._active_speech_text = ""
+            self._active_speech_control = None
+            self.audio_playback.stop()
+
     def _play_review_word(self):
         page = self.fsrs_review_page
         item = page.current
-        if item and (item.card.card_type=="meaning" or page._revealed):
-            if item.entry.display_word == item.target_word:
-                self._play_word_from_learning(item.entry, item.context, page)
-            else:
-                self._request_speech(item.target_word,self.settings.tts_speed)
+        if not item or self.stack.currentWidget() is not page:
+            return
+        self._stop_review_audio()
+        self.audio_playback.stop()
+        self._active_speech_control = page
+        self._active_course_activity_ref = None
+        if item.entry.display_word == item.target_word:
+            self._play_word_from_learning(item.entry, item.context, page)
+        else:
+            self._request_speech(item.target_word, self.settings.tts_speed, page)
 
     def _review_updated(self):
         self._refresh_home_tasks()
         self._refresh_review_banner()
-        if self._review_scope_key != "extra":
+        page = self.fsrs_review_page
+        if self._review_scope_key == "extra":
+            state = self.daily_study.review(self.settings, extra=True)[0]
+            page.refresh_counts(replace(state, rated=page.state.rated + int(page._busy), started=True))
+        else:
             state, _ = self.daily_study.review(self.settings,scope=self._book_scope(self._review_scope_key))
-            self.fsrs_review_page.refresh_counts(state)
-
-    def _rate_fsrs_card(self, card_id: int, rating: str) -> None:
-        self.context.fsrs_review_service.rate(card_id, rating)
-        self._review_updated()
+            page.refresh_counts(state)
 
     def _defer_fsrs_card(self, card_id: int) -> None:
         self.context.fsrs_review_service.defer(card_id)
@@ -3087,18 +3091,29 @@ class MainWindow(QMainWindow):
         playback_speed = self.settings.tts_speed if speed is None else speed
         if audio_url:
             task=VocabularyTask(lambda:self.context.dictionary_audio_service.get_or_download(audio_url,entry.display_word)); self._vocabulary_workers.add(task)
+            if focus_widget is self.fsrs_review_page:
+                self._review_audio_task = task
+                focus_widget.set_state("loading")
             task.signals.completed.connect(lambda audio,t=task,w=focus_widget:self._dictionary_audio_ready(audio,t,w)); task.signals.failed.connect(lambda _error,t=task,w=focus_widget,s=playback_speed:self._dictionary_audio_fallback(entry.display_word,t,w,s)); self._thread_pool.start(task)
+        elif focus_widget is self.fsrs_review_page:
+            self._request_speech(entry.display_word,playback_speed,focus_widget)
         else:self._request_speech(entry.display_word,playback_speed)
 
     def _dictionary_audio_ready(self,audio,task,focus_widget=None):
         self._vocabulary_workers.discard(task)
+        if focus_widget is self.fsrs_review_page and task is not self._review_audio_task:
+            return
         self.context.tts_service.mark_played(audio.cache_key)
         self.audio_playback.toggle(audio.file_path)
         if focus_widget is not self.fsrs_review_page:
             (focus_widget or self.word_learning_page.input).setFocus()
 
     def _dictionary_audio_fallback(self,word,task,focus_widget=None,speed=None):
-        self._vocabulary_workers.discard(task); self._request_speech(word,self.settings.tts_speed if speed is None else speed)
+        self._vocabulary_workers.discard(task)
+        if focus_widget is self.fsrs_review_page and task is not self._review_audio_task:
+            return
+        self._request_speech(word,self.settings.tts_speed if speed is None else speed,
+                             focus_widget if focus_widget is self.fsrs_review_page else None)
 
     def _delete_vocabulary_entry(self,entry_id:int):
         self._delete_vocabulary_entries([entry_id])
