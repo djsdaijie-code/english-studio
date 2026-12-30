@@ -410,7 +410,8 @@ class Bookshelf(QWidget):
 
     @staticmethod
     def _text(layout):
-        label = QLabel()
+        from english_typing_trainer.ui.dictionary_views import LookupLabel
+        label = LookupLabel()
         label.setObjectName("SentenceExcerpt")
         label.setTextFormat(Qt.PlainText)
         label.setTextInteractionFlags(Qt.TextSelectableByMouse)

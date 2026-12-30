@@ -81,7 +81,7 @@ class ReadingPage(QWidget):
         self.source_text.setFont(font)
         self.source_text.setStyleSheet("font-size:24px;")
         source_layout.addWidget(self.source_text, stretch=1)
-        hint = QLabel("选中或双击单词可加入生词本。")
+        hint = QLabel("双击英文单词查词，选中后右键可加入生词本。")
         hint.setProperty("role", "muted")
         source_layout.addWidget(hint)
         self.splitter.addWidget(source)

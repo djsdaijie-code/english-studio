@@ -1,9 +1,40 @@
 from PySide6.QtCore import Qt, Signal, QSignalBlocker, QSize
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QLineEdit, QListWidget, QListWidgetItem, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QFrame, QPushButton, QHBoxLayout, QLabel, QLineEdit, QListWidget, QListWidgetItem, QVBoxLayout, QWidget
 
 from english_typing_trainer.ui.controls import ChoiceBox
 from english_typing_trainer.ui.book_widgets import UndoBar, mastery_button
 from english_typing_trainer.ui.segmented_control import SegmentedControl
+
+
+class BookRow(QWidget):
+    def __init__(self, row, mastery):
+        super().__init__()
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(12, 4, 4, 4)
+        layout.setSpacing(3)
+        labels = QVBoxLayout()
+        labels.setSpacing(0)
+        for text, name in ((row["display_word"], "DrawerWord"), (row["meaning_zh"] or "查看来源", "DrawerGloss")):
+            label = QLabel()
+            label.setObjectName(name)
+            label.setAttribute(Qt.WA_TransparentForMouseEvents)
+            label.setTextFormat(Qt.PlainText)
+            label.setText(text)
+            label.setMinimumWidth(0)
+            label.setToolTip(text)
+            labels.addWidget(label)
+        layout.addLayout(labels, 1)
+        self.quick = mastery_button(row, mastery)
+        layout.addWidget(self.quick)
+        self.quick.hide()
+
+    def enterEvent(self, event):
+        self.quick.show()
+        super().enterEvent(event)
+
+    def leaveEvent(self, event):
+        self.quick.hide()
+        super().leaveEvent(event)
 
 
 class BookDrawer(QFrame):
@@ -12,13 +43,21 @@ class BookDrawer(QFrame):
 
     def __init__(self):
         super().__init__()
-        self.setFixedWidth(282)
-        self.setObjectName("Card")
+        self.setFixedWidth(252)
+        self.setObjectName("LookupDrawer")
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(10, 12, 10, 8)
+        layout.setContentsMargins(14, 12, 14, 15)
+        layout.setSpacing(12)
         title = QLabel("单词本")
-        title.setProperty("role", "section-title")
-        layout.addWidget(title)
+        title.setObjectName("LookupTitle")
+        bar = QHBoxLayout()
+        bar.addWidget(title, 1)
+        self.collapse = QPushButton("‹")
+        self.collapse.setObjectName("LookupClose")
+        self.collapse.setFixedWidth(30)
+        self.collapse.setAccessibleName("收起单词本")
+        bar.addWidget(self.collapse)
+        layout.addLayout(bar)
         self.books = ChoiceBox()
         self.books.setSizeAdjustPolicy(ChoiceBox.AdjustToMinimumContentsLengthWithIcon)
         self.books.setAccessibleName("选择单词本")
@@ -31,9 +70,10 @@ class BookDrawer(QFrame):
         layout.addWidget(self.search)
         self.list = QListWidget()
         self.list.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        self.list.setStyleSheet("QListWidget{padding:0;border:none} QListWidget::item:selected {background:rgba(0,168,107,0.17);}")
-        self.list.itemClicked.connect(lambda it:self.preview.emit(it.data(Qt.UserRole)))
-        self.list.itemActivated.connect(lambda it:self.preview.emit(it.data(Qt.UserRole)))
+        self.list.setObjectName("DrawerWords")
+        self.list.currentItemChanged.connect(lambda it, _: self.preview.emit(it.data(Qt.UserRole)) if it else None)
+        self.list.itemClicked.connect(lambda it: self.preview.emit(it.data(Qt.UserRole)))
+        self.list.itemActivated.connect(lambda it: self.preview.emit(it.data(Qt.UserRole)))
         layout.addWidget(self.list, 1)
         self.message = QLabel()
         self.message.setProperty("role","subtitle")
@@ -64,24 +104,21 @@ class BookDrawer(QFrame):
             return
         rows = self.catalog.rows(self.books.currentData(), status=self.tabs.value(), query=self.search.text())
         pos = self.list.verticalScrollBar().value()
-        self.list.clear()
-        for row in rows:
-            it = QListWidgetItem(self.list)
-            it.setSizeHint(QSize(0, 60))
-            it.setData(Qt.UserRole, row)
-            group = QWidget()
-            group.setStyleSheet("QWidget{background:transparent;}")
-            line = QHBoxLayout(group)
-            line.setContentsMargins(6, 3, 3, 3)
-            label = QLabel()
-            label.setAttribute(Qt.WA_TransparentForMouseEvents)
-            label.setTextFormat(Qt.PlainText)
-            meaning = row["meaning_zh"] or "查看来源"
-            label.setText("\n".join(label.fontMetrics().elidedText(t,Qt.ElideRight,136)
-                                    for t in (row["display_word"],meaning)))
-            label.setToolTip(row["display_word"] + "  " + meaning)
-            line.addWidget(label, 1)
-            line.addWidget(mastery_button(row,self.mastery))
-            self.list.setItemWidget(it,group)
+        with QSignalBlocker(self.list):
+            self.list.clear()
+            for row in rows:
+                it = QListWidgetItem(self.list)
+                it.setSizeHint(QSize(0, 62))
+                it.setData(Qt.UserRole, row)
+                self.list.setItemWidget(it, BookRow(row, self.mastery))
         self.list.verticalScrollBar().setValue(pos)
-        self.message.setText(f"{len(rows)} 个词 · 掌握状态在各单词本同步" if rows else "这里暂时没有单词")
+        self.message.setText(f"共 {len(rows)} 个词" if rows else "这里暂时没有单词")
+
+    def select_root(self, root):
+        with QSignalBlocker(self.list):
+            for index in range(self.list.count()):
+                item = self.list.item(index)
+                if item.data(Qt.UserRole)["root"] == root:
+                    self.list.setCurrentItem(item)
+                    return
+            self.list.setCurrentRow(-1)

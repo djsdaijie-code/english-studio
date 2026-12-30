@@ -985,3 +985,52 @@ QWidget#Preferences QAbstractSpinBox QLineEdit { padding:0; border:none; min-hei
 QWidget#Preferences QToolButton#StepButton { color:#202421; background:#ffffff; }
 QWidget#Preferences QToolButton#StepButton:hover { background:#f0f5f1; }
 QWidget#Preferences QToolButton#StepButton:disabled { color:#cbd0cd; }
+
+/* Floating dictionary */
+QFrame#Dictionary { background:#ffffff; border:1px solid #c6cdca; border-radius:15px; }
+QFrame#Dictionary QWidget {
+    background:transparent; border:none;
+}
+QFrame#Dictionary QLabel { background:transparent; color:#181e1a; font-size:16px; selection-color:#0b6d27; selection-background-color:#d3f6d8; }
+QFrame#Dictionary QLabel#LookupTitle { font-size:23px; font-weight:700; }
+QFrame#Dictionary QFrame#LookupRule { background:#dfe6e1; border:none; }
+QFrame#Dictionary QTabBar::tab { background:transparent; color:#181e1a; font-size:17px; border:0; border-bottom:3px solid transparent; padding:5px 14px; min-height:24px; }
+QFrame#Dictionary QTabBar::tab:selected { font-weight:700; border-bottom:3px solid #0b6d27; }
+QFrame#Dictionary QTabBar::tab:hover { color:#0b6d27; }
+QFrame#Dictionary QPushButton, QFrame#Dictionary QToolButton {
+    background:transparent; color:#59615d; font-size:16px; border:0; border-radius:6px; padding:0 4px; min-height:29px;
+}
+QFrame#Dictionary QPushButton:hover, QFrame#Dictionary QToolButton:hover { background:#ecf9ef; color:#0b6d27; }
+QFrame#Dictionary QPushButton:focus, QFrame#Dictionary QPushButton:checked { color:#0b6d27; }
+QFrame#Dictionary QPushButton#LookupClose, QFrame#Dictionary QPushButton#SubmitLookup { font-size:25px; padding:0; }
+QFrame#Dictionary QFrame#LookupSearch { background:#ffffff; border:1px solid #c6cdca; border-radius:8px; }
+QFrame#Dictionary QPlainTextEdit { background:#ffffff; border:none; padding:3px 0; color:#181e1a; font-size:18px; }
+QFrame#Dictionary QPlainTextEdit#LongDraft { font:21px Georgia,"Microsoft YaHei UI"; padding:10px; }
+QFrame#Dictionary QLabel#LookupTerm { font: bold 37px Georgia,"Microsoft YaHei UI"; }
+QFrame#Dictionary QLabel#LookupPhonetic { font-size:18px; color:#59615d; padding-top:10px; }
+QFrame#Dictionary QLabel#LookupMeaning { font-size:21px; font-weight:600; }
+QFrame#Dictionary QLabel#LookupCaption, QFrame#Dictionary QLabel#LookupMembership { font-size:16px; color:#0b6d27; font-weight:600; }
+QFrame#Dictionary QLabel#LookupExample { font:22px Georgia,"Microsoft YaHei UI"; }
+QFrame#Dictionary QLabel#LookupDetail { color:#59615d; font-size:17px; }
+QFrame#Dictionary QLabel#LookupColumn { font-size:17px; color:#59615d; }
+QFrame#Dictionary QLabel#LookupStatus { color:#59615d; font-size:13px; }
+QFrame#Dictionary QPushButton#CopyLookup { background:#ffffff; color:#181e1a; border:1px solid #c6cdca; min-height:36px; font-size:16px; padding:0 12px; }
+QFrame#Dictionary QPushButton#CopyLookup:hover { background:#ecf9ef; }
+QFrame#Dictionary QPushButton#LookupPrimary { background:#116f25; color:white; font-weight:600; font-size:16px; padding:0 15px; min-height:38px; }
+QFrame#Dictionary QPushButton#LookupPrimary:hover { background:#095c20; }
+QFrame#Dictionary QComboBox, QFrame#Dictionary QLineEdit { color:#181e1a; border:1px solid #c6cdca; border-radius:7px; background:#ffffff; font-size:16px; min-height:32px; }
+QFrame#Dictionary QComboBox:focus, QFrame#Dictionary QLineEdit:focus { border-color:#0b6d27; }
+QFrame#Dictionary QFrame#LookupDrawer { background:#f7fbf9; border-right:1px solid #dfe6e1; border-top-left-radius:14px; border-bottom-left-radius:14px; }
+QFrame#Dictionary QFrame#SegmentedControl { background:#ffffff; border:1px solid #c6cdca; border-radius:8px; }
+QFrame#Dictionary QFrame#SegmentedControl QPushButton:checked { font-weight:600; background:#d3f6d8; color:#0b6d27; }
+QFrame#Dictionary QListWidget::item { color:#181e1a; border:0; padding:0; border-bottom:1px solid #dfe6e1; }
+QFrame#Dictionary QListWidget::item:selected { background:#d3f6d8; border:none; border-left:5px solid #0b6d27; border-radius:7px; }
+QFrame#Dictionary QListWidget::item:hover:!selected { background:#ecf9ef; }
+QFrame#Dictionary QListWidget#LookupHistory::item { min-height:34px; padding:2px 12px; font-size:17px; }
+QFrame#Dictionary QLabel#DrawerWord { font:bold 20px Georgia,"Microsoft YaHei UI"; }
+QFrame#Dictionary QLabel#DrawerGloss { font-size:15px; color:#59615d; }
+QFrame#Dictionary QFrame#LookupPair { background:transparent; border-bottom:1px solid #dfe6e1; }
+QFrame#Dictionary QFrame#LookupPair[activePair="true"] { background:#ecf9ef; border-radius:10px; border:none; }
+QFrame#Dictionary QLabel#ParallelEnglish { font:22px Georgia,"Microsoft YaHei UI"; }
+QFrame#Dictionary QLabel#ParallelChinese { font-size:20px; }
+QFrame#Dictionary QPushButton#PairStar { font-size:23px; padding:0; margin-top:10px; }

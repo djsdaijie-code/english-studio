@@ -31,6 +31,7 @@ def input_clock_hint(idle_pause_seconds: int) -> str:
 class FocusTextBrowser(QTextBrowser):
     clicked = Signal()
     word_selected = Signal(str, int, int)
+    lookup_requested = Signal(object)
 
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
@@ -48,8 +49,8 @@ class FocusTextBrowser(QTextBrowser):
 
     def mouseDoubleClickEvent(self, event) -> None:  # type: ignore[override]
         super().mouseDoubleClickEvent(event)
-        if self._word_collection_enabled:
-            self._emit_selection()
+        if self._word_collection_enabled and event.button() == Qt.LeftButton:
+            self.lookup_requested.emit(self)
 
     def _show_word_menu(self, position) -> None:
         if not self._word_collection_enabled:

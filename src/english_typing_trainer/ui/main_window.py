@@ -7,7 +7,7 @@ from pathlib import Path
 import logging
 import re
 
-from PySide6.QtCore import QEvent, QSignalBlocker, QSize, Qt, QTimer, QUrl, QThreadPool
+from PySide6.QtCore import QPoint, QRect, QEvent, QSignalBlocker, QSize, Qt, QTimer, QUrl, QThreadPool
 from PySide6.QtGui import QAction, QCloseEvent, QDesktopServices, QIcon, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QApplication,
@@ -284,6 +284,13 @@ class MainWindow(QMainWindow):
         self._enrichment_errors: dict[tuple[int,str],str] = {}
 
         self._build_ui()
+        shelf = self.learning_content_page.shelf
+        for excerpt in (shelf.before, shelf.current, shelf.after):
+            excerpt.picked.connect(self._lookup_excerpt)
+        self.sentence_practice_view.review.lookup_requested.connect(self._lookup_review_word)
+        for browser in (self.reading_page.source_text, self.practice_view.text_browser,
+                        self.sentence_practice_view.text_browser):
+            browser.lookup_requested.connect(self._lookup_browser)
         self.settings_dialog = SettingsDialog(self.settings_page, self)
         self.settings_dialog.finished.connect(self._settings_closed)
         self.settings_shortcut = QShortcut(QKeySequence("Ctrl+,"), self)
@@ -432,7 +439,9 @@ class MainWindow(QMainWindow):
         bar.insertWidget(2, self.history_link)
         self.dictionary_mode_button = QPushButton(navigation_icon("words"), "随手词典")
         self.dictionary_mode_button.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        self.dictionary_mode_button.setShortcut("Ctrl+D")
+        self.dictionary_shortcut = QShortcut(QKeySequence("Ctrl+D"), self)
+        self.dictionary_shortcut.setAutoRepeat(False)
+        self.dictionary_shortcut.activated.connect(self._open_dictionary_card)
         self.dictionary_mode_button.setToolTip("打开随手词典 (Ctrl+D)")
         self.dictionary_mode_button.setProperty("variant", "home-outline")
         self.dictionary_mode_button.clicked.connect(self._open_dictionary_card)
@@ -794,6 +803,9 @@ class MainWindow(QMainWindow):
     def eventFilter(self, watched, event) -> bool:
         if watched is getattr(self, "dictionary_card", None) and event.type() == QEvent.Type.WindowActivate:
             self._pause_for_dictionary()
+        if (watched is self.preview_content.viewport() and event.type() == QEvent.MouseButtonDblClick
+                and event.button() == Qt.LeftButton):
+            QTimer.singleShot(0, self, lambda: self._lookup_browser(self.preview_content))
         if watched is self.preview_content.viewport() and event.type()==QEvent.Type.ContextMenu:
             self._show_article_preview_menu(event.pos())
             return True
@@ -806,11 +818,13 @@ class MainWindow(QMainWindow):
             self.sentence_practice_view.refresh_colors()
             if hasattr(self, "dictionary_card"):
                 self.dictionary_card.setStyleSheet(self.styleSheet())
+                self.dictionary_card.quick.refresh_colors()
 
     def _apply_settings(self) -> None:
         apply_theme(self, self.settings.theme, font_size=14)
         if hasattr(self, "dictionary_card"):
             self.dictionary_card.setStyleSheet(self.styleSheet())
+            self.dictionary_card.quick.refresh_colors()
         self.practice_view.apply_settings(self.settings)
         self.sentence_practice_view.apply_settings(self.settings)
         self.settings_page.load_settings(self.settings)
@@ -3016,7 +3030,9 @@ class MainWindow(QMainWindow):
         if mastered:
             self._undo_states = [s for s in before if s and s.status != "mastered"]
             card = getattr(self, "dictionary_card", None)
-            bar = card.drawer.undo_bar if card and card.drawer.isVisible() else self.vocabulary_page.undo_bar
+            bar = self.vocabulary_page.undo_bar
+            if card and card.isVisible():
+                bar = card.drawer.undo_bar if card.drawer.isVisible() else card.undo_bar
             bar.offer("已掌握，所有单词本已同步。")
         else:
             self.vocabulary_page.set_status_message("已重新加入复习。")
@@ -3037,6 +3053,7 @@ class MainWindow(QMainWindow):
         card = getattr(self, "dictionary_card", None)
         if card:
             card.drawer.undo_bar.hide()
+            card.undo_bar.hide()
         self._refresh_vocabulary_page()
         self._refresh_daily_learning()
         if self.stack.currentWidget() is self.special_practice_page:
@@ -3438,13 +3455,72 @@ class MainWindow(QMainWindow):
             # A pinned dictionary may stay open while the learner returns to typing.
             self._finish_dictionary_pause()
 
-    def _open_dictionary_card(self) -> None:
+    def _lookup_excerpt(self, word, label):
+        shelf = self.learning_content_page.shelf
+        zh = shelf.translation.text() if label is shelf.current else ""
+        rect = QRect(label.mapToGlobal(QPoint()), label.size())
+        self._lookup_in_context(word, label.text(), label.selectionStart(), rect, zh)
+
+    def _lookup_review_word(self, word, review, start):
+        box = review.boxes[review.lookup_index]
+        rect = QRect(review.mapToGlobal(box.topLeft()), box.size())
+        self._lookup_in_context(word, review.source, start, rect, review.options.get("translation", ""))
+
+    def _lookup_browser(self, browser):
+        cursor = browser.textCursor()
+        text = browser.toPlainText()
+        start = cursor.selectionStart()
+        word = self.context.normalization_service.clean(cursor.selectedText())
+        if not word:
+            return
+        zh = ""
+        if browser is self.sentence_practice_view.text_browser:
+            view = self.sentence_practice_view
+            if view._course_mode and view.learning.current_index < len(view._course_translations):
+                zh = view._course_translations[view.learning.current_index]
+        if browser is self.practice_view.text_browser:
+            zh = next((value for left, right, value in self.practice_view._translation_hints
+                       if left <= start < right), "")
+        box = browser.cursorRect(cursor)
+        rect = QRect(browser.viewport().mapToGlobal(box.topLeft()), box.size()).adjusted(-90, -4, 16, 4)
+        self._lookup_in_context(word, text, start, rect, zh)
+
+    def _lookup_in_context(self, word, text, start, rect, translation=""):
+        from english_typing_trainer.services.sentence_segmentation import SentenceSegmentationService
+        if not self.context.normalization_service.is_valid_word(word):
+            return
+        segment = next((s for s in SentenceSegmentationService().split(text)
+                        if s.start_offset <= start < s.end_offset), None)
+        if segment:
+            if segment.text != text.strip():
+                # An entire paragraph's translation cannot stand in for the picked sentence.
+                view = self.sentence_practice_view
+                if self.stack.currentWidget() is view and view._course_mode:
+                    translation = next((zh for item, zh in zip(view.sentences, view._course_translations)
+                                        if item.normalized_text == segment.normalized_text), "")
+            if not translation:
+                cached = self.context.translation_service.get(segment.sentence_hash)
+                if cached and (cached.status == "completed" or cached.is_user_edited):
+                    translation = cached.chinese_translation
+            text = segment.text
+        self._open_dictionary_card(anchor=rect)
+        self.dictionary_card.query_selection(word, text, translation or "")
+
+    def _dictionary_media_status(self, state):
+        from PySide6.QtMultimedia import QMediaPlayer
+        if (state == QMediaPlayer.EndOfMedia and self.dictionary_card.isVisible()
+                and self._active_speech_control is self.dictionary_card.speech_controls):
+            self.dictionary_card.read_next()
+
+    def _open_dictionary_card(self, *, anchor=None) -> None:
         from english_typing_trainer.ui.dictionary_card import DictionaryCard
         if not hasattr(self, "dictionary_card"):
             self.dictionary_card = DictionaryCard(self.context, self._thread_pool, self)
             self.dictionary_card.installEventFilter(self)
             self.dictionary_card.mastery.connect(self._set_vocabulary_mastery)
             self.dictionary_card.drawer.undo_bar.requested.connect(self._undo_mastery)
+            self.dictionary_card.undo_bar.requested.connect(self._undo_mastery)
+            self.audio_playback.player.mediaStatusChanged.connect(self._dictionary_media_status)
             self.dictionary_card.return_requested.connect(self._return_from_dictionary)
             self.dictionary_card.save_word_requested.connect(self._save_dictionary_word)
             self.dictionary_card.dictionary_ready.connect(self._complete_saved_lookup)
@@ -3459,6 +3535,13 @@ class MainWindow(QMainWindow):
         topic = self._active_practice_view().notebook.topic if self.stack.currentWidget() in (
             self.sentence_practice_view, self.practice_view) else None
         self.dictionary_card.sync_books(WordBooks(self.context), topic.book if topic else "all")
+        self.dictionary_card.focus_lookup()
+        if anchor is None and self.stack.currentWidget() in (self.sentence_practice_view, self.practice_view):
+            browser = self.stack.currentWidget().text_browser
+            anchor = QRect(browser.mapToGlobal(QPoint()), browser.size())
+        if self.dictionary_card.isVisible():
+            self.dictionary_card._remember()
+        self.dictionary_card.position_for(anchor)
         self.dictionary_card.show()
         self.dictionary_card.raise_()
         self.dictionary_card.activateWindow()
@@ -3479,6 +3562,12 @@ class MainWindow(QMainWindow):
             self._logger.warning("saving lookup word failed: %s", type(exc).__name__)
             card.show_save_result("暂时无法保存生词，请重试。", False)
             return
+        if collected.entry_created:
+            try:
+                self.context.fsrs_review_service.ensure_entry_cards(collected.entry.id, collected.context.id)
+            except Exception as exc:
+                # DailyStudy also creates missing cards lazily at the first eligible review.
+                self._logger.warning("deferred initial review cards: %s", type(exc).__name__)
         if collected.entry.dictionary_status != "ready" and card.dictionary_pending(word):
             self._pending_saved_words[word.casefold()] = collected.entry.id
         self._reactivate(collected.entry.id)
@@ -3522,12 +3611,16 @@ class MainWindow(QMainWindow):
         card.show_save_result("已加入收藏句子" if created else "这句话已收藏。")
 
     def _return_from_dictionary(self) -> None:
-        self._active_speech_text = ""
+        review = self.sentence_practice_view.review
+        review.lookup_index = -1
+        review.update()
         self.raise_()
         self.activateWindow()
         QTimer.singleShot(0, self, self._finish_dictionary_pause)
 
     def _stop_dictionary_speech(self) -> None:
+        if self._active_speech_control is not self.dictionary_card.speech_controls:
+            return
         self._active_speech_text = ""
         self._active_speech_ref = None
         self._active_speech_control = None

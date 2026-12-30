@@ -18,6 +18,8 @@ _SHAPES = {
     "headset": '<path d="M3 16v-4a9 9 0 0 1 18 0v4M3 13h4v7H5a2 2 0 0 1-2-2ZM21 13h-4v7h2a2 2 0 0 0 2-2Z"/>',
     "help": '<circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2.2q-2 1-2 3M12 17h.1"/>',
     "audio": '<path d="M3 9H7L13 4V20L7 15H3ZM16 8Q20 12 16 16M19 5Q25 12 19 19"/>',
+    "enter": '<path d="M20 5v9H4m6-6-6 6 6 6"/>',
+    "copy": '<rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-3"/>',
     "return": '<path d="M8 3 3 8l5 5M3 8h11a6 6 0 0 1 0 12H6"/>',
     "upload": '<path d="M12 16V3M6 9L12 3L18 9M3 15V20H21V15"/>',
     "clipboard": '<path d="M8 5H5V21H19V5H16"/><rect x="8" y="2" width="8" height="5" rx="2"/>',

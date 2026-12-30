@@ -15,6 +15,7 @@ class WordReview(QWidget):
     pronounce = Signal(str)
     collect = Signal(str, int, int)
     gloss_requested = Signal(object, bool)
+    lookup_requested = Signal(str, object, int)
 
     def __init__(self):
         super().__init__()
@@ -33,6 +34,7 @@ class WordReview(QWidget):
         if (getattr(self, "source", None) != text or self.options["book"] != book
                 or self.options["source_key"] != source_key or self.paragraph != paragraph):
             self.gloss_status.clear()
+        self.lookup_index = -1
         self.source = text
         self.database = database
         self.options = dict(paragraph=paragraph,core=core,expressions=expressions,translation=translation,size=size,book=book,source_key=source_key)
@@ -328,6 +330,8 @@ class WordReview(QWidget):
             painter.setFont(self.font_en)
             for i in range(start, end):
                 word, box = self.words[i], self.boxes[i]
+                if i == self.lookup_index:
+                    painter.fillRect(box, QColor("#175334" if dark else "#c2f5c9"))
                 painter.setPen(red if group.highlight or i in self.word_gloss_boxes else ink)
                 wrap = Qt.TextWrapAnywhere if box.height()>self.en.height() else Qt.TextSingleLine
                 painter.drawText(box,Qt.AlignCenter | wrap,word.label)
@@ -369,6 +373,16 @@ class WordReview(QWidget):
                     or self.buttons[i][1].geometry().contains(point)):
                 return self.words[i]
         return None
+
+    def mouseDoubleClickEvent(self, event):
+        if event.button() == Qt.LeftButton:
+            for i, rect in enumerate(self.boxes):
+                if rect.contains(event.position().toPoint()):
+                    self.lookup_index = i
+                    self.update()
+                    self.lookup_requested.emit(self.words[i].text, self, self.words[i].start)
+                    return
+        super().mouseDoubleClickEvent(event)
 
     def mouseMoveEvent(self, event):
         point = event.position().toPoint()
