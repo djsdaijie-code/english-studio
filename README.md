@@ -1,14 +1,30 @@
-# 拾句
-
-<img src="resources/icons/shiju.svg" width="72" height="72" alt="拾句应用图标">
+# <img src="resources/icons/shiju.svg" width="42" height="42" align="absmiddle" alt=""> 拾句
 
 拾句习语，读懂英文。
 
-拾句（原名 English Studio）是本地英语学习与打字应用，通过阅读、打字、AI 朗读和复习学习英语，并提供独立的中文五笔整篇练习。它支持导入英文 TXT、粘贴中文正文、保存进度和历史，并根据错误记录安排专项与间隔复习。
+拾句是一款桌面英语学习应用。你可以跟着系统课程逐句练习，也可以导入自己的文章，边读边查词，再回到原句里复习生词。学习进度保存在本机，还支持中文五笔整篇练习。
 
-品牌改名保留原内部包名、`EnglishStudio.exe`、安装升级标识、数据目录与 API Key 凭据标识。现有文章、学习进度、缓存和 Key 继续使用原位置；已发布安装包仍显示历史名称，新名称将在下次构建中生效。
+[安装与运行](#安装与运行) · [功能说明](#功能) · [更新日志](CHANGELOG.md) · [隐私说明](PRIVACY.md)
+
+## 从查词到复习
+
+读到 *The street was quiet, and the air smelled fresh.* 时，双击 **fresh** 就能查看释义、听发音。点「加入生词」保存这个词，按 Esc 回到刚才的位置。
+
+![在个人书架上双击 fresh，随手词典同时显示词义、原句和译文](docs/screenshots/dictionary.png)
+
+下次复习 **fresh** 时，还能看到这条原句。拾句会根据答题记录调整题型，从看词跟打逐步过渡到独立拼写。
+
+| 今日复习 · 在原句里练习生词 | 自主学习 · 同一篇文章可精读或跟打 |
+| --- | --- |
+| ![看词跟打时显示 fresh 的音标、中文释义和收藏时的例句](docs/screenshots/word-review.png) | ![自主学习页提供英文跟打、英文精读和中文打字，并显示每篇文章的进度](docs/screenshots/self-study.png) |
+| **逐句学习 · 看讲解，随手记笔记** | **学习统计 · 分开查看打卡和任务进度** |
+| ![系统课程单句练习，左侧显示译文和讲解，右侧是自动保存的课程草稿本](docs/screenshots/lesson.png) | ![本周学习时长柱状图、打卡天数、学完课时、复习词数和打字正确率](docs/screenshots/statistics.png) |
+
+以上为拾句 2.12.0 的实际运行截图，文章、释义和学习记录均为演示数据。点击图片可查看大图。
 
 ## 技术基线
+
+拾句原名 English Studio，保留了原内部包名、`EnglishStudio.exe`、安装升级标识、数据目录与 API Key 凭据标识。已有文章、学习进度、缓存和密钥继续使用原位置。已发布的安装包仍显示历史名称。
 
 - Python `>=3.14,<3.15`，当前验证环境 Python 3.14.6
 - PySide6 6.11.1
