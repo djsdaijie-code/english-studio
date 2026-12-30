@@ -17,6 +17,13 @@ class SentenceService:
         self._segmentation = segmentation or SentenceSegmentationService()
 
     def ensure_for_section(self, section_id: int) -> list[ArticleSentence]:
+        return self._sentences(section_id, persist=True)
+
+    def preview_for_section(self, section_id: int) -> list[ArticleSentence]:
+        """Respect saved segmentation without creating rows for a shelf preview."""
+        return self._sentences(section_id, persist=False)
+
+    def _sentences(self, section_id: int, *, persist: bool) -> list[ArticleSentence]:
         existing = self._repository.list_for_section(section_id)
         if existing:
             return [self._without_boundary_whitespace(item) for item in existing]
@@ -38,6 +45,8 @@ class SentenceService:
             )
             for item in segments
         ]
+        if not persist:
+            return [self._without_boundary_whitespace(item) for item in sentences]
         with self._database.transaction() as connection:
             if not self._repository.list_for_section(section_id):
                 self._repository.insert_many(connection, sentences)

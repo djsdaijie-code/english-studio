@@ -60,7 +60,7 @@ class FocusTextBrowser(QTextBrowser):
     def _create_word_menu(self):
         from PySide6.QtWidgets import QMenu
         menu = QMenu(self)
-        action = menu.addAction("加入学习本")
+        action = menu.addAction("加入生词本")
         action.setEnabled(bool(self.textCursor().selectedText().strip()))
         # Connect the action directly: PySide may return a different Python
         # wrapper from exec(), especially in frozen Windows builds.

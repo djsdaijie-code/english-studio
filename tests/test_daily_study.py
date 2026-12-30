@@ -115,6 +115,46 @@ def test_waived_day_real_completion_and_time_are_independent(ctx):
     assert study.week(state) == (0, [2, 0, 0, 0, 0, 0, 0])
 
 
+def test_study_overview_local_periods_and_independent_ledgers(ctx):
+    service = ctx.fsrs_review_service
+    service.local_timezone = timezone(timedelta(hours=8))
+    # Wednesday in local time, Tuesday in UTC.
+    clock = datetime(2026, 7, 7, 16, 1, tzinfo=timezone.utc)
+    service._now_provider = lambda: clock
+    study = DailyStudy(service)
+    state = study.review(AppSettings())[0]
+    current = study.today()
+    day = datetime.combine(current, datetime.min.time())
+    stats = ctx.statistics_service
+    blank = stats.study_summary("all", study, state)
+    assert blank.days == 1 and not blank.seconds and blank.accuracy is None
+    ctx.learning_repository.save_events([
+        LearningEvent("typing_activity", 899, day),
+        LearningEvent("course_lesson_completed", 0, day, metadata={"accuracy": 92}),
+        LearningEvent("course_lesson_completed", 0, day),
+        LearningEvent("typing_activity", 900, day - timedelta(days=1)),
+        LearningEvent("typing_activity", 901, day - timedelta(days=6)),
+        LearningEvent("typing_activity", 902, day - timedelta(days=40)),
+    ])
+    # The same two FSRS cards are independent, but only one word was reviewed.
+    entry = collect(ctx, "check")
+    service.ensure_entry_cards(entry.entry.id, entry.context.id)
+    for kind in ("meaning", "spelling"):
+        service.rate(service.repository.get_card_for_entry(entry.entry.id, kind).id, "good")
+    pending = stats.study_summary("week", study, ReviewState(new=1))
+    assert pending.checkins == 1 and pending.task_days == 0
+    study.week(state)
+    week = stats.study_summary("week", study, state)
+    assert week.days == 7 and week.checkins == week.task_days == 1
+    assert week.accuracy == 92 and week.lessons == 2 and week.words == 1
+    assert sum(week.seconds.values()) == 1799
+    month = stats.study_summary("month", study, state)
+    assert month.days == 31 and month.checkins == 2 and month.task_days == 1
+    total = stats.study_summary("all", study, state)
+    assert total.days == 41 and total.checkins == 3 and total.words == 1
+    assert total.accuracy == 92
+
+
 def test_both_entries_share_cards_and_keyboard_flow(ctx, monkeypatch):
     collect(ctx, "inspect", sentence="Inspect the file, then inspect it again.")
     w = MainWindow(ctx)
@@ -140,6 +180,11 @@ def test_both_entries_share_cards_and_keyboard_flow(ctx, monkeypatch):
         QTest.keyClick(p.input,Qt.Key_Return)
         assert p.attempt.copies == 1 and p.state.rated == 0
         key = p.current.card.id
+        w.page_back.click()
+        assert w.stack.currentWidget() is w.special_practice_page
+        assert "继续复习" in w.special_practice_page.today_review_button.text()
+        w.special_practice_page.today_review_button.click()
+        assert p.current.card.id == key and p.attempt.copies == 1
         p.tabs.button("words").click()
         QTest.qWait(15)
         assert w.stack.currentWidget() is b and h.review_count == 1
@@ -158,7 +203,8 @@ def test_both_entries_share_cards_and_keyboard_flow(ctx, monkeypatch):
         assert p.state.done and p.finish.isVisible() and h.task_progress.value() == 1
         assert not b.today_review_button.isEnabled()
         p.finish.click()
-        assert w.stack.currentWidget() is b
+        assert w.stack.currentWidget() is w.special_practice_page
+        assert not w.special_practice_page.today_review_button.isEnabled()
         assert ctx.database.connect().execute("SELECT COUNT(*) FROM vocabulary_review_logs").fetchone()[0] == 1
         w._switch_page(w.PAGE_HOME)
         assert h.review_task.status.text() == "已完成"

@@ -865,6 +865,14 @@ class SentencePracticeView(QWidget):
     def _stat(self,row,title):
         box=QHBoxLayout(); label=QLabel(title); label.setProperty("role","metric-title"); value=QLabel("-"); value.setStyleSheet("font-size:21px; font-weight:600;"); box.addWidget(label); box.addWidget(value); row.addLayout(box); return value
 
+    def apply_settings(self, settings: AppSettings):
+        self.stats_frame.setVisible(settings.show_live_stats)
+        self._font_size = max(18, min(26, settings.font_size + 4))
+        self._show_translation = settings.show_translation_after_sentence
+        self.note_model = settings.translation_model
+        self._auto_translate = settings.translation_auto_on_demand
+        self.refresh_colors()
+
     def refresh_colors(self):
         if self.learning and self.session:
             self._apply_font()

@@ -1,393 +1,514 @@
 from __future__ import annotations
 
-from english_typing_trainer.branding import APP_NAME
-from english_typing_trainer.services.credential_store import credential_storage_label
+from dataclasses import replace
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QEvent, Qt, Signal
 from PySide6.QtWidgets import (
-    QFormLayout,
-    QFrame,
-    QHBoxLayout,
-    QLabel,
-    QPushButton,
-    QLineEdit,
-    QScrollArea,
-    QVBoxLayout,
-    QWidget,
+    QAbstractButton, QButtonGroup, QDialog, QFrame, QHBoxLayout, QLabel, QLineEdit,
+    QMessageBox, QPushButton, QScrollArea, QSizeGrip, QSizePolicy, QStackedWidget,
+    QVBoxLayout, QWidget,
 )
 
-from english_typing_trainer.ui.controls import ChoiceBox, DecimalField, IntegerField, SettingSwitch
+from english_typing_trainer import __version__
+from english_typing_trainer.branding import APP_NAME
 from english_typing_trainer.models.settings import AppSettings
-from english_typing_trainer.ui.navigation_icons import navigation_icon
+from english_typing_trainer.services.credential_store import credential_storage_label
+from english_typing_trainer.ui.controls import ChoiceBox, DecimalField, IntegerField, SettingSwitch
 
 
-def _form():
-    form = QFormLayout()
-    form.setHorizontalSpacing(14)
-    form.setVerticalSpacing(9)
-    form.setFieldGrowthPolicy(QFormLayout.AllNonFixedFieldsGrow)
-    form.setRowWrapPolicy(QFormLayout.WrapLongRows)
-    return form
+def _label(text, name, wrap=False):
+    widget = QLabel(text)
+    widget.setTextFormat(Qt.PlainText)
+    widget.setObjectName(name)
+    widget.setWordWrap(wrap)
+    if wrap:
+        widget.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+    return widget
 
 
-def _heading(layout, label, icon):
-    row = QHBoxLayout()
-    badge = QLabel()
-    badge.setPixmap(navigation_icon(icon, "#198650", 21).pixmap(21, 21))
-    title = QLabel(label)
-    title.setProperty("role", "page-title")
-    title.setStyleSheet("font-size: 18px;")
-    row.addWidget(badge)
-    row.addWidget(title, 1)
-    layout.addLayout(row)
-    layout.setSpacing(12)
+def _button(text):
+    button = QPushButton(text)
+    button.setAutoDefault(False)
+    button.setCursor(Qt.PointingHandCursor)
+    return button
+
+
+def _choice(options, width=166):
+    field = ChoiceBox()
+    field.setProperty("quietArrow", True)
+    for label, value in options:
+        field.addItem(label, value)
+    field.setFixedWidth(width)
+    return field
+
+
+def _values(values, suffix=""):
+    return _choice([(f"{v}{suffix}", v) for v in values])
+
+
+def _number(field, low, high):
+    field.setRange(low, high)
+    field.setAlignment(Qt.AlignCenter)
+    field.setFixedWidth(166)
+    field.setProperty("centerSteps", True)
+    return field
+
+
+class _Section(QScrollArea):
+    def __init__(self, row_padding=9):
+        super().__init__()
+        self.row_padding = row_padding
+        self.setWidgetResizable(True)
+        self.setFrameShape(QFrame.NoFrame)
+        self.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.setObjectName("PreferencesScroll")
+        content = QWidget()
+        content.setObjectName("PreferencesBody")
+        self.body = QVBoxLayout(content)
+        self.body.setAlignment(Qt.AlignTop)
+        self.body.setContentsMargins(2, 8, 5, 8)
+        self.body.setSpacing(0)
+        self.setWidget(content)
+
+    def group(self, name):
+        if self.body.count():
+            self.body.addSpacing(9)
+            line = QFrame()
+            line.setFixedHeight(1)
+            line.setObjectName("PreferencesLine")
+            self.body.addWidget(line)
+            self.body.addSpacing(6)
+        heading = _label(name, "PreferencesGroup")
+        heading.setFixedHeight(34)
+        self.body.addWidget(heading)
+
+    def row(self, title, control, hint="", *, extra=None):
+        layout = QHBoxLayout()
+        layout.setContentsMargins(0, self.row_padding, 0, self.row_padding)
+        layout.setSpacing(9)
+        labels = QVBoxLayout()
+        labels.setSpacing(1)
+        name = _label(title, "PreferencesName")
+        labels.addWidget(name)
+        if isinstance(hint, QLabel):
+            labels.addWidget(hint)
+        elif hint:
+            labels.addWidget(_label(hint, "PreferencesHint", True))
+        layout.addLayout(labels, 1)
+        if extra:
+            layout.addWidget(extra)
+        if isinstance(control, SettingSwitch):
+            control.setFixedSize(52, 36)
+        if not isinstance(control, QAbstractButton) or isinstance(control, SettingSwitch):
+            control.setAccessibleName(title)
+            name.setBuddy(control)
+        layout.addWidget(control)
+        self.body.addLayout(layout)
+
+    def note(self, text):
+        self.body.addWidget(_label(text, "PreferencesHint", True))
 
 
 class SettingsPage(QWidget):
-    def __init__(self, data_dir: str, parent: QWidget | None = None) -> None:
+    """One unsaved draft shared by the five categories. Credentials stay separate."""
+    cancel_requested = Signal()
+    close_requested = Signal()
+    categories = ("通用", "打字练习", "单词复习", "翻译与语音", "数据管理")
+
+    def __init__(self, data_dir: str, parent=None):
         super().__init__(parent)
+        self.setObjectName("Preferences")
+        self.setAttribute(Qt.WA_StyledBackground)
+        self._baseline = AppSettings()
+        self._loaded = {}
+        self._loading = True
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(24, 24, 24, 24)
-        layout.setSpacing(10)
-
-        title = QLabel("设置")
-        title.setProperty("role", "page-title")
-        subtitle = QLabel("调整练习规则、界面外观和本地数据相关选项。")
-        subtitle.setProperty("role", "subtitle")
-        layout.addWidget(title)
-        layout.addWidget(subtitle)
-
-        content_row = QHBoxLayout()
-        content_row.addStretch()
-        content = QWidget()
-        content.setMaximumWidth(760)
-        content_layout = QVBoxLayout(content)
-        content_layout.setContentsMargins(0, 0, 0, 0)
-        content_layout.setSpacing(16)
-
-        practice_card = self._build_practice_card()
-        appearance_card = self._build_appearance_card()
-        translation_card = self._build_translation_card()
-        speech_card = self._build_speech_card()
-        vocabulary_card = self._build_vocabulary_card()
-        daily_learning_card = self._build_daily_learning_card()
-        data_card = self._build_data_card(data_dir)
-        for card in (practice_card, appearance_card, translation_card, speech_card, vocabulary_card, daily_learning_card):
-            form = card.findChild(QFormLayout)
-            for row in range(form.rowCount()):
-                label = form.itemAt(row, QFormLayout.LabelRole)
-                if label:
-                    label.widget().setMinimumWidth(126)
-        content_layout.addWidget(practice_card)
-        content_layout.addWidget(appearance_card)
-        content_layout.addWidget(translation_card)
-        content_layout.addWidget(speech_card)
-        content_layout.addWidget(vocabulary_card)
-        content_layout.addWidget(daily_learning_card)
-        content_layout.addWidget(data_card)
-
+        layout.setContentsMargins(24, 14, 24, 17)
+        layout.setSpacing(0)
+        self.header = QFrame()
+        self.header.setObjectName("PreferencesHeader")
+        top = QHBoxLayout(self.header)
+        top.setContentsMargins(0, 0, 0, 0)
+        title = _label("设置", "PreferencesTitle")
+        title.setAttribute(Qt.WA_TransparentForMouseEvents)
+        top.addWidget(title, 1)
+        self.close_button = _button("×")
+        self.close_button.setObjectName("PreferencesClose")
+        self.close_button.setAccessibleName("关闭设置")
+        self.close_button.setFixedSize(38, 38)
+        self.close_button.clicked.connect(self.close_requested.emit)
+        top.addWidget(self.close_button)
+        layout.addWidget(self.header)
+        layout.addSpacing(9)
+        tabs = QHBoxLayout()
+        tabs.setSpacing(0)
+        self.group = QButtonGroup(self)
+        self.tabs = []
+        self.pages = QStackedWidget()
+        self.pages.setObjectName("PreferencesStack")
+        for index, text in enumerate(self.categories):
+            if index:
+                tabs.addStretch(1)
+            tab = _button(text)
+            tab.setObjectName("PreferencesTab")
+            tab.setCheckable(True)
+            self.group.addButton(tab, index)
+            self.tabs.append(tab)
+            tabs.addWidget(tab)
+            self.pages.addWidget(_Section(4 if index == 3 else 9))
+        self.tabs[0].setChecked(True)
+        self.group.idClicked.connect(self.pages.setCurrentIndex)
+        self.group.idClicked.connect(lambda i: self.tabs[i].setFocus(Qt.OtherFocusReason))
+        layout.addLayout(tabs)
+        self._rule(layout)
+        layout.addWidget(self.pages, 1)
+        self._general(self.pages.widget(0))
+        self._practice(self.pages.widget(1))
+        self._vocabulary(self.pages.widget(2))
+        self._services(self.pages.widget(3))
+        self._data(self.pages.widget(4), data_dir)
+        self._rule(layout)
         footer = QHBoxLayout()
-        self.status_label = QLabel("所有设置均已保存。")
-        self.status_label.setProperty("role", "subtitle")
-        self.save_button = QPushButton("保存设置")
+        footer.setSpacing(12)
+        footer.setContentsMargins(0, 14, 0, 0)
+        self.status_label = _label("", "PreferencesHint", True)
+        footer.addWidget(self.status_label, 1)
+        self.cancel_button = _button("取消")
+        self.cancel_button.setObjectName("PreferencesCancel")
+        self.cancel_button.clicked.connect(self.cancel_requested.emit)
+        self.save_button = _button("保存")
         self.save_button.setProperty("variant", "primary")
-        footer.addWidget(self.status_label)
-        footer.addStretch(1)
-        footer.addWidget(self.save_button)
-        content_layout.addLayout(footer)
+        for button in (self.cancel_button, self.save_button):
+            button.setFixedSize(108, 42)
+            footer.addWidget(button)
+        layout.addLayout(footer)
 
-        content_row.addWidget(content, stretch=1)
-        content_row.addStretch()
-        scroll_host = QWidget()
-        scroll_host.setLayout(content_row)
-        scroll = QScrollArea()
-        scroll.setWidgetResizable(True)
-        scroll.setFrameShape(QFrame.Shape.NoFrame)
-        scroll.setWidget(scroll_host)
-        self.scroll_area = scroll
-        layout.addWidget(scroll, stretch=1)
+        self.fields = {
+            "theme": self.theme_combo, "font_size": self.font_size_spin,
+            "reduce_motion": self.reduce_motion_checkbox,
+            "daily_learning_goal_minutes": self.daily_goal_combo,
+            "learning_idle_timeout_seconds": self.learning_idle_combo,
+            "checkin_animation_enabled": self.checkin_animation_checkbox,
+            "health_reminders_enabled": self.health_reminders_checkbox,
+            "case_sensitive": self.case_sensitive_checkbox,
+            "show_live_stats": self.live_stats_checkbox,
+            "show_translation_after_sentence": self.show_translation_checkbox,
+            "section_target_characters": self.section_target_combo,
+            "idle_pause_seconds": self.idle_pause_combo,
+            "target_wpm": self.target_wpm_spin, "target_accuracy": self.target_accuracy_spin,
+            "fsrs_desired_retention": self.fsrs_retention_combo,
+            "fsrs_new_cards_per_day": self.fsrs_new_cards_combo,
+            "vocabulary_typing_count": self.vocabulary_typing_combo,
+            "vocabulary_auto_enrich": self.vocabulary_auto_checkbox,
+            "review_auto_gloss": self.review_gloss_checkbox,
+            "vocabulary_audio_preference": self.audio_preference,
+            "translation_auto_on_demand": self.translation_auto_checkbox,
+            "translation_model": self.translation_model_combo,
+            "tts_model": self.tts_model_combo,
+            "tts_voice_id": self.tts_voice_combo, "tts_speed": self.tts_speed_combo,
+        }
+        for field in self.fields.values():
+            if isinstance(field, ChoiceBox):
+                field.currentIndexChanged.connect(self._mark_dirty)
+            elif isinstance(field, SettingSwitch):
+                field.toggled.connect(self._mark_dirty)
+            else:
+                field.valueChanged.connect(self._mark_dirty)
+        self.load_settings(self._baseline)
 
-        self.section_target_combo.currentIndexChanged.connect(self._mark_dirty)
-        self.case_sensitive_checkbox.toggled.connect(self._mark_dirty)
-        self.live_stats_checkbox.toggled.connect(self._mark_dirty)
-        self.target_wpm_spin.valueChanged.connect(self._mark_dirty)
-        self.target_accuracy_spin.valueChanged.connect(self._mark_dirty)
-        self.theme_combo.currentIndexChanged.connect(self._mark_dirty)
-        self.font_size_spin.valueChanged.connect(self._mark_dirty)
-        self.show_translation_checkbox.toggled.connect(self._mark_dirty)
-        self.idle_pause_combo.currentIndexChanged.connect(self._mark_dirty)
-        self.translation_auto_checkbox.toggled.connect(self._mark_dirty)
-        self.translation_model_combo.currentIndexChanged.connect(self._mark_dirty)
-        self.tts_model_combo.currentIndexChanged.connect(self._mark_dirty)
-        self.tts_voice_combo.currentIndexChanged.connect(self._mark_dirty)
-        self.tts_speed_combo.currentIndexChanged.connect(self._mark_dirty)
-        self.vocabulary_typing_combo.currentIndexChanged.connect(self._mark_dirty)
-        self.vocabulary_auto_checkbox.toggled.connect(self._mark_dirty)
-        self.review_gloss_checkbox.toggled.connect(self._mark_dirty)
-        self.daily_goal_combo.currentIndexChanged.connect(self._mark_dirty)
-        self.learning_idle_combo.currentIndexChanged.connect(self._mark_dirty)
-        self.checkin_animation_checkbox.toggled.connect(self._mark_dirty)
-        self.health_reminders_checkbox.toggled.connect(self._mark_dirty)
-        self.reduce_motion_checkbox.toggled.connect(self._mark_dirty)
-        self.fsrs_retention_combo.currentIndexChanged.connect(self._mark_dirty)
-        self.fsrs_new_cards_combo.currentIndexChanged.connect(self._mark_dirty)
-        self._sentence_learning_enabled = True
+    @staticmethod
+    def _rule(layout):
+        line = QFrame()
+        line.setObjectName("PreferencesLine")
+        line.setFixedHeight(1)
+        layout.addWidget(line)
 
-    def _build_practice_card(self) -> QFrame:
-        card = QFrame()
-        card.setObjectName("Card")
-        layout = QVBoxLayout(card)
-        layout.setContentsMargins(20, 20, 20, 20)
-        _heading(layout, "练习", "pen")
+    @property
+    def scroll_area(self):
+        return self.pages.currentWidget()
 
-        form = _form()
-        self.section_target_combo = ChoiceBox()
-        for value in (300, 500, 800, 1000):
-            self.section_target_combo.addItem(str(value), value)
-        self.case_sensitive_checkbox = SettingSwitch("区分大小写")
-        self.live_stats_checkbox = SettingSwitch("显示实时统计")
-        self.target_wpm_spin = IntegerField()
-        self.target_wpm_spin.setRange(10, 300)
-        self.target_accuracy_spin = DecimalField()
-        self.target_accuracy_spin.setRange(50.0, 100.0)
+    def _general(self, section):
+        section.group("外观")
+        self.theme_combo = _choice([("浅色", "light"), ("深色", "dark"), ("跟随系统", "system")])
+        self.font_size_spin = _number(IntegerField(), 12, 36)
+        self.reduce_motion_checkbox = SettingSwitch("")
+        section.row("主题", self.theme_combo)
+        section.row("字体大小", self.font_size_spin)
+        section.row("减少动画", self.reduce_motion_checkbox)
+        section.group("学习与计时")
+        self.daily_goal_combo = _values((15, 30, 45, 60), " 分钟")
+        self.learning_idle_combo = _values((60, 90, 120), " 秒")
+        self.checkin_animation_checkbox = SettingSwitch("")
+        self.health_reminders_checkbox = SettingSwitch("")
+        section.row("每日学习目标", self.daily_goal_combo, "学满 15 分钟自动打卡")
+        section.row("空闲停止计时", self.learning_idle_combo)
+        section.row("打卡动画", self.checkin_animation_checkbox)
+        section.row("休息提醒", self.health_reminders_checkbox)
+        self.health_reminders_checkbox.setToolTip("当天累计学习 120、180、240 分钟时提醒休息")
+
+    def _practice(self, section):
+        section.group("输入与反馈")
+        self.case_sensitive_checkbox = SettingSwitch("")
+        self.live_stats_checkbox = SettingSwitch("")
+        self.show_translation_checkbox = SettingSwitch("")
+        self.section_target_combo = _values((300, 500, 800, 1000), " 字")
+        self.idle_pause_combo = _choice([("关闭", 0)] + [(f"{v} 秒", v) for v in (2, 3, 5, 10)])
+        section.row("区分大小写", self.case_sensitive_checkbox)
+        section.row("显示实时统计", self.live_stats_checkbox)
+        section.row("句后显示翻译", self.show_translation_checkbox)
+        section.row("手动分段字数", self.section_target_combo, "仅在文章菜单中选择重新分段时使用")
+        section.row("打字无输入暂停", self.idle_pause_combo, "停止计算打字速度，继续输入时恢复")
+        section.group("练习目标")
+        self.target_wpm_spin = _number(IntegerField(), 10, 300)
+        self.target_accuracy_spin = _number(DecimalField(), 50.0, 100.0)
         self.target_accuracy_spin.setDecimals(1)
         self.target_accuracy_spin.setSuffix(" %")
         self.target_accuracy_spin.setSingleStep(0.5)
-        form.addRow("手动分段字数", self.section_target_combo)
-        form.addRow("输入规则", self.case_sensitive_checkbox)
-        form.addRow("实时统计", self.live_stats_checkbox)
-        form.addRow("目标 WPM", self.target_wpm_spin)
-        form.addRow("目标正确率", self.target_accuracy_spin)
-        self.show_translation_checkbox = SettingSwitch("完成句子后显示翻译")
-        self.idle_pause_combo = ChoiceBox()
-        for label, value in (("关闭", 0), ("2 秒", 2), ("3 秒", 3), ("5 秒", 5), ("10 秒", 10)):
-            self.idle_pause_combo.addItem(label, value)
-        form.addRow("句后翻译", self.show_translation_checkbox)
-        form.addRow("无输入自动暂停", self.idle_pause_combo)
-        layout.addLayout(form)
-        return card
+        section.row("目标速度（WPM）", self.target_wpm_spin)
+        section.row("目标正确率", self.target_accuracy_spin)
 
-    def _build_appearance_card(self) -> QFrame:
-        card = QFrame()
-        card.setObjectName("Card")
-        layout = QVBoxLayout(card)
-        layout.setContentsMargins(20, 20, 20, 20)
-        _heading(layout, "外观", "display")
+    def _vocabulary(self, section):
+        section.group("复习安排")
+        self.fsrs_new_cards_combo = _values((10, 20, 30), " 个")
+        self.fsrs_retention_combo = _choice([("85%", .85), ("90%（推荐）", .90), ("93%", .93)])
+        self.vocabulary_typing_combo = _values((3, 5, 10), " 次")
+        section.row("每日新词上限", self.fsrs_new_cards_combo)
+        section.row("期望记忆保持率", self.fsrs_retention_combo, "保持率越高，复习通常越频繁")
+        section.row("单词跟打次数", self.vocabulary_typing_combo, "用于生词本的自由练习")
+        section.group("释义与发音")
+        self.vocabulary_auto_checkbox = SettingSwitch("")
+        self.review_gloss_checkbox = SettingSwitch("")
+        self.audio_preference = _choice([("词典优先", "dictionary"), ("仅用 MiniMax", "minimax")])
+        section.row("收藏后自动获取讲解", self.vocabulary_auto_checkbox, "查词典，缺少中文时按原句补义")
+        section.row("复习时补充释义", self.review_gloss_checkbox, "优先使用本地释义，缺少时再请求 DeepSeek")
+        section.row("发音优先级", self.audio_preference, "词典优先时，缺少音频会使用 MiniMax")
+        section.body.addSpacing(10)
+        section.note("在线补义会将单词及所在英文原句发给 DeepSeek。补义和在线语音可能产生费用。")
 
-        form = _form()
-        self.theme_combo = ChoiceBox()
-        self.theme_combo.addItem(navigation_icon("sun"), "浅色", "light")
-        self.theme_combo.addItem(navigation_icon("moon"), "深色", "dark")
-        self.theme_combo.addItem(navigation_icon("display"), "跟随系统", "system")
-        self.font_size_spin = IntegerField()
-        self.font_size_spin.setRange(12, 36)
-        form.addRow("主题", self.theme_combo)
-        form.addRow("字体大小", self.font_size_spin)
-        layout.addLayout(form)
-        return card
+    def _keys(self, section, service):
+        state = _label("尚未读取", "PreferencesHint")
+        manage = _button("管理密钥")
+        manage.setCheckable(True)
+        test = _button("测试连接")
+        section.row("API 密钥", test, state, extra=manage)
+        panel = QFrame()
+        panel.setObjectName("PreferencesKey")
+        box = QHBoxLayout(panel)
+        box.setContentsMargins(0, 3, 0, 6)
+        key = QLineEdit()
+        key.setEchoMode(QLineEdit.Password)
+        key.setAccessibleName(service + " API 密钥")
+        key.setPlaceholderText(f"输入新的 {service} 密钥")
+        key.textChanged.connect(self._mark_dirty)
+        save = _button("保存密钥")
+        delete = _button("删除密钥")
+        box.addWidget(key, 1)
+        box.addWidget(save)
+        box.addWidget(delete)
+        section.body.addWidget(panel)
+        panel.hide()
+        manage.toggled.connect(panel.setVisible)
+        manage.toggled.connect(lambda visible: key.setFocus() if visible else None)
+        self.key_menus.append(manage)
+        return state, key, save, delete, test
 
-    def _build_translation_card(self) -> QFrame:
-        card = QFrame()
-        card.setObjectName("Card")
-        layout = QVBoxLayout(card)
-        layout.setContentsMargins(20, 20, 20, 20)
-        _heading(layout, "翻译服务", "layers")
-        form = _form()
-        provider = QLabel("DeepSeek")
-        self.translation_model_combo = ChoiceBox()
-        self.translation_model_combo.addItem("DeepSeek V4 Flash", "deepseek-v4-flash")
-        self.translation_model_combo.addItem("DeepSeek V4 Pro", "deepseek-v4-pro")
-        self.translation_auto_checkbox = SettingSwitch("按需自动翻译当前句")
-        self.api_key_input = QLineEdit()
-        self.api_key_input.setEchoMode(QLineEdit.EchoMode.Password)
-        self.api_key_input.setPlaceholderText("输入 API Key（不会保存到数据库）")
-        self.api_key_status = QLabel("凭据状态：尚未读取")
-        self.api_key_status.setProperty("role", "muted")
-        form.addRow("服务商", provider)
-        form.addRow("模型", self.translation_model_combo)
-        form.addRow("自动翻译", self.translation_auto_checkbox)
-        form.addRow("API Key", self.api_key_input)
-        layout.addLayout(form)
-        layout.addWidget(self.api_key_status)
-        actions = QHBoxLayout()
-        self.save_api_key_button = QPushButton("保存 Key")
-        self.delete_api_key_button = QPushButton("删除 Key")
-        self.test_api_button = QPushButton("测试连接")
-        self.save_api_key_button.setProperty("variant", "primary")
-        actions.addWidget(self.save_api_key_button)
-        actions.addWidget(self.delete_api_key_button)
-        actions.addWidget(self.test_api_button)
-        actions.addStretch(1)
-        layout.addLayout(actions)
-        return card
+    def _services(self, section):
+        self.key_menus = []
+        section.group("DeepSeek 翻译")
+        self.translation_model_combo = _choice([("DeepSeek V4 Flash", "deepseek-v4-flash"),
+                                               ("DeepSeek V4 Pro", "deepseek-v4-pro")], 210)
+        self.translation_auto_checkbox = SettingSwitch("")
+        section.row("翻译模型", self.translation_model_combo)
+        section.row("按需自动翻译当前句", self.translation_auto_checkbox)
+        (self.api_key_status, self.api_key_input, self.save_api_key_button, self.delete_api_key_button,
+         self.test_api_button) = self._keys(section, "DeepSeek")
+        section.group("MiniMax 语音")
+        self.tts_model_combo = _choice([("Speech-2.8-HD", "speech-2.8-hd"),
+                                       ("Speech-2.8-Turbo", "speech-2.8-turbo")], 210)
+        self.tts_voice_combo = _choice([("英语 · 表现力旁白", "English_expressive_narrator"),
+                                       ("英语 · 磁性男声", "English_magnetic_voiced_man"),
+                                       ("英语 · 明亮女声", "English_radiant_girl")], 210)
+        self.tts_speed_combo = _choice([(f"{v}×", v) for v in (.8, 1.0, 1.2)], 210)
+        self.preview_voice_button = _button("试听")
+        section.row("语音模型", self.tts_model_combo)
+        section.row("音色", self.tts_voice_combo, extra=self.preview_voice_button)
+        section.row("默认语速", self.tts_speed_combo)
+        (self.tts_api_key_status, self.tts_api_key_input, self.save_tts_key_button,
+         self.delete_tts_key_button, self.test_tts_button) = self._keys(section, "MiniMax")
+        self.tts_cache_label = _label("", "PreferencesHint")
+        self.clear_tts_cache_button = _button("清理缓存")
+        section.row("语音缓存", self.clear_tts_cache_button, self.tts_cache_label)
+        section.body.addSpacing(8)
+        section.note(f"密钥单独存入{credential_storage_label()}，保存或删除立即生效。测试和试听使用已保存的密钥。")
+        section.note("翻译、测试和语音合成可能产生费用。MiniMax 按字符计费，重播缓存音频不重复收费。")
 
-    def set_api_key_status(self, masked_value: str) -> None:
-        self.api_key_status.setText(f"凭据状态：{masked_value}")
+    def _data(self, section, data_dir):
+        section.group("本机数据")
+        self.data_dir_label = _label(data_dir, "PreferencesHint", True)
+        self.data_dir_label.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        self.open_data_dir_button = _button("打开目录")
+        section.row("数据目录", self.open_data_dir_button, self.data_dir_label)
+        self.backup_database_button = _button("创建备份")
+        self.restore_database_button = _button("选择备份…")
+        self.export_diagnostics_button = _button("导出日志")
+        self.about_button = _button(f"关于{APP_NAME}")
+        section.row("备份数据库", self.backup_database_button, "保存当前学习记录和设置的副本")
+        section.row("恢复数据库", self.restore_database_button, "确认后替换当前数据库，操作前自动备份")
+        self.backup_hint = _label(f"备份和诊断文件均不包含 {credential_storage_label()}中的 API 密钥。", "PreferencesHint", True)
+        section.body.addSpacing(8)
+        section.body.addWidget(self.backup_hint)
+        section.group("诊断与版本")
+        section.row("导出诊断日志", self.export_diagnostics_button, "选择保存位置，仅导出到本机")
+        section.row(f"{APP_NAME}版本", self.about_button, __version__)
 
-    def _build_speech_card(self) -> QFrame:
-        card = QFrame(); card.setObjectName("Card")
-        layout = QVBoxLayout(card); layout.setContentsMargins(20,20,20,20); layout.setSpacing(12)
-        _heading(layout, "语音服务", "audio")
-        form = _form()
-        form.addRow("服务商", QLabel("MiniMax"))
-        self.tts_model_combo = ChoiceBox()
-        self.tts_model_combo.addItem("Speech-2.8-HD", "speech-2.8-hd")
-        self.tts_model_combo.addItem("Speech-2.8-Turbo", "speech-2.8-turbo")
-        self.tts_voice_combo = ChoiceBox()
-        for label, value in (("英语 · 表现力旁白","English_expressive_narrator"),("英语 · 磁性男声","English_magnetic_voiced_man"),("英语 · 明亮女声","English_radiant_girl")):
-            self.tts_voice_combo.addItem(label, value)
-        self.tts_speed_combo = ChoiceBox()
-        for label,value in (("0.8×",0.8),("1.0×",1.0),("1.2×",1.2)): self.tts_speed_combo.addItem(label,value)
-        self.tts_api_key_input = QLineEdit(); self.tts_api_key_input.setEchoMode(QLineEdit.EchoMode.Password); self.tts_api_key_input.setPlaceholderText("输入 MiniMax API Key（不会写入数据库）")
-        form.addRow("模型", self.tts_model_combo); form.addRow("音色",self.tts_voice_combo); form.addRow("默认语速",self.tts_speed_combo); form.addRow("API Key",self.tts_api_key_input)
-        layout.addLayout(form)
-        self.tts_api_key_status=QLabel("凭据状态：尚未读取"); self.tts_api_key_status.setProperty("role","muted"); layout.addWidget(self.tts_api_key_status)
-        actions=QHBoxLayout(); self.save_tts_key_button=QPushButton("保存 Key"); self.delete_tts_key_button=QPushButton("删除 Key"); self.test_tts_button=QPushButton("测试连接")
-        self.save_tts_key_button.setProperty("variant", "primary")
-        actions.addWidget(self.save_tts_key_button); actions.addWidget(self.delete_tts_key_button); actions.addWidget(self.test_tts_button); actions.addStretch(1); layout.addLayout(actions)
-        self.tts_cache_label=QLabel("语音缓存：0 个文件 · 0 B"); self.tts_cache_label.setProperty("role","subtitle")
-        self.clear_tts_cache_button=QPushButton("清理缓存")
-        cache_row=QHBoxLayout(); cache_row.addWidget(self.tts_cache_label); cache_row.addStretch(1); cache_row.addWidget(self.clear_tts_cache_button); layout.addLayout(cache_row)
-        cost=QLabel("音频生成由 MiniMax 按字符计费；已缓存音频重复播放不会再次收费。"); cost.setWordWrap(True); cost.setProperty("role","muted"); layout.addWidget(cost)
-        return card
+    def set_api_key_status(self, masked_value):
+        self.api_key_status.setText(masked_value)
 
-    def set_tts_api_key_status(self, masked_value: str) -> None:
-        self.tts_api_key_status.setText(f"凭据状态：{masked_value}")
+    def set_tts_api_key_status(self, masked_value):
+        self.tts_api_key_status.setText(masked_value)
 
-    def set_tts_cache_stats(self, file_count: int, size_bytes: int) -> None:
-        size = f"{size_bytes / (1024*1024):.1f} MB" if size_bytes >= 1024*1024 else f"{size_bytes / 1024:.1f} KB" if size_bytes >= 1024 else f"{size_bytes} B"
-        self.tts_cache_label.setText(f"语音缓存：{file_count} 个文件 · {size}")
+    def set_tts_cache_stats(self, file_count, size_bytes):
+        if size_bytes >= 1024 * 1024:
+            size = f"{size_bytes / (1024*1024):.1f} MB"
+        elif size_bytes >= 1024:
+            size = f"{size_bytes / 1024:.1f} KB"
+        else:
+            size = f"{size_bytes} B"
+        self.tts_cache_label.setText(f"{file_count} 个文件 · {size}")
 
-    def _build_vocabulary_card(self) -> QFrame:
-        card=QFrame(); card.setObjectName("Card"); layout=QVBoxLayout(card); layout.setContentsMargins(20,20,20,20)
-        _heading(layout, "单词学习", "words")
-        form=_form(); self.vocabulary_typing_combo=ChoiceBox()
-        for value in (3,5,10): self.vocabulary_typing_combo.addItem(f"{value} 次",value)
-        self.vocabulary_auto_checkbox=SettingSwitch("收藏后自动获取词典和中文讲解")
-        self.vocabulary_auto_checkbox.setToolTip(
-            "收藏后查词典。单句练习中，收藏或再次遇到缺少中文的星标词时，"
-            "仅将该词和当前英文原句发给 DeepSeek，可能产生费用。右键可单独重新获取。"
-        )
-        self.review_gloss_checkbox = SettingSwitch("缺少中文时，用 DeepSeek 按原句补义")
-        self.review_gloss_checkbox.setToolTip("仅发送当前复习词和对应英文原句，可能产生 API 费用。关闭后仍会自动使用本地释义。")
-        self.vocabulary_audio_label=QLabel("优先词典音频，无音频时使用 MiniMax")
-        form.addRow("每个单词打字次数",self.vocabulary_typing_combo); form.addRow("自动获取讲解",self.vocabulary_auto_checkbox)
-        form.addRow("复习补义", self.review_gloss_checkbox)
-        form.addRow("发音优先级",self.vocabulary_audio_label)
-        layout.addLayout(form); return card
-
-    def _build_daily_learning_card(self) -> QFrame:
-        card=QFrame(); card.setObjectName("Card")
-        layout=QVBoxLayout(card); layout.setContentsMargins(20,20,20,20)
-        _heading(layout, "每日学习", "practice")
-        form=_form(); self.daily_goal_combo=ChoiceBox()
-        for value in (15,30,45,60):self.daily_goal_combo.addItem(f"{value} 分钟",value)
-        self.learning_idle_combo=ChoiceBox()
-        for value in (60,90,120):self.learning_idle_combo.addItem(f"{value} 秒",value)
-        self.checkin_animation_checkbox=SettingSwitch("达到目标时播放轻量动画")
-        self.health_reminders_checkbox=SettingSwitch("显示 120 / 180 / 240 分钟健康提醒")
-        self.reduce_motion_checkbox=SettingSwitch("减少动画")
-        form.addRow("每日目标",self.daily_goal_combo); form.addRow("空闲截止",self.learning_idle_combo)
-        form.addRow("打卡动画",self.checkin_animation_checkbox); form.addRow("健康提醒",self.health_reminders_checkbox); form.addRow("辅助选项",self.reduce_motion_checkbox)
-        self.fsrs_retention_combo=ChoiceBox()
-        for label,value in (("85%",0.85),("90%（推荐）",0.90),("93%",0.93)): self.fsrs_retention_combo.addItem(label,value)
-        self.fsrs_new_cards_combo=ChoiceBox()
-        for value in (10,20,30): self.fsrs_new_cards_combo.addItem(f"{value} 个",value)
-        form.addRow("FSRS 期望保持率",self.fsrs_retention_combo); form.addRow("每日新词上限",self.fsrs_new_cards_combo)
-        layout.addLayout(form); return card
-    def _build_data_card(self, data_dir: str) -> QFrame:
-        card = QFrame()
-        card.setObjectName("Card")
-        layout = QVBoxLayout(card)
-        layout.setContentsMargins(20, 20, 20, 20)
-        _heading(layout, "数据", "blocks")
-        self.data_dir_label = QLabel(data_dir)
-        self.data_dir_label.setWordWrap(True)
-        self.data_dir_label.setProperty("role", "subtitle")
-        self.open_data_dir_button = QPushButton("打开数据目录")
-        self.backup_database_button = QPushButton("备份数据库")
-        self.restore_database_button = QPushButton("恢复数据库")
-        self.export_diagnostics_button = QPushButton("导出诊断日志")
-        self.about_button = QPushButton(f"关于{APP_NAME}")
-        self.backup_hint = QLabel(f"备份、恢复和诊断文件均不会包含{credential_storage_label()}中的 API Key。")
-        self.backup_hint.setProperty("role", "subtitle")
-        layout.addWidget(self.data_dir_label)
-        actions = QHBoxLayout()
-        actions.addWidget(self.open_data_dir_button)
-        actions.addWidget(self.backup_database_button)
-        actions.addWidget(self.restore_database_button)
-        actions.addWidget(self.export_diagnostics_button)
-        actions.addStretch(1)
-        layout.addLayout(actions)
-        layout.addWidget(self.backup_hint)
-        layout.addWidget(self.about_button, alignment=Qt.AlignmentFlag.AlignLeft)
-        return card
+    def _values(self):
+        return {
+            key: field.currentData() if isinstance(field, ChoiceBox)
+            else field.isChecked() if isinstance(field, SettingSwitch) else field.value()
+            for key, field in self.fields.items()
+        }
 
     def load_settings(self, settings: AppSettings) -> None:
-        index = self.section_target_combo.findData(settings.section_target_characters)
-        if index >= 0:
-            self.section_target_combo.setCurrentIndex(index)
-        self.case_sensitive_checkbox.setChecked(settings.case_sensitive)
-        self.live_stats_checkbox.setChecked(settings.show_live_stats)
-        self.target_wpm_spin.setValue(settings.target_wpm)
-        self.target_accuracy_spin.setValue(settings.target_accuracy)
-        self.font_size_spin.setValue(settings.font_size)
-        theme_index = self.theme_combo.findData(settings.theme)
-        self.theme_combo.setCurrentIndex(theme_index if theme_index >= 0 else 0)
-        self._sentence_learning_enabled = settings.sentence_learning_enabled
-        self.show_translation_checkbox.setChecked(settings.show_translation_after_sentence)
-        idle_index = self.idle_pause_combo.findData(settings.idle_pause_seconds)
-        self.idle_pause_combo.setCurrentIndex(idle_index if idle_index >= 0 else 2)
-        self.translation_auto_checkbox.setChecked(settings.translation_auto_on_demand)
-        model_index = self.translation_model_combo.findData(settings.translation_model)
-        self.translation_model_combo.setCurrentIndex(model_index if model_index >= 0 else 0)
-        for combo, value, fallback in ((self.tts_model_combo,settings.tts_model,0),(self.tts_voice_combo,settings.tts_voice_id,0),(self.tts_speed_combo,settings.tts_speed,1)):
-            index=combo.findData(value); combo.setCurrentIndex(index if index >= 0 else fallback)
-        index=self.vocabulary_typing_combo.findData(settings.vocabulary_typing_count); self.vocabulary_typing_combo.setCurrentIndex(index if index>=0 else 1)
-        self.vocabulary_auto_checkbox.setChecked(settings.vocabulary_auto_enrich)
-        self.review_gloss_checkbox.setChecked(settings.review_auto_gloss)
-        for combo,value,fallback in ((self.daily_goal_combo,settings.daily_learning_goal_minutes,0),(self.learning_idle_combo,settings.learning_idle_timeout_seconds,1)):
-            index=combo.findData(value); combo.setCurrentIndex(index if index>=0 else fallback)
-        self.checkin_animation_checkbox.setChecked(settings.checkin_animation_enabled)
-        self.health_reminders_checkbox.setChecked(settings.health_reminders_enabled)
-        self.reduce_motion_checkbox.setChecked(settings.reduce_motion)
-        for combo,value in ((self.fsrs_retention_combo,settings.fsrs_desired_retention),(self.fsrs_new_cards_combo,settings.fsrs_new_cards_per_day)):
-            index=combo.findData(value); combo.setCurrentIndex(index if index>=0 else 0)
-        self.status_label.setText("所有设置均已保存。")
+        self._loading = True
+        self._baseline = replace(settings)
+        for key, field in self.fields.items():
+            value = getattr(settings, key)
+            if isinstance(field, ChoiceBox):
+                index = field.findData(value)
+                if index < 0:
+                    field.addItem(str(value), value)
+                    index = field.count() - 1
+                field.setCurrentIndex(index)
+            elif isinstance(field, SettingSwitch):
+                field.setChecked(value)
+            else:
+                field.setValue(value)
+        self._loaded = self._values()
+        self._loading = False
+        self._mark_dirty()
 
     def build_settings(self) -> AppSettings:
-        return AppSettings(
-            section_target_characters=int(self.section_target_combo.currentData()),
-            case_sensitive=self.case_sensitive_checkbox.isChecked(),
-            show_live_stats=self.live_stats_checkbox.isChecked(),
-            target_wpm=self.target_wpm_spin.value(),
-            target_accuracy=self.target_accuracy_spin.value(),
-            theme=str(self.theme_combo.currentData()),
-            font_size=self.font_size_spin.value(),
-            sentence_learning_enabled=self._sentence_learning_enabled,
-            show_translation_after_sentence=self.show_translation_checkbox.isChecked(),
-            idle_pause_seconds=int(self.idle_pause_combo.currentData()),
-            translation_auto_on_demand=self.translation_auto_checkbox.isChecked(),
-            translation_provider="deepseek",
-            translation_model=str(self.translation_model_combo.currentData()),
-            translation_prompt_version="sentence-v1",
-            tts_provider="minimax",
-            tts_model=str(self.tts_model_combo.currentData()),
-            tts_voice_id=str(self.tts_voice_combo.currentData()),
-            tts_speed=float(self.tts_speed_combo.currentData()),
-            vocabulary_typing_count=int(self.vocabulary_typing_combo.currentData()),
-            vocabulary_auto_enrich=self.vocabulary_auto_checkbox.isChecked(),
-            review_auto_gloss=self.review_gloss_checkbox.isChecked(),
-            vocabulary_audio_preference="dictionary",
-            daily_learning_goal_minutes=int(self.daily_goal_combo.currentData()),
-            learning_idle_timeout_seconds=int(self.learning_idle_combo.currentData()),
-            checkin_animation_enabled=self.checkin_animation_checkbox.isChecked(),
-            health_reminders_enabled=self.health_reminders_checkbox.isChecked(),
-            reduce_motion=self.reduce_motion_checkbox.isChecked(),
-            fsrs_desired_retention=float(self.fsrs_retention_combo.currentData()),
-            fsrs_new_cards_per_day=int(self.fsrs_new_cards_combo.currentData()),
-            fsrs_review_soft_limit=100,
-        )
+        edits = {key: val for key, val in self._values().items() if val != self._loaded[key]}
+        return replace(self._baseline, **edits)
 
-    def _mark_dirty(self, *_args) -> None:
-        self.status_label.setText("设置已修改，尚未保存。")
+    def pending_key(self):
+        return bool(self.api_key_input.text() or self.tts_api_key_input.text())
+
+    def reset_keys(self):
+        for field in (self.api_key_input, self.tts_api_key_input):
+            field.clear()
+        for menu in self.key_menus:
+            menu.setChecked(False)
+
+    def dirty(self):
+        return self.pending_key() or self._values() != self._loaded
+
+    def _mark_dirty(self, *_):
+        if not self._loading:
+            self.status_label.setText("密钥须单独保存" if self.pending_key() else "有未保存的修改" if self.dirty() else "")
+
+class SettingsDialog(QDialog):
+    """Non-blocking window modal dialog. Keep the active study page in its stack."""
+
+    def __init__(self, page, owner):
+        super().__init__(owner, Qt.Dialog | Qt.FramelessWindowHint)
+        self.setWindowTitle("设置")
+        self.setWindowModality(Qt.WindowModal)
+        self.setAttribute(Qt.WA_TranslucentBackground)
+        self.setMinimumSize(520, 340)
+        self.resize(680, 686)
+        self.page = page
+        self._drag = None
+        self.shade = QWidget(owner)
+        self.shade.setAttribute(Qt.WA_StyledBackground)
+        self.shade.setStyleSheet("background:rgba(12, 19, 23, 113);")
+        self.shade.hide()
+        owner.installEventFilter(self)
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.addWidget(page)
+        self.grip = QSizeGrip(self)
+        self.grip.setFixedSize(17, 17)
+        self.grip.setStyleSheet("background: transparent;")
+        self.grip.setToolTip("拖动调整大小")
+        page.header.installEventFilter(self)
+        page.close_requested.connect(self.reject)
+        page.cancel_requested.connect(self.discard)
+        self.finished.connect(self._cleanup)
+
+    def present(self):
+        owner = self.parentWidget()
+        self.page.reset_keys()
+        self.page.tabs[0].click()
+        for i in range(self.page.pages.count()):
+            self.page.pages.widget(i).verticalScrollBar().setValue(0)
+        bounds = owner.screen().availableGeometry()
+        self.resize(min(self.width(), bounds.width()-24, owner.width()-24),
+                    min(self.height(), bounds.height()-24, owner.height()-24))
+        center = owner.mapToGlobal(owner.rect().center())
+        x = min(center.x()-self.width()//2, bounds.right()+1-self.width())
+        y = min(center.y()-self.height()//2, bounds.bottom()+1-self.height())
+        self.move(max(bounds.left(), x), max(bounds.top(), y))
+        self.shade.setGeometry(owner.rect())
+        self.shade.show()
+        self.shade.raise_()
+        self.show()
+        self.page.tabs[0].setFocus(Qt.OtherFocusReason)
+
+    def eventFilter(self, obj, event):
+        if obj is self.parentWidget() and event.type() == QEvent.Resize and self.isVisible():
+            self.shade.setGeometry(obj.rect())
+        if obj is self.page.header:
+            if event.type() == QEvent.MouseButtonPress and event.button() == Qt.LeftButton:
+                self._drag = event.globalPosition().toPoint() - self.pos()
+                return True
+            if event.type() == QEvent.MouseMove and self._drag is not None and event.buttons() & Qt.LeftButton:
+                self.move(event.globalPosition().toPoint() - self._drag)
+                return True
+            if event.type() == QEvent.MouseButtonRelease:
+                self._drag = None
+        return super().eventFilter(obj, event)
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self.grip.move(self.width()-21, self.height()-21)
+        self.grip.raise_()
+
+    def done(self, result):
+        return_to_owner = self.isActiveWindow()
+        super().done(result)
+        if return_to_owner and self.parentWidget().isVisible():
+            self.parentWidget().activateWindow()
+
+    def reject(self):
+        if self.page.dirty():
+            confirm = QMessageBox.question(
+                self, "放弃修改？", "还有未保存的修改。要放弃这些修改并关闭设置吗？",
+                QMessageBox.Discard | QMessageBox.Cancel, QMessageBox.Cancel,
+            )
+            if confirm != QMessageBox.Discard:
+                return
+        self.discard()
+
+    def discard(self):
+        self.page.load_settings(self.page._baseline)
+        super().reject()
+
+    def _cleanup(self):
+        self.shade.hide()
+        self.page.reset_keys()

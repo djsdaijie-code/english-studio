@@ -8,24 +8,19 @@ import logging
 import re
 
 from PySide6.QtCore import QEvent, QSignalBlocker, QSize, Qt, QTimer, QUrl, QThreadPool
-from PySide6.QtGui import QAction, QCloseEvent, QDesktopServices, QIcon
+from PySide6.QtGui import QAction, QCloseEvent, QDesktopServices, QIcon, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QApplication,
     QFileDialog,
     QFrame,
-    QGridLayout,
     QHBoxLayout,
     QInputDialog,
     QLabel,
-    QLineEdit,
-    QListWidget,
-    QListWidgetItem,
     QMainWindow,
     QProgressDialog,
     QMenu,
     QMessageBox,
     QPushButton,
-    QSizePolicy,
     QDialog,
     QStackedWidget,
     QTextEdit,
@@ -57,9 +52,11 @@ from english_typing_trainer.ui.sentence_notes import SentenceNotes
 from english_typing_trainer.services.study_notebook import Topic
 from english_typing_trainer.ui.translation_tasks import TranslationWorker
 from english_typing_trainer.ui.tts_tasks import TTSWorker
-from english_typing_trainer.ui.settings_page import SettingsPage
+from english_typing_trainer.ui.settings_page import SettingsDialog, SettingsPage
+from english_typing_trainer.ui.settings_pause import SettingsPause
 from english_typing_trainer.ui.special_practice_page import SpecialPracticePage
 from english_typing_trainer.ui.statistics_page import StatisticsPage
+from english_typing_trainer.ui.study_overview import StudyOverview
 from english_typing_trainer.ui.theme import apply_theme, resource_root
 from english_typing_trainer.ui.vocabulary_page import VocabularyPage
 from english_typing_trainer.services.word_books import WordBooks
@@ -94,63 +91,30 @@ from english_typing_trainer.ui.article_proofreading_tasks import ArticleProofrea
 from english_typing_trainer.ui.vocabulary_quick_access import VocabularyQuickAccess
 from english_typing_trainer.ui.today_learning_time import TodayLearningTimeBar
 from english_typing_trainer.ui.chinese_article_dialog import ChineseArticleDialog
-from english_typing_trainer.ui.chinese_typing_page import ChineseTypingPage
+from english_typing_trainer.services.text_importer import read_text_file
 from english_typing_trainer.ui.reading_page import ReadingPage
 from english_typing_trainer.ui.reading_controller import ReadingController
 from english_typing_trainer.ui.reading_import_dialog import ReadingImportDialog
 from english_typing_trainer.typing_engine.language import count_cjk_characters, is_chinese_typing_text
 
 
-class MetricCard(QFrame):
-    def __init__(self, title: str, value: str = "-", parent: QWidget | None = None) -> None:
-        super().__init__(parent)
-        self.setObjectName("MetricCard")
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(16, 14, 16, 14)
-        self.title_label = QLabel(title)
-        self.title_label.setProperty("role", "metric-title")
-        self.value_label = QLabel(value)
-        self.value_label.setProperty("role", "metric-value")
-        layout.addWidget(self.title_label)
-        layout.addWidget(self.value_label)
-
-    def set_value(self, value: str) -> None:
-        self.value_label.setText(value)
-
-
-class EmptyStateCard(QFrame):
-    def __init__(self, title: str, body: str, button_text: str, parent: QWidget | None = None) -> None:
-        super().__init__(parent)
-        self.setObjectName("EmptyCard")
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(28, 28, 28, 28)
-        layout.setSpacing(12)
-        self.title_label = QLabel(title)
-        self.title_label.setProperty("role", "page-title")
-        self.title_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.title_label.setStyleSheet("font-size: 24px;")
-        self.body_label = QLabel(body)
-        self.body_label.setWordWrap(True)
-        self.body_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.body_label.setProperty("role", "subtitle")
-        self.action_button = QPushButton(button_text)
-        self.action_button.setProperty("variant", "primary")
-        self.action_button.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
-        layout.addStretch(1)
-        layout.addWidget(self.title_label)
-        layout.addWidget(self.body_label)
-        layout.addWidget(self.action_button, alignment=Qt.AlignmentFlag.AlignCenter)
-        layout.addStretch(1)
+class SidebarButton(QPushButton):
+    def initStyleOption(self, option):
+        super().initStyleOption(option)
+        # Keep a consistent icon gutter without changing the accessible name.
+        option.text = "  " + option.text
 
 
 class MainWindow(QMainWindow):
     PAGE_HOME = 0
-    PAGE_LEARNING_CONTENT = 1
-    PAGE_SPECIAL_PRACTICE = 2
-    PAGE_VOCABULARY = 3
-    PAGE_HISTORY = 4
-    PAGE_STATISTICS = 5
-    PAGE_SETTINGS = 6
+    PAGE_COURSES = 1
+    PAGE_LEARNING_CONTENT = 2
+    PAGE_SPECIAL_PRACTICE = 3
+    PAGE_STATISTICS = 4
+    PAGE_SETTINGS = -1  # Sidebar action only, not a stack index.
+    PAGE_VOCABULARY = 5
+    PAGE_PERFORMANCE = 6
+    PAGE_HISTORY = 7
 
     def __init__(self, context: AppContext) -> None:
         super().__init__()
@@ -224,6 +188,9 @@ class MainWindow(QMainWindow):
         self.audio_playback.state_changed.connect(self._speech_playback_state_changed)
         self.audio_playback.playback_failed.connect(self._speech_playback_failed)
 
+        self._settings_pause: SettingsPause | None = None
+        self._settings_tasks = {}
+        self._preview_audio = None
         self.settings_page = SettingsPage(str(self.context.paths.data_dir.resolve()))
         self.settings_page.save_button.clicked.connect(self._save_settings)
         self.settings_page.open_data_dir_button.clicked.connect(self._open_data_dir)
@@ -232,16 +199,20 @@ class MainWindow(QMainWindow):
         self.settings_page.export_diagnostics_button.clicked.connect(self._export_diagnostics)
         self.settings_page.about_button.clicked.connect(self._show_about)
         self.settings_page.save_api_key_button.clicked.connect(self._save_api_key)
-        self.settings_page.delete_api_key_button.clicked.connect(self._delete_api_key)
+        self.settings_page.delete_api_key_button.clicked.connect(lambda: self._confirm_delete_key("DeepSeek", self._delete_api_key))
         self.settings_page.test_api_button.clicked.connect(self._test_api_connection)
         self.settings_page.save_tts_key_button.clicked.connect(self._save_tts_key)
-        self.settings_page.delete_tts_key_button.clicked.connect(self._delete_tts_key)
+        self.settings_page.delete_tts_key_button.clicked.connect(lambda: self._confirm_delete_key("MiniMax", self._delete_tts_key))
         self.settings_page.test_tts_button.clicked.connect(self._test_tts_connection)
+        self.settings_page.preview_voice_button.clicked.connect(self._preview_voice)
         self.settings_page.clear_tts_cache_button.clicked.connect(self._clear_tts_cache)
         self.history_page = HistoryPage()
         self.history_page.view_detail_requested.connect(self._show_session_detail)
         self.history_page.delete_session_requested.connect(self._delete_session)
         self.statistics_page = StatisticsPage()
+        self.study_overview = StudyOverview()
+        self.study_overview.range_changed.connect(self._refresh_study_overview)
+        self.study_overview.details_requested.connect(lambda: self._switch_page(self.PAGE_PERFORMANCE))
         self.course_page = CoursePage(
             self.context.course_repository,
             self.context.course_progress_service,
@@ -254,8 +225,11 @@ class MainWindow(QMainWindow):
         self.special_practice_page.start_preview_requested.connect(self._start_preview_special_practice)
         self.special_practice_page.start_saved_requested.connect(self._start_saved_special_practice)
         self.special_practice_page.refresh_requested.connect(self._refresh_special_practice_page)
-        self.special_practice_page.start_today_review_requested.connect(self._start_extra_review)
+        self.special_practice_page.start_today_review_requested.connect(self._start_fsrs_review)
+        self.special_practice_page.collection_requested.connect(self._review_section)
         self.vocabulary_page = VocabularyPage(database=self.context.database)
+        self.vocabulary_page.extra_review.clicked.connect(self._start_extra_review)
+        self.vocabulary_page.generate_words.clicked.connect(self.special_practice_page.generate_words)
         self.vocabulary_page.sources.visit.connect(self._visit_word_source)
         self.vocabulary_page.undo_bar.requested.connect(self._undo_mastery)
         self._undo_states = []
@@ -310,6 +284,11 @@ class MainWindow(QMainWindow):
         self._enrichment_errors: dict[tuple[int,str],str] = {}
 
         self._build_ui()
+        self.settings_dialog = SettingsDialog(self.settings_page, self)
+        self.settings_dialog.finished.connect(self._settings_closed)
+        self.settings_shortcut = QShortcut(QKeySequence("Ctrl+,"), self)
+        self.settings_shortcut.setAutoRepeat(False)
+        self.settings_shortcut.activated.connect(self._show_settings)
         QApplication.styleHints().colorSchemeChanged.connect(self._system_theme_changed)
         self.stack.currentChanged.connect(self._learning_page_changed)
         self._learning_timer = QTimer(self)
@@ -331,9 +310,9 @@ class MainWindow(QMainWindow):
 
         self.sidebar = QFrame()
         self.sidebar.setObjectName("Sidebar")
-        self.sidebar.setFixedWidth(228)
+        self.sidebar.setFixedWidth(218)
         sidebar_layout = QVBoxLayout(self.sidebar)
-        sidebar_layout.setContentsMargins(18, 18, 18, 18)
+        sidebar_layout.setContentsMargins(12, 18, 12, 18)
         sidebar_layout.setSpacing(10)
 
         app_title = QLabel(APP_NAME)
@@ -354,27 +333,22 @@ class MainWindow(QMainWindow):
         self.stack = QStackedWidget()
         self.home_page = HomePage()
         self.home_page.resume_requested.connect(self._resume_target)
-        self.home_page.article_library_requested.connect(self._show_library)
+        self.home_page.article_library_requested.connect(lambda: self._show_library("typing"))
         self.home_page.chinese_typing_requested.connect(self._show_chinese_typing)
         self.home_page.reading_requested.connect(self._show_reading)
         self.home_page.courses_requested.connect(self._show_courses)
         self.home_page.special_practice_requested.connect(self._show_special_practice)
-        self.home_page.vocabulary_requested.connect(self._show_vocabulary)
+        self.home_page.vocabulary_requested.connect(lambda: self._review_section("words"))
         self.home_page.fsrs_review_requested.connect(self._start_fsrs_review)
-        self.home_page.history_requested.connect(self._show_history)
         self.home_page.statistics_requested.connect(self._show_statistics)
         self.daily_learning_card = self.home_page.daily_learning_card
         self.library_page = self._build_library_page()
-        self.chinese_typing_page = ChineseTypingPage()
-        self.chinese_typing_page.import_requested.connect(self._import_chinese_article)
         self.reading_page = ReadingPage()
         self.reading_controller = ReadingController(
             self.context, self.reading_page, self._thread_pool, lambda: self.settings, self
         )
         self.home_learning = HomeLearningService(self.context, self.reading_controller.service)
-        self.reading_page.import_requested.connect(self._import_reading_article)
-        self.reading_page.article_requested.connect(self._open_reading_article)
-        self.reading_page.library_requested.connect(self._show_reading)
+        self.reading_page.library_requested.connect(self._return_to_articles)
         self.reading_page.speech_requested.connect(self._request_speech)
         self.reading_page.sentence_requested.connect(lambda: self._speech_sentence_changed(""))
         self.reading_page.word_collection_requested.connect(self._collect_reading_word)
@@ -382,20 +356,26 @@ class MainWindow(QMainWindow):
         self.reading_page.learning_activity.connect(self._track_learning_activity)
         self.reading_controller.network_waiting.connect(self._reading_network_wait)
         self.reading_controller.cache_updated.connect(self._reading_cache_updated)
-        self.learning_content_page = LearningContentPage(
-            self.library_page,
-            self.course_page,
-            self.chinese_typing_page,
-            reading_page=self.reading_page,
+        page = self.learning_content_page = LearningContentPage(
+            self.context, self.reading_controller.service, self.reading_page, self.library_page,
+            self.practice_mode_control,
         )
-        self.learning_content_page.section_changed.connect(self._learning_content_section_changed)
-        self.stack.addWidget(self.home_page)
-        self.stack.addWidget(self.learning_content_page)
-        self.stack.addWidget(self.special_practice_page)
-        self.stack.addWidget(self.vocabulary_page)
-        self.stack.addWidget(self.history_page)
-        self.stack.addWidget(self.statistics_page)
-        self.stack.addWidget(self.settings_page)
+        self.article_list = page.catalog.rows
+        self.search_input = page.catalog.search
+        self.empty_state = page.catalog.empty
+        self._preview_id = None
+        page.content_stack.currentChanged.connect(lambda _: self._sync_navigation())
+        page.shelf.selected.connect(self._select_article)
+        for view in (page.catalog, page.shelf):
+            view.launch.connect(self._launch_article)
+            view.add.connect(self._add_article)
+            view.manage.connect(self._article_menu)
+        for page in (
+            self.home_page, self.course_page, self.learning_content_page,
+            self.special_practice_page, self.study_overview,
+            self.vocabulary_page, self.statistics_page, self.history_page,
+        ):
+            self.stack.addWidget(page)
         self.stack.addWidget(self.practice_view)
         self.stack.addWidget(self.sentence_practice_view)
         self.stack.addWidget(self.word_learning_page)
@@ -404,22 +384,29 @@ class MainWindow(QMainWindow):
         self.nav_buttons: dict[int, QPushButton] = {}
         nav_specs = [
             (self.PAGE_HOME, "首页", "home"),
-            (self.PAGE_LEARNING_CONTENT, "学习内容", "reading"),
-            (self.PAGE_SPECIAL_PRACTICE, "专项练习", "practice"),
-            (self.PAGE_VOCABULARY, "学习本", "words"),
-            (self.PAGE_HISTORY, "练习记录", "history"),
+            (self.PAGE_COURSES, "系统课程", "course"),
+            (self.PAGE_LEARNING_CONTENT, "自主学习", "book"),
+            (self.PAGE_SPECIAL_PRACTICE, "复习中心", "review"),
             (self.PAGE_STATISTICS, "学习统计", "stats"),
             (self.PAGE_SETTINGS, "设置", "settings"),
         ]
         for index, text, icon_type in nav_specs:
-            button = QPushButton(text)
-            button.setIcon(navigation_icon(icon_type))
-            button.setIconSize(QSize(19, 19))
+            button = SidebarButton(text)
+            button.setIcon(QIcon(str(resource_root() / "icons" / f"nav-{icon_type}.svg")))
+            button.setIconSize(QSize(28, 28))
+            button.setCursor(Qt.PointingHandCursor)
             button.setProperty("nav", "true")
-            button.clicked.connect(lambda checked=False, idx=index: self._switch_page(idx))
+            if index == self.PAGE_SETTINGS:
+                sidebar_layout.addStretch(1)
+                button.setFocusPolicy(Qt.NoFocus)
+                button.setToolTip("设置 (Ctrl+,)")
+                button.clicked.connect(self._show_settings)
+            elif index == self.PAGE_LEARNING_CONTENT:
+                button.clicked.connect(lambda: self._show_library())
+            else:
+                button.clicked.connect(lambda checked=False, idx=index: self._switch_page(idx))
             sidebar_layout.addWidget(button)
             self.nav_buttons[index] = button
-        sidebar_layout.addStretch(1)
 
         version_label = QLabel(f"版本 {__version__}")
         version_label.setProperty("role", "subtitle")
@@ -431,6 +418,18 @@ class MainWindow(QMainWindow):
         content_layout.setContentsMargins(0, 0, 0, 0)
         content_layout.setSpacing(0)
         self.today_learning_time_bar = TodayLearningTimeBar()
+        self.page_title = QLabel()
+        self.page_title.setStyleSheet("font-size:26px;font-weight:700;")
+        self.page_back = QPushButton()
+        self.page_back.setProperty("variant", "ghost")
+        self.page_back.clicked.connect(self._back_to_parent)
+        self.history_link = QPushButton(navigation_icon("history"), "练习记录  ›")
+        self.history_link.setProperty("variant", "home-outline")
+        self.history_link.clicked.connect(self._show_history)
+        bar = self.today_learning_time_bar.layout()
+        bar.insertWidget(0, self.page_back)
+        bar.insertWidget(1, self.page_title)
+        bar.insertWidget(2, self.history_link)
         self.dictionary_mode_button = QPushButton(navigation_icon("words"), "随手词典")
         self.dictionary_mode_button.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.dictionary_mode_button.setShortcut("Ctrl+D")
@@ -448,8 +447,7 @@ class MainWindow(QMainWindow):
 
         self._root_shell = root
         self.vocabulary_quick_access = VocabularyQuickAccess(root)
-        self.vocabulary_quick_access.open_button.clicked.connect(self.vocabulary_page.show_words)
-        self.vocabulary_quick_access.open_requested.connect(self._show_vocabulary)
+        self.vocabulary_quick_access.open_requested.connect(lambda: self._review_section("words"))
         self.vocabulary_quick_access.geometry_changed.connect(
             lambda: QTimer.singleShot(0, self, self._position_vocabulary_quick_access)
         )
@@ -467,81 +465,21 @@ class MainWindow(QMainWindow):
         layout.setContentsMargins(24, 24, 24, 24)
         layout.setSpacing(16)
 
-        top_row = QHBoxLayout()
-        header_box = QVBoxLayout()
-        title = QLabel("文章库")
-        title.setProperty("role", "page-title")
-        subtitle = QLabel("导入英文文章，按段练习并记录进步")
-        subtitle.setProperty("role", "subtitle")
-        header_box.addWidget(title)
-        header_box.addWidget(subtitle)
-        top_row.addLayout(header_box, stretch=1)
-        self.import_button = QPushButton("导入文章")
-        self.import_button.setProperty("variant", "primary")
-        self.import_button.clicked.connect(self._import_articles)
-        self.import_chinese_button = QPushButton("粘贴中文")
-        self.import_chinese_button.setToolTip("粘贴标题和中文正文，用于五笔整篇练习")
-        self.import_chinese_button.clicked.connect(self._import_chinese_article)
-        top_row.addWidget(self.import_chinese_button, alignment=Qt.AlignmentFlag.AlignRight)
-        top_row.addWidget(self.import_button, alignment=Qt.AlignmentFlag.AlignRight)
-        layout.addLayout(top_row)
-
-        metrics = QGridLayout()
-        metrics.setSpacing(12)
-        self.metric_article_count = MetricCard("文章数量")
-        self.metric_completed_count = MetricCard("已完成")
-        self.metric_due_words = MetricCard("今日待复习")
-        self.metric_last_practice = MetricCard("最近练习")
-        for idx, card in enumerate(
-            [
-                self.metric_article_count,
-                self.metric_completed_count,
-                self.metric_due_words,
-                self.metric_last_practice,
-            ]
-        ):
-            metrics.addWidget(card, 0, idx)
-        layout.addLayout(metrics)
-
-        search_row = QHBoxLayout()
-        self.search_input = QLineEdit()
-        self.search_input.setPlaceholderText("搜索文章")
-        self.search_input.textChanged.connect(self._reload_articles)
-        refresh_button = QPushButton("刷新")
-        refresh_button.setProperty("variant", "ghost")
-        refresh_button.clicked.connect(self._reload_articles)
-        search_row.addWidget(self.search_input)
-        search_row.addWidget(refresh_button)
-        layout.addLayout(search_row)
-
-        self.empty_state = EmptyStateCard(
-            "还没有导入文章",
-            "1. 导入一篇英文 TXT。2. 选择逐句学习或连续练习。3. 翻译和 AI 语音均可稍后在设置中按需配置。",
-            "导入第一篇文章",
-        )
-        self.empty_state.action_button.clicked.connect(self._import_articles)
-        layout.addWidget(self.empty_state, stretch=1)
-
-        self.content_split = QHBoxLayout()
-        self.content_split.setSpacing(16)
-        list_card = QFrame()
-        list_card.setObjectName("Card")
-        list_layout = QVBoxLayout(list_card)
-        list_layout.setContentsMargins(16, 16, 16, 16)
-        list_layout.addWidget(QLabel("文章列表"))
-        self.article_list = QListWidget()
-        self.article_list.currentRowChanged.connect(self._update_preview)
-        list_layout.addWidget(self.article_list)
-        self.content_split.addWidget(list_card, stretch=1)
-
+        back = QPushButton("‹  返回文章详情")
+        back.setObjectName("CourseLink")
+        back.clicked.connect(lambda: self.learning_content_page.shelf.right.setCurrentIndex(0))
+        layout.addWidget(back, 0, Qt.AlignLeft)
         detail_card = QFrame()
         detail_card.setObjectName("Card")
         detail_layout = QVBoxLayout(detail_card)
         detail_layout.setContentsMargins(18, 18, 18, 18)
         self.preview_title = QLabel("暂未选择文章")
+        self.preview_title.setTextFormat(Qt.PlainText)
+        self.preview_title.setWordWrap(True)
         self.preview_title.setProperty("role", "page-title")
         self.preview_title.setStyleSheet("font-size: 22px;")
         self.preview_meta = QLabel("从左侧选择一篇文章，查看详情并开始练习。")
+        self.preview_meta.setTextFormat(Qt.PlainText)
         self.preview_meta.setProperty("role", "subtitle")
         self.preview_meta.setWordWrap(True)
         detail_layout.addWidget(self.preview_title)
@@ -578,52 +516,90 @@ class MainWindow(QMainWindow):
         action_row.addStretch(1)
         detail_layout.addLayout(action_row)
 
-        mode_row = QHBoxLayout()
-        mode_row.setSpacing(12)
         self.practice_mode_label = QLabel("练习模式")
         self.practice_mode_label.setProperty("role", "subtitle")
+        detail_layout.addWidget(self.practice_mode_label)
         self.practice_mode_control = SegmentedControl(
             [("逐句学习", "sentence"), ("连续练习", "continuous")]
         )
         self.practice_mode_control.value_changed.connect(self._set_practice_mode)
-        mode_row.addWidget(self.practice_mode_label)
-        mode_row.addWidget(self.practice_mode_control)
-        mode_row.addStretch(1)
-        detail_layout.addLayout(mode_row)
-
         self.preview_content = QTextEdit()
         self.preview_content.setReadOnly(True)
         self.preview_content.viewport().setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.preview_content.viewport().installEventFilter(self)
         detail_layout.addWidget(self.preview_content, stretch=1)
-        self.content_split.addWidget(detail_card, stretch=2)
-        layout.addLayout(self.content_split, stretch=1)
+        layout.addWidget(detail_card, stretch=1)
         return page
 
-    def _switch_page(self, index: int) -> None:
-        self.stack.setCurrentIndex(index)
-        self.sidebar.setVisible(self.stack.currentWidget() not in {self.practice_view, self.sentence_practice_view})
-        self._update_vocabulary_quick_access_visibility()
-        if self.stack.currentWidget() is self.home_page:
-            self._refresh_home_content()
-            self._refresh_daily_learning()
-        if (
-            self.stack.currentWidget() is self.learning_content_page
-            and self.learning_content_page.current_section() == "courses"
-        ):
-            self.course_page.reload()
-        elif self.stack.currentWidget() is self.vocabulary_page:
-            self._refresh_vocabulary_page()
-        elif self.stack.currentWidget() is self.special_practice_page:
-            self._refresh_special_practice_page()
-        elif self.stack.currentWidget() is self.learning_content_page:
-            self._refresh_overview()
+    def _back_to_parent(self):
+        if self.stack.currentWidget() is self.learning_content_page:
+            self.learning_content_page.show_list()
+        elif self.stack.currentWidget() is self.history_page:
+            self._switch_page(self.PAGE_PERFORMANCE)
+        elif self.stack.currentWidget() is self.statistics_page:
+            self._show_statistics()
+        else:
+            self._show_special_practice()
+
+    def _sync_navigation(self):
+        index = self.stack.currentIndex()
+        page = self.stack.currentWidget()
+        parents = {
+            self.vocabulary_page: self.PAGE_SPECIAL_PRACTICE,
+            self.fsrs_review_page: self.PAGE_SPECIAL_PRACTICE,
+            self.statistics_page: self.PAGE_STATISTICS,
+            self.history_page: self.PAGE_STATISTICS,
+        }
+        active = parents.get(page, index)
+        in_shelf = page is self.learning_content_page and page.content_stack.currentWidget() is page.shelf
+        self.page_back.setVisible(page in parents or in_shelf)
+        if in_shelf:
+            self.page_back.setText("‹  我的文章")
+        if page in parents:
+            parent = "统计明细" if page is self.history_page else self.nav_buttons[active].text()
+            self.page_back.setText("‹  " + parent)
+        self.history_link.setVisible(page is self.statistics_page)
+        if page is self.statistics_page:
+            self.page_title.setText("统计明细")
+        elif index in (self.PAGE_LEARNING_CONTENT, self.PAGE_COURSES, self.PAGE_SPECIAL_PRACTICE, self.PAGE_STATISTICS):
+            self.page_title.setText(self.nav_buttons[index].text())
+        else:
+            self.page_title.clear()
+        self.page_title.setVisible(bool(self.page_title.text()))
         for button_index, button in self.nav_buttons.items():
-            button.setProperty("active", "true" if button_index == index else "false")
+            button.setProperty("active", "true" if button_index == active else "false")
             button.style().unpolish(button)
             button.style().polish(button)
 
+    def _switch_page(self, index: int) -> None:
+        if index == self.PAGE_SETTINGS:
+            self._show_settings()
+            return
+        unchanged = self.stack.currentIndex() == index
+        self.stack.setCurrentIndex(index)
+        self.sidebar.setVisible(self.stack.currentWidget() not in {self.practice_view, self.sentence_practice_view})
+        if unchanged:
+            self._sync_navigation()
+            self._update_vocabulary_quick_access_visibility()
+        if index == self.PAGE_HOME:
+            self._refresh_home_content()
+            self._refresh_daily_learning()
+        elif index == self.PAGE_COURSES:
+            self.course_page.reload(resume=True)
+        elif index == self.PAGE_VOCABULARY:
+            self._refresh_vocabulary_page()
+        elif index == self.PAGE_SPECIAL_PRACTICE:
+            self._refresh_special_practice_page()
+            self.special_practice_page.verticalScrollBar().setValue(0)
+        elif index == self.PAGE_STATISTICS:
+            self._refresh_study_overview()
+        elif index == self.PAGE_PERFORMANCE:
+            self._refresh_statistics()
+        elif index == self.PAGE_HISTORY:
+            self._refresh_history()
+
     def _learning_page_changed(self, _index:int) -> None:
+        self._sync_navigation()
         self._update_vocabulary_quick_access_visibility()
         self._update_learning_time_visibility_control()
         if self.stack.currentWidget() not in {self.practice_view,self.sentence_practice_view,self.word_learning_page,self.fsrs_review_page} and not self._reading_is_active():
@@ -646,20 +622,21 @@ class MainWindow(QMainWindow):
         focus_pages = {
             self.practice_view, self.sentence_practice_view, self.word_learning_page,
             self.fsrs_review_page, self.vocabulary_page,
-            self.special_practice_page, self.statistics_page,
+            self.special_practice_page, self.statistics_page, self.study_overview,
+            self.course_page, self.history_page, self.learning_content_page,
         }
-        on_courses = (self.stack.currentWidget() is self.learning_content_page
-                      and self.learning_content_page.current_section() == "courses")
         self.vocabulary_quick_access.set_shortcut_visible(
-            self.stack.currentWidget() not in focus_pages and not self._reading_is_active() and not on_courses
+            self.stack.currentWidget() not in focus_pages and not self._reading_is_active()
         )
         QTimer.singleShot(0, self, self._position_vocabulary_quick_access)
 
-    def _pause_learning(self) -> None:
-        self._handle_learning_update(self.context.learning_time_tracker.stop())
+    def _pause_learning(self, *, count_elapsed=True) -> None:
+        self._handle_learning_update(self.context.learning_time_tracker.stop(count_elapsed=count_elapsed))
         self._refresh_daily_learning()
 
     def _track_learning_activity(self, event_type: str) -> None:
+        if self._settings_pause is not None:
+            return
         card = getattr(self, "dictionary_card", None)
         if self._lookup_view is not None or (card is not None and card.isActiveWindow()):
             # A translation or speech callback from the main view may arrive during lookup.
@@ -684,6 +661,7 @@ class MainWindow(QMainWindow):
         if self.current_course_session is not None and page is self.sentence_practice_view:
             if self.sentence_practice_view.learning is not None:
                 self.current_course_session.sync_index(self.sentence_practice_view.learning.current_index)
+            bookmark = None
             if event_type == "typing_activity":
                 item_stable_key = self.current_course_session.current_item_stable_key
                 if item_stable_key and self.current_course_session.mark_item_started(item_stable_key):
@@ -692,9 +670,11 @@ class MainWindow(QMainWindow):
                             self.current_course_session.course_id,
                             item_stable_key,
                         )
+                        bookmark = {"course": self.current_course_session.course_stable_key,
+                                    "lesson": self.current_course_session.lesson_stable_key}
                     except Exception as exc:
                         self._handle_course_state_error("开始课程句子失败", item_stable_key, exc)
-            update=self.context.learning_time_tracker.activity(f"course_{event_type}")
+            update = self.context.learning_time_tracker.activity(f"course_{event_type}", metadata=bookmark)
             self._handle_learning_update(update)
             return
         if page is self.word_learning_page:
@@ -711,12 +691,16 @@ class MainWindow(QMainWindow):
         self._handle_learning_update(update)
 
     def _track_fsrs_learning_activity(self, event_type: str, vocabulary_id: object) -> None:
+        if self._settings_pause is not None:
+            return
         item = self.fsrs_review_page.current
         article_id = item.context.article_id if item and item.context else None
         update = self.context.learning_time_tracker.activity(event_type, related_article_id=article_id, related_vocabulary_id=int(vocabulary_id) if vocabulary_id else None)
         self._handle_learning_update(update)
 
     def _tick_learning_time(self) -> None:
+        if self._settings_pause is not None:
+            return
         tracker = self.context.learning_time_tracker
         active = tracker.active
         self._handle_learning_update(tracker.tick())
@@ -729,6 +713,10 @@ class MainWindow(QMainWindow):
                 self._refresh_home_tasks()
             elif self.stack.currentWidget() is self.vocabulary_page:
                 self._refresh_review_banner()
+            elif self.stack.currentWidget() is self.special_practice_page:
+                self._refresh_special_practice_page()
+            elif self.stack.currentWidget() is self.study_overview and self._summary_day != self.daily_study.today():
+                self._refresh_study_overview()
             elif self.stack.currentWidget() is self.fsrs_review_page and self._review_day:
                 page = self.fsrs_review_page
                 if self._review_day != self.daily_study.today():
@@ -773,18 +761,12 @@ class MainWindow(QMainWindow):
         self.home_page.update_content(*self.home_learning.targets())
         self._refresh_home_tasks()
 
-    def _review_card_count(self) -> int | None:
-        try:
-            return self.daily_study.review(self.settings, extra=True)[0].available
-        except Exception:
-            self._logger.exception("Review count unavailable")
-            return None
-
     def _refresh_home_tasks(self) -> None:
         self._task_minute = datetime.now().replace(second=0, microsecond=0)
         state, _ = self.daily_study.review(self.settings)
         lessons, week = self.daily_study.week(state)
         self.home_page.update_tasks(state, lessons, week, self.daily_study.today().weekday())
+        self.special_practice_page.set_review_state(state)
 
     def _resume_target(self, target: LearningTarget | None) -> None:
         if target is None:
@@ -830,7 +812,7 @@ class MainWindow(QMainWindow):
         if hasattr(self, "dictionary_card"):
             self.dictionary_card.setStyleSheet(self.styleSheet())
         self.practice_view.apply_settings(self.settings)
-        self.sentence_practice_view.refresh_colors()
+        self.sentence_practice_view.apply_settings(self.settings)
         self.settings_page.load_settings(self.settings)
         self.preview_content.setStyleSheet(f"font-size: {max(14, self.settings.font_size - 1)}px;")
         self.practice_mode_control.set_value("sentence" if self.settings.sentence_learning_enabled else "continuous")
@@ -846,13 +828,21 @@ class MainWindow(QMainWindow):
         )
         self.settings_page.load_settings(self.settings)
 
-    def _show_library(self) -> None:
+    def _show_library(self, scope="all") -> None:
         if self._reading_is_active():
             self.audio_playback.stop()
             self._handle_learning_update(self.context.learning_time_tracker.stop())
-        self.learning_content_page.set_section("articles")
-        self._switch_page(self.PAGE_LEARNING_CONTENT)
+        self.learning_content_page.show_list(scope)
         self._reload_articles()
+        self._switch_page(self.PAGE_LEARNING_CONTENT)
+
+    def _return_to_articles(self):
+        page = self.learning_content_page
+        self.audio_playback.stop()
+        self._handle_learning_update(self.context.learning_time_tracker.stop())
+        page.content_stack.setCurrentWidget(page.origin)
+        self._reload_articles()
+        self._switch_page(self.PAGE_LEARNING_CONTENT)
 
     def _show_special_practice(self) -> None:
         self._switch_page(self.PAGE_SPECIAL_PRACTICE)
@@ -861,32 +851,63 @@ class MainWindow(QMainWindow):
         if self._reading_is_active():
             self.audio_playback.stop()
             self._handle_learning_update(self.context.learning_time_tracker.stop())
-        self.learning_content_page.set_section("courses")
-        self._switch_page(self.PAGE_LEARNING_CONTENT)
+        self._switch_page(self.PAGE_COURSES)
 
     def _show_chinese_typing(self) -> None:
-        if self._reading_is_active():
-            self.audio_playback.stop()
-            self._handle_learning_update(self.context.learning_time_tracker.stop())
-        self.learning_content_page.set_section("chinese")
-        self._switch_page(self.PAGE_LEARNING_CONTENT)
+        self._show_library("chinese")
 
     def _reading_is_active(self) -> bool:
         return bool(
             hasattr(self, "reading_page")
             and self.stack.currentWidget() is self.learning_content_page
-            and self.learning_content_page.current_section() == "reading"
-            and self.reading_page.pages.currentWidget() is self.reading_page.reader
+            and self.learning_content_page.content_stack.currentWidget() is self.reading_page
             and self.reading_page.current_sentence
         )
 
     def _show_reading(self) -> None:
-        self.audio_playback.stop()
-        self._handle_learning_update(self.context.learning_time_tracker.stop())
-        self.reading_page.pages.setCurrentWidget(self.reading_page.library)
-        self.reading_page.populate_articles(self.reading_controller.service.list_articles())
-        self.learning_content_page.set_section("reading")
-        self._switch_page(self.PAGE_LEARNING_CONTENT)
+        self._show_library("reading")
+
+    def _add_article(self, mode):
+        {"typing": self._import_articles, "reading": self._import_reading_article,
+         "chinese": self._import_chinese_article}[mode]()
+
+    def _launch_article(self, key: int, mode: str, restart: bool):
+        if mode == "reading":
+            self._open_reading_article(key, restart=restart)
+        else:
+            self._select_article(key)
+            self._start_selected_article("start_over" if restart else "resume")
+
+    def _article_menu(self, key, button):
+        page = self.learning_content_page
+        entry = page.catalog.entries[key]
+        self._select_article(key)
+        menu = QMenu(self)
+
+        def open_detail(preview=False):
+            mode = (page.shelf.mode if page.content_stack.currentWidget() is page.shelf
+                    else entry.progress(page.catalog.filters.value()).mode)
+            page.show_detail(key, mode)
+            if preview:
+                self.preview_content.setPlainText(entry.article.full_text)
+                page.shelf.right.setCurrentWidget(self.library_page)
+
+        if page.content_stack.currentWidget() is page.catalog:
+            menu.addAction("文章详情", lambda: open_detail())
+        menu.addAction("查看全文", lambda: open_detail(preview=True))
+        menu.addSeparator()
+        for progress in (entry.reading, entry.typing):
+            if progress:
+                name = {"typing": "英文跟打", "reading": "英文精读", "chinese": "中文打字"}[progress.mode]
+                menu.addAction(name, lambda checked=False, p=progress: self._launch_article(key, p.mode, p.done))
+        menu.addSeparator()
+        menu.addAction(self.rename_action)
+        if entry.typing.mode == "typing":
+            menu.addAction(self.resegment_action)
+            menu.addAction("重新检测", self._proofread_selected_article)
+        menu.addAction(self.delete_action)
+        menu.aboutToHide.connect(menu.deleteLater)
+        menu.popup(button.mapToGlobal(button.rect().bottomLeft()))
 
     def _import_reading_article(self) -> None:
         dialog = ReadingImportDialog(self)
@@ -896,6 +917,7 @@ class MainWindow(QMainWindow):
             article = self.reading_controller.service.import_article(
                 dialog.title_input.text(), dialog.text_input.toPlainText(), dialog.source_input.text()
             )
+            self.learning_content_page.show_list("reading")
             self._reload_articles(preferred_article_id=article.id)
             self._open_reading_article(article.id)
         except ValueError as exc:
@@ -903,16 +925,20 @@ class MainWindow(QMainWindow):
 
     def _open_reading_article(self, article_id: int, *, restart: bool = False) -> None:
         self._persist_current_practice()
-        self.learning_content_page.set_section("reading")
+        page = self.learning_content_page
+        page.origin = page.shelf if self.stack.currentWidget() is page and page.content_stack.currentWidget() is page.shelf else page.catalog
+        page.content_stack.setCurrentWidget(self.reading_page)
         self._switch_page(self.PAGE_LEARNING_CONTENT)
         try:
             self.reading_controller.open_article(article_id, restart=restart)
             self._update_vocabulary_quick_access_visibility()
         except ValueError as exc:
+            self._return_to_articles()
             QMessageBox.information(self, "无法打开文章", str(exc))
 
     def _start_reading_typing(self, article_id: int) -> None:
-        self.audio_playback.stop()
+        self._return_to_articles()
+        self.learning_content_page.show_detail(article_id, "typing")
         material = self.context.practice_service.load_practice_material(
             article_id, sentence_mode=self.settings.sentence_learning_enabled,
         )
@@ -947,19 +973,6 @@ class MainWindow(QMainWindow):
         self._refresh_vocabulary_page()
         self._track_learning_activity("meaning_revealed")
         self._enrich_collection(result)
-
-    def _learning_content_section_changed(self, section: str) -> None:
-        self._update_vocabulary_quick_access_visibility()
-        if section != "reading":
-            self._handle_learning_update(self.context.learning_time_tracker.stop())
-            if self._active_speech_control is self.reading_page.speech_controls:
-                self.audio_playback.stop()
-        if section == "courses":
-            self.course_page.reload()
-        elif section == "articles":
-            self._reload_articles()
-        elif section == "reading":
-            self._show_reading()
 
     def _show_vocabulary(self) -> None:
         self._switch_page(self.PAGE_VOCABULARY)
@@ -1020,10 +1033,6 @@ class MainWindow(QMainWindow):
             self.settings, start=True, scope=None if key == "extra" else self._book_scope(key), extra=key == "extra")
         self.stack.setCurrentWidget(page)
         self.sidebar.show()
-        for index,button in self.nav_buttons.items():
-            button.setProperty("active", "true" if index==self.PAGE_VOCABULARY else "false")
-            button.style().unpolish(button)
-            button.style().polish(button)
         page.load_queue(items, state=state, books=self.books, adaptive=AdaptiveReview(self.daily_study))
 
     def _finish_review(self):
@@ -1031,7 +1040,7 @@ class MainWindow(QMainWindow):
         if page.state and page.state.available:
             self._start_fsrs_review(self._review_scope_key)
         else:
-            self._review_section("words")
+            self._show_special_practice()
 
     def _review_section(self, section):
         if section != "review":
@@ -1198,13 +1207,21 @@ class MainWindow(QMainWindow):
 
     def _show_history(self) -> None:
         self._switch_page(self.PAGE_HISTORY)
-        self._refresh_history()
 
     def _show_statistics(self) -> None:
         self._switch_page(self.PAGE_STATISTICS)
-        self._refresh_statistics()
+
+    def _refresh_study_overview(self):
+        self._summary_day = self.daily_study.today()
+        state, _ = self.daily_study.review(self.settings)
+        self.study_overview.display(self.context.statistics_service.study_summary(
+            self.study_overview.period.value(), self.daily_study, state))
 
     def _show_settings(self) -> None:
+        if self._settings_pause is not None:
+            return
+        self._settings_pause = SettingsPause(self)
+        self._settings_pause.start()
         self.settings_page.load_settings(self.settings)
         try:
             self.settings_page.set_api_key_status(mask_api_key(self.context.credential_store.get()))
@@ -1214,60 +1231,33 @@ class MainWindow(QMainWindow):
             self.settings_page.set_tts_api_key_status(mask_secret(self.context.tts_credential_store.get()))
         except Exception:
             self.settings_page.set_tts_api_key_status("读取失败")
-        stats=self.context.tts_service.stats(); self.settings_page.set_tts_cache_stats(stats.file_count,stats.total_size_bytes)
-        self._switch_page(self.PAGE_SETTINGS)
+        self._refresh_voice_cache()
+        self.settings_dialog.present()
+
+    def _settings_closed(self, _result):
+        pause, self._settings_pause = self._settings_pause, None
+        if self._preview_audio is not None:
+            self._preview_audio.stop()
+        if pause:
+            pause.finish()
+
+    def _refresh_voice_cache(self):
+        try:
+            stats = self.context.tts_service.stats()
+            self.settings_page.set_tts_cache_stats(stats.file_count, stats.total_size_bytes)
+        except Exception:
+            self.settings_page.tts_cache_label.setText("暂时无法读取缓存")
 
     def _reload_articles(self, preferred_article_id: int | None = None) -> None:
-        self.articles = self.context.article_library.list_articles(self.search_input.text())
-        self.article_list.clear()
-        for article in self.articles:
-            recent = article.last_practiced_at.strftime("%Y-%m-%d %H:%M") if article.last_practiced_at else "暂无"
-            item = QListWidgetItem(
-                f"{article.title}\n{article.character_count} 字 · {article.section_count} 段 · "
-                f"进度 {article.completed_section_count}/{article.section_count} · 最近练习 {recent}"
-            )
-            item.setData(Qt.ItemDataRole.UserRole, article.id)
-            self.article_list.addItem(item)
-        has_articles = self.article_list.count() > 0
-        self.empty_state.setVisible(not has_articles)
-        self._set_content_layout_visible(has_articles)
-        if has_articles:
-            selected_row = 0
-            if preferred_article_id is not None:
-                for row in range(self.article_list.count()):
-                    if self.article_list.item(row).data(Qt.ItemDataRole.UserRole) == preferred_article_id:
-                        selected_row = row
-                        break
-            self.article_list.setCurrentRow(selected_row)
-        else:
-            self._update_preview(-1)
+        self.articles = self.context.article_library.list_articles()
         self.history_page.populate_articles(self.articles)
-        self._refresh_overview()
+        self._select_article(preferred_article_id or self._preview_id)
+        self.learning_content_page.reload(self.articles)
 
-    def _set_content_layout_visible(self, visible: bool) -> None:
-        for index in range(self.content_split.count()):
-            item = self.content_split.itemAt(index)
-            widget = item.widget()
-            if widget is not None:
-                widget.setVisible(visible)
-
-    def _refresh_overview(self) -> None:
-        article_count = len(self.articles)
-        completed = sum(
-            1
-            for article in self.articles
-            if article.completed_section_count >= article.section_count and article.section_count > 0
-        )
-        recent_practice = max(
-            (article.last_practiced_at for article in self.articles if article.last_practiced_at),
-            default=None,
-        )
-        recent_text = recent_practice.strftime("%m-%d %H:%M") if recent_practice else "暂无"
-        card_count = self._review_card_count()
-        self.metric_article_count.set_value(str(article_count))
-        self.metric_completed_count.set_value(str(completed))
-        self.metric_due_words.set_value(f"{card_count} 张" if card_count is not None else "暂不可用")
-        self.metric_last_practice.set_value(recent_text)
+    def _select_article(self, key):
+        row = next((i for i, a in enumerate(self.articles) if a.id == key), 0 if self.articles else -1)
+        self._preview_id = self.articles[row].id if row >= 0 else None
+        self._update_preview(row)
 
     def _refresh_history(self) -> None:
         completed_filter = self.history_page.completed_filter.currentData()
@@ -1293,10 +1283,16 @@ class MainWindow(QMainWindow):
         self.statistics_page.populate_error_analysis(analysis)
 
     def _refresh_special_practice_page(self) -> None:
-        self.special_practice_page.set_summary(
-            self.context.special_practice_service.due_summary(), self._review_card_count()
-        )
-        self.special_practice_page.populate_saved_sets(self.context.special_practice_service.list_saved_sets())
+        page = self.special_practice_page
+        if self.stack.currentWidget() is not page:
+            return
+        self._refresh_home_tasks()
+        books = WordBooks(self.context)
+        page.set_counts(books.counts["all"], len(self.vocabulary_page.sentence_service.list_sentences()),
+                        len(self.vocabulary_page.notes_page.store.topics()),
+                        self.context.special_practice_service.practice_choices())
+        if page.saved_button.isChecked():
+            page.populate_saved_sets(self.context.special_practice_service.list_saved_sets())
 
     def _visit_word_source(self, course_id, lesson_id):
         self._show_courses()
@@ -1312,10 +1308,7 @@ class MainWindow(QMainWindow):
             card.sync_books(self.books)
 
     def _selected_article_id(self) -> int | None:
-        item = self.article_list.currentItem()
-        if item is None:
-            return None
-        return item.data(Qt.ItemDataRole.UserRole)
+        return self._preview_id
 
     def _update_preview(self, row: int) -> None:
         if row < 0 or row >= len(self.articles):
@@ -1352,6 +1345,8 @@ class MainWindow(QMainWindow):
         )
         self.preview_meta.setToolTip(article.source_path)
         self.preview_content.setPlainText(article.full_text[:3500])
+        self.resegment_action.setVisible(not chinese_typing)
+        self.proofread_button.setVisible(not chinese_typing)
         self.current_vocabulary_article_id=article.id; self.vocabulary_page.set_article_available(True)
         proofreading = article.id in self._proofreading_article_ids
         self.proofread_button.setText("检测中…" if proofreading else "重新检测")
@@ -1362,7 +1357,8 @@ class MainWindow(QMainWindow):
             if chinese_typing
             else ("sentence" if self.settings.sentence_learning_enabled else "continuous")
         )
-        self.practice_mode_label.setText("练习模式（中文五笔使用整篇连续练习）" if chinese_typing else "练习模式")
+        self.practice_mode_label.setText("中文打字 · 整篇连续练习" if chinese_typing else
+                                         "英文跟打 · " + ("逐句学习" if self.settings.sentence_learning_enabled else "连续练习"))
 
     def _show_article_preview_menu(self,position) -> None:
         if self.current_vocabulary_article_id is None:return
@@ -1374,7 +1370,7 @@ class MainWindow(QMainWindow):
     def _build_article_preview_menu(self):
         menu=self.preview_content.createStandardContextMenu()
         if menu.actions():menu.addSeparator()
-        add_action=menu.addAction("加入学习本")
+        add_action=menu.addAction("加入生词本")
         add_action.setEnabled(bool(self.preview_content.textCursor().selectedText().strip()))
         return menu,add_action
 
@@ -1431,19 +1427,32 @@ class MainWindow(QMainWindow):
         file_paths, _ = QFileDialog.getOpenFileNames(self, "导入 TXT 文章", "", "文本文件 (*.txt)")
         if not file_paths:
             return
-        messages: list[str] = []
-        proofreading_ids: list[int] = []
+        messages = []
+        proofreading_ids = []
+        imported = []
         for file_path in file_paths:
-            result = self.context.article_library.import_txt_file(
-                file_path,
-                self.settings.section_target_characters,
-            )
-            name = result.article.title if result.article else file_path
-            messages.append(f"{result.status}：{name} - {result.message}")
-            if result.status in {"imported", "restored"} and result.article and result.article.id is not None:
+            try:
+                document = read_text_file(file_path)
+            except OSError as exc:
+                messages.append(f"{Path(file_path).name}：{exc}")
+                continue
+            if ReadingImportDialog(self, document=document).exec() != QDialog.DialogCode.Accepted:
+                continue
+            result = self.context.article_library.import_document(document)
+            if not result.article:
+                messages.append(result.message)
+                continue
+            imported.append(result.article)
+            if result.status in {"imported", "restored"}:
                 proofreading_ids.append(result.article.id)
-        self._reload_articles()
-        QMessageBox.information(self, "导入结果", "\n".join(messages))
+        if imported:
+            article = imported[-1]
+            self.learning_content_page.show_list("all")
+            self._reload_articles(preferred_article_id=article.id)
+            mode = self.learning_content_page.catalog.entries[article.id].typing.mode
+            self.learning_content_page.show_detail(article.id, mode)
+        if messages:
+            QMessageBox.information(self, "导入结果", "\n".join(messages))
         for article_id in proofreading_ids:
             self._start_article_proofreading(article_id, automatic=True)
 
@@ -1458,9 +1467,9 @@ class MainWindow(QMainWindow):
         if result.status == "error":
             QMessageBox.warning(self, "中文文章导入失败", result.message)
         else:
-            self._show_library()
+            self.learning_content_page.show_list("all")
             self._reload_articles(preferred_article_id=preferred_id)
-            QMessageBox.information(self, "中文文章导入", result.message)
+            self.learning_content_page.show_detail(preferred_id, "chinese")
 
     def _proofread_selected_article(self) -> None:
         article_id = self._selected_article_id()
@@ -1568,6 +1577,12 @@ class MainWindow(QMainWindow):
     ) -> None:
         if not self._flush_notebooks():
             return
+        if material.article_id and material.practice_type in {"article", "article_section"}:
+            page = self.learning_content_page
+            if self.stack.currentWidget() is page:
+                page.origin = page.content_stack.currentWidget()
+            elif self.stack.currentWidget() is self.home_page:
+                page.origin = page.catalog
         self.current_course_session = None
         self.current_course_return = course_return
         self._retry_source = retry_source
@@ -2190,87 +2205,150 @@ class MainWindow(QMainWindow):
             self._reload_articles()
 
     def _save_settings(self) -> None:
-        self.settings = self.context.settings_service.save_settings(self.settings_page.build_settings())
+        if self.settings_page.pending_key():
+            QMessageBox.information(self.settings_dialog, "密钥尚未保存", "请在「翻译与语音」单独保存密钥或清空输入框。")
+            return
+        try:
+            self.settings = self.context.settings_service.save_settings(self.settings_page.build_settings())
+        except Exception:
+            QMessageBox.warning(self.settings_dialog, "保存失败", "无法写入本机设置，请检查数据目录后重试。")
+            return
         self.context.fsrs_review_service.set_desired_retention(self.settings.fsrs_desired_retention)
         self._apply_settings()
-        self.settings_page.status_label.setText("设置已保存，新练习会使用新的配置。")
         self._refresh_statistics()
-        self._refresh_overview()
+        if self.stack.currentWidget() in (self.home_page, self.special_practice_page):
+            self._refresh_home_tasks()
+        elif self.stack.currentWidget() is self.vocabulary_page:
+            self._refresh_review_banner()
+        if self.settings_dialog.isVisible():
+            self.settings_dialog.accept()
 
-    def _save_api_key(self) -> None:
-        api_key = self.settings_page.api_key_input.text().strip()
-        if not api_key:
-            QMessageBox.information(self, "未输入 Key", "请输入 DeepSeek API Key。")
+    def _confirm_delete_key(self, service, delete):
+        if QMessageBox.question(
+            self.settings_dialog, "删除密钥", f"确定立即删除已保存的 {service} 密钥吗？取消设置无法撤销此操作。",
+            QMessageBox.Yes | QMessageBox.Cancel, QMessageBox.Cancel,
+        ) == QMessageBox.Yes:
+            delete()
+
+    def _change_key(self, service, store, field, display, mask, *, delete=False):
+        key = field.text().strip()
+        if not key and not delete:
+            QMessageBox.information(self.settings_dialog, "未输入密钥", f"请输入 {service} API 密钥。")
             return
         try:
-            self.context.credential_store.set(api_key)
-            self.settings_page.api_key_input.clear()
-            self.settings_page.set_api_key_status(mask_api_key(api_key))
-            QMessageBox.information(self, "保存成功", f"API Key 已保存到{credential_storage_label()}。")
-        except Exception as exc:
-            QMessageBox.critical(self, "保存失败", f"无法保存 API Key：{exc}")
+            if delete:
+                store.delete()
+            else:
+                store.set(key)
+        except Exception:
+            QMessageBox.critical(self.settings_dialog, "操作失败", f"无法更新{credential_storage_label()}中的密钥。")
+            return
+        field.clear()
+        display(mask(None if delete else key))
+        if not delete:
+            QMessageBox.information(self.settings_dialog, "保存成功", f"{service} 密钥已保存到{credential_storage_label()}。")
 
-    def _delete_api_key(self) -> None:
-        try:
-            self.context.credential_store.delete()
-            self.settings_page.api_key_input.clear()
-            self.settings_page.set_api_key_status("未保存")
-        except Exception as exc:
-            QMessageBox.critical(self, "删除失败", f"无法删除 API Key：{exc}")
+    def _save_api_key(self, *, delete=False):
+        page = self.settings_page
+        self._change_key("DeepSeek", self.context.credential_store, page.api_key_input,
+                         page.set_api_key_status, mask_api_key, delete=delete)
 
-    def _save_tts_key(self) -> None:
-        key=self.settings_page.tts_api_key_input.text().strip()
-        if not key: QMessageBox.information(self,"未输入 Key","请输入 MiniMax API Key。"); return
-        try:
-            self.context.tts_credential_store.set(key); self.settings_page.tts_api_key_input.clear(); self.settings_page.set_tts_api_key_status(mask_secret(key))
-            QMessageBox.information(self,"保存成功",f"MiniMax API Key 已保存到{credential_storage_label()}。")
-        except Exception as exc: QMessageBox.critical(self,"保存失败",f"无法保存 MiniMax API Key：{exc}")
+    def _delete_api_key(self):
+        self._save_api_key(delete=True)
 
-    def _delete_tts_key(self) -> None:
-        try:
-            self.context.tts_credential_store.delete(); self.settings_page.tts_api_key_input.clear(); self.settings_page.set_tts_api_key_status("未保存")
-        except Exception as exc: QMessageBox.critical(self,"删除失败",f"无法删除 MiniMax API Key：{exc}")
+    def _save_tts_key(self, *, delete=False):
+        page = self.settings_page
+        self._change_key("MiniMax", self.context.tts_credential_store, page.tts_api_key_input,
+                         page.set_tts_api_key_status, mask_secret, delete=delete)
 
-    def _test_tts_connection(self) -> None:
-        try:
-            provider=MiniMaxTTSProvider(self.context.tts_credential_store.get() or "", timeout=10.0)
-        except Exception as exc: QMessageBox.warning(self,"连接失败",str(exc)); return
-        request=TTSRequest(text="Hello.",model=str(self.settings_page.tts_model_combo.currentData()),voice_id=str(self.settings_page.tts_voice_combo.currentData()),speed=float(self.settings_page.tts_speed_combo.currentData()))
-        worker=TTSWorker(self.context.tts_service,provider,request); self._tts_workers.add(worker)
-        worker.signals.completed.connect(lambda _request,_audio,w=worker:self._tts_test_finished(True,"",w)); worker.signals.failed.connect(lambda _request,error,w=worker:self._tts_test_finished(False,str(error),w)); self._thread_pool.start(worker)
+    def _delete_tts_key(self):
+        self._save_tts_key(delete=True)
 
-    def _tts_test_finished(self, success: bool, message: str, worker) -> None:
-        self._tts_workers.discard(worker)
-        if success: QMessageBox.information(self,"测试连接","MiniMax 语音连接成功。")
-        else: QMessageBox.warning(self,"测试连接",message)
-        stats=self.context.tts_service.stats(); self.settings_page.set_tts_cache_stats(stats.file_count,stats.total_size_bytes)
+    def _test_api_connection(self):
+        model = self.settings_page.translation_model_combo.currentData()
+
+        def test():
+            provider = DeepSeekTranslationProvider(self.context.credential_store.get() or "", model=model, timeout=10.0)
+            provider.test_connection()
+
+        self._run_settings_task(self.settings_page.test_api_button, test, "DeepSeek")
+
+    def _voice_request(self, text):
+        page = self.settings_page
+        return TTSRequest(text=text, model=page.tts_model_combo.currentData(),
+                          voice_id=page.tts_voice_combo.currentData(), speed=page.tts_speed_combo.currentData())
+
+    def _test_tts_connection(self):
+        request = self._voice_request("Hello.")
+
+        def test():
+            provider = MiniMaxTTSProvider(self.context.tts_credential_store.get() or "", timeout=10.0)
+            provider.synthesize(request)  # A cache hit is not a connection test.
+
+        self._run_settings_task(self.settings_page.test_tts_button, test, "MiniMax")
+
+    def _preview_voice(self):
+        request = self._voice_request("A little practice every day makes a difference.")
+        service = self.context.tts_service
+
+        def preview():
+            cached = service.get_cached(request)
+            if cached:
+                return cached
+            provider = MiniMaxTTSProvider(self.context.tts_credential_store.get() or "", timeout=10.0)
+            return service.get_or_generate(provider, request)
+
+        self._run_settings_task(self.settings_page.preview_voice_button, preview, "试听")
+
+    def _run_settings_task(self, button, operation, name):
+        if button in self._settings_tasks:
+            return
+        pause = self._settings_pause
+        task = VocabularyTask(operation)
+        self._settings_tasks[button] = task
+        button.setEnabled(False)
+
+        def finish(result, success):
+            self._settings_tasks.pop(button, None)
+            button.setEnabled(True)
+            if self._settings_pause is not pause or pause is None:
+                return
+            if not success:
+                QMessageBox.warning(self.settings_dialog, "请求失败", f"{name}失败，请检查已保存的密钥、模型和网络。")
+            elif name == "试听":
+                if self._preview_audio is None:
+                    self._preview_audio = AudioPlaybackService(self.settings_dialog)
+                    self._preview_audio.playback_failed.connect(self._preview_failed)
+                self._preview_audio.toggle(result.file_path)
+                self._refresh_voice_cache()
+            else:
+                QMessageBox.information(self.settings_dialog, "测试连接", f"{name} 连接成功。")
+
+        task.signals.completed.connect(lambda result: finish(result, True))
+        task.signals.failed.connect(lambda _: finish(None, False))
+        self._thread_pool.start(task)
+
+    def _preview_failed(self, _error):
+        if self.settings_dialog.isVisible():
+            QMessageBox.warning(self.settings_dialog, "试听失败", "请检查声音输出设备和语音文件。")
 
     def _clear_tts_cache(self) -> None:
-        if self._tts_workers:
-            QMessageBox.information(self, "语音生成中", "请等待当前语音生成完成后再清理缓存。")
+        if self._tts_workers or self.settings_page.preview_voice_button in self._settings_tasks:
+            QMessageBox.information(self.settings_dialog, "语音生成中", "请等待当前语音生成完成后再清理缓存。")
             return
-        if QMessageBox.question(self,"清理语音缓存","确定删除全部本地语音缓存吗？文章、翻译和练习记录不会受影响。") != QMessageBox.StandardButton.Yes: return
-        self.audio_playback.stop(); self.context.tts_service.clear_cache(); self.settings_page.set_tts_cache_stats(0,0)
-
-    def _test_api_connection(self) -> None:
+        if QMessageBox.question(
+            self.settings_dialog, "清理语音缓存", "确定删除全部本地语音缓存吗？文章、翻译和练习记录不会受影响。",
+            QMessageBox.Yes | QMessageBox.Cancel, QMessageBox.Cancel,
+        ) != QMessageBox.Yes:
+            return
+        if self._preview_audio is not None:
+            self._preview_audio.stop()
+        self.audio_playback.stop()
         try:
-            provider = DeepSeekTranslationProvider(self.context.credential_store.get() or "", model=self.settings_page.translation_model_combo.currentData(), timeout=10.0)
-        except TranslationProviderError as exc:
-            QMessageBox.warning(self, "连接失败", str(exc))
-            return
-        sentence = ArticleSentence(None, 0, 0, 0, "Hello.", "Hello.", "connection-test", 0, 6)
-        worker = TranslationWorker(self.context.translation_service, provider, sentence)
-        self._translation_workers.add(worker)
-        worker.signals.completed.connect(lambda _sentence, _result, w=worker: self._api_test_finished(True, "连接成功", w))
-        worker.signals.failed.connect(lambda _sentence, error, w=worker: self._api_test_finished(False, str(error), w))
-        self._thread_pool.start(worker)
-
-    def _api_test_finished(self, success: bool, message: str, worker) -> None:
-        self._translation_workers.discard(worker)
-        if success:
-            QMessageBox.information(self, "测试连接", "DeepSeek 连接成功。")
-        else:
-            QMessageBox.warning(self, "测试连接", message)
+            self.context.tts_service.clear_cache()
+        except OSError:
+            QMessageBox.warning(self.settings_dialog, "清理失败", "部分缓存文件仍在使用，请稍后重试。")
+        self._refresh_voice_cache()
 
     def _translate_selected_article(self) -> None:
         article_id = self._selected_article_id()
@@ -2407,18 +2485,25 @@ class MainWindow(QMainWindow):
             return
         try:
             backup = self.context.data_management_service.backup_database()
-            QMessageBox.information(self, "备份完成", f"数据库备份已保存：\n{backup}")
+            QMessageBox.information(self.settings_dialog, "备份完成", f"数据库备份已保存：\n{backup}")
         except Exception as exc:
-            QMessageBox.critical(self, "备份失败", f"无法创建数据库备份：\n{exc}")
+            QMessageBox.critical(self.settings_dialog, "备份失败", f"无法创建数据库备份：\n{exc}")
 
     def _restore_database(self) -> None:
+        if self.stack.currentWidget() in (self.practice_view, self.sentence_practice_view,
+                                          self.word_learning_page, self.fsrs_review_page):
+            QMessageBox.information(self.settings_dialog, "正在练习", "请先结束当前练习，再恢复数据库。")
+            return
+        if self.settings_page.dirty():
+            QMessageBox.information(self.settings_dialog, "尚未保存", "请先保存或取消设置，再恢复数据库。")
+            return
         if not self._flush_notebooks():
             return
-        path, _ = QFileDialog.getOpenFileName(self, "选择数据库备份", str(self.context.paths.backups_dir), "SQLite 数据库 (*.db);;所有文件 (*.*)")
+        path, _ = QFileDialog.getOpenFileName(self.settings_dialog, "选择数据库备份", str(self.context.paths.backups_dir), "SQLite 数据库 (*.db);;所有文件 (*.*)")
         if not path:
             return
         answer = QMessageBox.warning(
-            self,
+            self.settings_dialog,
             "恢复数据库",
             f"恢复会替换当前数据库。程序会先创建当前数据的安全备份；{credential_storage_label()}中的 API Key 不受影响。是否继续？",
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
@@ -2426,16 +2511,16 @@ class MainWindow(QMainWindow):
         )
         if answer != QMessageBox.StandardButton.Yes:
             return
-        if (self._thread_pool.activeThreadCount() or self._translation_workers or self._vocabulary_workers or self._review_gloss_tasks
+        if (self._thread_pool.activeThreadCount() or self._settings_tasks or self._translation_workers or self._vocabulary_workers or self._review_gloss_tasks
                 or self._proofreading_workers or self._tts_workers or self.reading_controller.workers
                 or getattr(getattr(self, "dictionary_card", None), "_workers", None)
                 or self._bulk_running):
-            QMessageBox.information(self, "后台任务进行中", "请等翻译、朗读或单词查询结束后再恢复数据库。")
+            QMessageBox.information(self.settings_dialog, "后台任务进行中", "请等翻译、朗读或单词查询结束后再恢复数据库。")
             return
         try:
             safety_backup = self.context.data_management_service.restore_database(Path(path))
         except Exception as exc:
-            QMessageBox.critical(self, "恢复失败", f"数据库未能恢复：\n{exc}")
+            QMessageBox.critical(self.settings_dialog, "恢复失败", f"数据库未能恢复：\n{exc}")
             return
         try:
             self.audio_playback.stop()
@@ -2443,36 +2528,44 @@ class MainWindow(QMainWindow):
             self.preview_special_material = None
             self.special_practice_page.set_preview("", "")
             self.reading_page.material = None
-            self.reading_page.pages.setCurrentWidget(self.reading_page.library)
-            self.reading_page.populate_articles(self.reading_controller.service.list_articles())
+            self.learning_content_page.show_list("all")
             self._enrichment_errors.clear()
             self._review_gloss_tasks.clear()
             self._dashboard_day = None
+            if self._settings_pause:
+                self._settings_pause.invalidated = True
             self.settings = self.context.settings_service.get_settings()
+            self.context.fsrs_review_service.set_desired_retention(self.settings.fsrs_desired_retention)
             self._apply_settings()
             self._reload_articles()
             self._refresh_history()
             self._refresh_statistics()
             self._refresh_vocabulary_page()
             self._refresh_special_practice_page()
+            if self.stack.currentWidget() is self.home_page:
+                self._refresh_home_content()
+            elif self.stack.currentWidget() is self.study_overview:
+                self._refresh_study_overview()
+            elif self.stack.currentWidget() is self.course_page:
+                self.course_page.reload(resume=True)
             self._refresh_daily_learning()
-            QMessageBox.information(self, "恢复完成", f"数据库已恢复。恢复前的安全备份：\n{safety_backup}")
+            QMessageBox.information(self.settings_dialog, "恢复完成", f"数据库已恢复。恢复前的安全备份：\n{safety_backup}")
         except Exception as exc:
-            QMessageBox.warning(self, "数据库已恢复", f"请重新启动以刷新界面。恢复前的安全备份：\n{safety_backup}\n{exc}")
+            QMessageBox.warning(self.settings_dialog, "数据库已恢复", f"请重新启动以刷新界面。恢复前的安全备份：\n{safety_backup}\n{exc}")
 
     def _export_diagnostics(self) -> None:
-        directory = QFileDialog.getExistingDirectory(self, "选择诊断日志保存位置", str(self.context.paths.data_dir))
+        directory = QFileDialog.getExistingDirectory(self.settings_dialog, "选择诊断日志保存位置", str(self.context.paths.data_dir))
         if not directory:
             return
         try:
             archive = self.context.data_management_service.export_diagnostics(Path(directory))
-            QMessageBox.information(self, "导出完成", f"诊断日志已导出：\n{archive}")
+            QMessageBox.information(self.settings_dialog, "导出完成", f"诊断日志已导出：\n{archive}")
         except Exception as exc:
-            QMessageBox.critical(self, "导出失败", f"无法导出诊断日志：\n{exc}")
+            QMessageBox.critical(self.settings_dialog, "导出失败", f"无法导出诊断日志：\n{exc}")
 
     def _show_about(self) -> None:
         QMessageBox.information(
-            self,
+            self.settings_dialog,
             f"关于{APP_NAME}",
             f"{APP_NAME}\n{APP_TAGLINE}\n版本 {__version__}\n\n"
             "本程序默认把学习数据保存在本机。在线翻译和 AI 语音仅在你主动配置对应服务后使用。\n\n"
@@ -2495,6 +2588,8 @@ class MainWindow(QMainWindow):
             return
         if source and source.practice_type == "saved_sentence":
             self._show_vocabulary()
+        elif source and source.article_id and source.practice_type in {"article", "article_section"}:
+            self._return_to_articles()
         elif source and source.speed_mode == "chinese":
             self._show_chinese_typing()
         elif source and source.practice_type not in {"article", "article_section"}:
@@ -2718,8 +2813,11 @@ class MainWindow(QMainWindow):
             "course_correct_words",
             metadata={"count": correct_words},
         )
-        self.context.learning_time_tracker.activity("course_lesson_completed")
-        self._pause_learning()
+        self.context.learning_time_tracker.activity(
+            "course_lesson_completed", metadata={"accuracy": snapshot.accuracy})
+        # activity() already accrued time up to completion. A second timed
+        # event with this name would count the same lesson twice.
+        self._pause_learning(count_elapsed=False)
         self._refresh_home_tasks()
 
         next_lesson = None
@@ -2835,6 +2933,8 @@ class MainWindow(QMainWindow):
         )
 
     def _generate_special_preview(self, payload: dict) -> None:
+        if self.stack.currentWidget() is not self.special_practice_page:
+            self._show_special_practice()
         mode = payload["mode"]
         generated = None
         if mode == "error_words":
@@ -2939,6 +3039,10 @@ class MainWindow(QMainWindow):
             card.drawer.undo_bar.hide()
         self._refresh_vocabulary_page()
         self._refresh_daily_learning()
+        if self.stack.currentWidget() is self.special_practice_page:
+            self._refresh_special_practice_page()
+        elif self.stack.currentWidget() is self.home_page:
+            self._refresh_home_tasks()
         drill = self.word_learning_page
         if drill.isVisible() and drill.entry:
             drill.refresh_mastery(self.context.vocabulary_learning_service.repository.get_state(drill.entry.id))
@@ -3055,7 +3159,7 @@ class MainWindow(QMainWindow):
     @staticmethod
     def _vocabulary_collection_message(result) -> str:
         if result.entry_created:
-            return "已加入学习本。"
+            return "已加入生词本。"
         if result.context_created:
             return "已加入新的来源句。"
         return "该单词已收藏。"
@@ -3246,7 +3350,8 @@ class MainWindow(QMainWindow):
     def _play_word_from_learning(self,entry,context,focus_widget=None,speed=None):
         from english_typing_trainer.services.dictionary_provider import parse_dictionary_payload
         audio_url=""
-        if isinstance(entry.dictionary_payload,list) and entry.dictionary_payload:
+        if (self.settings.vocabulary_audio_preference != "minimax"
+                and isinstance(entry.dictionary_payload, list) and entry.dictionary_payload):
             try:audio_url=parse_dictionary_payload(entry.normalized_word,entry.dictionary_payload).audio_url
             except Exception:pass
         playback_speed = self.settings.tts_speed if speed is None else speed
@@ -3412,7 +3517,9 @@ class MainWindow(QMainWindow):
             self._logger.warning("saving lookup sentence failed: %s", type(exc).__name__)
             card.show_save_result("暂时无法收藏句子，请重试。", False)
             return
-        card.show_save_result("已加入学习本 · 收藏句子" if created else "这句话已收藏。")
+        if created and self.stack.currentWidget() is self.special_practice_page:
+            self._refresh_special_practice_page()
+        card.show_save_result("已加入收藏句子" if created else "这句话已收藏。")
 
     def _return_from_dictionary(self) -> None:
         self._active_speech_text = ""
@@ -3427,6 +3534,9 @@ class MainWindow(QMainWindow):
         self.audio_playback.stop()
 
     def closeEvent(self, event: QCloseEvent) -> None:
+        if self.settings_dialog.isVisible() and not self.settings_dialog.close():
+            event.ignore()
+            return
         if not self._confirm_leave_practice():
             event.ignore()
             return

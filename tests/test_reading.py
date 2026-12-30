@@ -272,7 +272,10 @@ def test_main_window_reading_routes_vocabulary_and_responsive_layout(context, th
     try:
         window.home_page.reading_card.action_button.click()
         assert window.learning_content_page.current_section() == "reading"
-        window.reading_page.resume_button.click()
+        catalog = window.learning_content_page.catalog
+        row = catalog.rows.itemWidget(catalog.rows.item(0))
+        assert row.resume.isVisible() and row.resume.text() == "继续精读"
+        row.resume.click()
         QApplication.processEvents()
         assert window.reading_page.current_sentence.normalized_text == "Read slowly."
         assert window.reading_page.translation_label.text() == "缓存的中文意思"

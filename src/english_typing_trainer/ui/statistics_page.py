@@ -90,7 +90,7 @@ class _TrendView(QChartView):
 
 class StatisticsPage(ScrollablePage):
     def __init__(self, parent: QWidget | None = None) -> None:
-        super().__init__("学习统计", "把最近练习时长、速度和错误趋势放在一起查看。", parent)
+        super().__init__("练习表现", "把最近练习时长、速度和错误趋势放在一起查看。", parent)
         metrics = []
         self.metric_labels: dict[str, QLabel] = {}
         metric_specs = [

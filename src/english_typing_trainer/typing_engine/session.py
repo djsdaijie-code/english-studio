@@ -155,6 +155,22 @@ class TypingSession:
         self._interval_start = now
         self._clock_state = state
 
+    def hold_for_dialog(self) -> float | None:
+        now = monotonic()
+        self._check_idle_at(now)
+        if self._clock_state != _ClockState.TYPING:
+            return None
+        age = now - self._interval_start
+        self.pause()
+        return age
+
+    def resume_after_dialog(self, age: float | None) -> None:
+        if age is not None and self.is_paused:
+            self._start_interval(_ClockState.TYPING)
+            # Keep the portion of the idle allowance used before opening the dialog.
+            self._active_seconds_accumulator -= age
+            self._interval_start -= age
+
     def suspend_input(self) -> None:
         if self._clock_state == _ClockState.TYPING:
             self._start_interval(_ClockState.WAITING)

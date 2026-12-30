@@ -57,6 +57,27 @@ class LessonHistory:
         return LessonStats(row["passes"], row["first_day"], row["last_day"], row["active_seconds"],
                            row["accuracy_sum"], row["measured"], bool(row["mastered"]), json.loads(row["pending"]))
 
+    def last_lesson(self, course):
+        """Use real typing activity, not the enrollment's next recommended lesson."""
+        db = self._connection()
+        # A shared sentence may be practiced in a different lesson from its source.
+        row = db.execute("""
+            SELECT json_extract(metadata_json, '$.lesson')
+            FROM learning_events WHERE event_type='course_typing_activity'
+              AND json_valid(metadata_json) AND json_extract(metadata_json, '$.course')=?
+            ORDER BY occurred_at DESC, id DESC LIMIT 1
+        """, (course.stable_key,)).fetchone()
+        if not row:
+            row = db.execute("""
+                SELECT lesson_stable_key FROM course_item_progress
+                WHERE course_stable_key=? AND status IN ('in_progress', 'completed')
+                ORDER BY last_studied_at DESC, id DESC LIMIT 1
+            """, (course.stable_key,)).fetchone()
+        if row:
+            return next((lesson.lesson_id for level in course.levels for unit in level.units
+                         for lesson in unit.lessons if lesson.stable_key == row[0]), None)
+        return None
+
     def summaries(self, course, states, *, initialize=False):
         db = self._connection()
         by_key = {r["lesson_key"]: self._read(r) for r in db.execute(

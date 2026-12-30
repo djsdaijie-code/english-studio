@@ -366,8 +366,8 @@ def test_course_exit_preserves_in_progress_and_reopens_at_unfinished_item(tmp_pa
         app.processEvents()
         assert context.course_progress_service.get_item_progress(COURSE_ID, FIRST_ITEM).status == "in_progress"
         window._leave_practice_view()
-        assert window.stack.currentWidget() is window.learning_content_page
-        assert window.learning_content_page.current_section() == "courses"
+        assert window.stack.currentWidget() is window.course_page
+        assert window.nav_buttons[window.PAGE_COURSES].property("active") == "true"
         assert "学习中" in window.course_page.lesson_progress_label.text()
         window._start_course_lesson(COURSE_ID, DAY_ONE, "manual")
         assert window.current_course_session is not None
@@ -464,6 +464,36 @@ def test_paused_course_has_no_automatic_next_but_day_remains_browsable(tmp_path:
     finally:
         page.close()
         context.database.close()
+
+
+def test_recent_course_and_last_practiced_lesson_survive_reopen(tmp_path):
+    app = _app()
+    ctx = _context(tmp_path)
+    course = ctx.course_repository.get_course("global-car-logos")
+    unit = course.levels[-1].units[-1]
+    item = unit.sentences[-1]
+    ctx.course_progress_service.start_item(course.course_id, item.stable_key)
+    ctx.database.close()
+    w = MainWindow(ctx)
+    try:
+        w.show()
+        w.course_page.search.setText("AI")
+        w.home_page.course_card.action_button.click()
+        app.processEvents()
+        page = w.course_page
+        assert page.course_list.currentRow() == 0
+        assert page.current_course_id == course.course_id
+        row = page.lesson_rows[item.lesson_id]
+        assert row.property("lastStudied") and row.isVisibleTo(page)
+        assert page.outline.viewport().rect().intersects(row.geometry().translated(
+            row.parentWidget().mapTo(page.outline.viewport(), row.rect().topLeft())))
+        assert not page.search.text()
+        assert w.nav_buttons[w.PAGE_LEARNING_CONTENT].text() == "自主学习"
+        w.nav_buttons[w.PAGE_LEARNING_CONTENT].click()
+        assert w.learning_content_page.content_stack.count() == 3
+    finally:
+        w.close()
+        ctx.database.close()
 
 
 def test_course_index_filters_and_handles_empty_matches_without_writes(tmp_path: Path) -> None:

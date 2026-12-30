@@ -61,7 +61,7 @@ class WordReview(QWidget):
                 play.setIcon(self._speaker)
                 play.setProperty('wordIndex', i)
                 play.clicked.connect(self._play_clicked)
-                save = self._button("加入学习本 · " + word.text)
+                save = self._button("加入生词本 · " + word.text)
                 save.setProperty('wordIndex', i)
                 save.clicked.connect(self._save_clicked)
                 self.buttons[i] = (play, save)
@@ -206,8 +206,8 @@ class WordReview(QWidget):
             saved = word.here and not word.mastered
             star.setText("★" if saved else "☆")
             star.setStyleSheet(self._style("#b97406" if saved else "#728c69"))
-            tip = ("已掌握，点击重新加入复习" if word.mastered else "已加入学习本" if saved else
-                   "也加入本课单词本" if word.saved else "加入学习本")
+            tip = ("已掌握，点击重新加入复习" if word.mastered else "已加入生词本" if saved else
+                   "也加入本课单词本" if word.saved else "加入生词本")
             if saved:
                 tip += " · " + self._gloss_tip(word)
             star.setToolTip(tip)

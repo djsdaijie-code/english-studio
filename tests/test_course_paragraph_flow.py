@@ -58,7 +58,7 @@ def test_paragraph_from_result_restarts_and_returns_to_the_original_day(window, 
                 QTest.keyClick(view.input_edit, Qt.Key.Key_Return)
             QTest.keyClicks(view.input_edit, line)
     assert clicked == ["整段跟打", "再练一次", "返回"]
-    assert window.stack.currentWidget() is window.learning_content_page
+    assert window.stack.currentWidget() is window.course_page
     assert window.course_page.current_lesson_id == LESSON
     assert progress.get_lesson_progress(COURSE, LESSON) == before
     conn = window.context.database.connect()

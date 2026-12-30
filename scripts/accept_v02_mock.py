@@ -140,7 +140,9 @@ def main() -> int:
         window._show_settings()
         apply_theme(window, "light")
         window.resize(1500, 1000)
-        save(window, args.screenshots / "07-deepseek-settings.png", app)
+        window.settings_page.tabs[3].click()
+        save(window.settings_dialog, args.screenshots / "07-deepseek-settings.png", app)
+        window.settings_page.cancel_button.click()
 
         window._begin_practice(material)
         view = window.sentence_practice_view

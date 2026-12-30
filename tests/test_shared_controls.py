@@ -30,6 +30,7 @@ def settings(app, request):
 
 
 def test_steps_limits_direct_input_and_switch(settings):
+    settings.tabs[1].click()
     accuracy = settings.target_accuracy_spin
     assert accuracy.decimals() == 1 and accuracy.singleStep() == 0.5
     accuracy.setValue(98)
@@ -38,13 +39,15 @@ def test_steps_limits_direct_input_and_switch(settings):
     QTest.mouseClick(accuracy.minus, Qt.LeftButton)
     assert accuracy.value() == 98
     for field in [accuracy, settings.font_size_spin, settings.target_wpm_spin]:
+        settings.tabs[0 if field is settings.font_size_spin else 1].click()
         field.setValue(field.maximum())
         assert not field.plus.isEnabled()
         QTest.keyClick(field, Qt.Key_Down)
         assert field.value() == field.maximum() - field.singleStep()
         field.setValue(field.minimum())
         assert not field.minus.isEnabled() and field.plus.isEnabled()
-        assert field.lineEdit().geometry().right() < field.minus.x()
+        assert field.minus.geometry().right() < field.lineEdit().x()
+        assert field.lineEdit().geometry().right() < field.plus.x()
     field = settings.target_wpm_spin
     field.setFocus()
     field.selectAll()
@@ -60,6 +63,7 @@ def test_steps_limits_direct_input_and_switch(settings):
 
 
 def test_menu_hover_cancel_and_selection(settings, app):
+    settings.tabs[1].click()
     combo = settings.idle_pause_combo
     combo.setCurrentIndex(2)
     combo.showPopup()

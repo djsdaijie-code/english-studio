@@ -588,6 +588,15 @@ class PracticeRepository:
             "due_vocabulary_words": vocab["due_vocabulary_words"],
         }
 
+    def accuracy_totals(self, first: date, end: date):
+        """Use the same eligible practice sessions as the detailed trend."""
+        return self._connection_provider().execute(f"""
+            SELECT COALESCE(SUM(accuracy), 0), COUNT(accuracy)
+            FROM practice_sessions WHERE created_at >= ? AND created_at < ?
+              AND {self._effective_sql("practice_sessions", article_only=False)}
+              AND {self._automated_where("practice_sessions")}
+        """, (first.isoformat(), end.isoformat())).fetchone()
+
     def trend_series(self, days: int | None = None, practice_group: str = "all") -> list[sqlite3.Row]:
         connection = self._connection_provider()
         practice_alias = "practice_sessions"

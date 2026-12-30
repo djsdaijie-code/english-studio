@@ -40,7 +40,13 @@ class CourseListCard(QFrame):
         row.setSpacing(10)
         icon, color = _COVERS.get(course.course_id, ("course", "#728c69"))
         tile = QLabel()
-        tile.setFixedSize(34, 34)
+        color, tint = {
+            "chip": ("#195a81", "#e4f2fb"), "car": ("#845220", "#fff2da"),
+            "blocks": ("#31627c", "#e2f3f7"), "coffee": ("#954516", "#fff0e4"),
+            "pen": ("#276283", "#e8f1fc"), "reading": ("#097038", "#dbf5df"),
+        }.get(icon, (color, "#e6f2e9"))
+        tile.setFixedSize(42, 42)
+        tile.setStyleSheet(f"background:{tint};border-radius:9px;")
         tile.setAlignment(Qt.AlignmentFlag.AlignCenter)
         tile.setPixmap(navigation_icon(icon, color, 29).pixmap(29, 29))
         row.addWidget(tile)

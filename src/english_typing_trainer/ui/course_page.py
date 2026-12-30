@@ -84,7 +84,7 @@ class CoursePage(QWidget):
         self.lesson_view = self._build_lesson_view()
         self.view_stack.addWidget(self.lesson_view)
         layout = QVBoxLayout(self.browser)
-        layout.setContentsMargins(16, 6, 16, 14)
+        layout.setContentsMargins(16, 16, 16, 14)
         layout.setSpacing(10)
         self.catalog_error_label = QLabel()
         self.failure_label = QLabel()
@@ -100,7 +100,7 @@ class CoursePage(QWidget):
         index.setObjectName("CoursePanel")
         index.setMinimumWidth(292)
         index.setMaximumWidth(380)
-        panels.addWidget(index, 27)
+        panels.addWidget(index, 30)
         left = QVBoxLayout(index)
         left.setContentsMargins(10, 12, 10, 8)
         left.setSpacing(9)
@@ -293,8 +293,12 @@ class CoursePage(QWidget):
         layout.addWidget(self.lesson_error_label)
         return page
 
-    def reload(self, *, force: bool = False) -> None:
+    def reload(self, *, force: bool = False, resume: bool = False) -> None:
         selected = self.current_course_id
+        if resume:
+            self.current_lesson_id = None
+            with QSignalBlocker(self.search):
+                self.search.clear()
         self.view_stack.setCurrentWidget(self.browser)
         self.catalog_error_label.hide()
         self.failure_label.hide()
@@ -319,6 +323,7 @@ class CoursePage(QWidget):
             self.failure_label.show()
 
         recent: tuple[float, str] | None = None
+        cards = []
         for course in catalog.courses:
             self._courses[course.course_id] = course
             try:
@@ -330,7 +335,7 @@ class CoursePage(QWidget):
                     percentage = min(percentage, 99)
                     if status == "已完成":
                         status = "有新内容"
-                if enrollment and enrollment.status == "active" and enrollment.last_studied_at:
+                if enrollment and enrollment.status in {"active", "completed"} and enrollment.last_studied_at:
                     candidate = (enrollment.last_studied_at.timestamp(), course.course_id)
                     if recent is None or candidate > recent:
                         recent = candidate
@@ -338,6 +343,10 @@ class CoursePage(QWidget):
                 self._log_progress_error(course, None, exc)
                 status, percentage = "状态不可用", None
             self._percentages[course.course_id] = percentage
+            cards.append((course, status, percentage))
+        if recent:
+            cards.sort(key=lambda data: data[0].course_id != recent[1])
+        for course, status, percentage in cards:
             card = CourseListCard(course, status, percentage)
             item = QListWidgetItem()
             item.setData(Qt.ItemDataRole.UserRole, course.course_id)
@@ -346,7 +355,7 @@ class CoursePage(QWidget):
             item.setSizeHint(QSize(0, 80 if not card.progress_bar.isHidden() else 70))
             self.course_list.addItem(item)
             self.course_list.setItemWidget(item, card)
-        if selected not in self._courses and recent:
+        if recent and (resume or selected not in self._courses):
             selected = recent[1]
         self._filter_courses(preferred=selected, refresh=True)
 
@@ -504,6 +513,12 @@ class CoursePage(QWidget):
         except Exception as exc:
             self._log_progress_error(course, None, exc)
             study = {}
+        try:
+            last_lesson = self.progress.history.last_lesson(course)
+        except Exception as exc:
+            self._log_progress_error(course, None, exc)
+            last_lesson = None
+        focus = focus or last_lesson
         content = QWidget()
         content.setObjectName("CourseUnits")
         layout = QVBoxLayout(content)
@@ -536,6 +551,9 @@ class CoursePage(QWidget):
                         lesson, state, _ITEM_STATUS_TEXT.get(state, "状态不可用"),
                         day_number=days[key], primary=self._start_label if current else "",
                     )
+                    if key == last_lesson:
+                        row.setProperty("lastStudied", True)
+                        row.setToolTip("上次学习 · " + row.toolTip())
                     stats = study.get(lesson.stable_key)
                     row.badge = None
                     if state == "completed" and stats and stats.count:
@@ -554,7 +572,7 @@ class CoursePage(QWidget):
                     row.action.clicked.connect(partial(self._start_row, course.course_id, key, mode))
                     panel.rows.addWidget(row)
             # Keep a one-day introductory stage in sight, without opening long completed chapters.
-            if any(lesson.lesson_id == wanted for lesson in lessons) or len(lessons) == completed == 1:
+            if any(lesson.lesson_id == wanted or lesson == target for lesson in lessons) or len(lessons) == completed == 1:
                 panel.header.setChecked(True)
         self.no_match = QLabel("没有匹配的课时，试试其他关键词或切换到全部目录。")
         self.no_match.setProperty("role", "course-meta")

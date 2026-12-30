@@ -60,7 +60,7 @@ class HomeActionCard(QFrame):
     def __init__(self, title, hint, icon):
         super().__init__()
         colors = {"article":"#28a047","reading":"#3889e4","typing":"#9968ef","course":"#eea51c",
-                  "practice":"#ea5260","words":"#239347","history":"#398aee"}
+                  "practice":"#ea5260","words":"#239347","stats":"#398aee"}
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0,0,0,0)
         button = self.action_button = QPushButton()
@@ -117,12 +117,12 @@ class ContinueLearningCard(QFrame):
     def set_target(self, target):
         self.target = target
         self.course_title.setText(target.title if target else "选择学习内容")
-        self.lesson_title.setText(target.location if target else "打开文章库，开始练习")
+        self.lesson_title.setText(target.location if target else "打开自主学习，开始练习")
         value = target.progress if target else 0
         self.progress.setValue(value)
         self.progress_percent.setText(f"{value}%")
         self.action_button.setText(("继续学习" if target.studied_at and target.resumable else target.action)
-                                   if target else "打开文章库")
+                                   if target else "打开自主学习")
         self.action_button.setToolTip(target.detail if target else "可导入本地文章")
 
 
@@ -317,7 +317,6 @@ class HomePage(QWidget):
     special_practice_requested = Signal()
     vocabulary_requested = Signal()
     fsrs_review_requested = Signal()
-    history_requested = Signal()
     statistics_requested = Signal()
 
     def __init__(self, parent: QWidget | None = None) -> None:
@@ -377,16 +376,16 @@ class HomePage(QWidget):
         section.addWidget(heading("快捷入口"))
         shortcuts = QHBoxLayout()
         shortcuts.setSpacing(9)
-        self.article_card = HomeActionCard("文章库", "导入 TXT 或练习文章", "article")
+        self.article_card = HomeActionCard("英文跟打", "导入 TXT 或练习文章", "article")
         self.reading_card = HomeActionCard("英文精读", "粘贴英文文章，逐句阅读", "reading")
         self.chinese_typing_card = HomeActionCard("中文打字", "五笔整篇练习", "typing")
-        self.course_card = HomeActionCard("内置课程", "浏览所有课程", "course")
-        self.special_card = HomeActionCard("专项练习", "复习错词、错键和原句", "practice")
-        self.vocabulary_card = HomeActionCard("学习本", "复习生词和收藏句子", "words")
-        self.history_card = HomeActionCard("练习记录", "查看最近成绩", "history")
+        self.course_card = HomeActionCard("系统课程", "浏览所有课程", "course")
+        self.special_card = HomeActionCard("复习中心", "今日复习、我的收藏和专项练习", "practice")
+        self.vocabulary_card = HomeActionCard("生词本", "查看我的单词本", "words")
+        self.statistics_card = HomeActionCard("学习统计", "查看学习成果和历史明细", "stats")
         for card in (
             self.article_card, self.reading_card, self.chinese_typing_card,
-            self.course_card, self.special_card, self.vocabulary_card, self.history_card,
+            self.course_card, self.special_card, self.vocabulary_card, self.statistics_card,
         ):
             shortcuts.addWidget(card, stretch=1)
         section.addLayout(shortcuts)
@@ -404,7 +403,7 @@ class HomePage(QWidget):
         self.course_card.action_button.clicked.connect(self.courses_requested.emit)
         self.special_card.action_button.clicked.connect(self.special_practice_requested.emit)
         self.vocabulary_card.action_button.clicked.connect(self.vocabulary_requested.emit)
-        self.history_card.action_button.clicked.connect(self.history_requested.emit)
+        self.statistics_card.action_button.clicked.connect(self.statistics_requested.emit)
         self.course_task.requested.connect(self._resume_course)
         self.review_task.requested.connect(self._open_review)
 

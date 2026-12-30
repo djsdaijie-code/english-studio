@@ -295,6 +295,18 @@ class SpecialPracticeService:
         )
         return self._persist_generated_set(practice_set, practice_items, message=f"已选择 {len(practice_items)} 个生词。")
 
+    def practice_choices(self, range_key: str = "7d") -> dict[str, tuple[int, list[str]]]:
+        """Summarize the generator's input without generating or saving any sets."""
+        events = self._practice_repo.list_error_events(self._resolve_days(range_key))
+        words = self._collect_error_word_candidates(range_key, events)
+        keys = Counter(row["expected_character"] for row in events)
+        sentences = dict.fromkeys(row["source_sentence"] for row in words if row["source_sentence"])
+        return {
+            "error_words": (len(words), [str(w["display_word"]) for w in words[:3]]),
+            "error_characters": (len(keys), [humanize_character(k) for k, _ in keys.most_common(3)]),
+            "context_sentences": (len(sentences), [str(next(iter(sentences)))] if sentences else []),
+        }
+
     def recent_error_count(self, days: int = 7) -> int:
         return self._practice_repo.recent_error_count(days)
 
@@ -432,8 +444,9 @@ class SpecialPracticeService:
             message=message,
         )
 
-    def _collect_error_word_candidates(self, range_key: str) -> list[dict[str, object]]:
-        events = self._practice_repo.list_error_events(self._resolve_days(range_key))
+    def _collect_error_word_candidates(self, range_key: str, events=None) -> list[dict[str, object]]:
+        if events is None:
+            events = self._practice_repo.list_error_events(self._resolve_days(range_key))
         grouped: dict[str, dict[str, object]] = {}
         archived_words = {item.normalized_word for item in self._vocabulary_repo.list_items(archived=True)}
         for row in events:

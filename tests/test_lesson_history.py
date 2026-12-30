@@ -110,6 +110,10 @@ def test_restart_partial_first_pass_review_and_toggle(tmp_path):
         assert w.course_page.lesson_rows[TWO].badge is None
         db = w.context.database.connect()
         assert db.execute("SELECT count(*) FROM learning_events WHERE event_type='course_lesson_completed'").fetchone()[0] == 3
+        w.nav_buttons[w.PAGE_STATISTICS].click()
+        assert w.study_overview.data.lessons == 3
+        assert w.study_overview.data.task_days == 1
+        assert w.study_overview.data.checkins == 0
 
 
 def test_shared_sentences_do_not_grant_another_day_a_pass(tmp_path):
@@ -120,6 +124,8 @@ def test_shared_sentences_do_not_grant_another_day_a_pass(tmp_path):
         w._start_course_lesson(COURSE, review_day, "manual")
         n = len(w.current_course_session.item_stable_keys)
         type_sentences(w, n)
+        w.nav_buttons[w.PAGE_COURSES].click()
+        assert w.course_page.lesson_rows[review_day].property("lastStudied")
         assert service.build_session(COURSE, review_day).run.baseline.count == 1
         assert service.build_session(COURSE, ONE).run.baseline.count == 0
         # Completing all the original sentences can satisfy another day's

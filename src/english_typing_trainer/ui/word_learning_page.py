@@ -43,7 +43,7 @@ class WordLearningPage(QWidget):
 
     def _build(self):
         root=QVBoxLayout(self); root.setContentsMargins(32,24,32,24); root.setSpacing(16)
-        top=QHBoxLayout(); self.back_button=QPushButton("返回学习本"); self.back_button.setProperty("variant","ghost"); self.back_button.clicked.connect(self.back_requested.emit)
+        top=QHBoxLayout(); self.back_button=QPushButton("返回生词本"); self.back_button.setProperty("variant","ghost"); self.back_button.clicked.connect(self.back_requested.emit)
         self.title=QLabel("单词学习"); self.title.setProperty("role","page-title")
         self.queue_position=QLabel("第 0 / 0 个"); self.queue_position.setProperty("role","subtitle")
         self.queue_progress=QProgressBar(); self.queue_progress.setObjectName("WordQueueProgress"); self.queue_progress.setRange(0,1); self.queue_progress.setValue(0); self.queue_progress.setTextVisible(False); self.queue_progress.setFixedWidth(116); self.queue_progress.setFixedHeight(7)
@@ -78,7 +78,7 @@ class WordLearningPage(QWidget):
         input_layout.addWidget(input_title); input_layout.addWidget(self.input); input_layout.addWidget(self.input_hint)
 
         self.reveal=QPushButton("显示中文意思"); self.reveal.setProperty("variant","primary"); self.reveal.clicked.connect(self._reveal); self.reveal.hide()
-        result_actions=QHBoxLayout(); self.retry_queue_button=QPushButton("再练一遍"); self.retry_queue_button.clicked.connect(self.retry_queue); self.retry_queue_button.hide(); self.result_back_button=QPushButton("返回学习本"); self.result_back_button.clicked.connect(self.back_requested.emit); self.result_back_button.hide(); result_actions.addStretch(1); result_actions.addWidget(self.retry_queue_button); result_actions.addWidget(self.result_back_button); result_actions.addStretch(1)
+        result_actions=QHBoxLayout(); self.retry_queue_button=QPushButton("再练一遍"); self.retry_queue_button.clicked.connect(self.retry_queue); self.retry_queue_button.hide(); self.result_back_button=QPushButton("返回生词本"); self.result_back_button.clicked.connect(self.back_requested.emit); self.result_back_button.hide(); result_actions.addStretch(1); result_actions.addWidget(self.retry_queue_button); result_actions.addWidget(self.result_back_button); result_actions.addStretch(1)
         ratings=QHBoxLayout(); self.rating_buttons=[]
         for text,value in (("不认识","unknown"),("模糊","fuzzy"),("认识","known"),("很熟","familiar")):
             button=QPushButton(text); button.clicked.connect(lambda checked=False,v=value:self._rate(v)); button.hide(); ratings.addWidget(button); self.rating_buttons.append(button)
@@ -320,7 +320,7 @@ class WordLearningPage(QWidget):
         self.entry=None; self.input.clear(); self.input.setEnabled(False); self.input_panel.hide(); self.reveal.hide(); self.repeat_progress.hide(); [b.hide() for b in self.rating_buttons]
         self.queue_progress.setRange(0,max(1,total)); self.queue_progress.setValue(total)
         self.prompt.setText("本轮学习完成"); self.progress.setText(f"单词 {total} · 完成 {self.completed_words} · 跳过 {self.skipped_words} · 正确 {self.queue_correct} · 错误 {self.queue_errors} · 用时 {elapsed} 秒")
-        self.word.setText("学习结果"); self.meaning.setText("可以返回学习本，或重新开始本轮队列。")
+        self.word.setText("学习结果"); self.meaning.setText("可以返回生词本，或重新开始本轮队列。")
         self.retry_queue_button.show(); self.result_back_button.show(); result={"total":total,"completed":self.completed_words,"skipped":self.skipped_words,"correct":self.queue_correct,"errors":self.queue_errors,"elapsed_seconds":elapsed}; self.learning_activity.emit("word_queue_completed"); self.queue_finished.emit(result)
 
     def retry_queue(self):

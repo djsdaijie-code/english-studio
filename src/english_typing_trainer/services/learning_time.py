@@ -56,6 +56,21 @@ class LearningTimeTracker:
         self.active=False
         return self.flush()
 
+    def hold_for_dialog(self) -> tuple[float | None, LearningUpdate]:
+        age = self.monotonic_clock() - self.last_activity_monotonic if self.active else None
+        if age is not None and age >= self.idle_timeout_seconds:
+            age = None
+        return age, self.stop()
+
+    def resume_after_dialog(self, age: float | None) -> None:
+        # Re-anchor the same event without recording fresh activity or resetting idle time.
+        if age is None or age >= self.idle_timeout_seconds:
+            return
+        self.last_monotonic = self.monotonic_clock()
+        self.last_wall = self.wall_clock()
+        self.last_activity_monotonic = self.last_monotonic - age
+        self.active = True
+
     def suspend_for_network(self) -> LearningUpdate:
         return self.stop(count_elapsed=False)
 

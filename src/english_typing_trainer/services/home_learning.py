@@ -31,7 +31,7 @@ class LearningTarget:
 
     @property
     def label(self) -> str:
-        return {"course": "内置课程", "typing": "文章打字", "reading": "英文精读"}[self.kind]
+        return {"course": "系统课程", "typing": "文章打字", "reading": "英文精读"}[self.kind]
 
     @property
     def action(self) -> str:

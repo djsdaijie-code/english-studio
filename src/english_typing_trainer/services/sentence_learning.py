@@ -158,6 +158,19 @@ class SentenceLearningSession:
         self._manual_started = now if self._total_started is not None else None
         self.state = SentenceLearningState.MANUAL_PAUSED
 
+    def hold_for_dialog(self) -> float | None:
+        if self.state in (SentenceLearningState.MANUAL_PAUSED, SentenceLearningState.COMPLETED):
+            return None
+        age = self._clock() - self._last_input_at if self._last_input_at is not None else 0.0
+        self.toggle_manual_pause()
+        return age
+
+    def resume_after_dialog(self, age: float | None) -> None:
+        if age is not None and self.state == SentenceLearningState.MANUAL_PAUSED:
+            self.toggle_manual_pause()
+            if self.state == SentenceLearningState.TYPING:
+                self._last_input_at -= age
+
     def focus_lost(self) -> None:
         if self.state != SentenceLearningState.MANUAL_PAUSED:
             self.toggle_manual_pause()

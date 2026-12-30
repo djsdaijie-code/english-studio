@@ -376,7 +376,8 @@ def test_special_practice_today_review_routes_to_fsrs_queue(tmp_path: Path) -> N
     try:
         context.vocabulary_learning_service.collect("English", sentence="English helps people communicate.")
         window = MainWindow(context)
-        window.special_practice_page.start_today_review_requested.emit()
+        window._review_section("words")
+        window.vocabulary_page.extra_review.click()
         application.processEvents()
         assert window.stack.currentWidget() is window.fsrs_review_page
         assert window.fsrs_review_page.current is not None

@@ -151,12 +151,18 @@ class VocabularyPage(QWidget):
         layout.setSpacing(10)
 
         header = QHBoxLayout()
-        title = QLabel("学习本")
+        title = QLabel("我的收藏")
         title.setProperty("role", "page-title")
-        self.section_control = SegmentedControl([("生词", "words"), ("收藏句子", "sentences"), ("学习笔记", "notes")])
+        self.section_control = SegmentedControl([("生词本", "words"), ("收藏句子", "sentences"), ("学习笔记", "notes")])
         self.section_control.set_value("words")
         header.addWidget(title)
         header.addStretch(1)
+        self.extra_review = QPushButton("加练生词")
+        self.extra_review.setToolTip("按 FSRS 加练，包含今天新收藏的词")
+        self.generate_words = QPushButton("生成生词练习")
+        self.generate_words.setToolTip("生成可预览、可保存的生词跟打练习")
+        header.addWidget(self.extra_review)
+        header.addWidget(self.generate_words)
         header.addWidget(self.section_control)
         layout.addLayout(header)
 
@@ -188,7 +194,7 @@ class VocabularyPage(QWidget):
         info.setSpacing(7)
         info.addStretch()
         caption = QHBoxLayout()
-        today = QLabel("今日复习")
+        today = QLabel("按范围复习")
         today.setStyleSheet("font-size:26px; font-weight:bold;")
         caption.addWidget(today)
         self.review_scope = ChoiceBox()
@@ -419,6 +425,8 @@ class VocabularyPage(QWidget):
 
     def set_section(self, section: str) -> None:
         self.section_control.set_value(section)
+        self.extra_review.setVisible(section == "words")
+        self.generate_words.setVisible(section == "words")
         self.content_stack.setCurrentIndex({"sentences": 1, "notes": 2}.get(self.current_section(), 0))
         self.refresh_sentences()
 
@@ -436,7 +444,7 @@ class VocabularyPage(QWidget):
 
     def save_sentence(self, text: str, translation: str = "") -> bool:
         if self.sentence_service is None:
-            raise ValueError("学习本尚未连接数据库。")
+            raise ValueError("生词本尚未连接数据库。")
         created = self.sentence_service.save(text, translation)
         self.refresh_sentences()
         return created

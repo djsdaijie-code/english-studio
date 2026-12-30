@@ -62,6 +62,58 @@ def _reachable(page, widget):
     return widget.mapTo(window, inset.center())
 
 
+def test_dashboard_links_counts_and_ranges(window):
+    w = window
+    w.context.vocabulary_learning_service.collect("sample", sentence="See this sample.")
+    w.vocabulary_page.save_sentence("One short sentence.")
+    w.home_page.special_card.action_button.click()
+    hub = w.special_practice_page
+    _settle()
+    assert not hub.preview_card.isVisible() and not hub.saved_card.isVisible()
+    assert [b.count.text() for b in hub.collections.values()] == ["1 个词", "1 句", "0 篇"]
+    for key, button in hub.collections.items():
+        button.click()
+        _settle()
+        assert w.vocabulary_page.isVisible() and w.vocabulary_page.current_section() == key
+        assert w.nav_buttons[w.PAGE_SPECIAL_PRACTICE].property("active") == "true"
+        w.page_back.click()
+        assert hub.isVisible()
+    w.nav_buttons[w.PAGE_STATISTICS].click()
+    for size in SIZES:
+        w.resize(*size)
+        for option in ("month", "all", "week"):
+            w.study_overview.period.button(option).click()
+            _settle()
+            overview = w.study_overview
+            assert len(overview.chart.days) == min(31, overview.data.days)
+            assert overview.period.value() == option
+            _reachable(overview, overview.details)
+            _reachable(overview, overview.chart)
+            for label in overview.outcomes:
+                _reachable(overview, label)
+
+
+def test_all_days_chart_keeps_daily_resolution_without_overlap(window):
+    from datetime import datetime
+    from english_typing_trainer.models.learning import LearningEvent
+    now = datetime.now()
+    window.context.learning_repository.save_events([
+        LearningEvent("typing_activity", 900, now - timedelta(days=40)),
+        LearningEvent("typing_activity", 456, now),
+    ])
+    window._show_statistics()
+    view = window.study_overview
+    view.period.button("all").click()
+    recent = view.chart.days
+    view.previous.click()
+    earlier = view.chart.days
+    assert len(earlier) + len(recent) == 41
+    assert earlier[-1][0] + timedelta(days=1) == recent[0][0]
+    assert earlier[0][1] == 900 and recent[-1][1] == 456
+    view.next.click()
+    assert view.chart.days == recent
+
+
 def test_special_practice_actions_are_clickable_after_resizing(window, monkeypatch):
     page = window.special_practice_page
     window.context.special_practice_service.add_vocabulary_word("check")
@@ -83,7 +135,15 @@ def test_special_practice_actions_are_clickable_after_resizing(window, monkeypat
         for button in buttons:
             pos = _reachable(page, button)
             QTest.mouseClick(window.windowHandle(), Qt.LeftButton, Qt.NoModifier, pos)
-        assert len(opened) == 4 and set(opened) == set(page.entry_cards)
+        assert len(opened) == 3 and set(opened) == set(page.entry_cards)
+        page.collections["words"].click()
+        _settle()
+        window.vocabulary_page.generate_words.click()
+        _settle()
+        assert opened[-1] == "vocabulary_review"
+        if not page.saved_button.isChecked():
+            page.saved_button.click()
+        _settle()
         assert page.preview.toPlainText() == "check"
         for widget in (page.preview, page.start_preview_button, page.refresh_button,
                        page.saved_sets, page.start_saved_button):
@@ -100,6 +160,7 @@ def test_special_practice_actions_are_clickable_after_resizing(window, monkeypat
 def test_statistics_trends_and_error_lists_are_reachable(window):
     page = window.statistics_page
     window.nav_buttons[window.PAGE_STATISTICS].click()
+    window.study_overview.details.click()
     for _ in range(3):
         page.populate_trends([])
     assert page.wpm_chart["chart"].title().count("暂无数据") == 1
@@ -139,6 +200,7 @@ def test_statistics_trends_and_error_lists_are_reachable(window):
 def test_statistics_wheel_over_chart_reaches_analysis(window):
     window.resize(1280, 720)
     window.nav_buttons[window.PAGE_STATISTICS].click()
+    window.study_overview.details.click()
     page = window.statistics_page
     page.populate_trends([dict(date="2026-05-12", average_wpm=25, average_accuracy=97, active_minutes=15)])
     _settle()

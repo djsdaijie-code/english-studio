@@ -9,7 +9,8 @@ from english_typing_trainer.database.repositories import ArticleRepository
 from english_typing_trainer.models.article import Article
 from english_typing_trainer.models.section import ArticleSection
 from english_typing_trainer.services.sectioning import SectioningService
-from english_typing_trainer.services.text_importer import normalize_text, read_text_file
+from english_typing_trainer.services.reading_service import clean_reading_text
+from english_typing_trainer.services.text_importer import ImportedText, normalize_text, read_text_file
 from english_typing_trainer.typing_engine.language import count_cjk_characters, is_chinese_typing_text
 
 
@@ -32,12 +33,26 @@ class ArticleLibraryService:
 
     def import_txt_file(self, file_path: str | Path, target_characters: int) -> ArticleImportResult:
         del target_characters  # Retained in the public signature for existing callers.
-        imported = read_text_file(file_path)
+        return self.import_document(read_text_file(file_path))
+
+    def _english_match(self, content: str, content_hash: str) -> Article | None:
+        exact = self._repository.get_article_by_hash(content_hash)
+        if exact or is_chinese_typing_text(content):
+            return exact
+        # Paste folds web line wraps. Match either direction without rewriting TXT
+        # offsets or merging two pre-existing articles with different histories.
+        cleaned = clean_reading_text(content)
+        matches = [a for a in self.list_articles() if clean_reading_text(a.full_text) == cleaned]
+        return matches[0] if len(matches) == 1 else None
+
+    def import_document(self, imported: ImportedText) -> ArticleImportResult:
+        if not imported.title.strip():
+            return ArticleImportResult("error", None, "请填写文章标题。")
         if not imported.content.strip():
             return ArticleImportResult("error", None, "所选 TXT 在规范化后为空，无法导入。")
 
         content_hash = sha256(imported.content.encode("utf-8")).hexdigest()
-        existing = self._repository.get_article_by_hash(content_hash)
+        existing = self._english_match(imported.content, content_hash)
         if existing and not existing.is_deleted:
             return ArticleImportResult("duplicate", existing, "这篇文章已经导入过了。")
 
@@ -104,7 +119,7 @@ class ArticleLibraryService:
         if not title.strip() or not content:
             return ArticleImportResult("error", None, "请填写标题和正文。")
         content_hash = sha256(content.encode("utf-8")).hexdigest()
-        existing = self._repository.get_article_by_hash(content_hash)
+        existing = self._english_match(content, content_hash)
         if existing:
             if existing.is_deleted:
                 with self._database.transaction() as connection:

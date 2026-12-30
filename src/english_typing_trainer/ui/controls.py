@@ -34,7 +34,8 @@ def _arrow(widget, opened):
             p.setOpacity(0.45)
         if opened:
             p.scale(1, -1)
-        _stroke(p, _ink(widget), [(-5, -2.5), (0, 2.5), (5, -2.5)])
+        color = widget.palette().text().color() if widget.property("quietArrow") else _ink(widget)
+        _stroke(p, color, [(-5, -2.5), (0, 2.5), (5, -2.5)])
 
 
 class CalendarField(QDateEdit):
@@ -142,6 +143,17 @@ class SettingSwitch(QCheckBox):
             if self.hasFocus() or self.underMouse():
                 edge = _ink(self)
             p.setPen(QPen(edge, 1))
+            if not self.text():
+                if self.hasFocus():
+                    p.setBrush(Qt.NoBrush)
+                    p.drawRoundedRect(QRectF(self.rect()).adjusted(.5, 2, -.5, -2), 15, 15)
+                p.setPen(Qt.NoPen)
+                p.setBrush(QColor(("#3aa86d" if dark else "#287332") if self.isChecked()
+                                  else ("#59625d" if dark else "#c5c9c7")))
+                p.drawRoundedRect(QRectF(4, 7, 44, 22), 11, 11)
+                p.setBrush(Qt.white)
+                p.drawEllipse(QRectF(28 if self.isChecked() else 6, 9, 18, 18))
+                return
             p.setBrush(self.palette().window())
             p.drawRoundedRect(QRectF(self.rect()).adjusted(.5, .5, -.5, -.5), 9, 9)
             p.setPen(self.palette().windowText().color())
@@ -184,7 +196,7 @@ class _StepButtons:
 
     def resizeEvent(self, event):
         super().resizeEvent(event)
-        self.minus.setGeometry(self.width() - 70, (self.height() - 26) // 2, 29, 26)
+        self.minus.setGeometry(5 if self.property("centerSteps") else self.width() - 70, (self.height() - 26) // 2, 29, 26)
         self.plus.setGeometry(self.width() - 35, (self.height() - 26) // 2, 29, 26)
 
 

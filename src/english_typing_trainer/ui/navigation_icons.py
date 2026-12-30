@@ -6,6 +6,9 @@ from PySide6.QtSvg import QSvgRenderer
 
 
 _SHAPES = {
+    "folder": '<path d="M2 6Q2 4 4 4H9L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18Z"/>',
+    "mistakes": '<path d="M10 21H5Q3 21 3 19V5Q3 3 5 3H18Q20 3 20 5V10M7 8H15M7 12H11"/><circle cx="17" cy="17" r="5"/><path d="M15 17L16 18L19 15"/>',
+    "quote": '<path d="M3 6Q3 3 6 3H18Q21 3 21 6V15Q21 18 18 18H11L6 22V18Q3 18 3 15ZM8 9H10L9 12M14 9H16L15 12"/>',
     "display": '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17V21M8 21H16"/>',
     "layers": '<path d="M2 7 12 2 22 7 12 12ZM2 12 12 17 22 12M2 17 12 22 22 17"/>',
     "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>',
@@ -16,6 +19,8 @@ _SHAPES = {
     "help": '<circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2.2q-2 1-2 3M12 17h.1"/>',
     "audio": '<path d="M3 9H7L13 4V20L7 15H3ZM16 8Q20 12 16 16M19 5Q25 12 19 19"/>',
     "return": '<path d="M8 3 3 8l5 5M3 8h11a6 6 0 0 1 0 12H6"/>',
+    "upload": '<path d="M12 16V3M6 9L12 3L18 9M3 15V20H21V15"/>',
+    "clipboard": '<path d="M8 5H5V21H19V5H16"/><rect x="8" y="2" width="8" height="5" rx="2"/>',
     "export": '<path d="M12 3v12M7 10l5 5 5-5M3 15v5h18v-5"/>',
     "check": '<path d="M4 12l5 5L20 6"/>',
     "refresh": '<path d="M20 10a8 8 0 1 0-.5 6M20 4v6h-6"/>',
@@ -23,6 +28,7 @@ _SHAPES = {
     "car": '<path d="M4 10 6.2 5.5Q6.5 5 8 5H16Q17.5 5 17.8 5.5L20 10M4 10H20L22 13V18H2V13ZM4 18V20H6V18M18 18V20H20V18M5 14H8M16 14H19M2 9 4 10M22 9 20 10"/>',
     "blocks": '<path d="M12 2 17 5V11L12 14 7 11V5ZM7 11 2 14V20L7 23 12 20V14M17 11 22 14V20L17 23 12 20"/>',
     "pen": '<path d="M4 16 16 4Q18 2 20 4T20 8L8 20L3 21ZM14 6L18 10"/>',
+    "location": '<path d="M20 10Q20 15 12 22Q4 15 4 10A8 8 0 0 1 20 10Z"/><circle cx="12" cy="10" r="3"/>',
     "search": '<circle cx="10" cy="10" r="7"/><path d="M15 15 21 21"/>',
     "chevron-up": '<path d="M5 15 12 8 19 15"/>',
     "chevron-down": '<path d="M5 9 12 16 19 9"/>',

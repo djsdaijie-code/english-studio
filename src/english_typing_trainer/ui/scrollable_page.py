@@ -40,6 +40,8 @@ class ScrollablePage(QScrollArea):
         self.content_layout.setSpacing(16)
         self.setWidget(body)
 
+        if not title and not description:
+            return
         heading = QVBoxLayout()
         heading.setSpacing(4)
         name = QLabel(title)

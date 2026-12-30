@@ -47,7 +47,7 @@ class FsrsReviewPage(QWidget):
         root.setContentsMargins(23,17,23,20)
         root.setSpacing(13)
         header = QHBoxLayout()
-        self.title = QLabel("学习本")
+        self.title = QLabel("今日复习")
         self.title.setProperty("role","page-title")
         header.addWidget(self.title,1)
         self.tabs = SegmentedControl([("今日复习","review"),("生词","words"),("收藏句子","sentences"),("学习笔记","notes")])
@@ -231,7 +231,7 @@ class FsrsReviewPage(QWidget):
         self.hint = label(16)
         self.hint.setProperty("role","subtitle")
         box.addWidget(self.hint)
-        self.finish = button("返回生词", self.back_requested.emit, "StudyStart")
+        self.finish = button("返回复习中心", self.back_requested.emit, "StudyStart")
         box.addWidget(self.finish, alignment=Qt.AlignHCenter)
 
     def load_queue(self, items, *, state, books, adaptive):
@@ -360,7 +360,7 @@ class FsrsReviewPage(QWidget):
                                 "今日无需复习" if state.done else "本轮结束")
             self.feedback.setText(state.detail)
             self.feedback.show()
-            self.finish.setText("继续复习" if state.available else "返回生词")
+            self.finish.setText("继续复习" if state.available else "返回复习中心")
             return
         position = self.offset+self.index+1
         self.counts.setText(f"第 {position} / {self.progress.maximum()} 词")

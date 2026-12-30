@@ -175,6 +175,8 @@ def test_article_detail_recheck_button_and_import_start_proofreading(tmp_path: P
         second.write_text("A second article.", encoding="utf-8")
         monkeypatch.setattr(QFileDialog, "getOpenFileNames", lambda *_args, **_kwargs: ([str(second)], ""))
         monkeypatch.setattr(QMessageBox, "information", lambda *_args, **_kwargs: QMessageBox.StandardButton.Ok)
+        from english_typing_trainer.ui.reading_import_dialog import ReadingImportDialog
+        monkeypatch.setattr(ReadingImportDialog, "exec", lambda self: self.DialogCode.Accepted)
         window._import_articles()
         app.processEvents()
         imported = next(item for item in context.article_library.list_articles() if item.title == "second")
