@@ -1,0 +1,1 @@
+Check the error message before trying again. If you've reached the rate limit, wait until you can send another request. If you don't have permission to open the file, ask the owner for access.

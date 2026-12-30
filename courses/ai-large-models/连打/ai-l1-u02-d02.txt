@@ -1,0 +1,1 @@
+Ask a question with the default settings. Save the answer. Then set the response length to short and ask the same question again. Is the second answer shorter?

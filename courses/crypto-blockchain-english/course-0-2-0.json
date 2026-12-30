@@ -1,0 +1,201 @@
+{
+  "specification_version": "1.0",
+  "course_id": "crypto-blockchain-english",
+  "stable_key": "crypto-blockchain-english-course",
+  "version": "0.2.0",
+  "content_version": "0.2.0",
+  "title": "币圈与区块链英语",
+  "subtitle": "读懂钱包、现货、公告和项目报告",
+  "description": "先用 14 天熟悉原课术语，接着读模拟界面、服务公告和英文基本面材料。配合 30 分钟练习单，每天从一句练到整段，最后用新材料独立判断。所有示例只用于英语学习。",
+  "language": "en",
+  "target_level": "intermediate",
+  "topics": [
+    "crypto vocabulary",
+    "wallet security",
+    "blockchain transactions",
+    "trading",
+    "DeFi",
+    "risk awareness"
+  ],
+  "estimated_days": 79,
+  "estimated_sentences": 288,
+  "prerequisites": [
+    "能理解基础英文陈述句",
+    "了解课程内容不构成投资建议"
+  ],
+  "learning_goals": [
+    "看懂钱包、转账和交易界面的高频英语",
+    "准确理解 DeFi 与链上指标的核心术语",
+    "使用英语表达常见安全检查和风险提示",
+    "看清支持范围、费用、订单状态和时间限制。",
+    "对照项目资料及数据口径，用英文区分事实、推测和待确认事项。"
+  ],
+  "default_learning_plan": {
+    "new_sentences_per_day": 5,
+    "unit_days": 7,
+    "review_day": 7,
+    "assessment_day": 7
+  },
+  "levels": [
+    {
+      "level_id": "crypto-l1",
+      "stable_key": "crypto-blockchain-english-level-practical-basics",
+      "order": 1,
+      "title": "实用币圈英语基础",
+      "description": "从钱包和交易安全进入，再学习 DeFi、链上指标与风险表达。",
+      "difficulty": "intermediate",
+      "learning_goals": [
+        "掌握 40 条高频币圈英文表达",
+        "区分容易混淆的链上、交易和 DeFi 术语"
+      ],
+      "units": [
+        {
+          "unit_id": "crypto-l1-u01",
+          "stable_key": "crypto-blockchain-english-unit-wallets-transactions",
+          "order": 1,
+          "title": "钱包、交易与链上安全",
+          "status": "draft",
+          "content_path": "units/unit-01-wallets-transactions.json"
+        },
+        {
+          "unit_id": "crypto-l1-u02",
+          "stable_key": "crypto-blockchain-english-unit-defi-markets",
+          "order": 2,
+          "title": "DeFi、市场指标与风险",
+          "status": "draft",
+          "content_path": "units/unit-02-defi-markets.json"
+        }
+      ]
+    },
+    {
+      "level_id": "crypto-path-screens",
+      "stable_key": "crypto-blockchain-english-level-screens",
+      "order": 2,
+      "title": "界面英语 · 余额、订单与公告",
+      "difficulty": "elementary",
+      "description": "从一条状态提示读到一则有时间限制的公告。",
+      "learning_goals": [
+        "从一条状态提示读到一则有时间限制的公告。"
+      ],
+      "units": [
+        {
+          "unit_id": "crypto-topics-wallet",
+          "stable_key": "crypto-blockchain-english-topic-wallet",
+          "title": "钱包余额、网络与入账",
+          "order": 3,
+          "status": "draft",
+          "content_path": "units/reading-wallet.json"
+        },
+        {
+          "unit_id": "crypto-topics-spot",
+          "stable_key": "crypto-blockchain-english-topic-spot",
+          "title": "现货页面与成交记录",
+          "order": 4,
+          "status": "draft",
+          "content_path": "units/reading-spot.json"
+        },
+        {
+          "unit_id": "crypto-topics-bulletin",
+          "stable_key": "crypto-blockchain-english-topic-bulletin",
+          "title": "服务公告与生效范围",
+          "order": 5,
+          "status": "draft",
+          "content_path": "units/reading-bulletin.json"
+        }
+      ]
+    },
+    {
+      "level_id": "crypto-path-protocol",
+      "stable_key": "crypto-blockchain-english-level-protocol",
+      "order": 3,
+      "title": "网络与协议 · 读懂条件和风险",
+      "difficulty": "intermediate",
+      "description": "读模拟报价、协议文档和月报，从限定词判断适用范围。",
+      "learning_goals": [
+        "读模拟报价、协议文档和月报，从限定词判断适用范围。"
+      ],
+      "units": [
+        {
+          "unit_id": "crypto-topics-cost",
+          "stable_key": "crypto-blockchain-english-topic-cost",
+          "title": "费用明细与兑换报价",
+          "order": 6,
+          "status": "draft",
+          "content_path": "units/reading-cost.json"
+        },
+        {
+          "unit_id": "crypto-topics-stable",
+          "stable_key": "crypto-blockchain-english-topic-stable",
+          "title": "稳定币报告与储备说明",
+          "order": 7,
+          "status": "draft",
+          "content_path": "units/reading-stable.json"
+        },
+        {
+          "unit_id": "crypto-topics-scaling",
+          "stable_key": "crypto-blockchain-english-topic-scaling",
+          "title": "从 L1 到 L2 · 网络状态与结算",
+          "order": 8,
+          "status": "draft",
+          "content_path": "units/reading-scaling.json"
+        },
+        {
+          "unit_id": "crypto-topics-defi",
+          "stable_key": "crypto-blockchain-english-topic-defi",
+          "title": "DeFi · 借贷、激励与数据更新",
+          "order": 9,
+          "status": "draft",
+          "content_path": "units/reading-defi.json"
+        },
+        {
+          "unit_id": "crypto-topics-risk",
+          "stable_key": "crypto-blockchain-english-topic-risk",
+          "title": "风险提示、权限与事件通报",
+          "order": 10,
+          "status": "draft",
+          "content_path": "units/reading-risk.json"
+        }
+      ]
+    },
+    {
+      "level_id": "crypto-path-analysis",
+      "stable_key": "crypto-blockchain-english-level-analysis",
+      "order": 4,
+      "title": "基本面英语 · 读数据，写摘要",
+      "difficulty": "intermediate",
+      "description": "看口径、找依据，写出可供同事核实的研究笔记。",
+      "learning_goals": [
+        "看口径、找依据，写出可供同事核实的研究笔记。"
+      ],
+      "units": [
+        {
+          "unit_id": "crypto-topics-supply",
+          "stable_key": "crypto-blockchain-english-topic-supply",
+          "title": "代币供给、估值与解锁安排",
+          "order": 11,
+          "status": "draft",
+          "content_path": "units/reading-supply.json"
+        },
+        {
+          "unit_id": "crypto-topics-onchain",
+          "stable_key": "crypto-blockchain-english-topic-onchain",
+          "title": "链上数据与统计口径",
+          "order": 12,
+          "status": "draft",
+          "content_path": "units/reading-onchain.json"
+        },
+        {
+          "unit_id": "crypto-topics-research",
+          "stable_key": "crypto-blockchain-english-topic-research",
+          "title": "从项目说明到研究摘要",
+          "order": 13,
+          "status": "draft",
+          "content_path": "units/reading-research.json"
+        }
+      ]
+    }
+  ],
+  "status": "draft",
+  "built_in": true,
+  "read_only": true
+}

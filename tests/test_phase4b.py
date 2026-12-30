@@ -192,6 +192,7 @@ def test_statistics_cards_fit_small_window(tmp_path: Path) -> None:
         window = MainWindow(context)
         window.resize(1280, 720)
         window._show_statistics()
+        window.study_overview.details.click()
         window.show()
         app.processEvents()
 

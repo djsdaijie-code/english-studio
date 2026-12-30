@@ -1,0 +1,1 @@
+You asked why the page shows three prices. The last trade was at 10.1 NUQ. The best bid is now 10 NUQ and the best ask is 10.2 NUQ, so the spread is 0.2 NUQ.

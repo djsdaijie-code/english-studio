@@ -1,0 +1,1108 @@
+{
+  "specification_version": "1.0",
+  "content_version": "0.1.0",
+  "unit_id": "crypto-topics-onchain",
+  "stable_key": "crypto-blockchain-english-topic-onchain",
+  "course_id": "crypto-blockchain-english",
+  "level_id": "crypto-path-analysis",
+  "order": 12,
+  "title": "链上数据与统计口径",
+  "description": "分清地址、笔数和金额，核对时间范围、缺失值与净流量。",
+  "difficulty": "intermediate",
+  "estimated_days": 6,
+  "learning_goals": [
+    "分清地址、笔数和金额，核对时间范围、缺失值与净流量。",
+    "看口径、找依据，写出可供同事核实的研究笔记。"
+  ],
+  "core_vocabulary": [
+    "active addresses",
+    "unique sending addresses",
+    "count once",
+    "across both days",
+    "transaction count",
+    "transfer volume",
+    "measured in",
+    "exclude",
+    "tracked addresses",
+    "inflows",
+    "outflows",
+    "net flow",
+    "TVL in USD",
+    "token balance",
+    "snapshot",
+    "at a fixed price",
+    "rolling window",
+    "hourly snapshot",
+    "missing data",
+    "revised figures",
+    "unique addresses",
+    "net outflow",
+    "at both snapshots",
+    "revised export"
+  ],
+  "core_patterns": [
+    "count as active",
+    "transaction count",
+    "does the flow report cover",
+    "the number of tokens locked",
+    "the past 24 hours"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 5,
+    "unit_days": 6,
+    "review_day": 6,
+    "assessment_day": 6
+  },
+  "lessons": [
+    {
+      "lesson_id": "crypto-read-active-addresses",
+      "stable_key": "crypto-blockchain-english-read-active-addresses",
+      "unit_id": "crypto-topics-onchain",
+      "day": 1,
+      "order": 1,
+      "title": "核对活跃地址图的标题",
+      "lesson_type": "new_content",
+      "description": "周报把看板数字写成了活跃用户数。读图注，核对统计对象和去重范围。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 active addresses、unique sending addresses 等在本场景里的意思。",
+        "用 10 分钟逐句练习。月报按月去重。请告诉编辑，每个发送地址每月只计一次。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-active-addresses-a325b63c7763",
+        "crypto-line-active-addresses-5250532c7d47",
+        "crypto-line-active-addresses-acbc465fda13",
+        "crypto-line-active-addresses-c9f99ab3ffa8",
+        "crypto-line-active-addresses-9c0acb603ad1"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-active-addresses-a325b63c7763",
+            "crypto-line-active-addresses-5250532c7d47",
+            "crypto-line-active-addresses-acbc465fda13",
+            "crypto-line-active-addresses-c9f99ab3ffa8",
+            "crypto-line-active-addresses-9c0acb603ad1"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-active-addresses-a325b63c7763",
+            "crypto-line-active-addresses-5250532c7d47",
+            "crypto-line-active-addresses-acbc465fda13",
+            "crypto-line-active-addresses-c9f99ab3ffa8",
+            "crypto-line-active-addresses-9c0acb603ad1"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-transfer-volume",
+      "stable_key": "crypto-blockchain-english-read-transfer-volume",
+      "unit_id": "crypto-topics-onchain",
+      "day": 2,
+      "order": 2,
+      "title": "读懂笔数和金额走势相反的图",
+      "lesson_type": "new_content",
+      "description": "同一张链上图里，柱形升高，折线却下行。先看图例、单位和筛选条件，再写一句摘要。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 transaction count、transfer volume 等在本场景里的意思。",
+        "用 10 分钟逐句练习。昨天的交易笔数比周一少，但按美元计算的转账总额持平。请用一句英文写出对比。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-transfer-volume-09dac9e737da",
+        "crypto-line-transfer-volume-6cb1eaf68e17",
+        "crypto-line-transfer-volume-7e8b0a8a2244",
+        "crypto-line-transfer-volume-0f310005d008",
+        "crypto-line-transfer-volume-a13dc9e30b18"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-transfer-volume-09dac9e737da",
+            "crypto-line-transfer-volume-6cb1eaf68e17",
+            "crypto-line-transfer-volume-7e8b0a8a2244",
+            "crypto-line-transfer-volume-0f310005d008",
+            "crypto-line-transfer-volume-a13dc9e30b18"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-transfer-volume-09dac9e737da",
+            "crypto-line-transfer-volume-6cb1eaf68e17",
+            "crypto-line-transfer-volume-7e8b0a8a2244",
+            "crypto-line-transfer-volume-0f310005d008",
+            "crypto-line-transfer-volume-a13dc9e30b18"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-net-flows",
+      "stable_key": "crypto-blockchain-english-read-net-flows",
+      "unit_id": "crypto-topics-onchain",
+      "day": 3,
+      "order": 3,
+      "title": "从地址组的角度读资金净流向",
+      "lesson_type": "new_content",
+      "description": "一组地址既收到代币又转出代币。读懂资金流向表，向同事解释净额的正负号。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 tracked addresses、inflows 等在本场景里的意思。",
+        "用 10 分钟逐句练习。本周流入量和流出量相等。请说明净流量是多少以及原因。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-net-flows-7d29af103a46",
+        "crypto-line-net-flows-d30712854c39",
+        "crypto-line-net-flows-552fabd05387",
+        "crypto-line-net-flows-6e1148cba2e1",
+        "crypto-line-net-flows-1d0b3a7ed16b"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-net-flows-7d29af103a46",
+            "crypto-line-net-flows-d30712854c39",
+            "crypto-line-net-flows-552fabd05387",
+            "crypto-line-net-flows-6e1148cba2e1",
+            "crypto-line-net-flows-1d0b3a7ed16b"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-net-flows-7d29af103a46",
+            "crypto-line-net-flows-d30712854c39",
+            "crypto-line-net-flows-552fabd05387",
+            "crypto-line-net-flows-6e1148cba2e1",
+            "crypto-line-net-flows-1d0b3a7ed16b"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-tvl-prices",
+      "stable_key": "crypto-blockchain-english-read-tvl-prices",
+      "unit_id": "crypto-topics-onchain",
+      "day": 4,
+      "order": 4,
+      "title": "分清锁仓量和美元估值的变化",
+      "lesson_type": "new_content",
+      "description": "一个只收一种代币的池子显示美元锁仓总价值上涨。对照代币余额和估值所用价格，再写图注。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 TVL in USD、token balance 等在本场景里的意思。",
+        "用 10 分钟逐句练习。这次代币余额没变，但代币价格下跌。用英文说明美元锁仓总价值的变化及原因。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-tvl-prices-5bb97654141e",
+        "crypto-line-tvl-prices-ece4e39898a7",
+        "crypto-line-tvl-prices-b886654a3ded",
+        "crypto-line-tvl-prices-fd4046430b46",
+        "crypto-line-tvl-prices-2e995ee95214"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-tvl-prices-5bb97654141e",
+            "crypto-line-tvl-prices-ece4e39898a7",
+            "crypto-line-tvl-prices-b886654a3ded",
+            "crypto-line-tvl-prices-fd4046430b46",
+            "crypto-line-tvl-prices-2e995ee95214"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-tvl-prices-5bb97654141e",
+            "crypto-line-tvl-prices-ece4e39898a7",
+            "crypto-line-tvl-prices-b886654a3ded",
+            "crypto-line-tvl-prices-fd4046430b46",
+            "crypto-line-tvl-prices-2e995ee95214"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-chart-window",
+      "stable_key": "crypto-blockchain-english-read-chart-window",
+      "unit_id": "crypto-topics-onchain",
+      "day": 5,
+      "order": 5,
+      "title": "核对时间范围、采样和数据修订",
+      "lesson_type": "new_content",
+      "description": "日报导出后出现空白时段。对照更新时间和采样说明，决定该引用哪个时间段、哪一版数据。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 rolling window、hourly snapshot 等在本场景里的意思。",
+        "用 10 分钟逐句练习。这次表格列的是每小时的平均余额。请用英语询问图上的每个点是否也表示对应时段的平均余额。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-chart-window-2185a56b27f7",
+        "crypto-line-chart-window-024991aaca09",
+        "crypto-line-chart-window-10937baa4f52",
+        "crypto-line-chart-window-5f0bdaf8bae5"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-chart-window-2185a56b27f7",
+            "crypto-line-chart-window-024991aaca09",
+            "crypto-line-chart-window-10937baa4f52",
+            "crypto-line-chart-window-5f0bdaf8bae5"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-chart-window-2185a56b27f7",
+            "crypto-line-chart-window-024991aaca09",
+            "crypto-line-chart-window-10937baa4f52",
+            "crypto-line-chart-window-5f0bdaf8bae5"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-onchain-review",
+      "stable_key": "crypto-blockchain-english-read-onchain-review",
+      "unit_id": "crypto-topics-onchain",
+      "day": 6,
+      "order": 6,
+      "title": "复核链上周报，改正容易误读的摘要",
+      "lesson_type": "review",
+      "description": "交稿前重看图注和更正通知，核对人数、笔数、流向及估值，再把需要更正的一句发给编辑。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 unique addresses、net outflow 等在本场景里的意思。",
+        "用 10 分钟逐句练习。有人把按周去重的 300 个发送地址写成了 300 名用户。请用英语指出统计对象，并说明不能直接这样换算的原因。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "crypto-line-active-addresses-a325b63c7763",
+        "crypto-line-transfer-volume-09dac9e737da",
+        "crypto-line-net-flows-7d29af103a46",
+        "crypto-line-tvl-prices-5bb97654141e",
+        "crypto-line-chart-window-2185a56b27f7"
+      ],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-active-addresses-a325b63c7763",
+            "crypto-line-transfer-volume-09dac9e737da",
+            "crypto-line-net-flows-7d29af103a46",
+            "crypto-line-tvl-prices-5bb97654141e",
+            "crypto-line-chart-window-2185a56b27f7"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-active-addresses-a325b63c7763",
+            "crypto-line-transfer-volume-09dac9e737da",
+            "crypto-line-net-flows-7d29af103a46",
+            "crypto-line-tvl-prices-5bb97654141e",
+            "crypto-line-chart-window-2185a56b27f7"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "crypto-line-active-addresses-a325b63c7763",
+      "stable_key": "crypto-blockchain-english-line-active-addresses-a325b63c7763",
+      "unit_id": "crypto-topics-onchain",
+      "lesson_id": "crypto-read-active-addresses",
+      "day": 1,
+      "order": 1,
+      "english": "Which addresses count as active on this dashboard?",
+      "chinese": "这个看板把哪些地址算作活跃地址？",
+      "scene": "周报把看板数字写成了活跃用户数。读图注，核对统计对象和去重范围。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "count as active"
+      ],
+      "core_patterns": [
+        "用 count as 追问满足什么条件才会计入某一类。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-onchain",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-active-addresses-5250532c7d47",
+      "stable_key": "crypto-blockchain-english-line-active-addresses-5250532c7d47",
+      "unit_id": "crypto-topics-onchain",
+      "lesson_id": "crypto-read-active-addresses",
+      "day": 1,
+      "order": 2,
+      "english": "The daily chart only includes addresses that sent a transaction.",
+      "chinese": "这张按天统计的图只计入发起过交易的地址。",
+      "scene": "周报把看板数字写成了活跃用户数。读图注，核对统计对象和去重范围。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "only includes"
+      ],
+      "core_patterns": [
+        "读到 only includes，留意后面限定的统计对象。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-onchain",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-active-addresses-acbc465fda13",
+      "stable_key": "crypto-blockchain-english-line-active-addresses-acbc465fda13",
+      "unit_id": "crypto-topics-onchain",
+      "lesson_id": "crypto-read-active-addresses",
+      "day": 1,
+      "order": 3,
+      "english": "We count each sending address once per day.",
+      "chinese": "同一个发送地址每天只计一次。",
+      "scene": "周报把看板数字写成了活跃用户数。读图注，核对统计对象和去重范围。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "once per day"
+      ],
+      "core_patterns": [
+        "把 per day 换成 per week，去重范围就变成每周。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-onchain",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-active-addresses-c9f99ab3ffa8",
+      "stable_key": "crypto-blockchain-english-line-active-addresses-c9f99ab3ffa8",
+      "unit_id": "crypto-topics-onchain",
+      "lesson_id": "crypto-read-active-addresses",
+      "day": 1,
+      "order": 4,
+      "english": "A single user may control several different addresses.",
+      "chinese": "同一个用户可能控制多个不同的地址。",
+      "scene": "周报把看板数字写成了活跃用户数。读图注，核对统计对象和去重范围。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "may control"
+      ],
+      "core_patterns": [
+        "用 may 解释一种可能性，保留判断余地。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-onchain",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-active-addresses-9c0acb603ad1",
+      "stable_key": "crypto-blockchain-english-line-active-addresses-9c0acb603ad1",
+      "unit_id": "crypto-topics-onchain",
+      "lesson_id": "crypto-read-active-addresses",
+      "day": 1,
+      "order": 5,
+      "english": "Could you change the chart title to Daily Active Addresses?",
+      "chinese": "能把图表标题改成“每日活跃地址数”吗？",
+      "scene": "周报把看板数字写成了活跃用户数。读图注，核对统计对象和去重范围。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "change the chart title to"
+      ],
+      "core_patterns": [
+        "用 change ... to ... 指明要改成的标题。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-onchain",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-transfer-volume-09dac9e737da",
+      "stable_key": "crypto-blockchain-english-line-transfer-volume-09dac9e737da",
+      "unit_id": "crypto-topics-onchain",
+      "lesson_id": "crypto-read-transfer-volume",
+      "day": 2,
+      "order": 1,
+      "english": "The bars show the transaction count for each day.",
+      "chinese": "柱形表示每天的交易笔数。",
+      "scene": "同一张链上图里，柱形升高，折线却下行。先看图例、单位和筛选条件，再写一句摘要。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "transaction count"
+      ],
+      "core_patterns": [
+        "读柱线组合图时，用 bars 指柱形，用 line 指折线。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-onchain",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-transfer-volume-6cb1eaf68e17",
+      "stable_key": "crypto-blockchain-english-line-transfer-volume-6cb1eaf68e17",
+      "unit_id": "crypto-topics-onchain",
+      "lesson_id": "crypto-read-transfer-volume",
+      "day": 2,
+      "order": 2,
+      "english": "Is transfer volume measured in dollars or in tokens?",
+      "chinese": "转账总量是按美元还是按代币数量计量的？",
+      "scene": "同一张链上图里，柱形升高，折线却下行。先看图例、单位和筛选条件，再写一句摘要。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "measured in"
+      ],
+      "core_patterns": [
+        "用 measured in 问清数值的单位。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-onchain",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-transfer-volume-7e8b0a8a2244",
+      "stable_key": "crypto-blockchain-english-line-transfer-volume-7e8b0a8a2244",
+      "unit_id": "crypto-topics-onchain",
+      "lesson_id": "crypto-read-transfer-volume",
+      "day": 2,
+      "order": 3,
+      "english": "One transaction in this sample includes three separate token transfers.",
+      "chinese": "这个样本里有一笔交易包含三次独立的代币转账。",
+      "scene": "同一张链上图里，柱形升高，折线却下行。先看图例、单位和筛选条件，再写一句摘要。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "three separate token transfers"
+      ],
+      "core_patterns": [
+        "用 separate 强调这笔交易里有多次可分开统计的转账。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-onchain",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-transfer-volume-0f310005d008",
+      "stable_key": "crypto-blockchain-english-line-transfer-volume-0f310005d008",
+      "unit_id": "crypto-topics-onchain",
+      "lesson_id": "crypto-read-transfer-volume",
+      "day": 2,
+      "order": 4,
+      "english": "The filter excludes failed transactions from the daily count.",
+      "chinese": "这个筛选条件把失败的交易排除在每日笔数之外。",
+      "scene": "同一张链上图里，柱形升高，折线却下行。先看图例、单位和筛选条件，再写一句摘要。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "excludes failed transactions"
+      ],
+      "core_patterns": [
+        "用 exclude ... from ... 说明某项统计剔除了哪些记录。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-onchain",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-transfer-volume-a13dc9e30b18",
+      "stable_key": "crypto-blockchain-english-line-transfer-volume-a13dc9e30b18",
+      "unit_id": "crypto-topics-onchain",
+      "lesson_id": "crypto-read-transfer-volume",
+      "day": 2,
+      "order": 5,
+      "english": "The network processed more transactions, but the total value transferred fell.",
+      "chinese": "网络处理的交易笔数增加了，但转账总额下降了。",
+      "scene": "同一张链上图里，柱形升高，折线却下行。先看图例、单位和筛选条件，再写一句摘要。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "the total value transferred"
+      ],
+      "core_patterns": [
+        "用 total value transferred 指转账总额，与前面的笔数对照。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-onchain",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-net-flows-7d29af103a46",
+      "stable_key": "crypto-blockchain-english-line-net-flows-7d29af103a46",
+      "unit_id": "crypto-topics-onchain",
+      "lesson_id": "crypto-read-net-flows",
+      "day": 3,
+      "order": 1,
+      "english": "Which addresses does the flow report cover this week?",
+      "chinese": "这周的资金流向报告涵盖哪些地址？",
+      "scene": "一组地址既收到代币又转出代币。读懂资金流向表，向同事解释净额的正负号。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "does the flow report cover"
+      ],
+      "core_patterns": [
+        "用 cover 询问报表包含的范围。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-onchain",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-net-flows-d30712854c39",
+      "stable_key": "crypto-blockchain-english-line-net-flows-d30712854c39",
+      "unit_id": "crypto-topics-onchain",
+      "lesson_id": "crypto-read-net-flows",
+      "day": 3,
+      "order": 2,
+      "english": "The inflow column shows tokens received from outside the group.",
+      "chinese": "流入栏显示这组地址从外部收到的代币数量。",
+      "scene": "一组地址既收到代币又转出代币。读懂资金流向表，向同事解释净额的正负号。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "from outside the group"
+      ],
+      "core_patterns": [
+        "用 outside the group 划清外部转入和组内转账的界限。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-onchain",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-net-flows-552fabd05387",
+      "stable_key": "crypto-blockchain-english-line-net-flows-552fabd05387",
+      "unit_id": "crypto-topics-onchain",
+      "lesson_id": "crypto-read-net-flows",
+      "day": 3,
+      "order": 3,
+      "english": "Transfers between tracked addresses are excluded from both columns.",
+      "chinese": "这组地址之间的转账既不计入流入栏，也不计入流出栏。",
+      "scene": "一组地址既收到代币又转出代币。读懂资金流向表，向同事解释净额的正负号。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "excluded from both columns"
+      ],
+      "core_patterns": [
+        "用 tracked addresses 指纳入统计的地址，both columns 指流入和流出两栏。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-onchain",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-net-flows-6e1148cba2e1",
+      "stable_key": "crypto-blockchain-english-line-net-flows-6e1148cba2e1",
+      "unit_id": "crypto-topics-onchain",
+      "lesson_id": "crypto-read-net-flows",
+      "day": 3,
+      "order": 4,
+      "english": "This table calculates net flow by subtracting outflows from inflows.",
+      "chinese": "这张表用流入量减去流出量来计算净流量。",
+      "scene": "一组地址既收到代币又转出代币。读懂资金流向表，向同事解释净额的正负号。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "subtracting outflows from inflows"
+      ],
+      "core_patterns": [
+        "看到 subtract A from B，运算顺序是 B 减 A。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-onchain",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-net-flows-1d0b3a7ed16b",
+      "stable_key": "crypto-blockchain-english-line-net-flows-1d0b3a7ed16b",
+      "unit_id": "crypto-topics-onchain",
+      "lesson_id": "crypto-read-net-flows",
+      "day": 3,
+      "order": 5,
+      "english": "A negative figure here means more tokens left the group than entered it.",
+      "chinese": "这里的负数表示这组地址转出的代币比收到的多。",
+      "scene": "一组地址既收到代币又转出代币。读懂资金流向表，向同事解释净额的正负号。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "A negative figure"
+      ],
+      "core_patterns": [
+        "这里的 figure 指表中数值，positive figure 则表示正数。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-onchain",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-tvl-prices-5bb97654141e",
+      "stable_key": "crypto-blockchain-english-line-tvl-prices-5bb97654141e",
+      "unit_id": "crypto-topics-onchain",
+      "lesson_id": "crypto-read-tvl-prices",
+      "day": 4,
+      "order": 1,
+      "english": "Does this chart show TVL in USD or the number of tokens locked?",
+      "chinese": "这张图显示的是以美元计的锁仓总价值，还是锁定的代币数量？",
+      "scene": "一个只收一种代币的池子显示美元锁仓总价值上涨。对照代币余额和估值所用价格，再写图注。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "the number of tokens locked"
+      ],
+      "core_patterns": [
+        "用 the number of 问数量，注意与美元金额区分。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-onchain",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-tvl-prices-ece4e39898a7",
+      "stable_key": "crypto-blockchain-english-line-tvl-prices-ece4e39898a7",
+      "unit_id": "crypto-topics-onchain",
+      "lesson_id": "crypto-read-tvl-prices",
+      "day": 4,
+      "order": 2,
+      "english": "This pool holds just one type of token.",
+      "chinese": "这个池子只持有一种代币。",
+      "scene": "一个只收一种代币的池子显示美元锁仓总价值上涨。对照代币余额和估值所用价格，再写图注。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "just one type of token"
+      ],
+      "core_patterns": [
+        "用 just one 限定例子的适用范围。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-onchain",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-tvl-prices-b886654a3ded",
+      "stable_key": "crypto-blockchain-english-line-tvl-prices-b886654a3ded",
+      "unit_id": "crypto-topics-onchain",
+      "lesson_id": "crypto-read-tvl-prices",
+      "day": 4,
+      "order": 3,
+      "english": "The token balance was the same at both snapshots.",
+      "chinese": "两次快照中的代币余额相同。",
+      "scene": "一个只收一种代币的池子显示美元锁仓总价值上涨。对照代币余额和估值所用价格，再写图注。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "at both snapshots"
+      ],
+      "core_patterns": [
+        "用 at both snapshots 只比较两个采样时点。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-onchain",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-tvl-prices-fd4046430b46",
+      "stable_key": "crypto-blockchain-english-line-tvl-prices-fd4046430b46",
+      "unit_id": "crypto-topics-onchain",
+      "lesson_id": "crypto-read-tvl-prices",
+      "day": 4,
+      "order": 4,
+      "english": "The dollar value rose because the token price went up.",
+      "chinese": "由于代币价格上涨，以美元计的价值上升了。",
+      "scene": "一个只收一种代币的池子显示美元锁仓总价值上涨。对照代币余额和估值所用价格，再写图注。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "because the token price went up"
+      ],
+      "core_patterns": [
+        "已知变化原因时用 because 引出依据。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-onchain",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-tvl-prices-2e995ee95214",
+      "stable_key": "crypto-blockchain-english-line-tvl-prices-2e995ee95214",
+      "unit_id": "crypto-topics-onchain",
+      "lesson_id": "crypto-read-tvl-prices",
+      "day": 4,
+      "order": 5,
+      "english": "How would the two figures compare at a fixed price?",
+      "chinese": "按同一个固定价格计算，这两个数值相比如何？",
+      "scene": "一个只收一种代币的池子显示美元锁仓总价值上涨。对照代币余额和估值所用价格，再写图注。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "at a fixed price"
+      ],
+      "core_patterns": [
+        "用 would 询问改用另一种估值口径后的结果。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-onchain",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-chart-window-2185a56b27f7",
+      "stable_key": "crypto-blockchain-english-line-chart-window-2185a56b27f7",
+      "unit_id": "crypto-topics-onchain",
+      "lesson_id": "crypto-read-chart-window",
+      "day": 5,
+      "order": 1,
+      "english": "The chart covers the past 24 hours, while the export covers yesterday in UTC.",
+      "chinese": "图表展示过去 24 小时的数据，导出文件展示按协调世界时划分的昨天全天数据。",
+      "scene": "日报导出后出现空白时段。对照更新时间和采样说明，决定该引用哪个时间段、哪一版数据。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "the past 24 hours"
+      ],
+      "core_patterns": [
+        "在更新时刻往回推 24 小时，与 yesterday 指的上一个自然日区分开。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-onchain",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-chart-window-024991aaca09",
+      "stable_key": "crypto-blockchain-english-line-chart-window-024991aaca09",
+      "unit_id": "crypto-topics-onchain",
+      "lesson_id": "crypto-read-chart-window",
+      "day": 5,
+      "order": 2,
+      "english": "Each dot shows the balance at the start of the hour.",
+      "chinese": "每个点表示该小时开始时的余额。",
+      "scene": "日报导出后出现空白时段。对照更新时间和采样说明，决定该引用哪个时间段、哪一版数据。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "at the start of the hour"
+      ],
+      "core_patterns": [
+        "这是整点的余额，与该小时的平均余额有区别。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-onchain",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-chart-window-10937baa4f52",
+      "stable_key": "crypto-blockchain-english-line-chart-window-10937baa4f52",
+      "unit_id": "crypto-topics-onchain",
+      "lesson_id": "crypto-read-chart-window",
+      "day": 5,
+      "order": 3,
+      "english": "A blank cell here means the reading is missing.",
+      "chinese": "这里的空白单元格表示该次读数缺失。",
+      "scene": "日报导出后出现空白时段。对照更新时间和采样说明，决定该引用哪个时间段、哪一版数据。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "the reading is missing"
+      ],
+      "core_patterns": [
+        "用 reading 表示一次采集到的数值，空白不能直接填成零。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-onchain",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-chart-window-5f0bdaf8bae5",
+      "stable_key": "crypto-blockchain-english-line-chart-window-5f0bdaf8bae5",
+      "unit_id": "crypto-topics-onchain",
+      "lesson_id": "crypto-read-chart-window",
+      "day": 5,
+      "order": 4,
+      "english": "The team revised yesterday's figures after the missing data came in.",
+      "chinese": "缺失的数据补齐后，团队修订了昨天的数字。",
+      "scene": "日报导出后出现空白时段。对照更新时间和采样说明，决定该引用哪个时间段、哪一版数据。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "revised yesterday's figures"
+      ],
+      "core_patterns": [
+        "用 revised 说明旧数据已经更新，用 after 交代修订时机。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-onchain",
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "status": "draft"
+}

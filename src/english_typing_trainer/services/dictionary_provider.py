@@ -9,6 +9,18 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 
 
+# The first bilingual pair is an example; later pairs are secondary senses.
+# Use a distinct cache namespace so article translations keep their original semantics.
+WORD_LOOKUP_VERSION = "dictionary-word-v1"
+WORD_LOOKUP_PROMPT = """Explain the submitted English word to a beginner in Simplified Chinese.
+Return only a JSON object with "translation" and "key_expressions".
+"translation" is one short, most common Chinese meaning. No list, markdown, or commentary.
+"key_expressions" is an array of 1 to 3 objects, each with "expression" and "meaning".
+The first object MUST be a short natural English example sentence containing the submitted word
+in that sense, paired with its Chinese translation. Optionally add up to two distinct common
+secondary senses, each as a short English phrase and its Chinese meaning. Never invent meanings."""
+
+
 @dataclass(slots=True)
 class DictionaryResult:
     query_word: str
@@ -18,6 +30,31 @@ class DictionaryResult:
     primary_part_of_speech: str = ""
     definitions: list[dict[str, object]] = field(default_factory=list)
     payload: list[dict[str, object]] = field(default_factory=list)
+
+
+@dataclass(frozen=True, slots=True)
+class WordLookup:
+    meaning: str
+    example: str
+    example_zh: str
+    details: tuple[str, ...]
+
+
+def word_lookup(meaning: str, expressions: list[dict[str, str]], dictionary: DictionaryResult | None) -> WordLookup:
+    """Combine independent results without presenting English definitions as translations."""
+    pairs = [(item["expression"].strip(), item["meaning"].strip()) for item in expressions
+             if isinstance(item, dict) and isinstance(item.get("expression"), str)
+             and isinstance(item.get("meaning"), str)]
+    definitions = dictionary.definitions if dictionary else []
+    example, example_zh = pairs[0] if pairs else ("", "")
+    if not example:
+        example = next((str(row["example"]).strip() for row in definitions if row.get("example")), "")
+        example_zh = ""
+    details = [f"{phrase}  ·  {zh}" for phrase, zh in pairs[1:] if phrase and zh]
+    if not details:
+        details = [f"{row.get('part_of_speech') or ''}  {row['definition']}".strip()
+                   for row in definitions if row.get("definition")]
+    return WordLookup(meaning, example, example_zh, tuple(dict.fromkeys(details)))
 
 
 class DictionaryProviderError(RuntimeError):

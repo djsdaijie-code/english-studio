@@ -1,0 +1,1106 @@
+{
+  "specification_version": "1.0",
+  "content_version": "0.1.0",
+  "unit_id": "crypto-topics-risk",
+  "stable_key": "crypto-blockchain-english-topic-risk",
+  "course_id": "crypto-blockchain-english",
+  "level_id": "crypto-path-protocol",
+  "order": 10,
+  "title": "风险提示、权限与事件通报",
+  "description": "找出风险声明中的限制条件，区分已知事实与待调查事项。",
+  "difficulty": "intermediate",
+  "estimated_days": 6,
+  "learning_goals": [
+    "找出风险声明中的限制条件，区分已知事实与待调查事项。",
+    "读模拟报价、协议文档和月报，从限定词判断适用范围。"
+  ],
+  "core_vocabulary": [
+    "impersonate",
+    "claim to be",
+    "sensitive information",
+    "under review",
+    "token approval",
+    "spending cap",
+    "remaining allowance",
+    "expire",
+    "risk disclosure",
+    "leveraged futures",
+    "margin",
+    "for illustration only",
+    "audit scope",
+    "finding",
+    "out of scope",
+    "verify a fix",
+    "reports of",
+    "as of",
+    "under investigation",
+    "by noon",
+    "no evidence linking",
+    "verify"
+  ],
+  "core_patterns": [
+    "impersonating our support staff",
+    "applies only to",
+    "risk disclosure",
+    "version two of",
+    "looking into reports of"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 5,
+    "unit_days": 6,
+    "review_day": 6,
+    "assessment_day": 6
+  },
+  "lessons": [
+    {
+      "lesson_id": "crypto-read-support-alert",
+      "stable_key": "crypto-blockchain-english-read-support-alert",
+      "unit_id": "crypto-topics-risk",
+      "day": 1,
+      "order": 1,
+      "title": "读客服警告，区分自称的身份和核实结果",
+      "lesson_type": "new_content",
+      "description": "钱包帮助页弹出警告，你要向同事说明哪些消息已被认定为仿冒，哪些只是有人举报。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 impersonate、claim to be 等在本场景里的意思。",
+        "用 10 分钟逐句练习。换成一条仍在核查的举报，说明发信人自称是版主。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-support-alert-5667ad08e063",
+        "crypto-line-support-alert-1c2a268349cf",
+        "crypto-line-support-alert-9165fccd429b",
+        "crypto-line-support-alert-08cd09008c68"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-support-alert-5667ad08e063",
+            "crypto-line-support-alert-1c2a268349cf",
+            "crypto-line-support-alert-9165fccd429b",
+            "crypto-line-support-alert-08cd09008c68"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-support-alert-5667ad08e063",
+            "crypto-line-support-alert-1c2a268349cf",
+            "crypto-line-support-alert-9165fccd429b",
+            "crypto-line-support-alert-08cd09008c68"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-approval-scope",
+      "stable_key": "crypto-blockchain-english-read-approval-scope",
+      "unit_id": "crypto-topics-risk",
+      "day": 2,
+      "order": 2,
+      "title": "从授权摘要读出对象、额度和期限",
+      "lesson_type": "new_content",
+      "description": "钱包的授权摘要列出两种代币，你要解释其中一笔授权还剩多少额度，何时到期。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 token approval、spending cap 等在本场景里的意思。",
+        "用 10 分钟逐句练习。把总额度改成每笔最多 12 枚代币，并说明摘要没有列出到期日。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-approval-scope-e4a0fe492f9c",
+        "crypto-line-approval-scope-e960f55ec0fd",
+        "crypto-line-approval-scope-098bcda8bc33",
+        "crypto-line-approval-scope-69c39751866d",
+        "crypto-line-approval-scope-14f36068bf3f"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-approval-scope-e4a0fe492f9c",
+            "crypto-line-approval-scope-e960f55ec0fd",
+            "crypto-line-approval-scope-098bcda8bc33",
+            "crypto-line-approval-scope-69c39751866d",
+            "crypto-line-approval-scope-14f36068bf3f"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-approval-scope-e4a0fe492f9c",
+            "crypto-line-approval-scope-e960f55ec0fd",
+            "crypto-line-approval-scope-098bcda8bc33",
+            "crypto-line-approval-scope-69c39751866d",
+            "crypto-line-approval-scope-14f36068bf3f"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-futures-disclosure",
+      "stable_key": "crypto-blockchain-english-read-futures-disclosure",
+      "unit_id": "crypto-topics-risk",
+      "day": 3,
+      "order": 3,
+      "title": "读合约风险披露，区分示例损失和损失上限",
+      "lesson_type": "new_content",
+      "description": "期货合约说明页附了一张亏损示例表，编辑想知道能否把表中最大的一笔写成损失上限。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 risk disclosure、leveraged futures 等在本场景里的意思。",
+        "用 10 分钟逐句练习。示例图改成了百分比。用英文说明实际亏损比例可能高于图中所示的 8%。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-futures-disclosure-7deed95fba53",
+        "crypto-line-futures-disclosure-e284854a0544",
+        "crypto-line-futures-disclosure-5a1b7dcf56e8",
+        "crypto-line-futures-disclosure-57334b02ae71",
+        "crypto-line-futures-disclosure-28f8adcfacd7"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-futures-disclosure-7deed95fba53",
+            "crypto-line-futures-disclosure-e284854a0544",
+            "crypto-line-futures-disclosure-5a1b7dcf56e8",
+            "crypto-line-futures-disclosure-57334b02ae71",
+            "crypto-line-futures-disclosure-28f8adcfacd7"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-futures-disclosure-7deed95fba53",
+            "crypto-line-futures-disclosure-e284854a0544",
+            "crypto-line-futures-disclosure-5a1b7dcf56e8",
+            "crypto-line-futures-disclosure-57334b02ae71",
+            "crypto-line-futures-disclosure-28f8adcfacd7"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-audit-coverage",
+      "stable_key": "crypto-blockchain-english-read-audit-coverage",
+      "unit_id": "crypto-topics-risk",
+      "day": 4,
+      "order": 4,
+      "title": "核对审计版本、范围和修复状态",
+      "lesson_type": "new_content",
+      "description": "项目简报称跨链桥已经审计，你要对照报告，写清被审的版本、排除项和修复是否经过复核。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 audit scope、finding 等在本场景里的意思。",
+        "用 10 分钟逐句练习。改成审计人员已经核实了第一项修复，第二项仍待复核。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-audit-coverage-ec411521f3ed",
+        "crypto-line-audit-coverage-a969daad378d",
+        "crypto-line-audit-coverage-e947c21587a3",
+        "crypto-line-audit-coverage-046f89387d09",
+        "crypto-line-audit-coverage-db5c70bbaf9e"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-audit-coverage-ec411521f3ed",
+            "crypto-line-audit-coverage-a969daad378d",
+            "crypto-line-audit-coverage-e947c21587a3",
+            "crypto-line-audit-coverage-046f89387d09",
+            "crypto-line-audit-coverage-db5c70bbaf9e"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-audit-coverage-ec411521f3ed",
+            "crypto-line-audit-coverage-a969daad378d",
+            "crypto-line-audit-coverage-e947c21587a3",
+            "crypto-line-audit-coverage-046f89387d09",
+            "crypto-line-audit-coverage-db5c70bbaf9e"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-incident-bulletin",
+      "stable_key": "crypto-blockchain-english-read-incident-bulletin",
+      "unit_id": "crypto-topics-risk",
+      "day": 5,
+      "order": 5,
+      "title": "读事件初报，分清用户反馈和已确认的影响",
+      "lesson_type": "new_content",
+      "description": "状态页刚发出入金延迟初报，你要给值班同事转述已确认的现象、还在查的部分和下次更新时间。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 reports of、as of 等在本场景里的意思。",
+        "用 10 分钟逐句练习。新公告改成下午三点左右发，内容是提现延迟的调查进展。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-incident-bulletin-6e101cbc73c2",
+        "crypto-line-incident-bulletin-cc908488c426",
+        "crypto-line-incident-bulletin-4a2cd54e29bd",
+        "crypto-line-incident-bulletin-619fd5ddf1a8",
+        "crypto-line-incident-bulletin-2ba9eeca2af7"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-incident-bulletin-6e101cbc73c2",
+            "crypto-line-incident-bulletin-cc908488c426",
+            "crypto-line-incident-bulletin-4a2cd54e29bd",
+            "crypto-line-incident-bulletin-619fd5ddf1a8",
+            "crypto-line-incident-bulletin-2ba9eeca2af7"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-incident-bulletin-6e101cbc73c2",
+            "crypto-line-incident-bulletin-cc908488c426",
+            "crypto-line-incident-bulletin-4a2cd54e29bd",
+            "crypto-line-incident-bulletin-619fd5ddf1a8",
+            "crypto-line-incident-bulletin-2ba9eeca2af7"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-risk-review",
+      "stable_key": "crypto-blockchain-english-read-risk-review",
+      "unit_id": "crypto-topics-risk",
+      "day": 6,
+      "order": 6,
+      "title": "综合复习，给交班简报核对事实",
+      "lesson_type": "review",
+      "description": "你要把钱包警告、授权摘要和事件更新整理成交班简报，保留原文对时间、范围和证据的限定。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 no evidence linking、remaining allowance 等在本场景里的意思。",
+        "用 10 分钟逐句练习。同事把期货风险页的示例误当成上限。用两句英文说明数字仅作示例，实际亏损可能更高。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "crypto-line-support-alert-5667ad08e063",
+        "crypto-line-approval-scope-e4a0fe492f9c",
+        "crypto-line-futures-disclosure-7deed95fba53",
+        "crypto-line-audit-coverage-ec411521f3ed",
+        "crypto-line-incident-bulletin-6e101cbc73c2"
+      ],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-support-alert-5667ad08e063",
+            "crypto-line-approval-scope-e4a0fe492f9c",
+            "crypto-line-futures-disclosure-7deed95fba53",
+            "crypto-line-audit-coverage-ec411521f3ed",
+            "crypto-line-incident-bulletin-6e101cbc73c2"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-support-alert-5667ad08e063",
+            "crypto-line-approval-scope-e4a0fe492f9c",
+            "crypto-line-futures-disclosure-7deed95fba53",
+            "crypto-line-audit-coverage-ec411521f3ed",
+            "crypto-line-incident-bulletin-6e101cbc73c2"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "crypto-line-support-alert-5667ad08e063",
+      "stable_key": "crypto-blockchain-english-line-support-alert-5667ad08e063",
+      "unit_id": "crypto-topics-risk",
+      "lesson_id": "crypto-read-support-alert",
+      "day": 1,
+      "order": 1,
+      "english": "Several users have reported accounts impersonating our support staff.",
+      "chinese": "多名用户举报，有账号冒充我们的客服人员。",
+      "scene": "钱包帮助页弹出警告，你要向同事说明哪些消息已被认定为仿冒，哪些只是有人举报。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "impersonating our support staff"
+      ],
+      "core_patterns": [
+        "这里用 impersonating 说明被举报的账号冒充了谁。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-risk",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-support-alert-1c2a268349cf",
+      "stable_key": "crypto-blockchain-english-line-support-alert-1c2a268349cf",
+      "unit_id": "crypto-topics-risk",
+      "lesson_id": "crypto-read-support-alert",
+      "day": 1,
+      "order": 2,
+      "english": "The sender claims to be a member of our team.",
+      "chinese": "发信人自称是我们团队的成员。",
+      "scene": "钱包帮助页弹出警告，你要向同事说明哪些消息已被认定为仿冒，哪些只是有人举报。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "claims to be"
+      ],
+      "core_patterns": [
+        "转述对方的身份说法，保留尚未核实的意味。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-risk",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-support-alert-9165fccd429b",
+      "stable_key": "crypto-blockchain-english-line-support-alert-9165fccd429b",
+      "unit_id": "crypto-topics-risk",
+      "lesson_id": "crypto-read-support-alert",
+      "day": 1,
+      "order": 3,
+      "english": "We have confirmed that two of these accounts are fake.",
+      "chinese": "我们已确认其中两个账号是假冒的。",
+      "scene": "钱包帮助页弹出警告，你要向同事说明哪些消息已被认定为仿冒，哪些只是有人举报。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "two of these accounts"
+      ],
+      "core_patterns": [
+        "用具体数量限定已核实的账号范围。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-risk",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-support-alert-08cd09008c68",
+      "stable_key": "crypto-blockchain-english-line-support-alert-08cd09008c68",
+      "unit_id": "crypto-topics-risk",
+      "lesson_id": "crypto-read-support-alert",
+      "day": 1,
+      "order": 4,
+      "english": "Our support team will never ask for sensitive information in a direct message.",
+      "chinese": "我们的客服团队绝不会通过私信索要敏感信息。",
+      "scene": "钱包帮助页弹出警告，你要向同事说明哪些消息已被认定为仿冒，哪些只是有人举报。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "in a direct message"
+      ],
+      "core_patterns": [
+        "指出警告涉及的沟通渠道，私信也常写成 DM。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-risk",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-approval-scope-e4a0fe492f9c",
+      "stable_key": "crypto-blockchain-english-line-approval-scope-e4a0fe492f9c",
+      "unit_id": "crypto-topics-risk",
+      "lesson_id": "crypto-read-approval-scope",
+      "day": 2,
+      "order": 1,
+      "english": "This approval applies only to the token shown above.",
+      "chinese": "这项授权仅适用于上方显示的代币。",
+      "scene": "钱包的授权摘要列出两种代币，你要解释其中一笔授权还剩多少额度，何时到期。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "applies only to"
+      ],
+      "core_patterns": [
+        "用 only 限定这项授权涉及的资产。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-risk",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-approval-scope-e960f55ec0fd",
+      "stable_key": "crypto-blockchain-english-line-approval-scope-e960f55ec0fd",
+      "unit_id": "crypto-topics-risk",
+      "lesson_id": "crypto-read-approval-scope",
+      "day": 2,
+      "order": 2,
+      "english": "The spending cap is 60 tokens in total.",
+      "chinese": "可动用的额度上限合计为 60 枚代币。",
+      "scene": "钱包的授权摘要列出两种代币，你要解释其中一笔授权还剩多少额度，何时到期。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "in total"
+      ],
+      "core_patterns": [
+        "强调累计上限，区别于 per transaction 表示的单笔上限。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-risk",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-approval-scope-098bcda8bc33",
+      "stable_key": "crypto-blockchain-english-line-approval-scope-098bcda8bc33",
+      "unit_id": "crypto-topics-risk",
+      "lesson_id": "crypto-read-approval-scope",
+      "day": 2,
+      "order": 3,
+      "english": "The contract has already used part of its allowance.",
+      "chinese": "这份合约已经用掉了部分授权额度。",
+      "scene": "钱包的授权摘要列出两种代币，你要解释其中一笔授权还剩多少额度，何时到期。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "part of its allowance"
+      ],
+      "core_patterns": [
+        "说明已使用一部分，没有给出具体用量。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-risk",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-approval-scope-69c39751866d",
+      "stable_key": "crypto-blockchain-english-line-approval-scope-69c39751866d",
+      "unit_id": "crypto-topics-risk",
+      "lesson_id": "crypto-read-approval-scope",
+      "day": 2,
+      "order": 4,
+      "english": "The remaining allowance is now down to 15 tokens.",
+      "chinese": "剩余授权额度现已降至 15 枚代币。",
+      "scene": "钱包的授权摘要列出两种代币，你要解释其中一笔授权还剩多少额度，何时到期。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "down to"
+      ],
+      "core_patterns": [
+        "to 后面是降到的数值，by 后面才是减少的量。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-risk",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-approval-scope-14f36068bf3f",
+      "stable_key": "crypto-blockchain-english-line-approval-scope-14f36068bf3f",
+      "unit_id": "crypto-topics-risk",
+      "lesson_id": "crypto-read-approval-scope",
+      "day": 2,
+      "order": 5,
+      "english": "This approval expires at noon on Friday, even if some allowance remains.",
+      "chinese": "即使还有剩余额度，这项授权也会在周五中午到期。",
+      "scene": "钱包的授权摘要列出两种代币，你要解释其中一笔授权还剩多少额度，何时到期。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "even if"
+      ],
+      "core_patterns": [
+        "说明即使条件成立，到期时间也不变。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-risk",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-futures-disclosure-7deed95fba53",
+      "stable_key": "crypto-blockchain-english-line-futures-disclosure-7deed95fba53",
+      "unit_id": "crypto-topics-risk",
+      "lesson_id": "crypto-read-futures-disclosure",
+      "day": 3,
+      "order": 1,
+      "english": "This risk disclosure covers leveraged futures contracts only.",
+      "chinese": "本风险披露仅涉及杠杆期货合约。",
+      "scene": "期货合约说明页附了一张亏损示例表，编辑想知道能否把表中最大的一笔写成损失上限。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "risk disclosure"
+      ],
+      "core_patterns": [
+        "引出说明的性质，后面的 covers 交代它适用于哪些产品。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-risk",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-futures-disclosure-e284854a0544",
+      "stable_key": "crypto-blockchain-english-line-futures-disclosure-e284854a0544",
+      "unit_id": "crypto-topics-risk",
+      "lesson_id": "crypto-read-futures-disclosure",
+      "day": 3,
+      "order": 2,
+      "english": "With leverage, even a small price move can cause a large loss.",
+      "chinese": "使用杠杆时，即使价格小幅波动也可能造成较大亏损。",
+      "scene": "期货合约说明页附了一张亏损示例表，编辑想知道能否把表中最大的一笔写成损失上限。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "even a small price move"
+      ],
+      "core_patterns": [
+        "用 even 强调很小的价格变化也可能产生明显影响。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-risk",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-futures-disclosure-5a1b7dcf56e8",
+      "stable_key": "crypto-blockchain-english-line-futures-disclosure-5a1b7dcf56e8",
+      "unit_id": "crypto-topics-risk",
+      "lesson_id": "crypto-read-futures-disclosure",
+      "day": 3,
+      "order": 3,
+      "english": "You could lose all the margin you put up.",
+      "chinese": "你可能损失所缴的全部保证金。",
+      "scene": "期货合约说明页附了一张亏损示例表，编辑想知道能否把表中最大的一笔写成损失上限。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "could lose"
+      ],
+      "core_patterns": [
+        "could 说明存在这种可能，没有给出发生的概率。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-risk",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-futures-disclosure-57334b02ae71",
+      "stable_key": "crypto-blockchain-english-line-futures-disclosure-57334b02ae71",
+      "unit_id": "crypto-topics-risk",
+      "lesson_id": "crypto-read-futures-disclosure",
+      "day": 3,
+      "order": 4,
+      "english": "The figures in this table are for illustration only.",
+      "chinese": "本表数字仅供举例说明。",
+      "scene": "期货合约说明页附了一张亏损示例表，编辑想知道能否把表中最大的一笔写成损失上限。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "for illustration only"
+      ],
+      "core_patterns": [
+        "说明数字的用途，不能把示例当成预测。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-risk",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-futures-disclosure-28f8adcfacd7",
+      "stable_key": "crypto-blockchain-english-line-futures-disclosure-28f8adcfacd7",
+      "unit_id": "crypto-topics-risk",
+      "lesson_id": "crypto-read-futures-disclosure",
+      "day": 3,
+      "order": 5,
+      "english": "Actual losses may exceed the amounts shown here.",
+      "chinese": "实际损失可能超过这里列出的金额。",
+      "scene": "期货合约说明页附了一张亏损示例表，编辑想知道能否把表中最大的一笔写成损失上限。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "may exceed"
+      ],
+      "core_patterns": [
+        "exceed 后直接接可能被超过的数值。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-risk",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-audit-coverage-ec411521f3ed",
+      "stable_key": "crypto-blockchain-english-line-audit-coverage-ec411521f3ed",
+      "unit_id": "crypto-topics-risk",
+      "lesson_id": "crypto-read-audit-coverage",
+      "day": 4,
+      "order": 1,
+      "english": "The audit covered version two of the bridge contract.",
+      "chinese": "本次审计涵盖跨链桥合约的第二版。",
+      "scene": "项目简报称跨链桥已经审计，你要对照报告，写清被审的版本、排除项和修复是否经过复核。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "version two of"
+      ],
+      "core_patterns": [
+        "把版本号与审计对象放在一起，避免把结论套到其他版本。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-risk",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-audit-coverage-a969daad378d",
+      "stable_key": "crypto-blockchain-english-line-audit-coverage-a969daad378d",
+      "unit_id": "crypto-topics-risk",
+      "lesson_id": "crypto-read-audit-coverage",
+      "day": 4,
+      "order": 2,
+      "english": "The web app fell outside the scope of the review.",
+      "chinese": "网页版应用不在此次审查范围内。",
+      "scene": "项目简报称跨链桥已经审计，你要对照报告，写清被审的版本、排除项和修复是否经过复核。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "outside the scope of"
+      ],
+      "core_patterns": [
+        "报告中也常用 out of scope 标明排除项。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-risk",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-audit-coverage-e947c21587a3",
+      "stable_key": "crypto-blockchain-english-line-audit-coverage-e947c21587a3",
+      "unit_id": "crypto-topics-risk",
+      "lesson_id": "crypto-read-audit-coverage",
+      "day": 4,
+      "order": 3,
+      "english": "The auditors rated both findings as low risk.",
+      "chinese": "审计人员把发现的两个问题都评为低风险。",
+      "scene": "项目简报称跨链桥已经审计，你要对照报告，写清被审的版本、排除项和修复是否经过复核。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "rated both findings as"
+      ],
+      "core_patterns": [
+        "说明由谁评级，评级针对哪些问题。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-risk",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-audit-coverage-046f89387d09",
+      "stable_key": "crypto-blockchain-english-line-audit-coverage-046f89387d09",
+      "unit_id": "crypto-topics-risk",
+      "lesson_id": "crypto-read-audit-coverage",
+      "day": 4,
+      "order": 4,
+      "english": "The project team says it has fixed both issues.",
+      "chinese": "项目团队表示已修复这两个问题。",
+      "scene": "项目简报称跨链桥已经审计，你要对照报告，写清被审的版本、排除项和修复是否经过复核。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "says it has fixed"
+      ],
+      "core_patterns": [
+        "引述团队对修复进展的说法，保留消息来源。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-risk",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-audit-coverage-db5c70bbaf9e",
+      "stable_key": "crypto-blockchain-english-line-audit-coverage-db5c70bbaf9e",
+      "unit_id": "crypto-topics-risk",
+      "lesson_id": "crypto-read-audit-coverage",
+      "day": 4,
+      "order": 5,
+      "english": "The auditors have yet to verify the fixes.",
+      "chinese": "审计人员尚未核实修复情况。",
+      "scene": "项目简报称跨链桥已经审计，你要对照报告，写清被审的版本、排除项和修复是否经过复核。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "have yet to"
+      ],
+      "core_patterns": [
+        "have yet to verify 也可以说成 have not yet verified，强调截至目前尚未核实。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-risk",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-incident-bulletin-6e101cbc73c2",
+      "stable_key": "crypto-blockchain-english-line-incident-bulletin-6e101cbc73c2",
+      "unit_id": "crypto-topics-risk",
+      "lesson_id": "crypto-read-incident-bulletin",
+      "day": 5,
+      "order": 1,
+      "english": "We are looking into reports of delayed deposits.",
+      "chinese": "我们正在核查有关入金延迟的反馈。",
+      "scene": "状态页刚发出入金延迟初报，你要给值班同事转述已确认的现象、还在查的部分和下次更新时间。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "looking into reports of"
+      ],
+      "core_patterns": [
+        "表示已着手核查用户反馈，还没交代核查结论。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-risk",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-incident-bulletin-cc908488c426",
+      "stable_key": "crypto-blockchain-english-line-incident-bulletin-cc908488c426",
+      "unit_id": "crypto-topics-risk",
+      "lesson_id": "crypto-read-incident-bulletin",
+      "day": 5,
+      "order": 2,
+      "english": "We have confirmed a delay in balance updates.",
+      "chinese": "我们已确认余额更新存在延迟。",
+      "scene": "状态页刚发出入金延迟初报，你要给值班同事转述已确认的现象、还在查的部分和下次更新时间。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "a delay in"
+      ],
+      "core_patterns": [
+        "后面接发生延迟的环节，转述时保留这个范围。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-risk",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-incident-bulletin-4a2cd54e29bd",
+      "stable_key": "crypto-blockchain-english-line-incident-bulletin-4a2cd54e29bd",
+      "unit_id": "crypto-topics-risk",
+      "lesson_id": "crypto-read-incident-bulletin",
+      "day": 5,
+      "order": 3,
+      "english": "As of ten this morning, withdrawals were running normally.",
+      "chinese": "截至今天上午十点，提现服务运行正常。",
+      "scene": "状态页刚发出入金延迟初报，你要给值班同事转述已确认的现象、还在查的部分和下次更新时间。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "As of"
+      ],
+      "core_patterns": [
+        "标出这条状态信息对应的时间点。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-risk",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-incident-bulletin-619fd5ddf1a8",
+      "stable_key": "crypto-blockchain-english-line-incident-bulletin-619fd5ddf1a8",
+      "unit_id": "crypto-topics-risk",
+      "lesson_id": "crypto-read-incident-bulletin",
+      "day": 5,
+      "order": 4,
+      "english": "The cause of the delay is still under investigation.",
+      "chinese": "延迟的原因仍在调查中。",
+      "scene": "状态页刚发出入金延迟初报，你要给值班同事转述已确认的现象、还在查的部分和下次更新时间。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "still under investigation"
+      ],
+      "core_patterns": [
+        "说明原因尚在调查，和已经确认延迟并不矛盾。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-risk",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-incident-bulletin-2ba9eeca2af7",
+      "stable_key": "crypto-blockchain-english-line-incident-bulletin-2ba9eeca2af7",
+      "unit_id": "crypto-topics-risk",
+      "lesson_id": "crypto-read-incident-bulletin",
+      "day": 5,
+      "order": 5,
+      "english": "We expect to post another update by noon.",
+      "chinese": "我们预计最迟在中午再通报一次进展。",
+      "scene": "状态页刚发出入金延迟初报，你要给值班同事转述已确认的现象、还在查的部分和下次更新时间。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "post another update"
+      ],
+      "core_patterns": [
+        "指发布新进展，区别于 resolve the issue 所指的解决问题。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-risk",
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "status": "draft"
+}

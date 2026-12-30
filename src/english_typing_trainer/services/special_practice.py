@@ -10,6 +10,7 @@ from english_typing_trainer.models.practice import PracticeMaterial
 from english_typing_trainer.models.vocabulary import PracticeSet, PracticeSetItem, VocabularyItem
 from english_typing_trainer.services.review_planning import ReviewPlanningService
 from english_typing_trainer.services.word_normalization import WordNormalizationService
+from english_typing_trainer.typing_engine.language import is_chinese_typing_text
 from english_typing_trainer.typing_engine.text_analysis import humanize_character
 
 MAX_GENERATED_ITEMS = 50
@@ -39,7 +40,8 @@ class SpecialPracticeService:
         self._review_planning = review_planning
 
     def list_saved_sets(self, practice_mode: str | None = None) -> list[PracticeSet]:
-        return self._set_repo.list_sets(practice_mode=practice_mode)
+        sets = self._set_repo.list_sets(practice_mode=practice_mode)
+        return [item for item in sets if item.practice_mode != "saved_sentence"]
 
     def get_material_for_set(self, practice_set_id: int) -> PracticeMaterial:
         practice_set = self._set_repo.get_set(practice_set_id)
@@ -47,6 +49,10 @@ class SpecialPracticeService:
             raise ValueError("未找到练习集。")
         items = self._set_repo.list_items(practice_set_id)
         source_items = [item.item_value for item in items]
+        chinese_sentence = (
+            practice_set.practice_mode == "saved_sentence"
+            and is_chinese_typing_text(practice_set.generated_text)
+        )
         return PracticeMaterial(
             article_id=None,
             article_title=practice_set.title,
@@ -59,6 +65,7 @@ class SpecialPracticeService:
             practice_type=practice_set.practice_mode,
             practice_set_id=practice_set.id,
             source_items=source_items,
+            speed_mode="chinese" if chinese_sentence else "english",
         )
 
     def generate_error_word_set(
@@ -288,6 +295,18 @@ class SpecialPracticeService:
         )
         return self._persist_generated_set(practice_set, practice_items, message=f"已选择 {len(practice_items)} 个生词。")
 
+    def practice_choices(self, range_key: str = "7d") -> dict[str, tuple[int, list[str]]]:
+        """Summarize the generator's input without generating or saving any sets."""
+        events = self._practice_repo.list_error_events(self._resolve_days(range_key))
+        words = self._collect_error_word_candidates(range_key, events)
+        keys = Counter(row["expected_character"] for row in events)
+        sentences = dict.fromkeys(row["source_sentence"] for row in words if row["source_sentence"])
+        return {
+            "error_words": (len(words), [str(w["display_word"]) for w in words[:3]]),
+            "error_characters": (len(keys), [humanize_character(k) for k, _ in keys.most_common(3)]),
+            "context_sentences": (len(sentences), [str(next(iter(sentences)))] if sentences else []),
+        }
+
     def recent_error_count(self, days: int = 7) -> int:
         return self._practice_repo.recent_error_count(days)
 
@@ -425,8 +444,9 @@ class SpecialPracticeService:
             message=message,
         )
 
-    def _collect_error_word_candidates(self, range_key: str) -> list[dict[str, object]]:
-        events = self._practice_repo.list_error_events(self._resolve_days(range_key))
+    def _collect_error_word_candidates(self, range_key: str, events=None) -> list[dict[str, object]]:
+        if events is None:
+            events = self._practice_repo.list_error_events(self._resolve_days(range_key))
         grouped: dict[str, dict[str, object]] = {}
         archived_words = {item.normalized_word for item in self._vocabulary_repo.list_items(archived=True)}
         for row in events:

@@ -1,0 +1,930 @@
+{
+  "specification_version": "1.1",
+  "unit_id": "car-models-japan",
+  "stable_key": "global-car-logos-unit-japan",
+  "course_id": "global-car-logos",
+  "level_id": "car-stage-east",
+  "order": 9,
+  "title": "本田、日产、马自达与雷克萨斯",
+  "description": "区分所属品牌与集团关系。",
+  "difficulty": "elementary",
+  "estimated_days": 5,
+  "learning_goals": [
+    "区分所属品牌与集团关系。",
+    "读英文资料，能区分已知事实和仍需核对的信息。"
+  ],
+  "core_vocabulary": [
+    "body style",
+    "sedan",
+    "hatchback",
+    "launch notice",
+    "model name",
+    "check the year and market",
+    "listed separately",
+    "final zero",
+    "photo label",
+    "model series",
+    "full model name",
+    "plug-in hybrid"
+  ],
+  "core_patterns": [
+    "Which brand makes ...?",
+    "What does ... mean here?",
+    "Does the listing say ...?"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 4,
+    "unit_days": 5,
+    "review_day": 5,
+    "assessment_day": 5
+  },
+  "lessons": [
+    {
+      "lesson_id": "car-day-honda-body-styles",
+      "stable_key": "global-car-logos-lesson-honda-body-styles",
+      "unit_id": "car-models-japan",
+      "day": 1,
+      "order": 1,
+      "title": "看懂思域后面的车身形式",
+      "lesson_type": "new_content",
+      "description": "美国租车资料里有两行都写着 Civic。先辨认本田的车系，再找出说明车身形式的词。　Civic 思域 · Accord 雅阁 · CR-V · Fit 飞度 · Odyssey 奥德赛",
+      "learning_goals": [
+        "回想 5 分钟　车身形式、三厢轿车用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　看见一辆思域，问它是三厢还是掀背。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-honda-body-styles-5b3383681615",
+        "car-line-honda-body-styles-11b919f540f6",
+        "car-line-honda-body-styles-faf0083434db",
+        "car-line-honda-body-styles-8e2daaad6221"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-honda-body-styles-5b3383681615",
+            "car-line-honda-body-styles-11b919f540f6",
+            "car-line-honda-body-styles-faf0083434db",
+            "car-line-honda-body-styles-8e2daaad6221"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-honda-body-styles-5b3383681615",
+            "car-line-honda-body-styles-11b919f540f6",
+            "car-line-honda-body-styles-faf0083434db",
+            "car-line-honda-body-styles-8e2daaad6221"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-nissan-china-records",
+      "stable_key": "global-car-logos-lesson-nissan-china-records",
+      "unit_id": "car-models-japan",
+      "day": 2,
+      "order": 2,
+      "title": "同看日产资料，先找年份和市场",
+      "lesson_type": "new_content",
+      "description": "整理中国市场的日产资料。轩逸、逍客和奇骏各有英文名，天籁的资料还要结合时间和代际来读。　Sylphy 轩逸 · Altima 天籁 · Qashqai 逍客 · X-Trail 奇骏 · Ariya 艾睿雅",
+      "learning_goals": [
+        "回想 5 分钟　上市或发布通知、车型名称用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　把问题从车名换成资料对应的市场。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-nissan-china-records-ba9294074d3d",
+        "car-line-nissan-china-records-a0aa7df8bd0d",
+        "car-line-nissan-china-records-a0d25ec49b7b",
+        "car-line-nissan-china-records-bdae87c72ec1"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-nissan-china-records-ba9294074d3d",
+            "car-line-nissan-china-records-a0aa7df8bd0d",
+            "car-line-nissan-china-records-a0d25ec49b7b",
+            "car-line-nissan-china-records-bdae87c72ec1"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-nissan-china-records-ba9294074d3d",
+            "car-line-nissan-china-records-a0aa7df8bd0d",
+            "car-line-nissan-china-records-a0d25ec49b7b",
+            "car-line-nissan-china-records-bdae87c72ec1"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-mazda-numbers",
+      "stable_key": "global-car-logos-lesson-mazda-numbers",
+      "unit_id": "car-models-japan",
+      "day": 3,
+      "order": 3,
+      "title": "CX-5 和 CX-50 只差一个零吗",
+      "lesson_type": "new_content",
+      "description": "整理车展照片时，两张标签上一个写 CX-5，另一个写 CX-50。用原始标签核对，避免把车型名误当成配置编号。　Mazda3 昂克赛拉 · Mazda6 Atenza 阿特兹 · CX-5 · CX-50 CX-50 行也 · CX-30 · MX-5 Miata",
+      "learning_goals": [
+        "回想 5 分钟　分开列出、末尾的零用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　核对照片时，请同事看清第一个字母是 C 还是 M。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-mazda-numbers-52a6a4a76513",
+        "car-line-mazda-numbers-31187c907de1",
+        "car-line-mazda-numbers-9ddcc48db683",
+        "car-line-mazda-numbers-157bf19f100d"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-mazda-numbers-52a6a4a76513",
+            "car-line-mazda-numbers-31187c907de1",
+            "car-line-mazda-numbers-9ddcc48db683",
+            "car-line-mazda-numbers-157bf19f100d"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-mazda-numbers-52a6a4a76513",
+            "car-line-mazda-numbers-31187c907de1",
+            "car-line-mazda-numbers-9ddcc48db683",
+            "car-line-mazda-numbers-157bf19f100d"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-lexus-series",
+      "stable_key": "global-car-logos-lesson-lexus-series",
+      "unit_id": "car-models-japan",
+      "day": 4,
+      "order": 4,
+      "title": "读懂 ES、RX 和后面的数字",
+      "lesson_type": "new_content",
+      "description": "两份介绍分别写着 RX 350h 和 RX 450h+。先按车系整理，再保留每份介绍的完整名称。　ES · LS · NX · RX · LX · LM",
+      "learning_goals": [
+        "回想 5 分钟　车系、完整车型名称用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　改问 LM 350h 与 LM 500h 是否属于同一车系。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-lexus-series-26ff1f069389",
+        "car-line-lexus-series-133807d5df77",
+        "car-line-lexus-series-dfe83575e79b",
+        "car-line-lexus-series-c612aeb268ff"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-lexus-series-26ff1f069389",
+            "car-line-lexus-series-133807d5df77",
+            "car-line-lexus-series-dfe83575e79b",
+            "car-line-lexus-series-c612aeb268ff"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-lexus-series-26ff1f069389",
+            "car-line-lexus-series-133807d5df77",
+            "car-line-lexus-series-dfe83575e79b",
+            "car-line-lexus-series-c612aeb268ff"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-review-japan",
+      "stable_key": "global-car-logos-recap-japan",
+      "unit_id": "car-models-japan",
+      "day": 5,
+      "order": 5,
+      "title": "综合复习 · make / model",
+      "lesson_type": "review",
+      "description": "区分所属品牌与集团关系。 复习原句后，练一整段新任务。",
+      "learning_goals": [
+        "用 5 分钟回想 汽车品牌、车型名、归在……名下 的英文。",
+        "花 10 分钟读懂原句和车名，10 分钟练变体与整段跟打。",
+        "余下 5 分钟不看参考，读新资料并写出下一步。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "car-line-honda-body-styles-5b3383681615",
+        "car-line-nissan-china-records-ba9294074d3d",
+        "car-line-mazda-numbers-52a6a4a76513",
+        "car-line-lexus-series-26ff1f069389"
+      ],
+      "activities": [
+        {
+          "activity_type": "reinforcement",
+          "sentence_ids": [
+            "car-line-honda-body-styles-5b3383681615",
+            "car-line-nissan-china-records-ba9294074d3d",
+            "car-line-mazda-numbers-52a6a4a76513",
+            "car-line-lexus-series-26ff1f069389"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-honda-body-styles-5b3383681615",
+            "car-line-nissan-china-records-ba9294074d3d",
+            "car-line-mazda-numbers-52a6a4a76513",
+            "car-line-lexus-series-26ff1f069389"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "car-line-honda-body-styles-5b3383681615",
+      "stable_key": "global-car-logos-model-honda-body-styles-5b3383681615",
+      "unit_id": "car-models-japan",
+      "lesson_id": "car-day-honda-body-styles",
+      "day": 1,
+      "order": 1,
+      "english": "The Civic and the Accord are both Honda models.",
+      "chinese": "思域和雅阁都是本田的车型。",
+      "scene": "美国租车资料里有两行都写着 Civic。先辨认本田的车系，再找出说明车身形式的词。",
+      "difficulty": "elementary",
+      "core_words": [
+        "both Honda models"
+      ],
+      "core_patterns": [
+        "并列两个车名，再用 both 说明共同点。",
+        "本田汽车自 1963 年起使用 H 标志。2026 年官方介绍的新版 H 像一双伸开的手，表达拓展出行可能、服务顾客的愿望。这一设计说明只对应新版，不套用到每一代旧标。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "both Honda models"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japan",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/honda.svg",
+        "alt_text": "Honda 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.honda.ie",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-honda-body-styles-11b919f540f6",
+      "stable_key": "global-car-logos-model-honda-body-styles-11b919f540f6",
+      "unit_id": "car-models-japan",
+      "lesson_id": "car-day-honda-body-styles",
+      "day": 1,
+      "order": 2,
+      "english": "The US list shows two body styles for the Civic.",
+      "chinese": "美国清单列出了思域的两种车身形式。",
+      "scene": "美国租车资料里有两行都写着 Civic。先辨认本田的车系，再找出说明车身形式的词。",
+      "difficulty": "elementary",
+      "core_words": [
+        "two body styles"
+      ],
+      "core_patterns": [
+        "body style 描述车身形式。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "two body styles"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japan",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-honda-body-styles-faf0083434db",
+      "stable_key": "global-car-logos-model-honda-body-styles-faf0083434db",
+      "unit_id": "car-models-japan",
+      "lesson_id": "car-day-honda-body-styles",
+      "day": 1,
+      "order": 3,
+      "english": "One is a sedan and the other is a hatchback.",
+      "chinese": "一种是三厢轿车，另一种是掀背车。",
+      "scene": "美国租车资料里有两行都写着 Civic。先辨认本田的车系，再找出说明车身形式的词。",
+      "difficulty": "elementary",
+      "core_words": [
+        "the other"
+      ],
+      "core_patterns": [
+        "说两种选择时，one 和 the other 可以成对使用。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "the other"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japan",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-honda-body-styles-8e2daaad6221",
+      "stable_key": "global-car-logos-model-honda-body-styles-8e2daaad6221",
+      "unit_id": "car-models-japan",
+      "lesson_id": "car-day-honda-body-styles",
+      "day": 1,
+      "order": 4,
+      "english": "Look for the CR-V under compact SUVs.",
+      "chinese": "到紧凑型 SUV 一栏里找 CR-V。",
+      "scene": "美国租车资料里有两行都写着 Civic。先辨认本田的车系，再找出说明车身形式的词。",
+      "difficulty": "elementary",
+      "core_words": [
+        "under compact SUVs"
+      ],
+      "core_patterns": [
+        "读目录时，under 表示在某个分类下面。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "under compact SUVs"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japan",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-nissan-china-records-ba9294074d3d",
+      "stable_key": "global-car-logos-model-nissan-china-records-ba9294074d3d",
+      "unit_id": "car-models-japan",
+      "lesson_id": "car-day-nissan-china-records",
+      "day": 2,
+      "order": 1,
+      "english": "This list of Nissan models includes the Sylphy and the Qashqai.",
+      "chinese": "这份日产车型清单里有轩逸和逍客。",
+      "scene": "整理中国市场的日产资料。轩逸、逍客和奇骏各有英文名，天籁的资料还要结合时间和代际来读。",
+      "difficulty": "elementary",
+      "core_words": [
+        "list of Nissan models"
+      ],
+      "core_patterns": [
+        "list of 后面说明列出的是哪类内容。",
+        "日产 2020 年的标志说明提到，品牌名仍在标志中央。设计团队希望延续创始人关于坚定信念可以穿透太阳的寄语。先找圆形中央的 NISSAN，再联想这层含义。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "list of Nissan models"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japan",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/nissan.svg",
+        "alt_text": "Nissan 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.nissan.ie",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-nissan-china-records-a0aa7df8bd0d",
+      "stable_key": "global-car-logos-model-nissan-china-records-a0aa7df8bd0d",
+      "unit_id": "car-models-japan",
+      "lesson_id": "car-day-nissan-china-records",
+      "day": 2,
+      "order": 2,
+      "english": "The X-Trail appears on the same list.",
+      "chinese": "奇骏也出现在同一份清单上。",
+      "scene": "整理中国市场的日产资料。轩逸、逍客和奇骏各有英文名，天籁的资料还要结合时间和代际来读。",
+      "difficulty": "elementary",
+      "core_words": [
+        "the same list"
+      ],
+      "core_patterns": [
+        "用 the same 指回上文提到的清单。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "the same list"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japan",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-nissan-china-records-a0d25ec49b7b",
+      "stable_key": "global-car-logos-model-nissan-china-records-a0d25ec49b7b",
+      "unit_id": "car-models-japan",
+      "lesson_id": "car-day-nissan-china-records",
+      "day": 2,
+      "order": 3,
+      "english": "A report from 2008 uses the name Teana.",
+      "chinese": "一份 2008 年的报道用的是 Teana 这个名字。",
+      "scene": "整理中国市场的日产资料。轩逸、逍客和奇骏各有英文名，天籁的资料还要结合时间和代际来读。",
+      "difficulty": "elementary",
+      "core_words": [
+        "uses the name"
+      ],
+      "core_patterns": [
+        "用 uses the name 引用资料里实际采用的名称。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "uses the name"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japan",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-nissan-china-records-bdae87c72ec1",
+      "stable_key": "global-car-logos-model-nissan-china-records-bdae87c72ec1",
+      "unit_id": "car-models-japan",
+      "lesson_id": "car-day-nissan-china-records",
+      "day": 2,
+      "order": 4,
+      "english": "The Chinese launch notice for the seventh generation says Altima.",
+      "chinese": "中国市场的第七代上市稿写的是 Altima。",
+      "scene": "整理中国市场的日产资料。轩逸、逍客和奇骏各有英文名，天籁的资料还要结合时间和代际来读。",
+      "difficulty": "elementary",
+      "core_words": [
+        "the seventh generation"
+      ],
+      "core_patterns": [
+        "generation 表示第几代。判断两条记录是否对应，先看代际和市场。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "the seventh generation"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japan",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-mazda-numbers-52a6a4a76513",
+      "stable_key": "global-car-logos-model-mazda-numbers-52a6a4a76513",
+      "unit_id": "car-models-japan",
+      "lesson_id": "car-day-mazda-numbers",
+      "day": 3,
+      "order": 1,
+      "english": "I found the Mazda3 in the Chinese catalog.",
+      "chinese": "我在中国车型目录里找到了昂克赛拉。",
+      "scene": "整理车展照片时，两张标签上一个写 CX-5，另一个写 CX-50。用原始标签核对，避免把车型名误当成配置编号。",
+      "difficulty": "elementary",
+      "core_words": [
+        "in the Chinese catalog"
+      ],
+      "core_patterns": [
+        "in the catalog 表示资料来源是车型目录。",
+        "马自达的品牌图案把 M 和展翅的形象结合在一起，表达持续自我革新和成长。官方在 2025 年发布新版本时，明确说明它延续了 1997 年标志的含义。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "in the Chinese catalog"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japan",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/mazda.svg",
+        "alt_text": "Mazda 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.mazda.com/en/about/profile/library/",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-mazda-numbers-31187c907de1",
+      "stable_key": "global-car-logos-model-mazda-numbers-31187c907de1",
+      "unit_id": "car-models-japan",
+      "lesson_id": "car-day-mazda-numbers",
+      "day": 3,
+      "order": 2,
+      "english": "Mazda lists the CX-5 and the CX-50 separately.",
+      "chinese": "马自达把 CX-5 和 CX-50 分开列出。",
+      "scene": "整理车展照片时，两张标签上一个写 CX-5，另一个写 CX-50。用原始标签核对，避免把车型名误当成配置编号。",
+      "difficulty": "elementary",
+      "core_words": [
+        "lists the CX-5 and the CX-50 separately"
+      ],
+      "core_patterns": [
+        "list 在这里作动词，separately 表示分开列。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "lists the CX-5 and the CX-50 separately"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japan",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-mazda-numbers-9ddcc48db683",
+      "stable_key": "global-car-logos-model-mazda-numbers-9ddcc48db683",
+      "unit_id": "car-models-japan",
+      "lesson_id": "car-day-mazda-numbers",
+      "day": 3,
+      "order": 3,
+      "english": "The final zero is part of the model name.",
+      "chinese": "最后那个零是车型名的一部分。",
+      "scene": "整理车展照片时，两张标签上一个写 CX-5，另一个写 CX-50。用原始标签核对，避免把车型名误当成配置编号。",
+      "difficulty": "elementary",
+      "core_words": [
+        "part of the model name"
+      ],
+      "core_patterns": [
+        "用 part of 说明数字属于名称本身。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "part of the model name"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japan",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-mazda-numbers-157bf19f100d",
+      "stable_key": "global-car-logos-model-mazda-numbers-157bf19f100d",
+      "unit_id": "car-models-japan",
+      "lesson_id": "car-day-mazda-numbers",
+      "day": 3,
+      "order": 4,
+      "english": "The MX-5 Miata is a roadster in the US lineup.",
+      "chinese": "美国的车型阵容里，MX-5 Miata 是一款敞篷跑车。",
+      "scene": "整理车展照片时，两张标签上一个写 CX-5，另一个写 CX-50。用原始标签核对，避免把车型名误当成配置编号。",
+      "difficulty": "elementary",
+      "core_words": [
+        "a roadster"
+      ],
+      "core_patterns": [
+        "roadster 指敞篷跑车。读车名时先看开头的字母。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "a roadster"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japan",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-lexus-series-26ff1f069389",
+      "stable_key": "global-car-logos-model-lexus-series-26ff1f069389",
+      "unit_id": "car-models-japan",
+      "lesson_id": "car-day-lexus-series",
+      "day": 4,
+      "order": 1,
+      "english": "The Lexus ES and LS are both sedans.",
+      "chinese": "雷克萨斯 ES 和 LS 都是轿车。",
+      "scene": "两份介绍分别写着 RX 350h 和 RX 450h+。先按车系整理，再保留每份介绍的完整名称。",
+      "difficulty": "elementary",
+      "core_words": [
+        "both sedans"
+      ],
+      "core_patterns": [
+        "both 表示所说的两款车都是这一类。",
+        "在雷克萨斯 LM 的官方识别图中，前格栅中央是椭圆形的 L 标志。可以用 Lexus 的首字母来记。该图说明的是形状和位置，没有给出椭圆的象征含义。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "both sedans"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japan",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/lexus.svg",
+        "alt_text": "Lexus 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Lexus.svg",
+        "rights_note": "Wikimedia Commons marks this simple text/logo as public domain for copyright-threshold purposes; trademark rights may still apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-lexus-series-133807d5df77",
+      "stable_key": "global-car-logos-model-lexus-series-133807d5df77",
+      "unit_id": "car-models-japan",
+      "lesson_id": "car-day-lexus-series",
+      "day": 4,
+      "order": 2,
+      "english": "The NX and RX are SUVs in the Chinese lineup.",
+      "chinese": "在中国车型阵容里，NX 和 RX 都是 SUV。",
+      "scene": "两份介绍分别写着 RX 350h 和 RX 450h+。先按车系整理，再保留每份介绍的完整名称。",
+      "difficulty": "elementary",
+      "core_words": [
+        "in the Chinese lineup"
+      ],
+      "core_patterns": [
+        "用 in the Chinese lineup 限定所查的市场。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "in the Chinese lineup"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japan",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-lexus-series-dfe83575e79b",
+      "stable_key": "global-car-logos-model-lexus-series-dfe83575e79b",
+      "unit_id": "car-models-japan",
+      "lesson_id": "car-day-lexus-series",
+      "day": 4,
+      "order": 3,
+      "english": "The Lexus RX 350h and RX 450h+ belong to the same series.",
+      "chinese": "雷克萨斯 RX 350h 和 RX 450h+ 属于同一车系。",
+      "scene": "两份介绍分别写着 RX 350h 和 RX 450h+。先按车系整理，再保留每份介绍的完整名称。",
+      "difficulty": "elementary",
+      "core_words": [
+        "belong to the same series"
+      ],
+      "core_patterns": [
+        "series 在这里指车系，数字和后缀帮助识别具体版本。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "belong to the same series"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japan",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-lexus-series-c612aeb268ff",
+      "stable_key": "global-car-logos-model-lexus-series-c612aeb268ff",
+      "unit_id": "car-models-japan",
+      "lesson_id": "car-day-lexus-series",
+      "day": 4,
+      "order": 4,
+      "english": "The RX 450h+ is a plug-in hybrid.",
+      "chinese": "RX 450h+ 是插电式混合动力车型。",
+      "scene": "两份介绍分别写着 RX 350h 和 RX 450h+。先按车系整理，再保留每份介绍的完整名称。",
+      "difficulty": "elementary",
+      "core_words": [
+        "a plug-in hybrid"
+      ],
+      "core_patterns": [
+        "看见 450h+ 时保留加号。这里按该款资料解释动力类型。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "a plug-in hybrid"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japan",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "content_version": "0.1.0",
+  "status": "draft"
+}

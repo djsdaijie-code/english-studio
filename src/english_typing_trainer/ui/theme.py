@@ -30,7 +30,8 @@ def resolve_theme(theme_name: str) -> str:
 def load_stylesheet(theme_name: str) -> str:
     theme_key = resolve_theme(theme_name)
     path = style_root() / f"{theme_key}.qss"
-    return path.read_text(encoding="utf-8")
+    controls = (style_root() / "controls.qss").read_text(encoding="utf-8")
+    return path.read_text(encoding="utf-8") + "\n" + controls
 
 
 def build_app_font(font_size: int = 14) -> QFont:

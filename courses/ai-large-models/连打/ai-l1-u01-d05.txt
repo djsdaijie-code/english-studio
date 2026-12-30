@@ -1,0 +1,1 @@
+Upload the order report and ask for a short summary. Check the answer before saving it. Copy only the summary and paste it into the team document.

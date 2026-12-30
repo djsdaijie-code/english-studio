@@ -1,6 +1,10 @@
 from __future__ import annotations
 
-from datetime import date, timedelta
+from calendar import monthrange
+from dataclasses import dataclass
+from datetime import date, datetime, time, timedelta, timezone
+
+from english_typing_trainer.services.lexicon import lemma
 
 from english_typing_trainer.database.manager import DatabaseManager
 from english_typing_trainer.database.repositories import PracticeRepository
@@ -15,9 +19,91 @@ ERROR_TYPE_LABELS = {
 }
 
 
+@dataclass(frozen=True)
+class StudySummary:
+    first: date
+    days: int
+    seconds: dict[date, float]
+    checkins: int
+    task_days: int
+    lessons: int
+    words: int
+    accuracy: float | None
+
+
 class StatisticsService:
     def __init__(self, database: DatabaseManager) -> None:
+        self._database = database
         self._repository = PracticeRepository(database.connect)
+
+    def study_summary(self, period, study, review_state) -> StudySummary:
+        today = study.today()
+        end = today + timedelta(days=1)
+        db = self._database.connect()
+        zone = study.fsrs.local_timezone
+        if period == "week":
+            first = today - timedelta(days=today.weekday())
+            days = 7
+        elif period == "month":
+            first = today.replace(day=1)
+            days = monthrange(today.year, today.month)[1]
+        elif period == "all":
+            earliest = db.execute("""
+                SELECT min(day) FROM (
+                    SELECT min(date) AS day FROM daily_learning_stats
+                    UNION ALL SELECT min(substr(created_at,1,10)) FROM practice_sessions
+                    UNION ALL SELECT min(substr(occurred_at,1,10)) FROM learning_events
+                )
+            """).fetchone()[0]
+            first = min(today, date.fromisoformat(earliest)) if earliest else today
+            oldest = db.execute("SELECT min(reviewed_at_utc) FROM vocabulary_review_logs").fetchone()[0]
+            if oldest:
+                first = min(first, datetime.fromisoformat(oldest).astimezone(zone).date())
+            days = (today - first).days + 1
+        else:
+            raise ValueError(period)
+
+        bounds = (first.isoformat(), end.isoformat())
+        daily = db.execute("""
+            SELECT date, effective_seconds, checked_in FROM daily_learning_stats
+            WHERE date >= ? AND date < ?
+        """, bounds).fetchall()
+        seconds = {date.fromisoformat(key): value for key, value, _ in daily}
+        checkins = sum(flag for _, _, flag in daily)
+        scores, measured = self._repository.accuracy_totals(first, end)
+        lessons = 0
+        lesson_days = set()
+        # A lesson has its own result and is never persisted as a practice session.
+        for day, score in db.execute("""
+            SELECT substr(occurred_at,1,10),
+                   CASE WHEN json_valid(metadata_json) THEN json_extract(metadata_json, '$.accuracy') END
+            FROM learning_events WHERE event_type='course_lesson_completed'
+                AND occurred_at >= ? AND occurred_at < ?
+        """, bounds):
+            lessons += 1
+            lesson_days.add(day)
+            if isinstance(score, (float, int)) and 0 <= score <= 100:
+                scores += score
+                measured += 1
+        completed = {day for day, in db.execute("""
+            SELECT day FROM study_review_days WHERE completed=1 AND day >= ? AND day < ?
+        """, bounds)}
+        if review_state.done:
+            completed.add(today.isoformat())
+        else:
+            completed.discard(today.isoformat())
+
+        utc = tuple(datetime.combine(d, time.min, zone).astimezone(timezone.utc).isoformat(timespec="seconds")
+                    for d in (first, end))
+        words = {lemma(word) for word, in db.execute("""
+            SELECT DISTINCT e.normalized_word FROM vocabulary_review_logs l
+            JOIN vocabulary_review_cards c ON c.id=l.vocabulary_review_card_id
+            JOIN vocabulary_entries e ON e.id=c.vocabulary_entry_id
+            WHERE l.reviewed_at_utc >= ? AND l.reviewed_at_utc < ?
+              AND c.card_type IN ('meaning', 'spelling')
+        """, utc)}
+        return StudySummary(first, days, seconds, checkins, len(completed & lesson_days),
+                            lessons, len(words), scores / measured if measured else None)
 
     def overview(self) -> dict[str, object]:
         return self._repository.aggregate_overview(date.today())

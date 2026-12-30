@@ -1,0 +1,1 @@
+This risk disclosure covers leveraged futures contracts. In the example below, a small price move wipes out your entire margin deposit. The figures are for illustration only. Actual losses may exceed the amounts shown.

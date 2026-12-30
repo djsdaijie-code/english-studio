@@ -1,0 +1,1 @@
+Check the file type and size before uploading the report again. Use a supported format. If the report exceeds the size limit, upload a smaller copy and keep the original file.

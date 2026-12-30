@@ -1,0 +1,1 @@
+The swap returned 60 tokens, exactly as quoted. The later withdrawal receipt shows the same gross amount, but the recipient got 59 tokens. The exchange deducted one token for the withdrawal, and that fee already covered the network cost.

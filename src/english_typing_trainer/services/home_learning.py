@@ -31,7 +31,7 @@ class LearningTarget:
 
     @property
     def label(self) -> str:
-        return {"course": "内置课程", "typing": "文章打字", "reading": "英文精读"}[self.kind]
+        return {"course": "系统课程", "typing": "文章打字", "reading": "英文精读"}[self.kind]
 
     @property
     def action(self) -> str:
@@ -112,7 +112,7 @@ class HomeLearningService:
             remaining = summary.total_required_items - summary.completed_required_items
             yield LearningTarget(
                 "course", course.title,
-                f"Day {lesson.day}  ·  {lesson.title}" if lesson else "可自由选择课程复习",
+                f"Day {course.lesson_days[lesson.lesson_id]}  ·  {lesson.title}" if lesson else "可自由选择课程复习",
                 f"剩余 {remaining} 项必修内容" if remaining else "必修内容已完成",
                 100 if summary.is_completed else min(99, round(summary.completion_percentage)),
                 studied_at, course_id=course.course_id, lesson_id=lesson.lesson_id if lesson else None,

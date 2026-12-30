@@ -155,6 +155,7 @@ def _build_lesson(raw: dict[str, Any]) -> CourseLesson:
         ),
         content_version=raw["content_version"],
         status=raw["status"],
+        typing_paragraph=raw.get("typing_paragraph"),
     )
 
 

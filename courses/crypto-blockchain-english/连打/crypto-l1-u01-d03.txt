@@ -1,0 +1,1 @@
+On this exchange, a market order seeks immediate execution. The price is not guaranteed, and the order may not be filled in full. In this example, low liquidity left part of the order unfilled.

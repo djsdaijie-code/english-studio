@@ -3,10 +3,11 @@ from __future__ import annotations
 from PySide6.QtWidgets import QDialog, QHBoxLayout, QLabel, QLineEdit, QMessageBox, QPushButton, QTextEdit, QVBoxLayout
 
 from english_typing_trainer.services.reading_service import clean_reading_text
+from english_typing_trainer.services.text_importer import ImportedText, normalize_text
 
 
 class ReadingImportDialog(QDialog):
-    def __init__(self, parent=None) -> None:
+    def __init__(self, parent=None, *, document: ImportedText | None = None) -> None:
         super().__init__(parent)
         self.setWindowTitle("粘贴英文文章")
         self.resize(760, 620)
@@ -46,6 +47,15 @@ class ReadingImportDialog(QDialog):
         row.addWidget(self.next_button)
         layout.addLayout(row)
         self._previewing = False
+        self.document = document
+        if document:
+            self.setWindowTitle("确认导入 TXT")
+            title.setText("英文跟打")
+            self.title_input.setText(document.title)
+            self.text_input.setPlainText(document.content)
+            self.source_input.hide()
+            self.description.setText("可修改标题和正文，保留原文换行。已配置 DeepSeek 时，确认后将发送正文进行文章检测。")
+            self.next_button.setText("确认导入")
 
     def _edit(self) -> None:
         self._previewing = False
@@ -55,6 +65,11 @@ class ReadingImportDialog(QDialog):
     def _advance(self) -> None:
         if not self.title_input.text().strip() or not self.text_input.toPlainText().strip():
             QMessageBox.information(self, "内容不完整", "请填写标题并粘贴英文正文。")
+            return
+        if self.document:
+            self.document.title = self.title_input.text().strip()
+            self.document.content = normalize_text(self.text_input.toPlainText())
+            self.accept()
             return
         if not self._previewing:
             self.text_input.setPlainText(clean_reading_text(self.text_input.toPlainText()))

@@ -1,0 +1,1 @@
+I found the reason for the gap between market cap and FDV on this page. Both figures use the same token price. The page multiplies that price by the circulating supply for market cap and by the total supply for FDV.

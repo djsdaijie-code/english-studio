@@ -14,7 +14,7 @@ from english_typing_trainer.application.context import build_app_context
 from english_typing_trainer.database.learning_repository import LearningRepository, rank_for_days
 from english_typing_trainer.database.manager import DatabaseManager
 from english_typing_trainer.database.migrations import MigrationRunner
-from english_typing_trainer.models.learning import LearningEvent
+from english_typing_trainer.models.learning import LearningDashboard, LearningEvent
 from english_typing_trainer.services.learning_progress import LearningProgressService
 from english_typing_trainer.services.learning_time import LearningTimeTracker
 from english_typing_trainer.ui.daily_learning_card import DailyLearningCard
@@ -72,11 +72,81 @@ def test_schema_8_creates_learning_tables_and_defaults(tmp_path: Path) -> None:
         )}
         assert {"daily_learning_stats", "learning_events", "achievements", "profile_progress"} <= names
         settings = context.settings_service.get_settings()
-        assert settings.daily_learning_goal_minutes == 15
+        assert settings.daily_learning_goal_minutes == 30
         assert settings.learning_idle_timeout_seconds == 90
         assert settings.checkin_animation_enabled is True
     finally:
         context.database.close()
+
+
+def test_empty_database_initializes_half_hour_goal(tmp_path: Path) -> None:
+    (tmp_path / "typing_trainer.db").touch()
+    context = build_app_context(data_dir=tmp_path)
+    try:
+        assert context.settings_service.get_settings().daily_learning_goal_minutes == 30
+    finally:
+        context.database.close()
+
+
+@pytest.mark.parametrize("goal", [15, 30, 45, 60])
+def test_reopen_preserves_existing_goal_and_learning_history(tmp_path: Path, goal: int) -> None:
+    data = tmp_path / "data"
+    context = build_app_context(data_dir=data)
+    try:
+        settings = context.settings_service.get_settings()
+        context.settings_service.save_settings(replace(settings, daily_learning_goal_minutes=goal))
+        _save_seconds(context.learning_repository, datetime(2026, 7, 13, 9), 900)
+        before = context.learning_repository.dashboard(date(2026, 7, 13))
+        assert before.checked_in and before.awarded_xp == 100
+        with context.database.transaction() as connection:
+            connection.execute("UPDATE settings SET updated_at='2026-07-13' WHERE key='daily_learning_goal_minutes'")
+    finally:
+        context.database.close()
+
+    reopened = build_app_context(data_dir=data)
+    try:
+        assert reopened.settings_service.get_settings().daily_learning_goal_minutes == goal
+        assert reopened.learning_repository.dashboard(date(2026, 7, 13)) == before
+        assert reopened.database.connect().execute(
+            "SELECT updated_at FROM settings WHERE key='daily_learning_goal_minutes'"
+        ).fetchone()[0] == "2026-07-13"
+    finally:
+        reopened.database.close()
+
+
+@pytest.mark.parametrize(
+    "seconds, goal, display, remaining, checked_in",
+    [
+        (0, 30, "00:00:00", "还差 30 分钟", False),
+        (899.9, 30, "00:14:59", "还差 15 分 1 秒", False),
+        (900, 30, "00:15:00", "还差 15 分钟", True),
+        (1799.9, 30, "00:29:59", "还差 1 秒", True),
+        (1800, 30, "00:30:00", "已完成 30 分钟", True),
+        (2000, 45, "00:33:20", "还差 11 分 40 秒", True),
+        (3723, 60, "01:02:03", "已完成 60 分钟", True),
+    ],
+)
+def test_goal_time_and_checkin_are_distinct(seconds, goal, display, remaining, checked_in) -> None:
+    _app()
+    card = DailyLearningCard()
+    card.update_dashboard(LearningDashboard("2026-07-13", seconds, checked_in), goal)
+    assert card.time_label[1].text() == display
+    assert card.goal_label[1].text() == f"{goal} 分钟"
+    assert remaining in card.heading.text()
+    assert "15 分钟" in card.checkin_label.text()
+    assert ("已自动打卡" in card.checkin_label.text()) is checked_in
+    assert card.ring.progress == pytest.approx(min(1, int(seconds) / (goal * 60)))
+
+
+def test_short_goal_keeps_half_hour_as_a_separate_reference() -> None:
+    _app()
+    card = DailyLearningCard()
+    card.update_dashboard(LearningDashboard("2026-07-13", 1244, True), 15)
+    assert card.heading.text() == "已完成 15 分钟学习目标"
+    assert card.tier_label.text() == "学满 30 分钟还需 9 分 16 秒"
+    assert card.ring.progress == 1
+    card.update_dashboard(LearningDashboard("2026-07-13", 1800, True, next_tier_minutes=45), 15)
+    assert "还需" not in card.tier_label.text()
 
 
 def test_v7_migration_creates_backup_and_preserves_existing_data(tmp_path: Path) -> None:
@@ -430,8 +500,8 @@ def test_daily_learning_card_and_settings_fit_supported_sizes_and_themes(tmp_pat
                 assert window.daily_learning_card.width() >= 360
                 assert window.home_page.continue_card.width() > window.daily_learning_card.width()
                 assert window.daily_learning_card.height() <= 252
-                assert window.home_page.continue_card.height() == window.daily_learning_card.height()
-                assert len(window.home_page.weekly_card.bars.values) == 7
+                assert window.home_page.tasks_card.height() == window.daily_learning_card.height()
+                assert [len(row) for row in window.home_page.weekly_card.marks] == [7, 7]
                 assert window.home_page.scroll.horizontalScrollBarPolicy() == Qt.ScrollBarPolicy.ScrollBarAlwaysOff
                 assert window.article_list.height() > 100
         assert window.settings_page.daily_goal_combo.count() == 4

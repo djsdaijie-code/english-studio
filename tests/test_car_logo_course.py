@@ -56,38 +56,51 @@ def _key(character: str) -> QKeyEvent:
     )
 
 
-def test_car_logo_course_has_mvp_shape_and_traceable_visual_assets() -> None:
+def test_car_logo_course_preserves_brand_lessons_and_checks_all_visual_assets() -> None:
     repository = CourseRepository()
     course = repository.get_course(COURSE_ID)
 
     assert course is not None
     assert course.specification_version == "1.1"
-    assert course.version == "0.1.1"
     assert course.status == "draft"
-    assert len(course.levels) == 1
+    # The expanded edition keeps the original brand course as its first level.
+    # Model lessons can reuse a logo or teach a sentence without an illustration.
+    expected = {
+        "0.1.1": (1, 2, 14, 40, 40),
+        "0.2.0": (6, 18, 90, 285, 85),
+    }
+    assert course.version in expected
     units = [unit for level in course.levels for unit in level.units]
     lessons = [lesson for unit in units for lesson in unit.lessons]
     sentences = [sentence for unit in units for sentence in unit.sentences]
-    assert len(units) == 2
-    assert len(lessons) == 14
-    assert len(sentences) == 40
-    assert all(len(unit.lessons) == 7 and len(unit.sentences) == 20 for unit in units)
+    prompts = [s.visual_prompt for s in sentences if s.visual_prompt is not None]
+    shape = (len(course.levels), len(units), len(lessons), len(sentences), len(prompts))
+    assert shape == expected[course.version]
+    assert len(lessons) == course.estimated_days
+    assert len(sentences) == course.estimated_sentences
+    assert len({sentence.english for sentence in sentences}) == len(sentences)
     assert all(unit.lessons[-1].lesson_type == "review" for unit in units)
-    assert all(unit.lessons[-1].assessment is None for unit in units)
+    assert all(repository.get_sentence_by_stable_key(s.stable_key) is s for s in sentences)
+
+    foundation = course.levels[0]
+    assert foundation.level_id == "car-logo-l1"
+    assert len(foundation.units) == 2
+    assert all(len(unit.lessons) == 7 and len(unit.sentences) == 20 for unit in foundation.units)
+    assert all(unit.lessons[-1].assessment is None for unit in foundation.units)
     assert all(
         [activity.activity_type for activity in unit.lessons[-1].activities]
         == ["typing", "fsrs"]
-        for unit in units
+        for unit in foundation.units
     )
-    assert len({sentence.english for sentence in sentences}) == 40
+    profiles = [sentence for unit in foundation.units for sentence in unit.sentences]
     brands = {
         sentence.audio_hint.stress_words[0]
-        for sentence in sentences
+        for sentence in profiles
         if sentence.audio_hint is not None
     }
     assert {"Mercedes-Benz", "BYD", "Lexus", "Land Rover", "MINI", "XPENG"} <= brands
-    assert all(sentence.content_version == "0.1.1" for sentence in sentences)
-    assert all(8 <= len(sentence.english.split()) <= 12 for sentence in sentences)
+    assert all(sentence.content_version == "0.1.1" for sentence in profiles)
+    assert all(8 <= len(sentence.english.split()) <= 12 for sentence in profiles)
 
     manifest = json.loads(
         (COURSES_ROOT / "global-car-logos" / "ASSET_SOURCES.json").read_text(
@@ -96,26 +109,54 @@ def test_car_logo_course_has_mvp_shape_and_traceable_visual_assets() -> None:
     )
     sources = {item["path"]: item for item in manifest["assets"]}
     assert len(sources) == 40
-    for sentence in sentences:
+    profile_assets = set()
+    for sentence in profiles:
         prompt = sentence.visual_prompt
         assert prompt is not None
         assert sentence.audio_hint is not None
         brand = sentence.audio_hint.stress_words[0]
-        assert prompt.prompt_type == "illustrated_word"
-        assert not prompt.hide_answer
         assert sentence.english.startswith(f"{brand}. ")
         assert sentence.audio_hint.pause_after == (brand,)
         assert brand in prompt.alt_text
         assert prompt.instruction_zh == "先读品牌名，再跟打一条简短介绍；车标用于辅助记忆。"
+        assert sources[prompt.asset_path]["brand"] == brand
+        profile_assets.add(prompt.asset_path)
+    assert profile_assets == set(sources)
+
+    for prompt in prompts:
+        assert prompt.prompt_type == "illustrated_word" and not prompt.hide_answer
         assert prompt.resolved_asset_path.is_absolute()
         assert prompt.resolved_asset_path.is_file()
         assert prompt.asset_path in sources
-        assert sources[prompt.asset_path]["brand"] == brand
+        assert sources[prompt.asset_path]["brand"] in prompt.alt_text
         assert prompt.source_url == sources[prompt.asset_path]["source_url"]
         assert sha256(prompt.resolved_asset_path.read_bytes()).hexdigest() == sources[
             prompt.asset_path
         ]["sha256"]
-        assert repository.get_sentence_by_stable_key(sentence.stable_key) is sentence
+
+
+def test_every_car_day_loads_and_covers_all_items(tmp_path: Path) -> None:
+    context = _context(tmp_path)
+    try:
+        course = context.course_repository.get_course(COURSE_ID)
+        assert course is not None
+        service = context.course_learning_service
+        units = [unit for level in course.levels for unit in level.units]
+        seen = set()
+        for unit in units:
+            for lesson in unit.lessons:
+                session = service.build_session(COURSE_ID, lesson.lesson_id, "manual")
+                assert session.typing_sentences, lesson.lesson_id
+                assert len(session.typing_sentences) == len(session.visual_prompts)
+                assert len(session.typing_sentences) == len(session.chinese_translations)
+                assert all(session.chinese_translations), lesson.lesson_id
+                seen.update(session.item_stable_keys)
+                if course.version == "0.2.0":
+                    assert lesson.typing_paragraph
+                    assert service.get_typing_paragraph(COURSE_ID, lesson.lesson_id) == lesson.typing_paragraph
+        assert seen == {s.stable_key for unit in units for s in unit.sentences}
+    finally:
+        context.database.close()
 
 
 def test_car_logo_session_reuses_course_progress_without_article_rows(tmp_path: Path) -> None:
@@ -126,7 +167,7 @@ def test_car_logo_session_reuses_course_progress_without_article_rows(tmp_path: 
         assert [item.text for item in session.typing_sentences] == FIRST_DAY_PROFILES
         assert len(session.visual_prompts) == 5
         assert all(prompt is not None for prompt in session.visual_prompts)
-        assert session.has_vocabulary_by_item == (False,) * 5
+        assert session.core_words_by_item == ((),) * 5
         assert all(session.core_patterns_by_item)
         assert session.item_stable_keys[0] == FIRST_ITEM
         connection = context.database.connect()

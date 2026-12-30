@@ -1,0 +1,1 @@
+Why are the order counts different in these two reports? Check whether both reports include canceled orders. Ask me if you need more details. Explain the difference in simple English.

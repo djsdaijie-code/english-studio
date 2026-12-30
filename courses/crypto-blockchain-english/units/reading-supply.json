@@ -1,0 +1,1074 @@
+{
+  "specification_version": "1.0",
+  "content_version": "0.1.0",
+  "unit_id": "crypto-topics-supply",
+  "stable_key": "crypto-blockchain-english-topic-supply",
+  "course_id": "crypto-blockchain-english",
+  "level_id": "crypto-path-analysis",
+  "order": 11,
+  "title": "代币供给、估值与解锁安排",
+  "description": "核对分母、计算口径、归属期限和供应变化。",
+  "difficulty": "intermediate",
+  "estimated_days": 6,
+  "learning_goals": [
+    "核对分母、计算口径、归属期限和供应变化。",
+    "看口径、找依据，写出可供同事核实的研究笔记。"
+  ],
+  "core_vocabulary": [
+    "circulating supply",
+    "total supply",
+    "maximum supply",
+    "as of",
+    "market cap",
+    "fully diluted valuation",
+    "based on",
+    "reference price",
+    "initial supply",
+    "allocation",
+    "set aside for",
+    "account for",
+    "vesting schedule",
+    "cliff",
+    "unlock",
+    "in equal installments",
+    "issuance",
+    "mint",
+    "burn",
+    "net change",
+    "already included in",
+    "new issuance",
+    "count as",
+    "remain unchanged"
+  ],
+  "core_patterns": [
+    "in circulation",
+    "is based on",
+    "allocated its initial supply",
+    "vesting schedule",
+    "issued 50,000 new tokens"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 5,
+    "unit_days": 6,
+    "review_day": 6,
+    "assessment_day": 6
+  },
+  "lessons": [
+    {
+      "lesson_id": "crypto-read-supply-snapshot",
+      "stable_key": "crypto-blockchain-english-read-supply-snapshot",
+      "unit_id": "crypto-topics-supply",
+      "day": 1,
+      "order": 1,
+      "title": "区分流通量、总量和供应上限",
+      "lesson_type": "new_content",
+      "description": "项目月报列出三个供应量数字，写图注前要确认锁定的代币算在哪一栏。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 circulating supply、total supply 等在本场景里的意思。",
+        "用 10 分钟逐句练习。改成截至 9 月 1 日的月报数据，说明流通量约为 800 万枚。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-supply-snapshot-82f019139e2d",
+        "crypto-line-supply-snapshot-601d1f85c825",
+        "crypto-line-supply-snapshot-1adfb4442363",
+        "crypto-line-supply-snapshot-3049fee47b5c"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-supply-snapshot-82f019139e2d",
+            "crypto-line-supply-snapshot-601d1f85c825",
+            "crypto-line-supply-snapshot-1adfb4442363",
+            "crypto-line-supply-snapshot-3049fee47b5c"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-supply-snapshot-82f019139e2d",
+            "crypto-line-supply-snapshot-601d1f85c825",
+            "crypto-line-supply-snapshot-1adfb4442363",
+            "crypto-line-supply-snapshot-3049fee47b5c"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-supply-valuation",
+      "stable_key": "crypto-blockchain-english-read-supply-valuation",
+      "unit_id": "crypto-topics-supply",
+      "day": 2,
+      "order": 2,
+      "title": "核对看板和导出表的市值与 FDV 口径",
+      "lesson_type": "new_content",
+      "description": "同一项目的网页和导出表显示不同的 FDV，需要从脚注中查清各自用了哪个供应量。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 market cap、fully diluted valuation 等在本场景里的意思。",
+        "用 10 分钟逐句练习。换成两份报表都按总供应量算 FDV，但采用的参考价格不同。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-supply-valuation-8a26d281aa04",
+        "crypto-line-supply-valuation-f865f77d195c",
+        "crypto-line-supply-valuation-83e40ebbf328",
+        "crypto-line-supply-valuation-bd8d11236f24",
+        "crypto-line-supply-valuation-ed06369e9d52"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-supply-valuation-8a26d281aa04",
+            "crypto-line-supply-valuation-f865f77d195c",
+            "crypto-line-supply-valuation-83e40ebbf328",
+            "crypto-line-supply-valuation-bd8d11236f24",
+            "crypto-line-supply-valuation-ed06369e9d52"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-supply-valuation-8a26d281aa04",
+            "crypto-line-supply-valuation-f865f77d195c",
+            "crypto-line-supply-valuation-83e40ebbf328",
+            "crypto-line-supply-valuation-bd8d11236f24",
+            "crypto-line-supply-valuation-ed06369e9d52"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-supply-allocation",
+      "stable_key": "crypto-blockchain-english-read-supply-allocation",
+      "unit_id": "crypto-topics-supply",
+      "day": 3,
+      "order": 3,
+      "title": "看清分配图中百分比的分母",
+      "lesson_type": "new_content",
+      "description": "月报同时放了初始分配图和社区基金明细图，编辑要核对资助款占哪一项的四分之一。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 initial supply、allocation 等在本场景里的意思。",
+        "用 10 分钟逐句练习。改写成研究资助占社区基金的一半，并明确这部分资金仍未发放。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-supply-allocation-ff6e4cc99bd6",
+        "crypto-line-supply-allocation-07036aaa26b2",
+        "crypto-line-supply-allocation-0cfa51e482a1",
+        "crypto-line-supply-allocation-8143ffbaf7f5"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-supply-allocation-ff6e4cc99bd6",
+            "crypto-line-supply-allocation-07036aaa26b2",
+            "crypto-line-supply-allocation-0cfa51e482a1",
+            "crypto-line-supply-allocation-8143ffbaf7f5"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-supply-allocation-ff6e4cc99bd6",
+            "crypto-line-supply-allocation-07036aaa26b2",
+            "crypto-line-supply-allocation-0cfa51e482a1",
+            "crypto-line-supply-allocation-8143ffbaf7f5"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-supply-vesting",
+      "stable_key": "crypto-blockchain-english-read-supply-vesting",
+      "unit_id": "crypto-topics-supply",
+      "day": 4,
+      "order": 4,
+      "title": "读懂锁定期和分批解锁日历",
+      "lesson_type": "new_content",
+      "description": "团队代币的时间表列出起算日、首批解锁日和后续批次，要据此写一段日历说明。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 vesting schedule、cliff 等在本场景里的意思。",
+        "用 10 分钟逐句练习。换成顾问份额，说明首批解锁后，余下份额在一年内按季度等额归属。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-supply-vesting-4e957bc924bc",
+        "crypto-line-supply-vesting-0654262febcd",
+        "crypto-line-supply-vesting-64c7d373ff5c",
+        "crypto-line-supply-vesting-6e9ee7d353f9",
+        "crypto-line-supply-vesting-88efb94c616c"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-supply-vesting-4e957bc924bc",
+            "crypto-line-supply-vesting-0654262febcd",
+            "crypto-line-supply-vesting-64c7d373ff5c",
+            "crypto-line-supply-vesting-6e9ee7d353f9",
+            "crypto-line-supply-vesting-88efb94c616c"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-supply-vesting-4e957bc924bc",
+            "crypto-line-supply-vesting-0654262febcd",
+            "crypto-line-supply-vesting-64c7d373ff5c",
+            "crypto-line-supply-vesting-6e9ee7d353f9",
+            "crypto-line-supply-vesting-88efb94c616c"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-supply-issuance",
+      "stable_key": "crypto-blockchain-english-read-supply-issuance",
+      "unit_id": "crypto-topics-supply",
+      "day": 5,
+      "order": 5,
+      "title": "把新增发行、销毁和净变化分开",
+      "lesson_type": "new_content",
+      "description": "月报记录了代币销毁，但总供应量仍上升，需要找到新增发行量和扣除销毁后的净变化。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 issuance、mint 等在本场景里的意思。",
+        "用 10 分钟逐句练习。改成 4 月奖励来自现有储备，说明当月没有新铸造代币。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-supply-issuance-7fb31f826b9d",
+        "crypto-line-supply-issuance-05356d7318ca",
+        "crypto-line-supply-issuance-1e90eaf18542",
+        "crypto-line-supply-issuance-ed3190b07843",
+        "crypto-line-supply-issuance-6ed7d457ed0e"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-supply-issuance-7fb31f826b9d",
+            "crypto-line-supply-issuance-05356d7318ca",
+            "crypto-line-supply-issuance-1e90eaf18542",
+            "crypto-line-supply-issuance-ed3190b07843",
+            "crypto-line-supply-issuance-6ed7d457ed0e"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-supply-issuance-7fb31f826b9d",
+            "crypto-line-supply-issuance-05356d7318ca",
+            "crypto-line-supply-issuance-1e90eaf18542",
+            "crypto-line-supply-issuance-ed3190b07843",
+            "crypto-line-supply-issuance-6ed7d457ed0e"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-supply-review",
+      "stable_key": "crypto-blockchain-english-read-supply-review",
+      "unit_id": "crypto-topics-supply",
+      "day": 6,
+      "order": 6,
+      "title": "复核月报中的解锁、供应量和估值",
+      "lesson_type": "review",
+      "description": "同事把一批解锁代币填进了新增发行栏，还要核对这次解锁在估值图上怎样体现。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 already included in、new issuance 等在本场景里的意思。",
+        "用 10 分钟逐句练习。换成 7 月新增发行的奖励代币，请同事把它们列入新增发行栏，并从解锁栏移除。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "crypto-line-supply-snapshot-82f019139e2d",
+        "crypto-line-supply-valuation-8a26d281aa04",
+        "crypto-line-supply-allocation-ff6e4cc99bd6",
+        "crypto-line-supply-vesting-4e957bc924bc",
+        "crypto-line-supply-issuance-7fb31f826b9d"
+      ],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-supply-snapshot-82f019139e2d",
+            "crypto-line-supply-valuation-8a26d281aa04",
+            "crypto-line-supply-allocation-ff6e4cc99bd6",
+            "crypto-line-supply-vesting-4e957bc924bc",
+            "crypto-line-supply-issuance-7fb31f826b9d"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-supply-snapshot-82f019139e2d",
+            "crypto-line-supply-valuation-8a26d281aa04",
+            "crypto-line-supply-allocation-ff6e4cc99bd6",
+            "crypto-line-supply-vesting-4e957bc924bc",
+            "crypto-line-supply-issuance-7fb31f826b9d"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "crypto-line-supply-snapshot-82f019139e2d",
+      "stable_key": "crypto-blockchain-english-line-supply-snapshot-82f019139e2d",
+      "unit_id": "crypto-topics-supply",
+      "lesson_id": "crypto-read-supply-snapshot",
+      "day": 1,
+      "order": 1,
+      "english": "As of June 30, twelve million tokens were in circulation.",
+      "chinese": "截至 6 月 30 日，有 1200 万枚代币在流通。",
+      "scene": "项目月报列出三个供应量数字，写图注前要确认锁定的代币算在哪一栏。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "in circulation"
+      ],
+      "core_patterns": [
+        "表示处于流通状态，常与报表中的 circulating supply 对照。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-supply",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-supply-snapshot-601d1f85c825",
+      "stable_key": "crypto-blockchain-english-line-supply-snapshot-601d1f85c825",
+      "unit_id": "crypto-topics-supply",
+      "lesson_id": "crypto-read-supply-snapshot",
+      "day": 1,
+      "order": 2,
+      "english": "The total supply includes three million tokens in locked accounts.",
+      "chinese": "总供应量包括锁定账户中的 300 万枚代币。",
+      "scene": "项目月报列出三个供应量数字，写图注前要确认锁定的代币算在哪一栏。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "includes"
+      ],
+      "core_patterns": [
+        "查明统计范围时，先找 includes 后面列出的项目。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-supply",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-supply-snapshot-1adfb4442363",
+      "stable_key": "crypto-blockchain-english-line-supply-snapshot-1adfb4442363",
+      "unit_id": "crypto-topics-supply",
+      "lesson_id": "crypto-read-supply-snapshot",
+      "day": 1,
+      "order": 3,
+      "english": "We exclude locked tokens from our estimate of circulating supply.",
+      "chinese": "我们估算流通量时不计入锁定的代币。",
+      "scene": "项目月报列出三个供应量数字，写图注前要确认锁定的代币算在哪一栏。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "exclude locked tokens from"
+      ],
+      "core_patterns": [
+        "用 exclude A from B 说明计算 B 时不含 A。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-supply",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-supply-snapshot-3049fee47b5c",
+      "stable_key": "crypto-blockchain-english-line-supply-snapshot-3049fee47b5c",
+      "unit_id": "crypto-topics-supply",
+      "lesson_id": "crypto-read-supply-snapshot",
+      "day": 1,
+      "order": 4,
+      "english": "The project has a maximum supply of twenty million tokens.",
+      "chinese": "该项目的代币供应上限为 2000 万枚。",
+      "scene": "项目月报列出三个供应量数字，写图注前要确认锁定的代币算在哪一栏。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "a maximum supply of"
+      ],
+      "core_patterns": [
+        "读到 maximum 要区分供应上限和目前已有的数量。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-supply",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-supply-valuation-8a26d281aa04",
+      "stable_key": "crypto-blockchain-english-line-supply-valuation-8a26d281aa04",
+      "unit_id": "crypto-topics-supply",
+      "lesson_id": "crypto-read-supply-valuation",
+      "day": 2,
+      "order": 1,
+      "english": "The market cap shown here is based on circulating supply.",
+      "chinese": "这里显示的市值按流通量计算。",
+      "scene": "同一项目的网页和导出表显示不同的 FDV，需要从脚注中查清各自用了哪个供应量。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "is based on"
+      ],
+      "core_patterns": [
+        "找出 based on 后面的数据，确认该页的计算依据。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-supply",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-supply-valuation-f865f77d195c",
+      "stable_key": "crypto-blockchain-english-line-supply-valuation-f865f77d195c",
+      "unit_id": "crypto-topics-supply",
+      "lesson_id": "crypto-read-supply-valuation",
+      "day": 2,
+      "order": 2,
+      "english": "Both figures use the same reference price per token.",
+      "chinese": "两个数值都采用相同的每枚代币参考价。",
+      "scene": "同一项目的网页和导出表显示不同的 FDV，需要从脚注中查清各自用了哪个供应量。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "the same reference price"
+      ],
+      "core_patterns": [
+        "用 the same 指出对比时保持一致的条件。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-supply",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-supply-valuation-83e40ebbf328",
+      "stable_key": "crypto-blockchain-english-line-supply-valuation-83e40ebbf328",
+      "unit_id": "crypto-topics-supply",
+      "lesson_id": "crypto-read-supply-valuation",
+      "day": 2,
+      "order": 3,
+      "english": "The dashboard uses maximum supply to calculate fully diluted valuation (FDV).",
+      "chinese": "看板按供应上限计算完全稀释估值（FDV）。",
+      "scene": "同一项目的网页和导出表显示不同的 FDV，需要从脚注中查清各自用了哪个供应量。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "uses maximum supply"
+      ],
+      "core_patterns": [
+        "先看页面说明，再判断 FDV 用的是哪项供应量。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-supply",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-supply-valuation-bd8d11236f24",
+      "stable_key": "crypto-blockchain-english-line-supply-valuation-bd8d11236f24",
+      "unit_id": "crypto-topics-supply",
+      "lesson_id": "crypto-read-supply-valuation",
+      "day": 2,
+      "order": 4,
+      "english": "The exported table uses total supply for FDV instead.",
+      "chinese": "导出的表格则按总供应量计算 FDV。",
+      "scene": "同一项目的网页和导出表显示不同的 FDV，需要从脚注中查清各自用了哪个供应量。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "instead"
+      ],
+      "core_patterns": [
+        "句末的 instead 表示导出表换了一个计算依据。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-supply",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-supply-valuation-ed06369e9d52",
+      "stable_key": "crypto-blockchain-english-line-supply-valuation-ed06369e9d52",
+      "unit_id": "crypto-topics-supply",
+      "lesson_id": "crypto-read-supply-valuation",
+      "day": 2,
+      "order": 5,
+      "english": "This estimate reflects the price at noon on June 30.",
+      "chinese": "这项估值采用的是 6 月 30 日中午的价格。",
+      "scene": "同一项目的网页和导出表显示不同的 FDV，需要从脚注中查清各自用了哪个供应量。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "at noon on June 30"
+      ],
+      "core_patterns": [
+        "先用 at 标出时刻，再用 on 补充日期。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-supply",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-supply-allocation-ff6e4cc99bd6",
+      "stable_key": "crypto-blockchain-english-line-supply-allocation-ff6e4cc99bd6",
+      "unit_id": "crypto-topics-supply",
+      "lesson_id": "crypto-read-supply-allocation",
+      "day": 3,
+      "order": 1,
+      "english": "The chart shows how the project allocated its initial supply.",
+      "chinese": "图表显示了项目如何分配初始供应量。",
+      "scene": "月报同时放了初始分配图和社区基金明细图，编辑要核对资助款占哪一项的四分之一。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "allocated its initial supply"
+      ],
+      "core_patterns": [
+        "用 allocate 描述如何分配，用 allocation 指分配所得的份额。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-supply",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-supply-allocation-07036aaa26b2",
+      "stable_key": "crypto-blockchain-english-line-supply-allocation-07036aaa26b2",
+      "unit_id": "crypto-topics-supply",
+      "lesson_id": "crypto-read-supply-allocation",
+      "day": 3,
+      "order": 2,
+      "english": "The project set aside 30% of the initial supply for community programs.",
+      "chinese": "项目为社区计划预留了初始供应量的 30%。",
+      "scene": "月报同时放了初始分配图和社区基金明细图，编辑要核对资助款占哪一项的四分之一。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "set aside"
+      ],
+      "core_patterns": [
+        "预留的用途看 for，百分比的计算基数看 of。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-supply",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-supply-allocation-0cfa51e482a1",
+      "stable_key": "crypto-blockchain-english-line-supply-allocation-0cfa51e482a1",
+      "unit_id": "crypto-topics-supply",
+      "lesson_id": "crypto-read-supply-allocation",
+      "day": 3,
+      "order": 3,
+      "english": "Grants account for a quarter of the community allocation.",
+      "chinese": "资助款占社区分配额度的四分之一。",
+      "scene": "月报同时放了初始分配图和社区基金明细图，编辑要核对资助款占哪一项的四分之一。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "a quarter of"
+      ],
+      "core_patterns": [
+        "a quarter of 后面紧跟的整体就是这个比例的分母。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-supply",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-supply-allocation-8143ffbaf7f5",
+      "stable_key": "crypto-blockchain-english-line-supply-allocation-8143ffbaf7f5",
+      "unit_id": "crypto-topics-supply",
+      "lesson_id": "crypto-read-supply-allocation",
+      "day": 3,
+      "order": 4,
+      "english": "The chart covers planned allocations, while the table tracks actual payments.",
+      "chinese": "图中列出计划分配的额度，表格里记录实际付款情况。",
+      "scene": "月报同时放了初始分配图和社区基金明细图，编辑要核对资助款占哪一项的四分之一。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "planned allocations"
+      ],
+      "core_patterns": [
+        "planned 提示这组数据描述计划，核对发放情况还要看支付记录。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-supply",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-supply-vesting-4e957bc924bc",
+      "stable_key": "crypto-blockchain-english-line-supply-vesting-4e957bc924bc",
+      "unit_id": "crypto-topics-supply",
+      "lesson_id": "crypto-read-supply-vesting",
+      "day": 4,
+      "order": 1,
+      "english": "The team's vesting schedule starts on April 1.",
+      "chinese": "团队份额的归属期从 4 月 1 日起算。",
+      "scene": "团队代币的时间表列出起算日、首批解锁日和后续批次，要据此写一段日历说明。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "vesting schedule"
+      ],
+      "core_patterns": [
+        "starts on 标明开始计时的日期，首次解锁时间要另看说明。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-supply",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-supply-vesting-0654262febcd",
+      "stable_key": "crypto-blockchain-english-line-supply-vesting-0654262febcd",
+      "unit_id": "crypto-topics-supply",
+      "lesson_id": "crypto-read-supply-vesting",
+      "day": 4,
+      "order": 2,
+      "english": "No team tokens unlock during the six-month cliff.",
+      "chinese": "在最初六个月的等待期内，团队代币都处于锁定状态。",
+      "scene": "团队代币的时间表列出起算日、首批解锁日和后续批次，要据此写一段日历说明。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "during the six-month cliff"
+      ],
+      "core_patterns": [
+        "during 说明整个时段内的情况，six-month 作定语时用单数。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-supply",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-supply-vesting-64c7d373ff5c",
+      "stable_key": "crypto-blockchain-english-line-supply-vesting-64c7d373ff5c",
+      "unit_id": "crypto-topics-supply",
+      "lesson_id": "crypto-read-supply-vesting",
+      "day": 4,
+      "order": 3,
+      "english": "The first 20% of the team's allocation unlocks on October 1.",
+      "chinese": "团队份额中的首批 20% 于 10 月 1 日解锁。",
+      "scene": "团队代币的时间表列出起算日、首批解锁日和后续批次，要据此写一段日历说明。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "the team's allocation"
+      ],
+      "core_patterns": [
+        "说明解锁比例时交代所属份额，以免误读为占总供应量的比例。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-supply",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-supply-vesting-6e9ee7d353f9",
+      "stable_key": "crypto-blockchain-english-line-supply-vesting-6e9ee7d353f9",
+      "unit_id": "crypto-topics-supply",
+      "lesson_id": "crypto-read-supply-vesting",
+      "day": 4,
+      "order": 4,
+      "english": "The rest vests in equal monthly installments over two years.",
+      "chinese": "剩余份额在两年内按月等额归属。",
+      "scene": "团队代币的时间表列出起算日、首批解锁日和后续批次，要据此写一段日历说明。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "in equal monthly installments"
+      ],
+      "core_patterns": [
+        "monthly 说明频率，over two years 说明持续时间。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-supply",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-supply-vesting-88efb94c616c",
+      "stable_key": "crypto-blockchain-english-line-supply-vesting-88efb94c616c",
+      "unit_id": "crypto-topics-supply",
+      "lesson_id": "crypto-read-supply-vesting",
+      "day": 4,
+      "order": 5,
+      "english": "Recipients can claim each batch once it unlocks.",
+      "chinese": "每批代币解锁后，领取人就可以申领该批代币。",
+      "scene": "团队代币的时间表列出起算日、首批解锁日和后续批次，要据此写一段日历说明。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "can claim"
+      ],
+      "core_patterns": [
+        "can claim 表示具备领取条件，是否已领取要看记录。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-supply",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-supply-issuance-7fb31f826b9d",
+      "stable_key": "crypto-blockchain-english-line-supply-issuance-7fb31f826b9d",
+      "unit_id": "crypto-topics-supply",
+      "lesson_id": "crypto-read-supply-issuance",
+      "day": 5,
+      "order": 1,
+      "english": "The network issued 50,000 new tokens as rewards in March.",
+      "chinese": "该网络在 3 月新发行了 5 万枚代币作为奖励。",
+      "scene": "月报记录了代币销毁，但总供应量仍上升，需要找到新增发行量和扣除销毁后的净变化。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "issued 50,000 new tokens"
+      ],
+      "core_patterns": [
+        "issued 和 new 一起说明这些奖励来自新增发行。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-supply",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-supply-issuance-05356d7318ca",
+      "stable_key": "crypto-blockchain-english-line-supply-issuance-05356d7318ca",
+      "unit_id": "crypto-topics-supply",
+      "lesson_id": "crypto-read-supply-issuance",
+      "day": 5,
+      "order": 2,
+      "english": "The March burn permanently removed 8,000 tokens from the supply.",
+      "chinese": "3 月的销毁从供应量中永久移除了 8000 枚代币。",
+      "scene": "月报记录了代币销毁，但总供应量仍上升，需要找到新增发行量和扣除销毁后的净变化。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "permanently removed"
+      ],
+      "core_patterns": [
+        "permanently 表明这批代币已永久移除，和暂时锁定有别。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-supply",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-supply-issuance-1e90eaf18542",
+      "stable_key": "crypto-blockchain-english-line-supply-issuance-1e90eaf18542",
+      "unit_id": "crypto-topics-supply",
+      "lesson_id": "crypto-read-supply-issuance",
+      "day": 5,
+      "order": 3,
+      "english": "The blue line shows gross issuance before any burns are deducted.",
+      "chinese": "蓝线显示扣除销毁量之前的发行总量。",
+      "scene": "月报记录了代币销毁，但总供应量仍上升，需要找到新增发行量和扣除销毁后的净变化。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "gross issuance"
+      ],
+      "core_patterns": [
+        "gross 表示尚未扣减，和净变化中的 net 对照阅读。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-supply",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-supply-issuance-ed3190b07843",
+      "stable_key": "crypto-blockchain-english-line-supply-issuance-ed3190b07843",
+      "unit_id": "crypto-topics-supply",
+      "lesson_id": "crypto-read-supply-issuance",
+      "day": 5,
+      "order": 4,
+      "english": "The last column shows the net change in total supply.",
+      "chinese": "最后一列显示总供应量的净变化。",
+      "scene": "月报记录了代币销毁，但总供应量仍上升，需要找到新增发行量和扣除销毁后的净变化。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "the net change in"
+      ],
+      "core_patterns": [
+        "用 in 指明发生变化的指标，数值可正可负。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-supply",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-supply-issuance-6ed7d457ed0e",
+      "stable_key": "crypto-blockchain-english-line-supply-issuance-6ed7d457ed0e",
+      "unit_id": "crypto-topics-supply",
+      "lesson_id": "crypto-read-supply-issuance",
+      "day": 5,
+      "order": 5,
+      "english": "The report lists pending burns separately from completed burns.",
+      "chinese": "报告把待执行和已完成的销毁分开列示。",
+      "scene": "月报记录了代币销毁，但总供应量仍上升，需要找到新增发行量和扣除销毁后的净变化。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "separately from"
+      ],
+      "core_patterns": [
+        "用 separately from 表示分列，核对数据时留意各栏状态。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-supply",
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "status": "draft"
+}

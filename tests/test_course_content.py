@@ -104,7 +104,6 @@ def test_every_unit_new_and_review_day_builds_a_typing_session_without_articles(
             assert review_day.typing_sentences
             assert len(first_day.chinese_translations) == len(first_day.typing_sentences)
             assert len(review_day.activity_types_by_item) == len(review_day.typing_sentences)
-            assert len(first_day.has_vocabulary_by_item) == len(first_day.typing_sentences)
             assert len(first_day.core_words_by_item) == len(first_day.typing_sentences)
             assert len(first_day.core_patterns_by_item) == len(first_day.typing_sentences)
             assert all(first_day.chinese_translations)

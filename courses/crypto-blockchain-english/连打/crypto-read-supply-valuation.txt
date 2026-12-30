@@ -1,0 +1,1 @@
+I checked why the two FDV figures differ. Both use the same reference price, but the dashboard uses maximum supply while the export uses total supply. Could you label the two columns accordingly?

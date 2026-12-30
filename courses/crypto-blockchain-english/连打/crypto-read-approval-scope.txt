@@ -1,0 +1,1 @@
+The wallet lists two tokens, but this approval applies only to the first one. The contract has used 45 of the 60 tokens allowed, so the remaining allowance is 15 tokens. The approval expires at noon on Friday.

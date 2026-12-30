@@ -1,38 +1,97 @@
 from __future__ import annotations
 
-from PySide6.QtCharts import QChart, QChartView, QBarCategoryAxis, QLineSeries, QValueAxis
-from PySide6.QtCore import Qt
-from PySide6.QtGui import QPainter
+from PySide6.QtCharts import QCategoryAxis, QChart, QChartView, QLineSeries, QValueAxis
+from PySide6.QtCore import QEvent, QMargins, QSize, Qt
+from PySide6.QtGui import QColor, QPainter
 from PySide6.QtWidgets import (
-    QComboBox,
     QFrame,
-    QGridLayout,
     QHBoxLayout,
     QLabel,
     QListWidget,
     QListWidgetItem,
+    QSizePolicy,
     QVBoxLayout,
     QWidget,
 )
 
+from english_typing_trainer.ui.controls import ChoiceBox
+from english_typing_trainer.ui.scrollable_page import ScrollablePage
 
-class StatisticsPage(QWidget):
+
+class _RangeCombo(ChoiceBox):
+    def wheelEvent(self, event) -> None:
+        # Scrolling down to the charts must not silently change the selected period.
+        event.ignore()
+
+
+class _TrendView(QChartView):
+    """Keep every observation, spacing the date labels for the visible plot."""
+
+    def __init__(self, chart: QChart) -> None:
+        super().__init__(chart)
+        self.setObjectName("Card")
+        self.dates: list[str] = []
+        # The last cross-year tick is centred over its data point.
+        chart.setMargins(QMargins(6, 8, 38, 8))
+        self.setRenderHint(QPainter.RenderHint.Antialiasing)
+
+    def set_empty(self, empty: bool) -> None:
+        self.setMinimumHeight(64 if empty else 244)
+        self.setSizePolicy(
+            QSizePolicy.Policy.Expanding,
+            QSizePolicy.Policy.Maximum if empty else QSizePolicy.Policy.Expanding,
+        )
+
+    def sizeHint(self) -> QSize:
+        # QGraphicsView normally suggests its previous scene size after a resize.
+        return QSize(460, self.minimumHeight())
+
+    def changeEvent(self, event) -> None:
+        super().changeEvent(event)
+        if event.type() in (QEvent.Type.PaletteChange, QEvent.Type.StyleChange):
+            self.update_chart_colors()
+
+    def update_chart_colors(self) -> None:
+        foreground = self.palette().windowText().color()
+        for series in self.chart().series():
+            series.setColor(QColor("#50c878" if foreground.lightness() > 128 else "#008453"))
+        grid = QColor(foreground)
+        grid.setAlpha(38)
+        self.chart().setTitleBrush(foreground)
+        for axis in self.chart().axes():
+            axis.setLabelsColor(foreground)
+            axis.setTitleBrush(foreground)
+            axis.setGridLineColor(grid)
+            axis.setLinePenColor(grid)
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self.update_date_labels()
+
+    def update_date_labels(self) -> None:
+        if not self.dates:
+            return
+        axis = self.chart().axes(Qt.Orientation.Horizontal)[0]
+        count = len(self.dates)
+        show_year = self.dates[0][:4] != self.dates[-1][:4]
+        label_width = 100 if show_year else 65
+        ticks = min(count, max(2, (self.width() - 140) // label_width))
+        indices = [round(i * (count - 1) / max(1, ticks - 1)) for i in range(ticks)]
+        labels = [self.dates[i] if show_year else self.dates[i][5:] for i in indices]
+        if axis.categoriesLabels() == labels:
+            return
+        for old in axis.categoriesLabels():
+            axis.remove(old)
+        axis.setStartValue(-1)
+        for label, index in zip(labels, indices):
+            axis.append(label, index)
+        axis.setRange(-0.5, count - 0.5)
+
+
+class StatisticsPage(ScrollablePage):
     def __init__(self, parent: QWidget | None = None) -> None:
-        super().__init__(parent)
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(24, 24, 24, 24)
-        layout.setSpacing(24)
-
-        title = QLabel("学习统计")
-        title.setProperty("role", "page-title")
-        subtitle = QLabel("把最近练习时长、速度和错误趋势放在一起查看。")
-        subtitle.setProperty("role", "subtitle")
-        layout.addWidget(title)
-        layout.addWidget(subtitle)
-
-        self.metrics_layout = QGridLayout()
-        self.metrics_layout.setHorizontalSpacing(16)
-        self.metrics_layout.setVerticalSpacing(16)
+        super().__init__("练习表现", "把最近练习时长、速度和错误趋势放在一起查看。", parent)
+        metrics = []
         self.metric_labels: dict[str, QLabel] = {}
         metric_specs = [
             ("today_practice_sessions", "今日练习"),
@@ -44,7 +103,7 @@ class StatisticsPage(QWidget):
             ("highest_effective_wpm", "最高有效 WPM"),
             ("due_vocabulary_words", "今日待复习"),
         ]
-        for index, (key, title_text) in enumerate(metric_specs):
+        for key, title_text in metric_specs:
             card = QFrame()
             card.setObjectName("MetricCard")
             card.setMinimumHeight(96)
@@ -59,38 +118,29 @@ class StatisticsPage(QWidget):
             card_layout.addWidget(title_label)
             card_layout.addWidget(value_label)
             self.metric_labels[key] = value_label
-            self.metrics_layout.addWidget(card, index // 5, index % 5)
-        layout.addLayout(self.metrics_layout)
+            metrics.append(card)
+        self.metrics_layout = self.card_grid(metrics, 200, (8, 4, 2))
 
-        range_card = QFrame()
-        range_card.setObjectName("Card")
-        range_row = QHBoxLayout(range_card)
-        range_row.setContentsMargins(16, 12, 16, 12)
-        self.trend_range = QComboBox()
+        self.trend_range = _RangeCombo()
         self.trend_range.addItem("最近 7 天", "7d")
         self.trend_range.addItem("最近 30 天", "30d")
         self.trend_range.addItem("最近 90 天", "90d")
         self.trend_range.addItem("全部", "all")
-        self.error_range = QComboBox()
+        self.error_range = _RangeCombo()
         self.error_range.addItem("最近 7 天", "7d")
         self.error_range.addItem("最近 30 天", "30d")
         self.error_range.addItem("全部", "all")
-        range_row.addWidget(QLabel("趋势范围"))
-        range_row.addWidget(self.trend_range)
-        range_row.addSpacing(16)
-        range_row.addWidget(QLabel("错误范围"))
-        range_row.addWidget(self.error_range)
-        range_row.addStretch(1)
-        layout.addWidget(range_card)
+        layout = self.content_layout
+        layout.addLayout(self._section_header("练习趋势", "趋势范围", self.trend_range))
 
         self.wpm_chart = self._build_chart("每日平均 WPM", "WPM")
         self.accuracy_chart = self._build_chart("每日平均正确率", "%")
         self.minutes_chart = self._build_chart("每日练习时长", "分钟")
-        layout.addWidget(self.wpm_chart["view"])
-        layout.addWidget(self.accuracy_chart["view"])
-        layout.addWidget(self.minutes_chart["view"])
+        views = [bundle["view"] for bundle in (self.wpm_chart, self.accuracy_chart, self.minutes_chart)]
+        self.card_grid(views, 460, (3,), stretch=3)
 
-        analysis_row = QHBoxLayout()
+        layout.addLayout(self._section_header("错误分析", "错误范围", self.error_range))
+        analysis_cards = []
         self.character_list = QListWidget()
         self.combination_list = QListWidget()
         self.word_list = QListWidget()
@@ -108,10 +158,25 @@ class StatisticsPage(QWidget):
             label = QLabel(title_text)
             label.setProperty("role", "page-title")
             label.setStyleSheet("font-size: 16px;")
+            widget.setMinimumHeight(146)
+            widget.setWordWrap(True)
+            widget.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+            widget.setSpacing(3)
             box.addWidget(label)
             box.addWidget(widget)
-            analysis_row.addWidget(card, stretch=1)
-        layout.addLayout(analysis_row, stretch=1)
+            analysis_cards.append(card)
+        self.card_grid(analysis_cards, 225, (4, 2), stretch=2)
+
+    @staticmethod
+    def _section_header(title: str, name: str, combo: ChoiceBox) -> QHBoxLayout:
+        row = QHBoxLayout()
+        heading = QLabel(title)
+        heading.setProperty("role", "section-title")
+        row.addWidget(heading)
+        row.addStretch()
+        combo.setAccessibleName(name)
+        row.addWidget(combo)
+        return row
 
     def populate_overview(self, overview: dict[str, object]) -> None:
         self._set_metric("today_practice_sessions", f"{overview['today_practice_sessions']} 次")
@@ -160,47 +225,60 @@ class StatisticsPage(QWidget):
     def _build_chart(self, title: str, axis_title: str) -> dict[str, object]:
         chart = QChart()
         chart.setTitle(title)
+        font = chart.titleFont()
+        font.setPixelSize(15)
+        font.setBold(True)
+        chart.setTitleFont(font)
         chart.legend().hide()
         chart.setBackgroundVisible(False)
         chart.setPlotAreaBackgroundVisible(False)
-        view = QChartView(chart)
-        view.setMinimumHeight(240)
-        view.setRenderHint(QPainter.RenderHint.Antialiasing)
-        return {"chart": chart, "view": view, "axis_title": axis_title}
+        view = _TrendView(chart)
+        view.set_empty(True)
+        return {"chart": chart, "view": view, "axis_title": axis_title, "title": title}
 
     def _update_chart(self, chart_bundle: dict[str, object], rows: list[dict[str, object]], key: str, *, decimals: int) -> None:
         chart: QChart = chart_bundle["chart"]
+        view: _TrendView = chart_bundle["view"]
+        view.dates = []
         chart.removeAllSeries()
         for axis in chart.axes():
+            axis.setVisible(False)
             chart.removeAxis(axis)
+            axis.deleteLater()
 
-        meaningful = [row for row in rows if (row.get(key, 0.0) or 0.0) > 0]
+        meaningful = any((row.get(key, 0.0) or 0.0) > 0 for row in rows)
+        view.set_empty(not meaningful)
         if not meaningful:
-            chart.setTitle(f"{chart.title()}（暂无数据）")
+            chart.setTitle(f"{chart_bundle['title']}（暂无数据）")
+            view.update_chart_colors()
             return
 
-        base_title = chart.title().split("（", 1)[0]
-        chart.setTitle(base_title)
+        chart.setTitle(chart_bundle["title"])
         series = QLineSeries()
-        categories: list[str] = []
+        series.setPointsVisible(len(rows) == 1)
         max_value = 0.0
         for index, row in enumerate(rows):
             value = float(row.get(key, 0.0) or 0.0)
-            label = str(row["date"])[5:]
-            categories.append(label)
             series.append(index, value)
             max_value = max(max_value, value)
         chart.addSeries(series)
 
-        axis_x = QBarCategoryAxis()
-        axis_x.append(categories)
+        axis_x = QCategoryAxis()
+        axis_x.setLabelsPosition(QCategoryAxis.AxisLabelsPosition.AxisLabelsPositionOnValue)
+        axis_x.setTruncateLabels(False)
+        font = axis_x.labelsFont()
+        font.setPixelSize(12)
+        axis_x.setLabelsFont(font)
         axis_y = QValueAxis()
         axis_y.setTitleText(str(chart_bundle["axis_title"]))
         axis_y.setLabelFormat(f"%.{decimals}f")
-        axis_y.setRange(0.0, max_value * 1.15 if max_value > 0 else 1.0)
+        axis_y.setRange(0.0, 100.0 if key == "average_accuracy" else max_value * 1.15)
         axis_y.setTickCount(5)
 
         chart.addAxis(axis_x, Qt.AlignmentFlag.AlignBottom)
         chart.addAxis(axis_y, Qt.AlignmentFlag.AlignLeft)
         series.attachAxis(axis_x)
         series.attachAxis(axis_y)
+        view.dates = [str(row["date"]) for row in rows]
+        view.update_date_labels()
+        view.update_chart_colors()

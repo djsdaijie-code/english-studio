@@ -1,0 +1,1 @@
+Several accounts share this deposit address. The address alone is not enough. A destination tag is required to identify the right account. The personal note is optional.

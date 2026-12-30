@@ -1,0 +1,1 @@
+Compare the two delivery options in a table. Show the cost and delivery time for each one. Below the table, use bullet points to explain how to choose an option.

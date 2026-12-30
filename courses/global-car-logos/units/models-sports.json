@@ -1,0 +1,930 @@
+{
+  "specification_version": "1.1",
+  "unit_id": "car-models-sports",
+  "stable_key": "global-car-logos-unit-sports",
+  "course_id": "global-car-logos",
+  "level_id": "car-stage-europe",
+  "order": 17,
+  "title": "保时捷、法拉利、兰博基尼与玛莎拉蒂",
+  "description": "分辨品牌、跑车和其他车身类型。",
+  "difficulty": "elementary",
+  "estimated_days": 5,
+  "learning_goals": [
+    "分辨品牌、跑车和其他车身类型。",
+    "读英文资料，能区分已知事实和仍需核对的信息。"
+  ],
+  "core_vocabulary": [
+    "model family",
+    "label each version separately",
+    "check available stock",
+    "a two-seater",
+    "a four-door car",
+    "a separate line",
+    "on display",
+    "the model name",
+    "available to order",
+    "an earlier model",
+    "a sports sedan",
+    "body style"
+  ],
+  "core_patterns": [
+    "Which brand makes ...?",
+    "What does ... mean here?",
+    "Does the listing say ...?"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 4,
+    "unit_days": 5,
+    "review_day": 5,
+    "assessment_day": 5
+  },
+  "lessons": [
+    {
+      "lesson_id": "car-day-porsche-model-families",
+      "stable_key": "global-car-logos-lesson-porsche-model-families",
+      "unit_id": "car-models-sports",
+      "day": 1,
+      "order": 1,
+      "title": "读懂保时捷的车系名和版本名",
+      "lesson_type": "new_content",
+      "description": "你在整理车展照片。两张标签都以 911 开头，另一张写着 718。先分清车系和版本，再读官网对订购状态的提示。　911 保时捷 911 · 718 保时捷 718 · Taycan · Panamera · Macan · Cayenne 卡宴",
+      "learning_goals": [
+        "回想 5 分钟　车系、给各版本分别标注用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　把车名换成 Taycan，用一句话介绍它的动力类型。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-porsche-model-families-23986ee286a1",
+        "car-line-porsche-model-families-988120a8d4bf",
+        "car-line-porsche-model-families-1d9996de5a39",
+        "car-line-porsche-model-families-328411f95294"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-porsche-model-families-23986ee286a1",
+            "car-line-porsche-model-families-988120a8d4bf",
+            "car-line-porsche-model-families-1d9996de5a39",
+            "car-line-porsche-model-families-328411f95294"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-porsche-model-families-23986ee286a1",
+            "car-line-porsche-model-families-988120a8d4bf",
+            "car-line-porsche-model-families-1d9996de5a39",
+            "car-line-porsche-model-families-328411f95294"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-ferrari-doors-and-seats",
+      "stable_key": "global-car-logos-lesson-ferrari-doors-and-seats",
+      "unit_id": "car-models-sports",
+      "day": 2,
+      "order": 2,
+      "title": "看法拉利展签，分清座位数和车门数",
+      "lesson_type": "new_content",
+      "description": "朋友给你看一张只写了座位数的英文展签。你要从法拉利的全球车型资料里找到四门四座的那一款，并说清还需要核对什么。　296 GTB 法拉利 296 GTB · Purosangue · Roma Spider · 12Cilindri 法拉利 12Cilindri · F80 法拉利 F80",
+      "learning_goals": [
+        "回想 5 分钟　一辆双座车、一辆四门车用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　把问题从车门数换成座位数。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-ferrari-doors-and-seats-06f91cc3f1be",
+        "car-line-ferrari-doors-and-seats-4d535c69ce05",
+        "car-line-ferrari-doors-and-seats-948c05aa05f4",
+        "car-line-ferrari-doors-and-seats-37b75d0a5da9"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-ferrari-doors-and-seats-06f91cc3f1be",
+            "car-line-ferrari-doors-and-seats-4d535c69ce05",
+            "car-line-ferrari-doors-and-seats-948c05aa05f4",
+            "car-line-ferrari-doors-and-seats-37b75d0a5da9"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-ferrari-doors-and-seats-06f91cc3f1be",
+            "car-line-ferrari-doors-and-seats-4d535c69ce05",
+            "car-line-ferrari-doors-and-seats-948c05aa05f4",
+            "car-line-ferrari-doors-and-seats-37b75d0a5da9"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-lamborghini-show-lineup",
+      "stable_key": "global-car-logos-lesson-lamborghini-show-lineup",
+      "unit_id": "car-models-sports",
+      "day": 3,
+      "order": 3,
+      "title": "读上海活动报道，找出三辆展车",
+      "lesson_type": "new_content",
+      "description": "你在给一组兰博基尼上海活动照片写说明。展车名单、车系名和版本后缀分别表示什么？一篇活动报道能不能证明今天还能订车？　Revuelto · Temerario · Urus · Aventador · Huracán",
+      "learning_goals": [
+        "回想 5 分钟　正在展出、车型名称用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　你只想确认照片中 SUV 的具体版本。问它是不是 Urus SE。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-lamborghini-show-lineup-19d016dcce05",
+        "car-line-lamborghini-show-lineup-60a786c97a7c",
+        "car-line-lamborghini-show-lineup-ad9cda066904",
+        "car-line-lamborghini-show-lineup-773c32f4acde"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-lamborghini-show-lineup-19d016dcce05",
+            "car-line-lamborghini-show-lineup-60a786c97a7c",
+            "car-line-lamborghini-show-lineup-ad9cda066904",
+            "car-line-lamborghini-show-lineup-773c32f4acde"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-lamborghini-show-lineup-19d016dcce05",
+            "car-line-lamborghini-show-lineup-60a786c97a7c",
+            "car-line-lamborghini-show-lineup-ad9cda066904",
+            "car-line-lamborghini-show-lineup-773c32f4acde"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-maserati-same-name",
+      "stable_key": "global-car-logos-lesson-maserati-same-name",
+      "unit_id": "car-models-sports",
+      "day": 4,
+      "order": 4,
+      "title": "两辆吉博力，同名为什么车身不同",
+      "lesson_type": "new_content",
+      "description": "一张旧照片里的 Ghibli 是双门车，中文车型页上却写着吉博力轿车。读懂年代和车身说明，就能判断两张图片是否都标对了。　Ghibli 吉博力 · Quattroporte 总裁 · Grecale 格雷嘉 · Levante 莱万特 · GranTurismo · GranCabrio",
+      "learning_goals": [
+        "回想 5 分钟　较早的车型、运动轿车用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　把介绍重点从吉博力换成总裁，说明它是豪华轿车。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-maserati-same-name-8a70b4fe52d3",
+        "car-line-maserati-same-name-9d018746c8e4",
+        "car-line-maserati-same-name-e3c94156ee1b",
+        "car-line-maserati-same-name-642a4adf3855"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-maserati-same-name-8a70b4fe52d3",
+            "car-line-maserati-same-name-9d018746c8e4",
+            "car-line-maserati-same-name-e3c94156ee1b",
+            "car-line-maserati-same-name-642a4adf3855"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-maserati-same-name-8a70b4fe52d3",
+            "car-line-maserati-same-name-9d018746c8e4",
+            "car-line-maserati-same-name-e3c94156ee1b",
+            "car-line-maserati-same-name-642a4adf3855"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-review-sports",
+      "stable_key": "global-car-logos-recap-sports",
+      "unit_id": "car-models-sports",
+      "day": 5,
+      "order": 5,
+      "title": "综合复习 · crest / display card",
+      "lesson_type": "review",
+      "description": "分辨品牌、跑车和其他车身类型。 复习原句后，练一整段新任务。",
+      "learning_goals": [
+        "用 5 分钟回想 盾徽、展签、识别 的英文。",
+        "花 10 分钟读懂原句和车名，10 分钟练变体与整段跟打。",
+        "余下 5 分钟不看参考，读新资料并写出下一步。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "car-line-porsche-model-families-23986ee286a1",
+        "car-line-ferrari-doors-and-seats-06f91cc3f1be",
+        "car-line-lamborghini-show-lineup-19d016dcce05",
+        "car-line-maserati-same-name-8a70b4fe52d3"
+      ],
+      "activities": [
+        {
+          "activity_type": "reinforcement",
+          "sentence_ids": [
+            "car-line-porsche-model-families-23986ee286a1",
+            "car-line-ferrari-doors-and-seats-06f91cc3f1be",
+            "car-line-lamborghini-show-lineup-19d016dcce05",
+            "car-line-maserati-same-name-8a70b4fe52d3"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-porsche-model-families-23986ee286a1",
+            "car-line-ferrari-doors-and-seats-06f91cc3f1be",
+            "car-line-lamborghini-show-lineup-19d016dcce05",
+            "car-line-maserati-same-name-8a70b4fe52d3"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "car-line-porsche-model-families-23986ee286a1",
+      "stable_key": "global-car-logos-model-porsche-model-families-23986ee286a1",
+      "unit_id": "car-models-sports",
+      "lesson_id": "car-day-porsche-model-families",
+      "day": 1,
+      "order": 1,
+      "english": "The Porsche 911 is a two-door sports car.",
+      "chinese": "保时捷 911 是一款双门跑车。",
+      "scene": "你在整理车展照片。两张标签都以 911 开头，另一张写着 718。先分清车系和版本，再读官网对订购状态的提示。",
+      "difficulty": "elementary",
+      "core_words": [
+        "two-door sports car"
+      ],
+      "core_patterns": [
+        "介绍车身时，two-door 置于名词前，用连字符连接。",
+        "保时捷的盾徽中央有一匹跃马，灵感来自斯图加特市徽。鹿角图案取自符腾堡－霍恩佐伦地区的盾徽。1952 年，这枚徽标首次用在保时捷汽车上。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "two-door sports car"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-sports",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/porsche.svg",
+        "alt_text": "Porsche 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.porsche.com",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-porsche-model-families-988120a8d4bf",
+      "stable_key": "global-car-logos-model-porsche-model-families-988120a8d4bf",
+      "unit_id": "car-models-sports",
+      "lesson_id": "car-day-porsche-model-families",
+      "day": 1,
+      "order": 2,
+      "english": "The Porsche 911 Carrera T belongs to the same model family.",
+      "chinese": "保时捷 911 Carrera T 也属于这个车系。",
+      "scene": "你在整理车展照片。两张标签都以 911 开头，另一张写着 718。先分清车系和版本，再读官网对订购状态的提示。",
+      "difficulty": "elementary",
+      "core_words": [
+        "the same model family"
+      ],
+      "core_patterns": [
+        "对照前一句，确认更长的名字仍指向 911 车系。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "the same model family"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-sports",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-porsche-model-families-1d9996de5a39",
+      "stable_key": "global-car-logos-model-porsche-model-families-1d9996de5a39",
+      "unit_id": "car-models-sports",
+      "lesson_id": "car-day-porsche-model-families",
+      "day": 1,
+      "order": 3,
+      "english": "Both the Macan and the Cayenne are Porsche SUVs.",
+      "chinese": "Macan 和卡宴都是保时捷的 SUV。",
+      "scene": "你在整理车展照片。两张标签都以 911 开头，另一张写着 718。先分清车系和版本，再读官网对订购状态的提示。",
+      "difficulty": "elementary",
+      "core_words": [
+        "Both the Macan and the Cayenne"
+      ],
+      "core_patterns": [
+        "both ... and ... 把同一类别的两款车放在一起说。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "Both the Macan and the Cayenne"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-sports",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-porsche-model-families-328411f95294",
+      "stable_key": "global-car-logos-model-porsche-model-families-328411f95294",
+      "unit_id": "car-models-sports",
+      "lesson_id": "car-day-porsche-model-families",
+      "day": 1,
+      "order": 4,
+      "english": "The Porsche China website says the 718 is currently unavailable to order.",
+      "chinese": "保时捷中国官网显示 718 目前暂时无法订购。",
+      "scene": "你在整理车展照片。两张标签都以 911 开头，另一张写着 718。先分清车系和版本，再读官网对订购状态的提示。",
+      "difficulty": "elementary",
+      "core_words": [
+        "unavailable to order"
+      ],
+      "core_patterns": [
+        "读订购提示时，注意这是页面所述的状态，不能自动推断为全面停产。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "unavailable to order"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-sports",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-ferrari-doors-and-seats-06f91cc3f1be",
+      "stable_key": "global-car-logos-model-ferrari-doors-and-seats-06f91cc3f1be",
+      "unit_id": "car-models-sports",
+      "lesson_id": "car-day-ferrari-doors-and-seats",
+      "day": 2,
+      "order": 1,
+      "english": "The Ferrari 296 GTB seats two people.",
+      "chinese": "法拉利 296 GTB 可以坐两个人。",
+      "scene": "朋友给你看一张只写了座位数的英文展签。你要从法拉利的全球车型资料里找到四门四座的那一款，并说清还需要核对什么。",
+      "difficulty": "elementary",
+      "core_words": [
+        "seats two people"
+      ],
+      "core_patterns": [
+        "seats 在这里是动词，说明能坐几个人。",
+        "法拉利的跃马图案与意大利飞行员 Francesco Baracca 使用的标志有关。恩佐·法拉利回忆，巴拉卡的母亲把跃马图案赠给他，祝他好运。保时捷盾徽中的马另有来历。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "seats two people"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-sports",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/ferrari.svg",
+        "alt_text": "Ferrari 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.ferrari.com",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-ferrari-doors-and-seats-4d535c69ce05",
+      "stable_key": "global-car-logos-model-ferrari-doors-and-seats-4d535c69ce05",
+      "unit_id": "car-models-sports",
+      "lesson_id": "car-day-ferrari-doors-and-seats",
+      "day": 2,
+      "order": 2,
+      "english": "The Ferrari Purosangue has four doors and four seats.",
+      "chinese": "法拉利 Purosangue 有四扇车门和四个座位。",
+      "scene": "朋友给你看一张只写了座位数的英文展签。你要从法拉利的全球车型资料里找到四门四座的那一款，并说清还需要核对什么。",
+      "difficulty": "elementary",
+      "core_words": [
+        "four doors and four seats"
+      ],
+      "core_patterns": [
+        "doors 与 seats 分别表示车门和座位。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "four doors and four seats"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-sports",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-ferrari-doors-and-seats-948c05aa05f4",
+      "stable_key": "global-car-logos-model-ferrari-doors-and-seats-948c05aa05f4",
+      "unit_id": "car-models-sports",
+      "lesson_id": "car-day-ferrari-doors-and-seats",
+      "day": 2,
+      "order": 3,
+      "english": "Does the display card give the number of doors?",
+      "chinese": "展签写了车门数吗？",
+      "scene": "朋友给你看一张只写了座位数的英文展签。你要从法拉利的全球车型资料里找到四门四座的那一款，并说清还需要核对什么。",
+      "difficulty": "elementary",
+      "core_words": [
+        "the number of doors"
+      ],
+      "core_patterns": [
+        "只看到座位数时，单独追问车门数。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "the number of doors"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-sports",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-ferrari-doors-and-seats-37b75d0a5da9",
+      "stable_key": "global-car-logos-model-ferrari-doors-and-seats-37b75d0a5da9",
+      "unit_id": "car-models-sports",
+      "lesson_id": "car-day-ferrari-doors-and-seats",
+      "day": 2,
+      "order": 4,
+      "english": "Please keep the full name, including the word Spider.",
+      "chinese": "请保留全名，包括 Spider 这个词。",
+      "scene": "朋友给你看一张只写了座位数的英文展签。你要从法拉利的全球车型资料里找到四门四座的那一款，并说清还需要核对什么。",
+      "difficulty": "elementary",
+      "core_words": [
+        "including the word Spider"
+      ],
+      "core_patterns": [
+        "核对 Roma Spider 等车型时，不要漏掉名字后半部分。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "including the word Spider"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-sports",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-lamborghini-show-lineup-19d016dcce05",
+      "stable_key": "global-car-logos-model-lamborghini-show-lineup-19d016dcce05",
+      "unit_id": "car-models-sports",
+      "lesson_id": "car-day-lamborghini-show-lineup",
+      "day": 3,
+      "order": 1,
+      "english": "Lamborghini showed three hybrid models at the event in Shanghai.",
+      "chinese": "兰博基尼在这场上海活动中展示了三款混合动力车型。",
+      "scene": "你在给一组兰博基尼上海活动照片写说明。展车名单、车系名和版本后缀分别表示什么？一篇活动报道能不能证明今天还能订车？",
+      "difficulty": "elementary",
+      "core_words": [
+        "at the event in Shanghai"
+      ],
+      "core_patterns": [
+        "读活动报道时，先看时间、地点和展品范围。",
+        "1963 年，创始人费鲁吉欧·兰博基尼委托 Paolo Rambaldi 设计标志。厂商把公牛形象追溯到创始人的金牛座，以及他常用来形容自己像公牛一样强壮的方言说法。后来的徽标多次调整了颜色与细节。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "at the event in Shanghai"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-sports",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/lamborghini.svg",
+        "alt_text": "Lamborghini 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.lamborghini.com",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-lamborghini-show-lineup-60a786c97a7c",
+      "stable_key": "global-car-logos-model-lamborghini-show-lineup-60a786c97a7c",
+      "unit_id": "car-models-sports",
+      "lesson_id": "car-day-lamborghini-show-lineup",
+      "day": 3,
+      "order": 2,
+      "english": "The lineup included the Revuelto and the Temerario.",
+      "chinese": "展车中包括 Revuelto 和 Temerario。",
+      "scene": "你在给一组兰博基尼上海活动照片写说明。展车名单、车系名和版本后缀分别表示什么？一篇活动报道能不能证明今天还能订车？",
+      "difficulty": "elementary",
+      "core_words": [
+        "The lineup included"
+      ],
+      "core_patterns": [
+        "included 说明名单中有这些车，可能还有其他车型。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "The lineup included"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-sports",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-lamborghini-show-lineup-ad9cda066904",
+      "stable_key": "global-car-logos-model-lamborghini-show-lineup-ad9cda066904",
+      "unit_id": "car-models-sports",
+      "lesson_id": "car-day-lamborghini-show-lineup",
+      "day": 3,
+      "order": 3,
+      "english": "The third car was a Lamborghini Urus SE.",
+      "chinese": "第三辆车是兰博基尼 Urus SE。",
+      "scene": "你在给一组兰博基尼上海活动照片写说明。展车名单、车系名和版本后缀分别表示什么？一篇活动报道能不能证明今天还能订车？",
+      "difficulty": "elementary",
+      "core_words": [
+        "a Lamborghini Urus SE"
+      ],
+      "core_patterns": [
+        "Urus 是车系名，SE 标出这里介绍的具体版本。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "a Lamborghini Urus SE"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-sports",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-lamborghini-show-lineup-773c32f4acde",
+      "stable_key": "global-car-logos-model-lamborghini-show-lineup-773c32f4acde",
+      "unit_id": "car-models-sports",
+      "lesson_id": "car-day-lamborghini-show-lineup",
+      "day": 3,
+      "order": 4,
+      "english": "The Urus SE is a plug-in hybrid SUV.",
+      "chinese": "Urus SE 是一款插电式混合动力 SUV。",
+      "scene": "你在给一组兰博基尼上海活动照片写说明。展车名单、车系名和版本后缀分别表示什么？一篇活动报道能不能证明今天还能订车？",
+      "difficulty": "elementary",
+      "core_words": [
+        "a plug-in hybrid SUV"
+      ],
+      "core_patterns": [
+        "用 plug-in hybrid 进一步说明动力形式。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "a plug-in hybrid SUV"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-sports",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-maserati-same-name-8a70b4fe52d3",
+      "stable_key": "global-car-logos-model-maserati-same-name-8a70b4fe52d3",
+      "unit_id": "car-models-sports",
+      "lesson_id": "car-day-maserati-same-name",
+      "day": 4,
+      "order": 1,
+      "english": "These two photos show cars with the same name.",
+      "chinese": "这两张照片里的车同名。",
+      "scene": "一张旧照片里的 Ghibli 是双门车，中文车型页上却写着吉博力轿车。读懂年代和车身说明，就能判断两张图片是否都标对了。",
+      "difficulty": "elementary",
+      "core_words": [
+        "with the same name"
+      ],
+      "core_patterns": [
+        "先说两辆车的共同点，再比较年代。",
+        "玛莎拉蒂家族的 Mario 设计了三叉戟标志。灵感来自意大利博洛尼亚市中心的海神喷泉。英文 trident 指海神手中的三叉戟。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "with the same name"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-sports",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/maserati.svg",
+        "alt_text": "Maserati 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.stellantis.com/en/brands/maserati",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-maserati-same-name-9d018746c8e4",
+      "stable_key": "global-car-logos-model-maserati-same-name-9d018746c8e4",
+      "unit_id": "car-models-sports",
+      "lesson_id": "car-day-maserati-same-name",
+      "day": 4,
+      "order": 2,
+      "english": "Maserati showed a two-door Ghibli in 1966.",
+      "chinese": "玛莎拉蒂在 1966 年展出了一款双门 Ghibli。",
+      "scene": "一张旧照片里的 Ghibli 是双门车，中文车型页上却写着吉博力轿车。读懂年代和车身说明，就能判断两张图片是否都标对了。",
+      "difficulty": "elementary",
+      "core_words": [
+        "a two-door Ghibli"
+      ],
+      "core_patterns": [
+        "two-door 说明车门数量。showed 只说展出，不代表同年开售。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "a two-door Ghibli"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-sports",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-maserati-same-name-e3c94156ee1b",
+      "stable_key": "global-car-logos-model-maserati-same-name-e3c94156ee1b",
+      "unit_id": "car-models-sports",
+      "lesson_id": "car-day-maserati-same-name",
+      "day": 4,
+      "order": 3,
+      "english": "In 2013, Maserati used the Ghibli name for a sports sedan.",
+      "chinese": "2013 年，玛莎拉蒂把 Ghibli 这个名字用在一款运动轿车上。",
+      "scene": "一张旧照片里的 Ghibli 是双门车，中文车型页上却写着吉博力轿车。读懂年代和车身说明，就能判断两张图片是否都标对了。",
+      "difficulty": "elementary",
+      "core_words": [
+        "a sports sedan"
+      ],
+      "core_patterns": [
+        "这里的 sedan 是轿车。不要只看 sports 就译成跑车。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "a sports sedan"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-sports",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-maserati-same-name-642a4adf3855",
+      "stable_key": "global-car-logos-model-maserati-same-name-642a4adf3855",
+      "unit_id": "car-models-sports",
+      "lesson_id": "car-day-maserati-same-name",
+      "day": 4,
+      "order": 4,
+      "english": "The Grecale and the Levante are both Maserati SUVs.",
+      "chinese": "格雷嘉和莱万特都是玛莎拉蒂的 SUV。",
+      "scene": "一张旧照片里的 Ghibli 是双门车，中文车型页上却写着吉博力轿车。读懂年代和车身说明，就能判断两张图片是否都标对了。",
+      "difficulty": "elementary",
+      "core_words": [
+        "are both Maserati SUVs"
+      ],
+      "core_patterns": [
+        "用 both 表示这两个名字对应的车属于同一类别。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "are both Maserati SUVs"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-sports",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "content_version": "0.1.0",
+  "status": "draft"
+}

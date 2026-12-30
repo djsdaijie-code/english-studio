@@ -1,0 +1,1 @@
+The status page shows that validators are still checking new blocks. The oracle is also sending regular price updates. The delay only affects messages that the bridge carries from the main network to Layer 2.

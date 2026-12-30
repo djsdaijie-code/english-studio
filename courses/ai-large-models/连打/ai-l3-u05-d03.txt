@@ -1,0 +1,1 @@
+Compare the two schedules and list the changes. Put the event names and dates from both versions into a table. Mark any event that appears in only one file. Export the final table as a CSV file.

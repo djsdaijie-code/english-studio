@@ -21,7 +21,9 @@ class PracticeService:
         self._articles = ArticleRepository(database.connect)
         self._practice = PracticeRepository(database.connect)
 
-    def load_practice_material(self, article_id: int, mode: str = "resume") -> PracticeMaterial:
+    def load_practice_material(
+        self, article_id: int, mode: str = "resume", *, sentence_mode: bool = False,
+    ) -> PracticeMaterial:
         article = self._articles.get_article(article_id, include_deleted=False)
         if article is None:
             raise ValueError("未找到文章。")
@@ -31,7 +33,12 @@ class PracticeService:
         completed_section_count = article.completed_section_count if mode == "resume" else 0
 
         section = self._articles.get_active_section_by_index(article_id, section_index)
-        if section is not None and character_index >= len(section.text):
+        if section is not None and (
+            character_index >= len(section.text)
+            or (sentence_mode and character_index > 0 and not section.text[character_index:].strip())
+        ):
+            # Continuous mode can stop just before a trailing separator. In
+            # sentence mode there is no prompt left for that whitespace.
             # The last sentence may have been saved while its translation was open.
             # Continue at the next section, or start a new round at the end of the article.
             section = (
@@ -157,6 +164,9 @@ class PracticeService:
             active_seconds=snapshot.elapsed_active_seconds,
         )
         timing = session.timing_breakdown
+        practice_type = material.practice_type
+        if material.speed_mode == "chinese":
+            practice_type = "saved_sentence_chinese" if practice_type == "saved_sentence" else "chinese_article"
         return PracticeSessionRecord(
             article_id=material.article_id,
             section_id=material.section_id,
@@ -173,7 +183,7 @@ class PracticeService:
             accuracy=snapshot.accuracy,
             completion_rate=1.0 if completed else completion_rate,
             completed=completed,
-            practice_type="chinese_article" if material.speed_mode == "chinese" else material.practice_type,
+            practice_type=practice_type,
             longest_correct_streak=snapshot.best_streak,
             average_wpm=(
                 snapshot.wpm

@@ -1,0 +1,1 @@
+I checked the message from L2 to L1. The tracker estimated a wait of ten minutes, but the status changed to Delivered after eight. I used the actual arrival time in our report.

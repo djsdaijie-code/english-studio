@@ -1,0 +1,715 @@
+{
+  "specification_version": "1.1",
+  "unit_id": "car-models-german",
+  "stable_key": "global-car-logos-unit-german",
+  "course_id": "global-car-logos",
+  "level_id": "car-stage-west",
+  "order": 12,
+  "title": "宝马、奔驰与奥迪",
+  "description": "分清车系级别、轴距和版本后缀。",
+  "difficulty": "elementary",
+  "estimated_days": 4,
+  "learning_goals": [
+    "分清车系级别、轴距和版本后缀。",
+    "读英文资料，能区分已知事实和仍需核对的信息。"
+  ],
+  "core_vocabulary": [
+    "a car listing",
+    "a long wheelbase",
+    "the second listing",
+    "rent a sedan",
+    "listed under SUVs",
+    "the exact model shown",
+    "in the brochure",
+    "a longer wheelbase",
+    "the final letter"
+  ],
+  "core_patterns": [
+    "Which brand makes ...?",
+    "What does ... mean here?",
+    "Does the listing say ...?"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 4,
+    "unit_days": 4,
+    "review_day": 4,
+    "assessment_day": 4
+  },
+  "lessons": [
+    {
+      "lesson_id": "car-day-bmw-series-wheelbase",
+      "stable_key": "global-car-logos-lesson-bmw-series-wheelbase",
+      "unit_id": "car-models-german",
+      "day": 1,
+      "order": 1,
+      "title": "宝马 3 系和 5 系，谁写明了长轴距",
+      "lesson_type": "new_content",
+      "description": "朋友发来两条英文车源。你要先认出车系，再看哪条明确写了轴距版本。　3 Series 宝马 3 系 · 5 Series 宝马 5 系 · 7 Series 宝马 7 系 · X3 宝马 X3 · X5 宝马 X5",
+      "learning_goals": [
+        "回想 5 分钟　一条车源信息、长轴距用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　换成宝马 X3，问车源有没有提到轴距。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-bmw-series-wheelbase-1225cb95a028",
+        "car-line-bmw-series-wheelbase-1ca1aab7ced6",
+        "car-line-bmw-series-wheelbase-19d156fd48c4",
+        "car-line-bmw-series-wheelbase-ec9fbebef90e"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-bmw-series-wheelbase-1225cb95a028",
+            "car-line-bmw-series-wheelbase-1ca1aab7ced6",
+            "car-line-bmw-series-wheelbase-19d156fd48c4",
+            "car-line-bmw-series-wheelbase-ec9fbebef90e"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-bmw-series-wheelbase-1225cb95a028",
+            "car-line-bmw-series-wheelbase-1ca1aab7ced6",
+            "car-line-bmw-series-wheelbase-19d156fd48c4",
+            "car-line-bmw-series-wheelbase-ec9fbebef90e"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-mercedes-benz-class-body",
+      "stable_key": "global-car-logos-lesson-mercedes-benz-class-body",
+      "unit_id": "car-models-german",
+      "day": 2,
+      "order": 2,
+      "title": "奔驰 C 级、E 级与 GLC，分清车系和车身",
+      "lesson_type": "new_content",
+      "description": "租车行的英文表格把车系与车身类别写在一起。你要找一辆轿车，还要确认能否拿到指定车型。　C-Class 奔驰 C 级 · E-Class 奔驰 E 级 · S-Class 奔驰 S 级 · GLC 奔驰 GLC · GLE 奔驰 GLE · G-Class 奔驰 G 级",
+      "learning_goals": [
+        "回想 5 分钟　租一辆轿车、列在 SUV 类别下用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　你想租的是 SUV。询问能否指定奔驰 GLE。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-mercedes-benz-class-body-4c40d080885c",
+        "car-line-mercedes-benz-class-body-93860797aaf7",
+        "car-line-mercedes-benz-class-body-b3ae4523c341",
+        "car-line-mercedes-benz-class-body-3e4607fe012d"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-mercedes-benz-class-body-4c40d080885c",
+            "car-line-mercedes-benz-class-body-93860797aaf7",
+            "car-line-mercedes-benz-class-body-b3ae4523c341",
+            "car-line-mercedes-benz-class-body-3e4607fe012d"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-mercedes-benz-class-body-4c40d080885c",
+            "car-line-mercedes-benz-class-body-93860797aaf7",
+            "car-line-mercedes-benz-class-body-b3ae4523c341",
+            "car-line-mercedes-benz-class-body-3e4607fe012d"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-audi-suffix-market",
+      "stable_key": "global-car-logos-lesson-audi-suffix-market",
+      "unit_id": "car-models-german",
+      "day": 3,
+      "order": 3,
+      "title": "奥迪 A4L、A6L、Q5L，读准末尾的 L",
+      "lesson_type": "new_content",
+      "description": "把中国车型资料整理成英文展签时，发现一张卡片少写了一个字母。用原始资料核对完整名称。　A4L 奥迪 A4L · A6L 奥迪 A6L · Q5L 奥迪 Q5L · Q3 奥迪 Q3 · Q7 奥迪 Q7 · A3 奥迪 A3",
+      "learning_goals": [
+        "回想 5 分钟　在手册中、更长的轴距用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　改成只核对 Q5L 展签，提醒同事不要漏掉末尾的 L。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-audi-suffix-market-28892108853a",
+        "car-line-audi-suffix-market-9411b944abf7",
+        "car-line-audi-suffix-market-726f802fe706",
+        "car-line-audi-suffix-market-19d516065adb"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-audi-suffix-market-28892108853a",
+            "car-line-audi-suffix-market-9411b944abf7",
+            "car-line-audi-suffix-market-726f802fe706",
+            "car-line-audi-suffix-market-19d516065adb"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-audi-suffix-market-28892108853a",
+            "car-line-audi-suffix-market-9411b944abf7",
+            "car-line-audi-suffix-market-726f802fe706",
+            "car-line-audi-suffix-market-19d516065adb"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-review-german",
+      "stable_key": "global-car-logos-recap-german",
+      "unit_id": "car-models-german",
+      "day": 4,
+      "order": 4,
+      "title": "综合复习 · wheelbase / longer than",
+      "lesson_type": "review",
+      "description": "分清车系级别、轴距和版本后缀。 复习原句后，练一整段新任务。",
+      "learning_goals": [
+        "用 5 分钟回想 轴距、比……更长、规格 的英文。",
+        "花 10 分钟读懂原句和车名，10 分钟练变体与整段跟打。",
+        "余下 5 分钟不看参考，读新资料并写出下一步。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "car-line-bmw-series-wheelbase-1225cb95a028",
+        "car-line-mercedes-benz-class-body-4c40d080885c",
+        "car-line-audi-suffix-market-28892108853a"
+      ],
+      "activities": [
+        {
+          "activity_type": "reinforcement",
+          "sentence_ids": [
+            "car-line-bmw-series-wheelbase-1225cb95a028",
+            "car-line-mercedes-benz-class-body-4c40d080885c",
+            "car-line-audi-suffix-market-28892108853a"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-bmw-series-wheelbase-1225cb95a028",
+            "car-line-mercedes-benz-class-body-4c40d080885c",
+            "car-line-audi-suffix-market-28892108853a"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "car-line-bmw-series-wheelbase-1225cb95a028",
+      "stable_key": "global-car-logos-model-bmw-series-wheelbase-1225cb95a028",
+      "unit_id": "car-models-german",
+      "lesson_id": "car-day-bmw-series-wheelbase",
+      "day": 1,
+      "order": 1,
+      "english": "The first listing is for a BMW 3 Series sedan.",
+      "chinese": "第一条车源介绍的是一辆宝马 3 系轿车。",
+      "scene": "朋友发来两条英文车源。你要先认出车系，再看哪条明确写了轴距版本。",
+      "difficulty": "elementary",
+      "core_words": [
+        "listing"
+      ],
+      "core_patterns": [
+        "在英文二手车信息里，listing 可以指单条车源。",
+        "BMW 圆标的蓝白色来自巴伐利亚的代表色。圆标在 1917 年就已出现。1929 年的宣传画把标志叠在旋转的飞机螺旋桨上，才有了后来广为流传的联想。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "listing"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-german",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/bmw.svg",
+        "alt_text": "BMW 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://bmw.com",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-bmw-series-wheelbase-1ca1aab7ced6",
+      "stable_key": "global-car-logos-model-bmw-series-wheelbase-1ca1aab7ced6",
+      "unit_id": "car-models-german",
+      "lesson_id": "car-day-bmw-series-wheelbase",
+      "day": 1,
+      "order": 2,
+      "english": "It says this car has a long wheelbase.",
+      "chinese": "介绍写明这辆车是长轴距版。",
+      "scene": "朋友发来两条英文车源。你要先认出车系，再看哪条明确写了轴距版本。",
+      "difficulty": "elementary",
+      "core_words": [
+        "a long wheelbase"
+      ],
+      "core_patterns": [
+        "wheelbase 是轴距。先看原文有没有明确提到长度。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "a long wheelbase"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-german",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-bmw-series-wheelbase-19d156fd48c4",
+      "stable_key": "global-car-logos-model-bmw-series-wheelbase-19d156fd48c4",
+      "unit_id": "car-models-german",
+      "lesson_id": "car-day-bmw-series-wheelbase",
+      "day": 1,
+      "order": 3,
+      "english": "The second listing shows a BMW 5 Series sedan.",
+      "chinese": "第二条车源展示的是一辆宝马 5 系轿车。",
+      "scene": "朋友发来两条英文车源。你要先认出车系，再看哪条明确写了轴距版本。",
+      "difficulty": "elementary",
+      "core_words": [
+        "5 Series sedan"
+      ],
+      "core_patterns": [
+        "先认 5 Series 这个车系名，再读表示轿车的 sedan。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "5 Series sedan"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-german",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-bmw-series-wheelbase-ec9fbebef90e",
+      "stable_key": "global-car-logos-model-bmw-series-wheelbase-ec9fbebef90e",
+      "unit_id": "car-models-german",
+      "lesson_id": "car-day-bmw-series-wheelbase",
+      "day": 1,
+      "order": 4,
+      "english": "Does it mention the wheelbase as well?",
+      "chinese": "这条也提到轴距了吗？",
+      "scene": "朋友发来两条英文车源。你要先认出车系，再看哪条明确写了轴距版本。",
+      "difficulty": "elementary",
+      "core_words": [
+        "as well"
+      ],
+      "core_patterns": [
+        "as well 放在句末，表示这一条是否也说明了同样的事。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "as well"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-german",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-mercedes-benz-class-body-4c40d080885c",
+      "stable_key": "global-car-logos-model-mercedes-benz-class-body-4c40d080885c",
+      "unit_id": "car-models-german",
+      "lesson_id": "car-day-mercedes-benz-class-body",
+      "day": 2,
+      "order": 1,
+      "english": "I'd like to rent a Mercedes-Benz sedan.",
+      "chinese": "我想租一辆奔驰轿车。",
+      "scene": "租车行的英文表格把车系与车身类别写在一起。你要找一辆轿车，还要确认能否拿到指定车型。",
+      "difficulty": "elementary",
+      "core_words": [
+        "rent a Mercedes-Benz sedan"
+      ],
+      "core_patterns": [
+        "先说想租的品牌和车身类型。",
+        "三叉星的三个方向对应戴姆勒发动机在陆地、海上和空中的应用。看到星形先认品牌，再从车系名称判断是哪款车。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "rent a Mercedes-Benz sedan"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-german",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/mercedesbenz.svg",
+        "alt_text": "Mercedes-Benz 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_free_logo.svg",
+        "rights_note": "Wikimedia Commons marks this simple text/logo as public domain for copyright-threshold purposes; trademark rights may still apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-mercedes-benz-class-body-93860797aaf7",
+      "stable_key": "global-car-logos-model-mercedes-benz-class-body-93860797aaf7",
+      "unit_id": "car-models-german",
+      "lesson_id": "car-day-mercedes-benz-class-body",
+      "day": 2,
+      "order": 2,
+      "english": "The list shows a C-Class sedan and an E-Class sedan.",
+      "chinese": "清单上有一辆 C 级轿车和一辆 E 级轿车。",
+      "scene": "租车行的英文表格把车系与车身类别写在一起。你要找一辆轿车，还要确认能否拿到指定车型。",
+      "difficulty": "elementary",
+      "core_words": [
+        "an E-Class sedan"
+      ],
+      "core_patterns": [
+        "C-Class 和 E-Class 是车系，sedan 说明车身类型。E 的发音以元音开头，前面用 an。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "an E-Class sedan"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-german",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-mercedes-benz-class-body-b3ae4523c341",
+      "stable_key": "global-car-logos-model-mercedes-benz-class-body-b3ae4523c341",
+      "unit_id": "car-models-german",
+      "lesson_id": "car-day-mercedes-benz-class-body",
+      "day": 2,
+      "order": 3,
+      "english": "The GLC is listed under SUVs.",
+      "chinese": "GLC 列在 SUV 类别下。",
+      "scene": "租车行的英文表格把车系与车身类别写在一起。你要找一辆轿车，还要确认能否拿到指定车型。",
+      "difficulty": "elementary",
+      "core_words": [
+        "listed under"
+      ],
+      "core_patterns": [
+        "查分类目录时用 listed under 表示列在哪个类别里。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "listed under"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-german",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-mercedes-benz-class-body-3e4607fe012d",
+      "stable_key": "global-car-logos-model-mercedes-benz-class-body-3e4607fe012d",
+      "unit_id": "car-models-german",
+      "lesson_id": "car-day-mercedes-benz-class-body",
+      "day": 2,
+      "order": 4,
+      "english": "Can I book the exact model shown?",
+      "chinese": "我能预订展示的这个具体车型吗？",
+      "scene": "租车行的英文表格把车系与车身类别写在一起。你要找一辆轿车，还要确认能否拿到指定车型。",
+      "difficulty": "elementary",
+      "core_words": [
+        "the exact model"
+      ],
+      "core_patterns": [
+        "用 exact 追问能否指定车型，避免把示例车当成确认结果。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "the exact model"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-german",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-audi-suffix-market-28892108853a",
+      "stable_key": "global-car-logos-model-audi-suffix-market-28892108853a",
+      "unit_id": "car-models-german",
+      "lesson_id": "car-day-audi-suffix-market",
+      "day": 3,
+      "order": 1,
+      "english": "The Chinese brochure lists the Audi A4L and A6L.",
+      "chinese": "这份中国市场的手册列出了奥迪 A4L 和 A6L。",
+      "scene": "把中国车型资料整理成英文展签时，发现一张卡片少写了一个字母。用原始资料核对完整名称。",
+      "difficulty": "elementary",
+      "core_words": [
+        "Chinese brochure"
+      ],
+      "core_patterns": [
+        "向同事说明车型名称来自哪份手册。",
+        "相扣的四个圆环代表 1932 年组成汽车联盟的四家企业，分别是 Audi、DKW、Horch 和 Wanderer。圆环数量讲的是品牌历史。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "Chinese brochure"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-german",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/audi.svg",
+        "alt_text": "Audi 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.audi.com/ci/en/intro/basics/rings.html",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-audi-suffix-market-9411b944abf7",
+      "stable_key": "global-car-logos-model-audi-suffix-market-9411b944abf7",
+      "unit_id": "car-models-german",
+      "lesson_id": "car-day-audi-suffix-market",
+      "day": 3,
+      "order": 2,
+      "english": "Here, the L indicates a longer wheelbase.",
+      "chinese": "在这两个例子里，L 表示轴距加长。",
+      "scene": "把中国车型资料整理成英文展签时，发现一张卡片少写了一个字母。用原始资料核对完整名称。",
+      "difficulty": "elementary",
+      "core_words": [
+        "a longer wheelbase"
+      ],
+      "core_patterns": [
+        "longer 表示更长。这里说的是这两款车，其他车名要另查。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "a longer wheelbase"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-german",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-audi-suffix-market-726f802fe706",
+      "stable_key": "global-car-logos-model-audi-suffix-market-726f802fe706",
+      "unit_id": "car-models-german",
+      "lesson_id": "car-day-audi-suffix-market",
+      "day": 3,
+      "order": 3,
+      "english": "The Audi Q5L is a long-wheelbase SUV.",
+      "chinese": "奥迪 Q5L 是一款长轴距 SUV。",
+      "scene": "把中国车型资料整理成英文展签时，发现一张卡片少写了一个字母。用原始资料核对完整名称。",
+      "difficulty": "elementary",
+      "core_words": [
+        "long-wheelbase SUV"
+      ],
+      "core_patterns": [
+        "long-wheelbase 放在 SUV 前面作修饰语，注意连字符。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "long-wheelbase SUV"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-german",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-audi-suffix-market-19d516065adb",
+      "stable_key": "global-car-logos-model-audi-suffix-market-19d516065adb",
+      "unit_id": "car-models-german",
+      "lesson_id": "car-day-audi-suffix-market",
+      "day": 3,
+      "order": 4,
+      "english": "Please keep the final letter on each label.",
+      "chinese": "请在每张标签上保留末尾的字母。",
+      "scene": "把中国车型资料整理成英文展签时，发现一张卡片少写了一个字母。用原始资料核对完整名称。",
+      "difficulty": "elementary",
+      "core_words": [
+        "the final letter"
+      ],
+      "core_patterns": [
+        "检查车型拼写时，用 final 指出要核对的末尾位置。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "the final letter"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-german",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "content_version": "0.1.0",
+  "status": "draft"
+}

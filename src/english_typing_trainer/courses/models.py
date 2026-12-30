@@ -102,6 +102,7 @@ class CourseLesson:
     assessment: CourseAssessment | None
     content_version: str
     status: str
+    typing_paragraph: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -167,6 +168,12 @@ class Course:
     read_only: bool
     default_order: int
     source_path: str
+
+    @property
+    def lesson_days(self) -> dict[str, int]:
+        """Continuous display order across units, without changing lesson identities."""
+        lessons = (lesson for level in self.levels for unit in level.units for lesson in unit.lessons)
+        return {lesson.lesson_id: day for day, lesson in enumerate(lessons, 1)}
 
 
 @dataclass(frozen=True, slots=True)

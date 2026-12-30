@@ -1,0 +1,1 @@
+The application passed the authentication check. Its assigned permissions allow it to display the report. The permissions list explicitly says that exporting a copy is not allowed.

@@ -8,10 +8,10 @@ from english_typing_trainer.branding import APP_NAME
 class UiTexts:
     app_name: str = APP_NAME
     window_title: str = APP_NAME
-    nav_articles: str = "文章库"
-    nav_special: str = "专项练习"
-    nav_vocabulary: str = "生词本"
-    nav_history: str = "练习记录"
+    nav_home: str = "首页"
+    nav_courses: str = "系统课程"
+    nav_self_study: str = "自主学习"
+    nav_review: str = "复习中心"
     nav_statistics: str = "学习统计"
     nav_settings: str = "设置"
     common_refresh: str = "刷新"
@@ -20,7 +20,7 @@ class UiTexts:
     common_confirm: str = "确认"
     common_search_article: str = "搜索文章"
     common_empty_dash: str = "暂无"
-    article_page_title: str = "文章库"
+    article_page_title: str = "我的文章"
     article_page_subtitle: str = "导入英文文章，按段练习并记录进步"
     article_import: str = "导入文章"
     article_continue: str = "继续练习"

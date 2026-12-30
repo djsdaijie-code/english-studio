@@ -3,8 +3,8 @@ from __future__ import annotations
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (
-    QFrame, QHBoxLayout, QLabel, QListWidget, QListWidgetItem, QProgressBar,
-    QPushButton, QScrollArea, QSplitter, QStackedWidget, QVBoxLayout, QWidget,
+    QFrame, QHBoxLayout, QLabel, QProgressBar,
+    QPushButton, QScrollArea, QSplitter, QVBoxLayout, QWidget,
 )
 
 from english_typing_trainer.services.reading_service import ReadingMaterial
@@ -13,8 +13,6 @@ from english_typing_trainer.ui.speech_controls import SpeechControls
 
 
 class ReadingPage(QWidget):
-    import_requested = Signal()
-    article_requested = Signal(int)
     sentence_requested = Signal()
     translation_requested = Signal(bool)
     speech_requested = Signal(str, float, object)
@@ -26,48 +24,18 @@ class ReadingPage(QWidget):
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
         self.material: ReadingMaterial | None = None
-        self.pages = QStackedWidget()
         root = QVBoxLayout(self)
         root.setContentsMargins(24, 20, 24, 24)
-        root.addWidget(self.pages)
-        self.library = QWidget()
-        library_layout = QVBoxLayout(self.library)
-        library_layout.setContentsMargins(0, 0, 0, 0)
-        library_layout.setSpacing(16)
-        title = QLabel("英文精读")
-        title.setProperty("role", "page-title")
-        subtitle = QLabel("粘贴一篇英文文章，逐句理解意思，并积累自己的单词。")
-        subtitle.setProperty("role", "subtitle")
-        subtitle.setWordWrap(True)
-        self.import_button = QPushButton("粘贴英文文章")
-        self.import_button.setProperty("variant", "primary")
-        self.import_button.clicked.connect(self.import_requested.emit)
-        library_layout.addWidget(title)
-        library_layout.addWidget(subtitle)
-        library_layout.addWidget(self.import_button, alignment=Qt.AlignmentFlag.AlignLeft)
-        self.empty_label = QLabel("还没有精读文章。复制网页正文后，点击上方按钮开始。")
-        self.empty_label.setProperty("role", "muted")
-        library_layout.addWidget(self.empty_label)
-        self.article_list = QListWidget()
-        self.article_list.itemDoubleClicked.connect(lambda _item: self._open_selected())
-        library_layout.addWidget(self.article_list, stretch=1)
-        self.resume_button = QPushButton("继续精读")
-        self.resume_button.setProperty("variant", "primary")
-        self.resume_button.clicked.connect(self._open_selected)
-        self.article_list.currentRowChanged.connect(lambda row: self.resume_button.setEnabled(row >= 0))
-        self.resume_button.setEnabled(False)
-        library_layout.addWidget(self.resume_button, alignment=Qt.AlignmentFlag.AlignRight)
-        self.pages.addWidget(self.library)
-
         self.reader = QWidget()
         layout = QVBoxLayout(self.reader)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(16)
         top = QHBoxLayout()
-        back = QPushButton("返回精读列表")
+        back = QPushButton("‹ 返回文章")
         back.clicked.connect(self.library_requested.emit)
         self.title_label = QLabel()
         self.title_label.setProperty("role", "page-title")
+        self.title_label.setTextFormat(Qt.PlainText)
         self.title_label.setWordWrap(True)
         self.typing_button = QPushButton("打字练习")
         self.typing_button.clicked.connect(self._request_typing)
@@ -82,8 +50,8 @@ class ReadingPage(QWidget):
         self.progress.setTextVisible(False)
         self.progress.setFixedHeight(8)
         self.progress.setStyleSheet(
-            "QProgressBar { border:0; border-radius:4px; background:#dbe4f0; }"
-            "QProgressBar::chunk { border-radius:4px; background:#537bbb; }"
+            "QProgressBar { border:0; border-radius:4px; background:#deede5; }"
+            "QProgressBar::chunk { border-radius:4px; background:#0b6623; }"
         )
         progress_row.addWidget(self.position_label)
         progress_row.addWidget(self.progress, stretch=1)
@@ -113,7 +81,7 @@ class ReadingPage(QWidget):
         self.source_text.setFont(font)
         self.source_text.setStyleSheet("font-size:24px;")
         source_layout.addWidget(self.source_text, stretch=1)
-        hint = QLabel("选中或双击单词可加入单词本。")
+        hint = QLabel("双击英文单词查词，选中后右键可加入生词本。")
         hint.setProperty("role", "muted")
         source_layout.addWidget(hint)
         self.splitter.addWidget(source)
@@ -179,7 +147,7 @@ class ReadingPage(QWidget):
         navigation.addStretch()
         navigation.addWidget(self.next_button)
         layout.addLayout(navigation)
-        self.pages.addWidget(self.reader)
+        root.addWidget(self.reader)
         self.shortcuts = []
         for key, action in (("Return", lambda: self.move(1)), ("Right", lambda: self.move(1)), ("Left", lambda: self.move(-1)), ("Space", lambda: self._play_sentence(float(self.speech_controls.speed_combo.currentData())))):
             shortcut = QShortcut(QKeySequence(key), self.reader)
@@ -191,27 +159,8 @@ class ReadingPage(QWidget):
     def current_sentence(self):
         return self.material.sentences[self.material.index] if self.material else None
 
-    def populate_articles(self, rows) -> None:
-        self.article_list.clear()
-        self.empty_label.setVisible(not rows)
-        for article, bookmark in rows:
-            total = int(bookmark.get("total", 0) or 0)
-            position = int(bookmark.get("index", 0) or 0) + 1
-            state = "已读完" if bookmark.get("completed") else (f"第 {position}/{total} 句" if total else "尚未开始")
-            item = QListWidgetItem(f"{article.title}\n{state}")
-            item.setData(Qt.ItemDataRole.UserRole, article.id)
-            self.article_list.addItem(item)
-        if rows:
-            self.article_list.setCurrentRow(0)
-
-    def _open_selected(self) -> None:
-        item = self.article_list.currentItem()
-        if item:
-            self.article_requested.emit(item.data(Qt.ItemDataRole.UserRole))
-
     def load(self, material: ReadingMaterial) -> None:
         self.material = material
-        self.pages.setCurrentWidget(self.reader)
         self.title_label.setText(material.article.title)
         self._show_sentence()
 
@@ -234,7 +183,7 @@ class ReadingPage(QWidget):
         self.sentence_requested.emit()
 
     def move(self, step: int) -> None:
-        if self.material is None or self.pages.currentWidget() is not self.reader:
+        if self.material is None:
             return
         index = self.material.index + step
         if index < 0:

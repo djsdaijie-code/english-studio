@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import re
 from typing import Literal
 
 from english_typing_trainer.courses.models import (
@@ -13,9 +14,50 @@ from english_typing_trainer.courses.models import (
 from english_typing_trainer.courses.repository import CourseRepository
 from english_typing_trainer.models.sentence import ArticleSentence
 from english_typing_trainer.services.course_progress import CourseProgressService
+from english_typing_trainer.services.lesson_history import LessonRun
 
 
 CourseSessionMode = Literal["recommended", "manual", "review"]
+
+
+def lesson_typing_paragraph(unit: CourseUnit, lesson: CourseLesson) -> str | None:
+    """Keep the whole day available even when normal practice resumes mid-lesson."""
+    if lesson.status == "deprecated":
+        return None
+    if lesson.typing_paragraph:
+        return lesson.typing_paragraph
+    # Only join complete new sentences from this very lesson. Never append
+    # earlier review items, piece together a quiz or expose visual answers.
+    if (
+        lesson.lesson_type not in {"new_content", "reading", "scenario"}
+        or lesson.assessment is not None
+        or len(lesson.new_sentence_ids) < 2
+    ):
+        return None
+    by_id = {sentence.sentence_id: sentence for sentence in unit.sentences}
+    parts: list[str] = []
+    groups: set[str] = set()
+    for sentence_id in lesson.new_sentence_ids:
+        sentence = by_id.get(sentence_id)
+        if (
+            sentence is None
+            or sentence.lesson_id != lesson.lesson_id
+            or sentence.status == "deprecated"
+            or sentence.visual_prompt is not None
+        ):
+            return None
+        text = " ".join(sentence.english.split())
+        if (
+            not text.isprintable()
+            or not text.rstrip("\"')]”’").endswith((".", "!", "?"))
+            or len(re.findall(r"[a-zA-Z]+", text)) < 2
+        ):
+            return None
+        parts.append(text)
+        groups.add(sentence.review_group)
+    if len(groups) > 1 or len(set(parts)) != len(parts):
+        return None
+    return " ".join(parts)
 
 
 class CourseLearningError(RuntimeError):
@@ -48,12 +90,14 @@ class CourseLearningSession:
     typing_sentences: tuple[ArticleSentence, ...]
     chinese_translations: tuple[str, ...]
     activity_types_by_item: tuple[tuple[str, ...], ...]
-    has_vocabulary_by_item: tuple[bool, ...]
     core_words_by_item: tuple[tuple[str, ...], ...]
     core_patterns_by_item: tuple[tuple[str, ...], ...]
     visual_prompts: tuple[CourseVisualPrompt | None, ...]
     section_text: str
     _started_item_keys: set[str] = field(default_factory=set, repr=False)
+    source_numbers: dict[str, int] = field(default_factory=dict)
+    run: LessonRun | None = None
+    settled: bool = False
 
     @property
     def current_item_stable_key(self) -> str | None:
@@ -83,6 +127,13 @@ class CourseLearningService:
     ) -> None:
         self.courses = courses
         self.progress = progress
+
+    def get_typing_paragraph(self, course_id: str, lesson_id: str) -> str | None:
+        lesson = self.courses.get_lesson(course_id, lesson_id)
+        if lesson is None:
+            return None
+        unit = self.courses.get_unit(course_id, lesson.unit_id)
+        return lesson_typing_paragraph(unit, lesson) if unit is not None else None
 
     def build_session(
         self,
@@ -119,7 +170,16 @@ class CourseLearningService:
 
         selected = content
         effective_mode = session_mode
-        if session_mode != "review":
+        states = self.progress.get_lesson_states(course_id)
+        baseline = self.progress.history.summaries(course, states, initialize=True)[lesson.stable_key]
+        keys = frozenset(s.stable_key for s in content)
+        assigned = keys.intersection(baseline.pending)
+        remaining = {key for key in assigned if baseline.pending[key] is None}
+        if remaining:
+            selected = tuple(s for s in content if s.stable_key in remaining)
+            if baseline.count:
+                effective_mode = "review"
+        elif session_mode != "review":
             selected = tuple(
                 sentence
                 for sentence in content
@@ -130,6 +190,10 @@ class CourseLearningService:
                 selected = content
                 effective_mode = "review"
 
+        # Review sentences from earlier days may already have been completed
+        # and skipped by the original lesson planner. They are not missing scores.
+        required = assigned if remaining else frozenset(s.stable_key for s in selected)
+        own = frozenset(s.stable_key for s in content if s.lesson_id == lesson_id)
         typing_sentences, section_text = self._adapt_sentences(selected)
         return CourseLearningSession(
             course_id=course.course_id,
@@ -149,11 +213,12 @@ class CourseLearningService:
                 self._activity_types(lesson, sentence.sentence_id)
                 for sentence in selected
             ),
-            has_vocabulary_by_item=tuple(bool(sentence.core_words) for sentence in selected),
             core_words_by_item=tuple(sentence.core_words for sentence in selected),
             core_patterns_by_item=tuple(sentence.core_patterns for sentence in selected),
             visual_prompts=tuple(sentence.visual_prompt for sentence in selected),
             section_text=section_text,
+            source_numbers={sentence.stable_key: i for i, sentence in enumerate(content, 1)},
+            run=LessonRun(course.stable_key, lesson.stable_key, baseline, own, required),
         )
 
     @staticmethod

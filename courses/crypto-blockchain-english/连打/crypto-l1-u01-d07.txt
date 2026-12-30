@@ -1,0 +1,1 @@
+Our morning report showed a partially filled limit order and a pending transfer. By noon, the transfer was confirmed on-chain. The order was still open, with no further fills.

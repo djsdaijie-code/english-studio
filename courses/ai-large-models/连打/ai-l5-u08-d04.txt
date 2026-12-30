@@ -1,0 +1,1 @@
+Monitor the catalog export. If the service is temporarily unavailable, retry once after it comes back online. If a product name is missing, stop and ask me for it. Save the final result with its completion time.

@@ -14,8 +14,8 @@
     {
       "course_id": "global-car-logos",
       "title": "全球汽车品牌与车标英语",
-      "path": "global-car-logos/course.json",
-      "version": "0.1.1",
+      "path": "global-car-logos/course-0-2-0.json",
+      "version": "0.2.0",
       "content_status": "draft",
       "default_order": 2,
       "built_in": true,
@@ -24,8 +24,8 @@
     {
       "course_id": "crypto-blockchain-english",
       "title": "币圈与区块链英语",
-      "path": "crypto-blockchain-english/course.json",
-      "version": "0.1.0",
+      "path": "crypto-blockchain-english/course-0-2-0.json",
+      "version": "0.2.0",
       "content_status": "draft",
       "default_order": 3,
       "built_in": true,

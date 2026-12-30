@@ -81,11 +81,14 @@ def build_app_context(
     path_service = AppPathService(base_dir=data_dir)
     paths = path_service.ensure_directories()
     database = DatabaseManager(paths.database_path)
+    new_database = not paths.database_path.exists() or paths.database_path.stat().st_size == 0
     database.initialize()
     sectioning_service = SectioningService()
     normalization_service = WordNormalizationService()
     review_planning_service = ReviewPlanningService()
     settings_service = SettingsService(database)
+    if new_database:
+        settings_service.initialize_daily_goal()
     sentence_service = SentenceService(database)
     article_word_index_service=ArticleWordIndexService(database,normalization_service)
     article_library = ArticleLibraryService(database, sectioning_service, article_word_index_service)

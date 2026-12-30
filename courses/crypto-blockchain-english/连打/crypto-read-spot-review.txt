@@ -1,0 +1,1 @@
+The ZAVO/NUQ order book now shows a best bid of 12 NUQ and a best ask of 13 NUQ. The receipt is from an earlier trade. Four ZAVO traded at an average of 12.5 NUQ each. The rest of the order, for two ZAVO, was canceled.

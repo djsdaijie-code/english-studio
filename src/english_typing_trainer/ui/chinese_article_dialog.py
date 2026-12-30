@@ -22,9 +22,9 @@ class ChineseArticleDialog(QDialog):
         layout.setContentsMargins(24, 24, 24, 24)
         layout.setSpacing(12)
 
-        title = QLabel("导入中文五笔练习")
+        title = QLabel("中文打字")
         title.setProperty("role", "page-title")
-        description = QLabel("填写标题并粘贴整篇中文正文。文章会作为一个完整练习保存，不会自动分段。")
+        description = QLabel("粘贴并检查正文，确认后按整篇保存。可使用五笔等中文输入法练习。")
         description.setProperty("role", "subtitle")
         description.setWordWrap(True)
         layout.addWidget(title)
@@ -44,7 +44,7 @@ class ChineseArticleDialog(QDialog):
         self.buttons = QDialogButtonBox(
             QDialogButtonBox.StandardButton.Cancel | QDialogButtonBox.StandardButton.Ok
         )
-        self.buttons.button(QDialogButtonBox.StandardButton.Ok).setText("导入")
+        self.buttons.button(QDialogButtonBox.StandardButton.Ok).setText("确认导入")
         self.buttons.button(QDialogButtonBox.StandardButton.Cancel).setText("取消")
         self.buttons.accepted.connect(self._validate_and_accept)
         self.buttons.rejected.connect(self.reject)

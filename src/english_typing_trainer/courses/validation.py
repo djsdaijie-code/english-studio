@@ -11,6 +11,7 @@ from english_typing_trainer.courses.errors import (
     CourseValidationError,
     UnsupportedCourseVersionError,
 )
+from english_typing_trainer.courses.paragraphs import attach_typing_paragraphs
 from english_typing_trainer.courses.paths import resolve_safe_relative
 
 
@@ -214,6 +215,10 @@ class CourseValidator:
                 raise CourseValidationError("missing $id", path=path)
             if schema.get("type") != "object":
                 raise CourseValidationError("root schema must describe an object", path=path)
+            # Local packs can ship their own strict schema. Extend just this
+            # optional field in memory, leaving both packs and templates intact.
+            if name == "lesson.schema.json":
+                schema.setdefault("properties", {}).setdefault("typing_paragraph", {"type": "string", "minLength": 1})
             registry[name] = schema
             registry[schema["$id"]] = schema
         self._registry = registry
@@ -335,6 +340,7 @@ class CourseValidator:
         self._assert_unique(unit_ids, "unit_id", path=course_path, course_id=course_id)
         self._assert_unique(unit_orders, "unit order", path=course_path, course_id=course_id)
         self._assert_unique(list(stable_keys.values()), "stable_key", path=course_path, course_id=course_id)
+        attach_typing_paragraphs(course_path, course, units)
         return LoadedCourseData(entry, course, units, course_path)
 
     def validate_templates(self) -> None:

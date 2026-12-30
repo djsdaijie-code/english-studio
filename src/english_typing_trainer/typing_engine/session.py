@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime
+from enum import Enum, auto
 from time import monotonic
 
 from english_typing_trainer.statistics.metrics import (
@@ -50,6 +51,13 @@ class SessionSnapshot:
     last_error: TypingErrorRecord | None
 
 
+class _ClockState(Enum):
+    STOPPED = auto()
+    TYPING = auto()
+    WAITING = auto()
+    MANUAL = auto()
+
+
 class TypingSession:
     def __init__(
         self,
@@ -58,10 +66,12 @@ class TypingSession:
         case_sensitive: bool = True,
         start_position: int = 0,
         speed_mode: str = "english",
+        idle_pause_seconds: int = 0,
     ) -> None:
         self.content = content
         self.case_sensitive = case_sensitive
         self.speed_mode = speed_mode if speed_mode in {"english", "chinese"} else "english"
+        self.idle_pause_seconds = max(0, idle_pause_seconds)
         self.start_position = max(0, min(start_position, len(content)))
         self.position = self.start_position
         self.total_keystrokes = 0
@@ -73,13 +83,12 @@ class TypingSession:
         self.best_streak = 0
         self.started_at: datetime | None = None
         self.completed_at: datetime | None = None
-        self._started_monotonic: float | None = None
-        self._last_resumed_monotonic: float | None = None
+        self._clock_state = _ClockState.STOPPED
+        self._interval_start = 0.0
         self._active_seconds_accumulator = 0.0
-        self._paused_seconds_accumulator = 0.0
-        self._paused_monotonic: float | None = None
+        self._idle_seconds = 0.0
+        self._manual_seconds = 0.0
         self.timing_breakdown: dict[str, float] = {}
-        self._is_paused = False
         self._persisted = False
         self._persisted_session_id: int | None = None
         self.errors: list[TypingErrorRecord] = []
@@ -92,7 +101,13 @@ class TypingSession:
 
     @property
     def is_paused(self) -> bool:
-        return self._is_paused
+        return self._clock_state == _ClockState.MANUAL
+
+    @property
+    def waiting_for_input(self) -> bool:
+        """Idle and focus pauses accept typing without a manual resume."""
+        self._check_idle_at(monotonic())
+        return self._clock_state == _ClockState.WAITING
 
     @property
     def is_persisted(self) -> bool:
@@ -104,53 +119,77 @@ class TypingSession:
 
     @property
     def elapsed_active_seconds(self) -> float:
-        active_seconds = self._active_seconds_accumulator
-        if (
-            self._started_monotonic is not None
-            and self._last_resumed_monotonic is not None
-            and not self._is_paused
-            and not self.completed_at
-        ):
-            active_seconds += monotonic() - self._last_resumed_monotonic
-        return max(active_seconds, 0.0)
+        return self._timing_at(monotonic())[0]
 
     @property
     def paused_seconds(self) -> float:
-        paused_seconds = self._paused_seconds_accumulator
-        if self._is_paused and self._paused_monotonic is not None:
-            paused_seconds += monotonic() - self._paused_monotonic
-        return max(paused_seconds, 0.0)
+        _, idle, manual = self._timing_at(monotonic())
+        return idle + manual
+
+    def _check_idle_at(self, now: float) -> None:
+        # Each accepted edit starts a typing interval. Even if the UI timer is
+        # delayed, only the configured interval after the edit counts as active.
+        if self._clock_state != _ClockState.TYPING or not self.idle_pause_seconds:
+            return
+        deadline = self._interval_start + self.idle_pause_seconds
+        if now >= deadline:
+            self._active_seconds_accumulator += self.idle_pause_seconds
+            self._interval_start = deadline
+            self._clock_state = _ClockState.WAITING
+
+    def _timing_at(self, now: float) -> tuple[float, float, float]:
+        self._check_idle_at(now)
+        active, idle, manual = self._active_seconds_accumulator, self._idle_seconds, self._manual_seconds
+        interval = max(0.0, now - self._interval_start)
+        if self._clock_state == _ClockState.TYPING:
+            active += interval
+        elif self._clock_state == _ClockState.WAITING:
+            idle += interval
+        elif self._clock_state == _ClockState.MANUAL:
+            manual += interval
+        return active, idle, manual
+
+    def _start_interval(self, state: _ClockState) -> None:
+        now = monotonic()
+        self._active_seconds_accumulator, self._idle_seconds, self._manual_seconds = self._timing_at(now)
+        self._interval_start = now
+        self._clock_state = state
+
+    def hold_for_dialog(self) -> float | None:
+        now = monotonic()
+        self._check_idle_at(now)
+        if self._clock_state != _ClockState.TYPING:
+            return None
+        age = now - self._interval_start
+        self.pause()
+        return age
+
+    def resume_after_dialog(self, age: float | None) -> None:
+        if age is not None and self.is_paused:
+            self._start_interval(_ClockState.TYPING)
+            # Keep the portion of the idle allowance used before opening the dialog.
+            self._active_seconds_accumulator -= age
+            self._interval_start -= age
+
+    def suspend_input(self) -> None:
+        if self._clock_state == _ClockState.TYPING:
+            self._start_interval(_ClockState.WAITING)
 
     def pause(self) -> None:
-        if not self.started_at or self._is_paused or self.completed_at:
-            return
-        now = monotonic()
-        if self._last_resumed_monotonic is not None:
-            self._active_seconds_accumulator += now - self._last_resumed_monotonic
-        self._paused_monotonic = now
-        self._last_resumed_monotonic = None
-        self._is_paused = True
+        if self._clock_state in {_ClockState.TYPING, _ClockState.WAITING}:
+            self._start_interval(_ClockState.MANUAL)
 
     def resume(self) -> None:
-        if not self.started_at or not self._is_paused or self.completed_at:
-            return
-        now = monotonic()
-        if self._paused_monotonic is not None:
-            self._paused_seconds_accumulator += now - self._paused_monotonic
-        self._paused_monotonic = None
-        self._last_resumed_monotonic = now
-        self._is_paused = False
+        if self.is_paused:
+            self._start_interval(_ClockState.WAITING)
 
     def handle_character(self, actual_char: str) -> bool:
-        if self.is_complete or self._is_paused or len(actual_char) != 1:
+        if self.is_complete or self.is_paused or len(actual_char) != 1:
             return False
 
         if self.started_at is None:
-            now = datetime.now()
-            self.started_at = now
-            current_tick = monotonic()
-            self._started_monotonic = current_tick
-            self._last_resumed_monotonic = current_tick
+            self.started_at = datetime.now()
+        self._start_interval(_ClockState.TYPING)
 
         character_position = self.position
         expected_char = self.content[character_position]
@@ -193,11 +232,12 @@ class TypingSession:
         return is_correct
 
     def handle_backspace(self) -> bool:
-        if self._is_paused or self.completed_at is not None or not self.typed_characters:
+        if self.is_paused or self.completed_at is not None or not self.typed_characters:
             return False
         last_typed = self.typed_characters[-1]
         if last_typed.position < self.start_position or last_typed.position != self.position - 1:
             return False
+        self._start_interval(_ClockState.TYPING)
         self.typed_characters.pop()
         self.position -= 1
         self.current_streak = 0
@@ -227,7 +267,13 @@ class TypingSession:
 
     def snapshot(self) -> SessionSnapshot:
         speed_characters = self._correct_hanzi if self.speed_mode == "chinese" else self.correct_characters
-        elapsed = self.elapsed_active_seconds
+        elapsed, idle, manual = self._timing_at(monotonic())
+        if idle or manual:
+            self.timing_breakdown = {
+                "total_elapsed_seconds": elapsed + idle + manual,
+                "idle_seconds": idle,
+                "manual_paused_seconds": manual,
+            }
         return SessionSnapshot(
             position=self.position,
             total_keystrokes=self.total_keystrokes,
@@ -238,7 +284,7 @@ class TypingSession:
             current_streak=self.current_streak,
             best_streak=self.best_streak,
             elapsed_active_seconds=elapsed,
-            paused_seconds=self.paused_seconds,
+            paused_seconds=idle + manual,
             wpm=(
                 0.0
                 if self.speed_mode == "chinese"
@@ -253,8 +299,5 @@ class TypingSession:
     def _finish(self) -> None:
         if self.completed_at is not None:
             return
-        if self._last_resumed_monotonic is not None:
-            self._active_seconds_accumulator += monotonic() - self._last_resumed_monotonic
-            self._last_resumed_monotonic = None
+        self._start_interval(_ClockState.STOPPED)
         self.completed_at = datetime.now()
-        self._is_paused = False

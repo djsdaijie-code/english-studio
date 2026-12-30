@@ -1,0 +1,791 @@
+{
+  "specification_version": "1.0",
+  "content_version": "0.1.0",
+  "unit_id": "crypto-topics-research",
+  "stable_key": "crypto-blockchain-english-topic-research",
+  "course_id": "crypto-blockchain-english",
+  "level_id": "crypto-path-analysis",
+  "order": 13,
+  "title": "从项目说明到研究摘要",
+  "description": "写清上线范围、费用归属、留存对象与增长证据。",
+  "difficulty": "intermediate",
+  "estimated_days": 5,
+  "learning_goals": [
+    "写清上线范围、费用归属、留存对象与增长证据。",
+    "看口径、找依据，写出可供同事核实的研究笔记。"
+  ],
+  "core_vocabulary": [
+    "live on",
+    "pilot",
+    "roadmap",
+    "subject to",
+    "fees paid",
+    "retained by",
+    "protocol revenue",
+    "operating costs",
+    "first active",
+    "returned",
+    "cohort",
+    "at least once",
+    "compared with",
+    "coincided with",
+    "may have",
+    "breakdown",
+    "for now",
+    "due in",
+    "share of fees"
+  ],
+  "core_patterns": [
+    "is live",
+    "in fees",
+    "first active",
+    "compared with"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 4,
+    "unit_days": 5,
+    "review_day": 5,
+    "assessment_day": 5
+  },
+  "lessons": [
+    {
+      "lesson_id": "crypto-read-project-claims",
+      "stable_key": "crypto-blockchain-english-read-project-claims",
+      "unit_id": "crypto-topics-research",
+      "day": 1,
+      "order": 1,
+      "title": "项目介绍里的上线、试用和计划",
+      "lesson_type": "new_content",
+      "description": "整理项目周报，把已经上线的产品和下一步计划分到不同列。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 live on、pilot 等在本场景里的意思。",
+        "用 10 分钟逐句练习。改成七月计划开放测试，但日期还没确定。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-project-claims-87921d5a8100",
+        "crypto-line-project-claims-fb0520f1b92c",
+        "crypto-line-project-claims-a7f2398a63bb",
+        "crypto-line-project-claims-07535b7f8048"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-project-claims-87921d5a8100",
+            "crypto-line-project-claims-fb0520f1b92c",
+            "crypto-line-project-claims-a7f2398a63bb",
+            "crypto-line-project-claims-07535b7f8048"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-project-claims-87921d5a8100",
+            "crypto-line-project-claims-fb0520f1b92c",
+            "crypto-line-project-claims-a7f2398a63bb",
+            "crypto-line-project-claims-07535b7f8048"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-reported-fees",
+      "stable_key": "crypto-blockchain-english-read-reported-fees",
+      "unit_id": "crypto-topics-research",
+      "day": 2,
+      "order": 2,
+      "title": "把用户支付的费用与协议收入分开",
+      "lesson_type": "new_content",
+      "description": "月报有两行金额。根据本页定义，给图表配上正确的英文标题。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 fees paid、retained by 等在本场景里的意思。",
+        "用 10 分钟逐句练习。本月有 90 个单位留给协议，用 retained 作说明。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-reported-fees-0c8b635ef869",
+        "crypto-line-reported-fees-fa18ab6e20cb",
+        "crypto-line-reported-fees-c934b7842ad0",
+        "crypto-line-reported-fees-6c2b548d2231"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-reported-fees-0c8b635ef869",
+            "crypto-line-reported-fees-fa18ab6e20cb",
+            "crypto-line-reported-fees-c934b7842ad0",
+            "crypto-line-reported-fees-6c2b548d2231"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-reported-fees-0c8b635ef869",
+            "crypto-line-reported-fees-fa18ab6e20cb",
+            "crypto-line-reported-fees-c934b7842ad0",
+            "crypto-line-reported-fees-6c2b548d2231"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-user-cohort",
+      "stable_key": "crypto-blockchain-english-read-user-cohort",
+      "unit_id": "crypto-topics-research",
+      "day": 3,
+      "order": 3,
+      "title": "留存报告里究竟跟踪了哪一组账户",
+      "lesson_type": "new_content",
+      "description": "同事把回访账户数写成了新增用户数。读清定义，帮他改图注。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 first active、returned 等在本场景里的意思。",
+        "用 10 分钟逐句练习。这次跟踪的是五月首次活跃的账户，把月份和对象写完整。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-user-cohort-fcf51ceed157",
+        "crypto-line-user-cohort-58fd50f92958",
+        "crypto-line-user-cohort-e5c259ff8a17",
+        "crypto-line-user-cohort-32855fb87642"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-user-cohort-fcf51ceed157",
+            "crypto-line-user-cohort-58fd50f92958",
+            "crypto-line-user-cohort-e5c259ff8a17",
+            "crypto-line-user-cohort-32855fb87642"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-user-cohort-fcf51ceed157",
+            "crypto-line-user-cohort-58fd50f92958",
+            "crypto-line-user-cohort-e5c259ff8a17",
+            "crypto-line-user-cohort-32855fb87642"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-evidence-note",
+      "stable_key": "crypto-blockchain-english-read-evidence-note",
+      "unit_id": "crypto-topics-research",
+      "day": 4,
+      "order": 4,
+      "title": "为一条增长说法补齐依据",
+      "lesson_type": "new_content",
+      "description": "写一条可交给同事的英文研究摘要，用证据限制结论。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 compared with、coincided with 等在本场景里的意思。",
+        "用 10 分钟逐句练习。把索要的明细换成按地区划分。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-evidence-note-15b2246c1387",
+        "crypto-line-evidence-note-c6c200e0776c",
+        "crypto-line-evidence-note-a187d1eb9f73",
+        "crypto-line-evidence-note-ec7aa0e76d01"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-evidence-note-15b2246c1387",
+            "crypto-line-evidence-note-c6c200e0776c",
+            "crypto-line-evidence-note-a187d1eb9f73",
+            "crypto-line-evidence-note-ec7aa0e76d01"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-evidence-note-15b2246c1387",
+            "crypto-line-evidence-note-c6c200e0776c",
+            "crypto-line-evidence-note-a187d1eb9f73",
+            "crypto-line-evidence-note-ec7aa0e76d01"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-research-review",
+      "stable_key": "crypto-blockchain-english-read-research-review",
+      "unit_id": "crypto-topics-research",
+      "day": 5,
+      "order": 5,
+      "title": "综合复习 · 给周报编辑留一段核对意见",
+      "lesson_type": "review",
+      "description": "对照发布说明、活动数据和收入图，写一则带限定条件的交接。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 for now、due in 等在本场景里的意思。",
+        "用 10 分钟逐句练习。不用 live，改用 available，说明工具目前只向试用团队开放。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "crypto-line-project-claims-87921d5a8100",
+        "crypto-line-reported-fees-0c8b635ef869",
+        "crypto-line-user-cohort-fcf51ceed157",
+        "crypto-line-evidence-note-15b2246c1387"
+      ],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-project-claims-87921d5a8100",
+            "crypto-line-reported-fees-0c8b635ef869",
+            "crypto-line-user-cohort-fcf51ceed157",
+            "crypto-line-evidence-note-15b2246c1387"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-project-claims-87921d5a8100",
+            "crypto-line-reported-fees-0c8b635ef869",
+            "crypto-line-user-cohort-fcf51ceed157",
+            "crypto-line-evidence-note-15b2246c1387"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "crypto-line-project-claims-87921d5a8100",
+      "stable_key": "crypto-blockchain-english-line-project-claims-87921d5a8100",
+      "unit_id": "crypto-topics-research",
+      "lesson_id": "crypto-read-project-claims",
+      "day": 1,
+      "order": 1,
+      "english": "The dashboard is live on the test network.",
+      "chinese": "看板已在测试网上线。",
+      "scene": "整理项目周报，把已经上线的产品和下一步计划分到不同列。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "is live"
+      ],
+      "core_patterns": [
+        "is live 说明所指环境中已经可用，后面还有范围。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-research",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-project-claims-fb0520f1b92c",
+      "stable_key": "crypto-blockchain-english-line-project-claims-fb0520f1b92c",
+      "unit_id": "crypto-topics-research",
+      "lesson_id": "crypto-read-project-claims",
+      "day": 1,
+      "order": 2,
+      "english": "Only invited teams can join the pilot.",
+      "chinese": "只有受邀团队可以参加试用。",
+      "scene": "整理项目周报，把已经上线的产品和下一步计划分到不同列。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "invited teams"
+      ],
+      "core_patterns": [
+        "only 限定参加者，留意能否公开使用。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-research",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-project-claims-a7f2398a63bb",
+      "stable_key": "crypto-blockchain-english-line-project-claims-a7f2398a63bb",
+      "unit_id": "crypto-topics-research",
+      "lesson_id": "crypto-read-project-claims",
+      "day": 1,
+      "order": 3,
+      "english": "The roadmap lists a public release for June.",
+      "chinese": "路线图把公开发布安排在六月。",
+      "scene": "整理项目周报，把已经上线的产品和下一步计划分到不同列。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "public release"
+      ],
+      "core_patterns": [
+        "读计划表时，区分计划日期和已经发生的事。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-research",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-project-claims-07535b7f8048",
+      "stable_key": "crypto-blockchain-english-line-project-claims-07535b7f8048",
+      "unit_id": "crypto-topics-research",
+      "lesson_id": "crypto-read-project-claims",
+      "day": 1,
+      "order": 4,
+      "english": "The launch date is still subject to review.",
+      "chinese": "上线日期仍要经过审核才能确定。",
+      "scene": "整理项目周报，把已经上线的产品和下一步计划分到不同列。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "subject to review"
+      ],
+      "core_patterns": [
+        "still 表示目前依然有这个条件。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-research",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-reported-fees-0c8b635ef869",
+      "stable_key": "crypto-blockchain-english-line-reported-fees-0c8b635ef869",
+      "unit_id": "crypto-topics-research",
+      "lesson_id": "crypto-read-reported-fees",
+      "day": 2,
+      "order": 1,
+      "english": "Users paid a total of 800 units in fees.",
+      "chinese": "用户共支付了 800 个单位的费用。",
+      "scene": "月报有两行金额。根据本页定义，给图表配上正确的英文标题。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "in fees"
+      ],
+      "core_patterns": [
+        "金额后加 in fees 说明这笔钱的性质。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-research",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-reported-fees-fa18ab6e20cb",
+      "stable_key": "crypto-blockchain-english-line-reported-fees-fa18ab6e20cb",
+      "unit_id": "crypto-topics-research",
+      "lesson_id": "crypto-read-reported-fees",
+      "day": 2,
+      "order": 2,
+      "english": "Of that amount, 600 units went to service providers.",
+      "chinese": "其中 600 个单位给了服务提供方。",
+      "scene": "月报有两行金额。根据本页定义，给图表配上正确的英文标题。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "Of that amount"
+      ],
+      "core_patterns": [
+        "回指上文的总额。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-research",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-reported-fees-c934b7842ad0",
+      "stable_key": "crypto-blockchain-english-line-reported-fees-c934b7842ad0",
+      "unit_id": "crypto-topics-research",
+      "lesson_id": "crypto-read-reported-fees",
+      "day": 2,
+      "order": 3,
+      "english": "This report counts the remaining 200 units as protocol revenue.",
+      "chinese": "这份报告将剩余的 200 个单位计为协议收入。",
+      "scene": "月报有两行金额。根据本页定义，给图表配上正确的英文标题。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "counts"
+      ],
+      "core_patterns": [
+        "count A as B 说明这份报告的归类方式。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-research",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-reported-fees-6c2b548d2231",
+      "stable_key": "crypto-blockchain-english-line-reported-fees-6c2b548d2231",
+      "unit_id": "crypto-topics-research",
+      "lesson_id": "crypto-read-reported-fees",
+      "day": 2,
+      "order": 4,
+      "english": "Operating costs are shown on a separate page.",
+      "chinese": "运营成本列在单独的一页上。",
+      "scene": "月报有两行金额。根据本页定义，给图表配上正确的英文标题。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "a separate page"
+      ],
+      "core_patterns": [
+        "separate 提醒读者另查成本，单凭收入不能得出利润。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-research",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-user-cohort-fcf51ceed157",
+      "stable_key": "crypto-blockchain-english-line-user-cohort-fcf51ceed157",
+      "unit_id": "crypto-topics-research",
+      "lesson_id": "crypto-read-user-cohort",
+      "day": 3,
+      "order": 1,
+      "english": "This group includes accounts first active in March.",
+      "chinese": "这一组包含三月首次活跃的账户。",
+      "scene": "同事把回访账户数写成了新增用户数。读清定义，帮他改图注。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "first active"
+      ],
+      "core_patterns": [
+        "first 限定第一次活跃的月份。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-research",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-user-cohort-58fd50f92958",
+      "stable_key": "crypto-blockchain-english-line-user-cohort-58fd50f92958",
+      "unit_id": "crypto-topics-research",
+      "lesson_id": "crypto-read-user-cohort",
+      "day": 3,
+      "order": 2,
+      "english": "We tracked the same accounts through April.",
+      "chinese": "我们持续跟踪同一批账户，直到四月底。",
+      "scene": "同事把回访账户数写成了新增用户数。读清定义，帮他改图注。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "the same accounts"
+      ],
+      "core_patterns": [
+        "the same 说明跟踪对象没有换。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-research",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-user-cohort-e5c259ff8a17",
+      "stable_key": "crypto-blockchain-english-line-user-cohort-e5c259ff8a17",
+      "unit_id": "crypto-topics-research",
+      "lesson_id": "crypto-read-user-cohort",
+      "day": 3,
+      "order": 3,
+      "english": "Half of them returned at least once in April.",
+      "chinese": "其中一半在四月至少又活跃过一次。",
+      "scene": "同事把回访账户数写成了新增用户数。读清定义，帮他改图注。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "at least once"
+      ],
+      "core_patterns": [
+        "一次或更多都符合这一条件。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-research",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-user-cohort-32855fb87642",
+      "stable_key": "crypto-blockchain-english-line-user-cohort-32855fb87642",
+      "unit_id": "crypto-topics-research",
+      "lesson_id": "crypto-read-user-cohort",
+      "day": 3,
+      "order": 4,
+      "english": "The chart measures retention for the March cohort.",
+      "chinese": "这张图衡量的是三月这组账户的留存情况。",
+      "scene": "同事把回访账户数写成了新增用户数。读清定义，帮他改图注。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "retention"
+      ],
+      "core_patterns": [
+        "retention 在这里是原来这组账户继续活跃的情况。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-research",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-evidence-note-15b2246c1387",
+      "stable_key": "crypto-blockchain-english-line-evidence-note-15b2246c1387",
+      "unit_id": "crypto-topics-research",
+      "lesson_id": "crypto-read-evidence-note",
+      "day": 4,
+      "order": 1,
+      "english": "Activity rose in June compared with May.",
+      "chinese": "六月的活跃度比五月高。",
+      "scene": "写一条可交给同事的英文研究摘要，用证据限制结论。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "compared with"
+      ],
+      "core_patterns": [
+        "指出比较基准，避免只有上升却不知道和谁比。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-research",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-evidence-note-c6c200e0776c",
+      "stable_key": "crypto-blockchain-english-line-evidence-note-c6c200e0776c",
+      "unit_id": "crypto-topics-research",
+      "lesson_id": "crypto-read-evidence-note",
+      "day": 4,
+      "order": 2,
+      "english": "The increase coincided with a trial program.",
+      "chinese": "这次增长恰逢一个试用项目。",
+      "scene": "写一条可交给同事的英文研究摘要，用证据限制结论。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "coincided with"
+      ],
+      "core_patterns": [
+        "表达时间重合，未指明因果。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-research",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-evidence-note-a187d1eb9f73",
+      "stable_key": "crypto-blockchain-english-line-evidence-note-a187d1eb9f73",
+      "unit_id": "crypto-topics-research",
+      "lesson_id": "crypto-read-evidence-note",
+      "day": 4,
+      "order": 3,
+      "english": "The trial may have attracted new users.",
+      "chinese": "试用可能吸引了新用户。",
+      "scene": "写一条可交给同事的英文研究摘要，用证据限制结论。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "may have"
+      ],
+      "core_patterns": [
+        "推测过去的事，后面接过去分词。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-research",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-evidence-note-ec7aa0e76d01",
+      "stable_key": "crypto-blockchain-english-line-evidence-note-ec7aa0e76d01",
+      "unit_id": "crypto-topics-research",
+      "lesson_id": "crypto-read-evidence-note",
+      "day": 4,
+      "order": 4,
+      "english": "Can we get a breakdown by user group?",
+      "chinese": "我们能拿到按用户群体拆分的明细吗？",
+      "scene": "写一条可交给同事的英文研究摘要，用证据限制结论。",
+      "difficulty": "intermediate",
+      "core_words": [
+        "by user group"
+      ],
+      "core_patterns": [
+        "by 说明分组依据，方便提出具体的补充请求。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-research",
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "status": "draft"
+}

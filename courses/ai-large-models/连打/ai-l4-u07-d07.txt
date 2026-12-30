@@ -1,0 +1,1 @@
+Check the model name and the input in each request body. One model received the full report, but the other received a shorter version. We need the same source text before we can compare their summaries fairly.

@@ -5,8 +5,6 @@ from datetime import date, datetime
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
     QCheckBox,
-    QComboBox,
-    QDateEdit,
     QFrame,
     QHBoxLayout,
     QLabel,
@@ -17,6 +15,27 @@ from PySide6.QtWidgets import (
     QWidget,
     QHeaderView,
 )
+
+from english_typing_trainer.ui.controls import CalendarField, ChoiceBox
+
+
+PRACTICE_TYPE_LABELS = {
+    "article": "普通文章",
+    "article_section": "普通文章",
+    "chinese_article": "中文五笔",
+    "error_words": "错词练习",
+    "error_characters": "错误字符",
+    "context_sentences": "原句复习",
+    "vocabulary_review": "生词复习",
+    "mixed_review": "混合复习",
+    "saved_sentence": "收藏句子",
+    "saved_sentence_chinese": "收藏句子",
+}
+CHINESE_PRACTICE_TYPES = {"chinese_article", "saved_sentence_chinese"}
+
+
+def practice_type_label(practice_type: str) -> str:
+    return PRACTICE_TYPE_LABELS.get(practice_type, practice_type)
 
 
 def _local_text(value: str | None) -> str:
@@ -47,37 +66,35 @@ class HistoryPage(QWidget):
 
         filter_card = QFrame()
         filter_card.setObjectName("Card")
-        filters = QHBoxLayout(filter_card)
+        filters = QVBoxLayout(filter_card)
         filters.setContentsMargins(16, 16, 16, 16)
         filters.setSpacing(10)
 
-        self.article_filter = QComboBox()
+        self.article_filter = ChoiceBox()
         self.article_filter.addItem("全部文章", None)
-        self.range_filter = QComboBox()
+        self.range_filter = ChoiceBox()
         self.range_filter.addItem("全部时间", "all")
         self.range_filter.addItem("今天", "today")
         self.range_filter.addItem("最近 7 天", "7d")
         self.range_filter.addItem("最近 30 天", "30d")
         self.range_filter.addItem("自定义", "custom")
-        self.start_date = QDateEdit()
+        self.start_date = CalendarField()
         self.start_date.setCalendarPopup(True)
         self.start_date.setDate(date.today())
-        self.end_date = QDateEdit()
+        self.end_date = CalendarField()
         self.end_date.setCalendarPopup(True)
         self.end_date.setDate(date.today())
-        self.completed_filter = QComboBox()
+        self.completed_filter = ChoiceBox()
         self.completed_filter.addItem("全部状态", None)
         self.completed_filter.addItem("仅已完成", True)
         self.completed_filter.addItem("仅未完成", False)
-        self.practice_type_filter = QComboBox()
+        self.practice_type_filter = ChoiceBox()
         self.practice_type_filter.addItem("全部练习", None)
-        self.practice_type_filter.addItem("普通文章", "article")
-        self.practice_type_filter.addItem("错词练习", "error_words")
-        self.practice_type_filter.addItem("错误字符", "error_characters")
-        self.practice_type_filter.addItem("原句复习", "context_sentences")
-        self.practice_type_filter.addItem("生词复习", "vocabulary_review")
-        self.practice_type_filter.addItem("混合复习", "mixed_review")
-        self.sort_filter = QComboBox()
+        for mode, label in PRACTICE_TYPE_LABELS.items():
+            # Language variants share their parent filter.
+            if mode != "article_section" and mode not in CHINESE_PRACTICE_TYPES:
+                self.practice_type_filter.addItem(label, mode)
+        self.sort_filter = ChoiceBox()
         self.sort_filter.addItem("按时间", "created_at")
         self.sort_filter.addItem("按 WPM", "wpm")
         self.sort_filter.addItem("按正确率", "accuracy")
@@ -89,19 +106,22 @@ class HistoryPage(QWidget):
         self.refresh_button = QPushButton("刷新")
         self.refresh_button.setProperty("variant", "primary")
 
-        for widget in (
-            self.article_filter,
-            self.range_filter,
-            self.start_date,
-            self.end_date,
-            self.completed_filter,
-            self.practice_type_filter,
-            self.sort_filter,
-            self.desc_checkbox,
-            self.valid_only_checkbox,
-            self.refresh_button,
-        ):
-            filters.addWidget(widget)
+        self.article_filter.setSizeAdjustPolicy(ChoiceBox.AdjustToMinimumContentsLengthWithIcon)
+        self.article_filter.setMinimumContentsLength(6)
+        source_row = QHBoxLayout()
+        source_row.addWidget(self.article_filter, 1)
+        source_row.addWidget(self.range_filter)
+        source_row.addWidget(self.start_date)
+        source_row.addWidget(QLabel("至"))
+        source_row.addWidget(self.end_date)
+        filters.addLayout(source_row)
+        result_row = QHBoxLayout()
+        for widget in (self.completed_filter, self.practice_type_filter, self.sort_filter,
+                       self.desc_checkbox, self.valid_only_checkbox):
+            result_row.addWidget(widget)
+        result_row.addStretch(1)
+        result_row.addWidget(self.refresh_button)
+        filters.addLayout(result_row)
         layout.addWidget(filter_card)
 
         self.table = QTableWidget(0, 10)
@@ -109,7 +129,7 @@ class HistoryPage(QWidget):
         self.table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
         self.table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         self.table.setHorizontalHeaderLabels(
-            ["时间", "练习类型", "文章 / 练习", "段落", "状态", "时长", "WPM", "CPM", "正确率", "错误数"]
+            ["时间", "练习类型", "文章 / 练习", "段落", "状态", "时长", "速度", "CPM", "正确率", "错误数"]
         )
         header = self.table.horizontalHeader()
         header.setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
@@ -127,6 +147,7 @@ class HistoryPage(QWidget):
         footer.addStretch(1)
         footer.addWidget(self.detail_button)
         footer.addWidget(self.delete_button)
+        footer.addSpacing(56)
         layout.addLayout(footer)
 
         self.table.itemSelectionChanged.connect(self._update_action_state)
@@ -149,15 +170,15 @@ class HistoryPage(QWidget):
         self.empty_label.setVisible(len(rows) == 0)
         for row_index, row in enumerate(rows):
             is_effective = bool(row["is_effective_result"])
-            chinese_typing = row["practice_type"] == "chinese_article"
+            chinese_typing = row["practice_type"] in CHINESE_PRACTICE_TYPES
             speed_text = (
                 f"{row['cpm']:.1f} 字/分"
                 if chinese_typing and is_effective
-                else (f"{row['wpm']:.1f}" if is_effective else "数据不足")
+                else (f"{row['wpm']:.1f} WPM" if is_effective else "数据不足")
             )
             values = [
                 _local_text(row["created_at"]),
-                self._humanize_practice_type(row["practice_type"]),
+                practice_type_label(row["practice_type"]),
                 row["article_title"] or row["practice_set_title"] or "已删除内容",
                 str((row["section_index"] or 0) + 1) if row["section_index"] is not None else "-",
                 "已完成" if row["completed"] else "未完成",
@@ -195,16 +216,3 @@ class HistoryPage(QWidget):
         session_id = self.selected_session_id()
         if session_id is not None:
             self.delete_session_requested.emit(session_id)
-
-    def _humanize_practice_type(self, practice_type: str) -> str:
-        mapping = {
-            "article": "普通文章",
-            "article_section": "普通文章",
-            "chinese_article": "中文五笔",
-            "error_words": "错词练习",
-            "error_characters": "错误字符",
-            "context_sentences": "原句复习",
-            "vocabulary_review": "生词复习",
-            "mixed_review": "混合复习",
-        }
-        return mapping.get(practice_type, practice_type)

@@ -23,9 +23,15 @@ from english_typing_trainer.typing_engine.session import TypingSession
 from english_typing_trainer.ui.theme import resource_root
 
 
+def input_clock_hint(idle_pause_seconds: int) -> str:
+    idle = f"{idle_pause_seconds} 秒无输入自动暂停" if idle_pause_seconds > 0 else "自动暂停已关闭"
+    return f"阅读或思考时按 Esc 暂停，再按一次继续。{idle}。"
+
+
 class FocusTextBrowser(QTextBrowser):
     clicked = Signal()
     word_selected = Signal(str, int, int)
+    lookup_requested = Signal(object)
 
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
@@ -43,8 +49,8 @@ class FocusTextBrowser(QTextBrowser):
 
     def mouseDoubleClickEvent(self, event) -> None:  # type: ignore[override]
         super().mouseDoubleClickEvent(event)
-        if self._word_collection_enabled:
-            self._emit_selection()
+        if self._word_collection_enabled and event.button() == Qt.LeftButton:
+            self.lookup_requested.emit(self)
 
     def _show_word_menu(self, position) -> None:
         if not self._word_collection_enabled:
@@ -55,7 +61,7 @@ class FocusTextBrowser(QTextBrowser):
     def _create_word_menu(self):
         from PySide6.QtWidgets import QMenu
         menu = QMenu(self)
-        action = menu.addAction("加入单词本")
+        action = menu.addAction("加入生词本")
         action.setEnabled(bool(self.textCursor().selectedText().strip()))
         # Connect the action directly: PySide may return a different Python
         # wrapper from exec(), especially in frozen Windows builds.
@@ -73,6 +79,7 @@ class PracticeInputEdit(QPlainTextEdit):
     input_method_committed = Signal(str)
     preedit_changed = Signal(str)
     clicked = Signal()
+    focus_left = Signal()
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -94,6 +101,10 @@ class PracticeInputEdit(QPlainTextEdit):
     def set_ime_enabled(self, enabled: bool) -> None:
         self._ime_enabled = enabled
         self.setAttribute(Qt.WidgetAttribute.WA_InputMethodEnabled, enabled)
+
+    def focusOutEvent(self, event) -> None:
+        self.focus_left.emit()
+        super().focusOutEvent(event)
 
     def keyPressEvent(self, event: QKeyEvent) -> None:  # type: ignore[override]
         if event.matches(QKeySequence.StandardKey.Paste):
@@ -146,6 +157,7 @@ class PracticeView(QWidget):
         super().__init__(parent)
         self.material: PracticeMaterial | None = None
         self.session: TypingSession | None = None
+        self._lookup_active = False
         self._settings_font_size = 18
         self._current_font_size = 22
         self._translation_hints: list[tuple[int, int, str]] = []
@@ -200,11 +212,12 @@ class PracticeView(QWidget):
         self.wpm_title, self.wpm_value = self._build_stat_label("WPM", stats_row)
         _, self.accuracy_value = self._build_stat_label("正确率", stats_row)
         _, self.errors_value = self._build_stat_label("错误数", stats_row)
-        _, self.elapsed_value = self._build_stat_label("时间", stats_row)
+        _, self.elapsed_value = self._build_stat_label("有效输入", stats_row)
         stats_row.addStretch(1)
         layout.addWidget(self.stats_frame)
 
-        self.hint_label = QLabel("请在“我的输入”中打字。错误字符会标红并继续前进，Backspace 可回退一格，Esc 暂停或继续。")
+        self.hint_label = QLabel()
+        self.hint_label.setWordWrap(True)
         self.hint_label.setProperty("role", "subtitle")
         layout.addWidget(self.hint_label)
 
@@ -270,6 +283,7 @@ class PracticeView(QWidget):
         input_heading.addWidget(self.input_feedback_label)
         input_layout.addLayout(input_heading)
         self.input_edit = PracticeInputEdit()
+        self.input_edit.focus_left.connect(self._suspend_input)
         self.input_edit.key_received.connect(self._handle_input_event)
         self.input_edit.input_method_committed.connect(self._handle_committed_text)
         self.input_edit.preedit_changed.connect(self._handle_preedit)
@@ -299,6 +313,8 @@ class PracticeView(QWidget):
         self.translation_text.setObjectName("ContinuousTranslationText")
         self.translation_text.setWordWrap(True)
         self.translation_text.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
+        self.translation_card.installEventFilter(self)
+        self.translation_text.installEventFilter(self)
         translation_layout.addWidget(self.translation_text, stretch=1)
 
         self.continuous_splitter = QSplitter(Qt.Orientation.Horizontal)
@@ -319,6 +335,11 @@ class PracticeView(QWidget):
 
         content_shell.addStretch(1)
         content_shell.addWidget(self.content_host, stretch=18)
+        from english_typing_trainer.ui.study_notebook import StudyNotebook
+        self.notebook = StudyNotebook(self.input_edit)
+        self.notebook.editor.entered.connect(self.learning_paused.emit)
+        self.notebook.hide()
+        content_shell.addWidget(self.notebook, stretch=11)
         content_shell.addStretch(1)
         layout.addLayout(content_shell, stretch=1)
         self._update_responsive_geometry()
@@ -346,14 +367,22 @@ class PracticeView(QWidget):
         self._render_input()
 
     def start_practice(self, material: PracticeMaterial, settings: AppSettings) -> None:
+        self._lookup_active = False
         self.material = material
         self.session = TypingSession(
             material.section_text,
             case_sensitive=settings.case_sensitive,
             start_position=material.resume_character_index,
             speed_mode=material.speed_mode,
+            idle_pause_seconds=settings.idle_pause_seconds,
         )
-        practice_name = "专项练习" if material.practice_type not in {"article", "article_section"} else material.article_title
+        practice_name = {
+            "article": material.article_title,
+            "article_section": material.article_title,
+            "saved_sentence": "收藏句子 · 整句跟打",
+            "course_paragraph": f"整段跟打 · {material.article_title}",
+            "sentence_retry": "错句重练",
+        }.get(material.practice_type, "专项练习")
         self.title_label.setText(practice_name)
         self.section_label.setText(
             "整篇文章"
@@ -361,11 +390,18 @@ class PracticeView(QWidget):
             else f"第 {material.section_index + 1} / {material.section_count} 段"
         )
         self.wpm_title.setText("字/分钟" if material.speed_mode == "chinese" else "WPM")
-        self.hint_label.setText(
-            "请使用中文输入法在“我的输入”中打字。速度按正确汉字数计算，标点仍参与正确率。"
+        if material.practice_type == "sentence_retry":
+            self.section_label.setText(f"共 {len(material.source_items or [])} 句")
+        elif material.practice_type == "saved_sentence":
+            self.section_label.setText("共 1 句")
+        instructions = (
+            "请使用中文输入法。速度只计正确汉字，标点计入正确率。"
             if material.speed_mode == "chinese"
-            else "请在“我的输入”中打字。错误字符会标红并继续前进，Backspace 可回退一格，Esc 暂停或继续。"
+            else "错误字符会标红，按 Backspace 可回退。"
         )
+        if material.practice_type == "sentence_retry" and "\n" in material.section_text:
+            instructions = "遇到换行按 Enter 继续。"
+        self.hint_label.setText(instructions + input_clock_hint(self.session.idle_pause_seconds))
         self.input_edit.set_ime_enabled(material.speed_mode == "chinese")
         self.stats_frame.setVisible(settings.show_live_stats)
         self.pause_button.setText("暂停")
@@ -407,11 +443,16 @@ class PracticeView(QWidget):
         self._update_responsive_geometry()
 
     def eventFilter(self, watched, event) -> bool:  # type: ignore[override]
-        if watched is self.text_browser.viewport() and event.type() == QEvent.Type.MouseButtonPress:
-            QTimer.singleShot(0, self._restore_focus)
+        if event.type() == QEvent.Type.MouseButtonPress:
+            self._suspend_input()
+            if watched is self.text_browser.viewport():
+                QTimer.singleShot(0, self._restore_focus)
         return super().eventFilter(watched, event)
 
     def keyPressEvent(self, event: QKeyEvent) -> None:
+        if self.notebook.editor.hasFocus():
+            event.accept()
+            return
         self._handle_input_event(event)
 
     def _handle_input_event(self, event: QKeyEvent) -> None:
@@ -419,7 +460,8 @@ class PracticeView(QWidget):
             event.ignore()
             return
         if event.key() == Qt.Key.Key_Escape:
-            self._toggle_pause()
+            if not event.isAutoRepeat():
+                self._toggle_pause()
             event.accept()
             return
         if event.matches(QKeySequence.StandardKey.Paste):
@@ -490,13 +532,39 @@ class PracticeView(QWidget):
         if text and self.session and not self.session.is_paused and not self.session.is_complete:
             self.input_feedback_label.setText(f"输入法组合：{text}")
 
+    def _suspend_input(self) -> None:
+        if self.session:
+            self.session.suspend_input()
+            if self.session.waiting_for_input:
+                self.input_feedback_label.setText("计时已暂停，继续输入即可恢复")
+
+    def begin_lookup(self) -> None:
+        if self._lookup_active:
+            return
+        self._lookup_in_notebook = self.notebook.editor.hasFocus()
+        self._lookup_active = True
+        self._suspend_input()
+        self.learning_paused.emit()
+
+    def end_lookup(self) -> None:
+        if not self._lookup_active:
+            return
+        self._lookup_active = False
+        if self.isVisible() and self.session and not self.session.is_complete:
+            if getattr(self, "_lookup_in_notebook", False):
+                self.notebook.editor.setFocus()
+                return
+            self.input_edit.setFocus(Qt.FocusReason.OtherFocusReason)
+            self._restore_focus()
+
     def event(self, event: QEvent) -> bool:
         if event.type() == QEvent.Type.Hide:
             self._timer.stop()
+            self._suspend_input()
         elif event.type() == QEvent.Type.Show and self.session and not self.session.is_complete:
             self._timer.start()
         # The editor normally owns keyboard focus, so the view does not receive FocusOut.
-        elif event.type() == QEvent.Type.WindowDeactivate and self.isVisible():
+        elif event.type() == QEvent.Type.WindowDeactivate and self.isVisible() and not self._lookup_active:
             self._pause()
         return super().event(event)
 
@@ -518,7 +586,6 @@ class PracticeView(QWidget):
         if self.session.is_paused:
             self.session.resume()
             self.pause_button.setText("暂停")
-            self.input_feedback_label.setText("练习已继续")
             self._restore_focus()
             self._refresh_ui()
         else:
@@ -539,6 +606,8 @@ class PracticeView(QWidget):
         if self.session is None:
             return
         snapshot = self.session.snapshot()
+        if self.session.waiting_for_input:
+            self.input_feedback_label.setText("计时已暂停，继续输入即可恢复")
         self.progress_label.setText(f"进度 {snapshot.position} / {len(self.session.content)}")
         self._refresh_target_hint()
         speed = snapshot.cpm if self.session.speed_mode == "chinese" else snapshot.wpm
@@ -558,11 +627,11 @@ class PracticeView(QWidget):
             self.text_browser.setPlainText(content)
             self._source_line_spacing_dirty = True
         dark = self.palette().window().color().lightness() < 128
-        muted = QColor("#8291a5" if dark else "#94a3b8")
+        muted = QColor("#99ac9c" if dark else "#728c69")
         error_text = QColor("#fecaca" if dark else "#b42318")
         error_bg = QColor("#4a2528" if dark else "#fee4e2")
         current_text = self.palette().text().color()
-        current_bg = QColor("#263b53" if dark else "#e8f0fa")
+        current_bg = QColor("#174a35" if dark else "#dff6e9")
         selections: list[QTextEdit.ExtraSelection] = []
 
         if self.session.position > 0:
@@ -617,7 +686,7 @@ class PracticeView(QWidget):
                 return
 
         dark = self.palette().window().color().lightness() < 128
-        resumed = QColor("#8291a5" if dark else "#64748b")
+        resumed = QColor("#99ac9c" if dark else "#496555")
         document = self.input_edit.document()
         document.clear()
         cursor = QTextCursor(document)
@@ -749,7 +818,7 @@ class PracticeView(QWidget):
                 self.target_hint.setText("高亮位置是当前输入目标")
 
     def _restore_focus(self) -> None:
-        if self.session is None or self.session.is_paused or self.session.is_complete:
+        if self.notebook.editor.hasFocus() or self._lookup_active or self.session is None or self.session.is_paused or self.session.is_complete:
             self._set_input_active(False)
             return
         self._set_input_active(True)
@@ -764,11 +833,13 @@ class PracticeView(QWidget):
         self.input_edit.setCursorWidth(2 if active else 0)
 
     def _toggle_translation_visibility(self) -> None:
+        self._suspend_input()
         self._translation_visible = not self._translation_visible
         self._update_translation_visibility()
         QTimer.singleShot(0, self._restore_focus)
 
     def _request_speech(self, speed: float) -> None:
+        self._suspend_input()
         self.learning_activity.emit("audio_started")
         self._refresh_speech_sentence()
         if self._current_speech_text:

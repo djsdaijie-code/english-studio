@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="g0" x1="0" y1="0" x2=".25" y2="1">
+      <stop offset="0.00" stop-color="#8edaff"/>
+      <stop offset="0.50" stop-color="#2ba9ff"/>
+      <stop offset="1.00" stop-color="#086bca"/>
+    </linearGradient>
+    <linearGradient id="g1" x1="0" y1="0" x2=".25" y2="1">
+      <stop offset="0.00" stop-color="#ffffff"/>
+      <stop offset="0.50" stop-color="#f2f8ff"/>
+      <stop offset="1.00" stop-color="#b3e6ff"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2=".25" y2="1">
+      <stop offset="0.00" stop-color="#469cd6"/>
+      <stop offset="0.50" stop-color="#1267b6"/>
+      <stop offset="1.00" stop-color="#06478a"/>
+    </linearGradient>
+    <linearGradient id="g3" x1="0" y1="0" x2=".25" y2="1">
+      <stop offset="0.00" stop-color="#e7f8ff"/>
+      <stop offset="1.00" stop-color="#8fdcff"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="31" cy="54" rx="26" ry="4" fill="#397ab0" opacity=".13"/>
+  <path fill="url(#g2)" d="M2 44L5 14Q6 10 10 10L59 11Q62 11 62 15L59 48Q58 51 53 51Q38 48 30 54Q19 49 6 49Q1 49 2 44"/>
+  <path fill="url(#g0)" d="M2 42L5 12Q6 8 10 8L59 9Q62 9 62 13L59 46Q58 49 53 49Q38 46 30 52Q19 47 6 47Q1 47 2 42"/>
+  <path fill="#52b535" d="M13 41L20 41L18 57L15 53L11 56Z"/>
+  <g fill="url(#g1)" stroke="#c2e9ff" stroke-width=".5"><path d="M6 42L9 9Q9 5 12 5Q24 5 33 10L30 47Q20 42 6 42Z"/><path d="M33 10Q46 4 57 6L54 43Q40 41 30 47Z"/></g>
+  <g fill="none" stroke="#8ccdf4" stroke-width="1.7"><path d="M14 14Q20 13 27 17M13 20Q20 19 27 23M12 26Q19 25 26 29M11 32Q18 31 25 35M39 16Q46 13 52 14M38 21Q45 18 51 19"/></g>
+  <path stroke="url(#g2)" stroke-width="5" d="M49 47L59 59"/>
+  <circle cx="43" cy="39" r="11" fill="url(#g3)" stroke="url(#g2)" stroke-width="4"/><circle cx="43" cy="38" r="11" fill="none" stroke="url(#g0)" stroke-width="2.6"/><path d="M37 38Q39 32 45 33" stroke="white" stroke-width="1.7" fill="none"/>
+</svg>

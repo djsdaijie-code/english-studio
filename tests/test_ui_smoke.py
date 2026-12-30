@@ -27,8 +27,9 @@ def test_main_window_can_be_created_and_uses_chinese_navigation(tmp_path: Path) 
         app.processEvents()
         assert window.windowTitle() == "拾句"
         assert window.nav_buttons[0].text() == "首页"
-        assert window.nav_buttons[1].text() == "学习内容"
-        assert window.nav_buttons[2].text() == "专项练习"
+        assert [b.text() for b in window.nav_buttons.values()] == [
+            "首页", "系统课程", "自主学习", "复习中心", "学习统计", "设置"]
+        assert all(not b.icon().isNull() and b.iconSize().width() == 28 for b in window.nav_buttons.values())
         assert window.stack.currentWidget() is window.home_page
         assert window.vocabulary_quick_access.book_button.isVisibleTo(window)
         assert not window.vocabulary_quick_access.book_button.icon().isNull()
@@ -54,22 +55,22 @@ def test_navigation_switches_pages_and_empty_state_is_visible(tmp_path: Path) ->
         assert window.empty_state.isVisible()
         window._show_courses()
         app.processEvents()
-        assert window.learning_content_page.current_section() == "courses"
+        assert window.stack.currentWidget() is window.course_page
         window._show_chinese_typing()
         app.processEvents()
         assert window.learning_content_page.current_section() == "chinese"
-        assert window.chinese_typing_page.isVisible()
+        assert window.learning_content_page.catalog.actions["chinese"].isVisible()
         window.home_page.article_card.action_button.click()
         app.processEvents()
-        assert window.learning_content_page.current_section() == "articles"
+        assert window.learning_content_page.current_section() == "typing"
         window.home_page.course_card.action_button.click()
         app.processEvents()
-        assert window.learning_content_page.current_section() == "courses"
+        assert window.stack.currentWidget() is window.course_page
         window._switch_page(window.PAGE_HOME)
         window.home_page.chinese_typing_card.action_button.click()
         app.processEvents()
         assert window.learning_content_page.current_section() == "chinese"
-        assert window.learning_content_page.section_control.button("chinese").text() == "中文打字练习"
+        assert window.learning_content_page.catalog.filters.button("chinese").text() == "中文打字"
         window._show_special_practice()
         app.processEvents()
         assert window.stack.currentWidget() is window.special_practice_page
@@ -164,7 +165,7 @@ def test_article_preview_context_menu_collects_only_selected_words(tmp_path: Pat
         window.preview_content.setTextCursor(cursor)
         menu, add_action = window._build_article_preview_menu()
         labels = [action.text() for action in menu.actions()]
-        assert add_action.text() == "加入单词本"
+        assert add_action.text() == "加入生词本"
         assert add_action.isEnabled()
         assert "重新提取文章单词" not in labels
         assert context.article_word_index_service.list_words(article.id) == []
@@ -244,16 +245,24 @@ def test_home_dashboard_matches_learning_routes_and_supported_width(tmp_path: Pa
         assert window.home_page.weekly_card.isVisible()
         assert window.home_page.recent_card.isVisible()
         assert window.home_page.continue_card.width() > window.home_page.daily_learning_card.width()
-        assert len(window.home_page.weekly_card.bars.values) == 7
+        assert [len(row) for row in window.home_page.weekly_card.marks] == [7, 7]
 
-        window.home_page.history_card.action_button.click()
+        window.home_page.statistics_card.action_button.click()
         app.processEvents()
+        assert window.stack.currentWidget() is window.study_overview
+        window.study_overview.details.click()
+        assert window.stack.currentWidget() is window.statistics_page
+        window.history_link.click()
         assert window.stack.currentWidget() is window.history_page
+        window.page_back.click()
+        assert window.stack.currentWidget() is window.statistics_page
+        window.page_back.click()
+        assert window.stack.currentWidget() is window.study_overview
 
         window._switch_page(window.PAGE_HOME)
         window.home_page.article_card.action_button.click()
         app.processEvents()
-        assert window.learning_content_page.current_section() == "articles"
+        assert window.learning_content_page.current_section() == "typing"
         window.close()
     finally:
         context.database.close()

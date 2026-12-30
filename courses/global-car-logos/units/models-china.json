@@ -1,0 +1,930 @@
+{
+  "specification_version": "1.1",
+  "unit_id": "car-models-china",
+  "stable_key": "global-car-logos-unit-china",
+  "course_id": "global-car-logos",
+  "level_id": "car-stage-china",
+  "order": 5,
+  "title": "比亚迪、吉利与小鹏",
+  "description": "把国内产品系列与出口市场名称分栏记录。",
+  "difficulty": "elementary",
+  "estimated_days": 5,
+  "learning_goals": [
+    "把国内产品系列与出口市场名称分栏记录。",
+    "读英文资料，能区分已知事实和仍需核对的信息。"
+  ],
+  "core_vocabulary": [
+    "a sedan",
+    "an SUV",
+    "compare two listings",
+    "a hatchback",
+    "the full name",
+    "a shorter name",
+    "a bilingual list",
+    "the next column",
+    "list separately",
+    "model name",
+    "model year",
+    "a plus sign"
+  ],
+  "core_patterns": [
+    "Which brand makes ...?",
+    "What does ... mean here?",
+    "Does the listing say ...?"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 4,
+    "unit_days": 5,
+    "review_day": 5,
+    "assessment_day": 5
+  },
+  "lessons": [
+    {
+      "lesson_id": "car-day-byd-dynasty",
+      "stable_key": "global-car-logos-lesson-byd-dynasty",
+      "unit_id": "car-models-china",
+      "day": 1,
+      "order": 1,
+      "title": "在王朝车系里认出元 PLUS",
+      "lesson_type": "new_content",
+      "description": "同伴在香港车展的报道中看到 ATTO 3，想知道内地叫什么。先分清品牌与车系，再核对区域名称。　Qin PLUS 秦 PLUS · Han 汉 · Tang 唐 · Song Pro 宋 Pro · Yuan PLUS 元 PLUS",
+      "learning_goals": [
+        "回想 5 分钟　一辆轿车、一辆运动型多用途车用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　换成核对秦 PLUS 和宋 Pro 的品牌，用 both 把它们放进一句话。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-byd-dynasty-d49f163af02b",
+        "car-line-byd-dynasty-a668cc6fdde8",
+        "car-line-byd-dynasty-87a1cbc5ce0b",
+        "car-line-byd-dynasty-5ba97f0d9535"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-byd-dynasty-d49f163af02b",
+            "car-line-byd-dynasty-a668cc6fdde8",
+            "car-line-byd-dynasty-87a1cbc5ce0b",
+            "car-line-byd-dynasty-5ba97f0d9535"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-byd-dynasty-d49f163af02b",
+            "car-line-byd-dynasty-a668cc6fdde8",
+            "car-line-byd-dynasty-87a1cbc5ce0b",
+            "car-line-byd-dynasty-5ba97f0d9535"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-byd-ocean",
+      "stable_key": "global-car-logos-lesson-byd-ocean",
+      "unit_id": "car-models-china",
+      "day": 2,
+      "order": 2,
+      "title": "分清海豚、海鸥与海狮的英文名",
+      "lesson_type": "new_content",
+      "description": "你在给一份英文车展简介配中文标题。名字相似的车可能属于不同车系，先读完名称，再看车身类别和市场。　DOLPHIN 海豚 · SEAGULL 海鸥 · SEAL 海豹 · SEALION 7 海狮 07 EV",
+      "learning_goals": [
+        "回想 5 分钟　两厢车，尾门连后窗一起打开、完整名称用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　请同伴核对照片里是海豹还是海狮 07 EV。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-byd-ocean-2610f9250337",
+        "car-line-byd-ocean-d478065aeeb8",
+        "car-line-byd-ocean-2b7191ac348d",
+        "car-line-byd-ocean-eed3e9c7b311"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-byd-ocean-2610f9250337",
+            "car-line-byd-ocean-d478065aeeb8",
+            "car-line-byd-ocean-2b7191ac348d",
+            "car-line-byd-ocean-eed3e9c7b311"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-byd-ocean-2610f9250337",
+            "car-line-byd-ocean-d478065aeeb8",
+            "car-line-byd-ocean-2b7191ac348d",
+            "car-line-byd-ocean-eed3e9c7b311"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-geely-bilingual-list",
+      "stable_key": "global-car-logos-lesson-geely-bilingual-list",
+      "unit_id": "car-models-china",
+      "day": 3,
+      "order": 3,
+      "title": "用双语表读懂帝豪、星瑞和星越 L",
+      "lesson_type": "new_content",
+      "description": "朋友在英文车型表中找星瑞，却搜不到中文拼音。试着用同一份资料里的中英文对照，保留完整后缀。　Emgrand 帝豪 · Boyue L 博越 L · Binyue 缤越 · Xingyue L 星越 L · Preface 星瑞 · Xingyuan 星愿",
+      "learning_goals": [
+        "回想 5 分钟　一张双语对照表、相邻的下一列用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　这次要找的是帝豪。用英语问它在表里的哪一行。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-geely-bilingual-list-0f98bc4d0428",
+        "car-line-geely-bilingual-list-0edac572fc93",
+        "car-line-geely-bilingual-list-d5e0b6f0a248",
+        "car-line-geely-bilingual-list-7ee52df2128e"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-geely-bilingual-list-0f98bc4d0428",
+            "car-line-geely-bilingual-list-0edac572fc93",
+            "car-line-geely-bilingual-list-d5e0b6f0a248",
+            "car-line-geely-bilingual-list-7ee52df2128e"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-geely-bilingual-list-0f98bc4d0428",
+            "car-line-geely-bilingual-list-0edac572fc93",
+            "car-line-geely-bilingual-list-d5e0b6f0a248",
+            "car-line-geely-bilingual-list-7ee52df2128e"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-xpeng-model-codes",
+      "stable_key": "global-car-logos-lesson-xpeng-model-codes",
+      "unit_id": "car-models-china",
+      "day": 4,
+      "order": 4,
+      "title": "看懂小鹏的车名、年款和加号",
+      "lesson_type": "new_content",
+      "description": "照片文件名里只写了几个字母和数字。整理展车照片时要保留 P7+ 的加号，把车名和年款分开。　P7 小鹏 P7 · P7+ 小鹏 P7+ · G6 小鹏 G6 · G9 小鹏 G9 · X9 小鹏 X9 · MONA M03 小鹏 MONA M03",
+      "learning_goals": [
+        "回想 5 分钟　车型名称、年款用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　提醒同伴，给小鹏 G6 的照片加标签时要用车名和年款。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-xpeng-model-codes-10da5a69e8f0",
+        "car-line-xpeng-model-codes-bbae8e2f0733",
+        "car-line-xpeng-model-codes-526f699860c8",
+        "car-line-xpeng-model-codes-b415844751c1"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-xpeng-model-codes-10da5a69e8f0",
+            "car-line-xpeng-model-codes-bbae8e2f0733",
+            "car-line-xpeng-model-codes-526f699860c8",
+            "car-line-xpeng-model-codes-b415844751c1"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-xpeng-model-codes-10da5a69e8f0",
+            "car-line-xpeng-model-codes-bbae8e2f0733",
+            "car-line-xpeng-model-codes-526f699860c8",
+            "car-line-xpeng-model-codes-b415844751c1"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-review-china",
+      "stable_key": "global-car-logos-recap-china",
+      "unit_id": "car-models-china",
+      "day": 5,
+      "order": 5,
+      "title": "综合复习 · local name / sold as",
+      "lesson_type": "review",
+      "description": "把国内产品系列与出口市场名称分栏记录。 复习原句后，练一整段新任务。",
+      "learning_goals": [
+        "用 5 分钟回想 本地名称、以某个名称销售、市场 的英文。",
+        "花 10 分钟读懂原句和车名，10 分钟练变体与整段跟打。",
+        "余下 5 分钟不看参考，读新资料并写出下一步。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "car-line-byd-dynasty-d49f163af02b",
+        "car-line-byd-ocean-2610f9250337",
+        "car-line-geely-bilingual-list-0f98bc4d0428",
+        "car-line-xpeng-model-codes-10da5a69e8f0"
+      ],
+      "activities": [
+        {
+          "activity_type": "reinforcement",
+          "sentence_ids": [
+            "car-line-byd-dynasty-d49f163af02b",
+            "car-line-byd-ocean-2610f9250337",
+            "car-line-geely-bilingual-list-0f98bc4d0428",
+            "car-line-xpeng-model-codes-10da5a69e8f0"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-byd-dynasty-d49f163af02b",
+            "car-line-byd-ocean-2610f9250337",
+            "car-line-geely-bilingual-list-0f98bc4d0428",
+            "car-line-xpeng-model-codes-10da5a69e8f0"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "car-line-byd-dynasty-d49f163af02b",
+      "stable_key": "global-car-logos-model-byd-dynasty-d49f163af02b",
+      "unit_id": "car-models-china",
+      "lesson_id": "car-day-byd-dynasty",
+      "day": 1,
+      "order": 1,
+      "english": "The Han and the Tang are both BYD models.",
+      "chinese": "汉和唐都是比亚迪的车型。",
+      "scene": "同伴在香港车展的报道中看到 ATTO 3，想知道内地叫什么。先分清品牌与车系，再核对区域名称。",
+      "difficulty": "elementary",
+      "core_words": [
+        "both BYD models"
+      ],
+      "core_patterns": [
+        "both 强调两者同属一个品牌。",
+        "比亚迪汽车在 2021 年介绍国内乘用车标识时，用从左向右的线条表现向前加速，并联系到 Build Your Dreams（成就梦想）。这里讲的是汽车字标的设计说明，不据此推断公司最初的取名缘由。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "both BYD models"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-china",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/byd.svg",
+        "alt_text": "BYD 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://commons.wikimedia.org/wiki/File:BYD_Auto_2022_logo.svg",
+        "rights_note": "Wikimedia Commons marks this simple text/logo as public domain for copyright-threshold purposes; trademark rights may still apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-byd-dynasty-a668cc6fdde8",
+      "stable_key": "global-car-logos-model-byd-dynasty-a668cc6fdde8",
+      "unit_id": "car-models-china",
+      "lesson_id": "car-day-byd-dynasty",
+      "day": 1,
+      "order": 2,
+      "english": "The Han is a sedan, while the Tang is an SUV.",
+      "chinese": "汉是轿车，唐是 SUV。",
+      "scene": "同伴在香港车展的报道中看到 ATTO 3，想知道内地叫什么。先分清品牌与车系，再核对区域名称。",
+      "difficulty": "elementary",
+      "core_words": [
+        "while the Tang"
+      ],
+      "core_patterns": [
+        "用 while 对照两种车型的车身类别。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "while the Tang"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-china",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-byd-dynasty-87a1cbc5ce0b",
+      "stable_key": "global-car-logos-model-byd-dynasty-87a1cbc5ce0b",
+      "unit_id": "car-models-china",
+      "lesson_id": "car-day-byd-dynasty",
+      "day": 1,
+      "order": 3,
+      "english": "BYD showed the ATTO 3 in Hong Kong.",
+      "chinese": "比亚迪曾在香港展出 ATTO 3。",
+      "scene": "同伴在香港车展的报道中看到 ATTO 3，想知道内地叫什么。先分清品牌与车系，再核对区域名称。",
+      "difficulty": "elementary",
+      "core_words": [
+        "showed the ATTO 3"
+      ],
+      "core_patterns": [
+        "showed 说的是过去的一次展出。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "showed the ATTO 3"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-china",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-byd-dynasty-5ba97f0d9535",
+      "stable_key": "global-car-logos-model-byd-dynasty-5ba97f0d9535",
+      "unit_id": "car-models-china",
+      "lesson_id": "car-day-byd-dynasty",
+      "day": 1,
+      "order": 4,
+      "english": "In mainland China, it's called the Yuan PLUS.",
+      "chinese": "它在中国内地叫元 PLUS。",
+      "scene": "同伴在香港车展的报道中看到 ATTO 3，想知道内地叫什么。先分清品牌与车系，再核对区域名称。",
+      "difficulty": "elementary",
+      "core_words": [
+        "it's called"
+      ],
+      "core_patterns": [
+        "说明同一车型在另一个市场用什么名字。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "it's called"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-china",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-byd-ocean-2610f9250337",
+      "stable_key": "global-car-logos-model-byd-ocean-2610f9250337",
+      "unit_id": "car-models-china",
+      "lesson_id": "car-day-byd-ocean",
+      "day": 2,
+      "order": 1,
+      "english": "The BYD DOLPHIN is a hatchback.",
+      "chinese": "比亚迪海豚是一款两厢车。",
+      "scene": "你在给一份英文车展简介配中文标题。名字相似的车可能属于不同车系，先读完名称，再看车身类别和市场。",
+      "difficulty": "elementary",
+      "core_words": [
+        "a hatchback"
+      ],
+      "core_patterns": [
+        "读车身类别时，看车名后面的名词。",
+        "比亚迪汽车在 2021 年介绍国内乘用车标识时，用从左向右的线条表现向前加速，并联系到 Build Your Dreams（成就梦想）。这里讲的是汽车字标的设计说明，不据此推断公司最初的取名缘由。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "a hatchback"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-china",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/byd.svg",
+        "alt_text": "BYD 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://commons.wikimedia.org/wiki/File:BYD_Auto_2022_logo.svg",
+        "rights_note": "Wikimedia Commons marks this simple text/logo as public domain for copyright-threshold purposes; trademark rights may still apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-byd-ocean-d478065aeeb8",
+      "stable_key": "global-car-logos-model-byd-ocean-d478065aeeb8",
+      "unit_id": "car-models-china",
+      "lesson_id": "car-day-byd-ocean",
+      "day": 2,
+      "order": 2,
+      "english": "BYD also uses the name DOLPHIN MINI for the SEAGULL.",
+      "chinese": "比亚迪也用 DOLPHIN MINI 这个名字指海鸥。",
+      "scene": "你在给一份英文车展简介配中文标题。名字相似的车可能属于不同车系，先读完名称，再看车身类别和市场。",
+      "difficulty": "elementary",
+      "core_words": [
+        "uses the name"
+      ],
+      "core_patterns": [
+        "说明厂商给同一款车使用的另一种名称。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "uses the name"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-china",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-byd-ocean-2b7191ac348d",
+      "stable_key": "global-car-logos-model-byd-ocean-2b7191ac348d",
+      "unit_id": "car-models-china",
+      "lesson_id": "car-day-byd-ocean",
+      "day": 2,
+      "order": 3,
+      "english": "The SEAL is a sedan, and the SEALION 7 is an SUV.",
+      "chinese": "海豹是轿车，海狮 07 EV 是 SUV。",
+      "scene": "你在给一份英文车展简介配中文标题。名字相似的车可能属于不同车系，先读完名称，再看车身类别和市场。",
+      "difficulty": "elementary",
+      "core_words": [
+        "the SEALION 7"
+      ],
+      "core_patterns": [
+        "读全车名。SEAL 和 SEALION 只看开头容易弄混。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "the SEALION 7"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-china",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-byd-ocean-eed3e9c7b311",
+      "stable_key": "global-car-logos-model-byd-ocean-eed3e9c7b311",
+      "unit_id": "car-models-china",
+      "lesson_id": "car-day-byd-ocean",
+      "day": 2,
+      "order": 4,
+      "english": "Which name appears in the European report?",
+      "chinese": "欧洲的报道里出现了哪个名字？",
+      "scene": "你在给一份英文车展简介配中文标题。名字相似的车可能属于不同车系，先读完名称，再看车身类别和市场。",
+      "difficulty": "elementary",
+      "core_words": [
+        "appears in"
+      ],
+      "core_patterns": [
+        "核对某个名称出自哪份报道时用。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "appears in"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-china",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-geely-bilingual-list-0f98bc4d0428",
+      "stable_key": "global-car-logos-model-geely-bilingual-list-0f98bc4d0428",
+      "unit_id": "car-models-china",
+      "lesson_id": "car-day-geely-bilingual-list",
+      "day": 3,
+      "order": 1,
+      "english": "I'm looking for the Geely Preface in this list.",
+      "chinese": "我在这张表里找吉利星瑞。",
+      "scene": "朋友在英文车型表中找星瑞，却搜不到中文拼音。试着用同一份资料里的中英文对照，保留完整后缀。",
+      "difficulty": "elementary",
+      "core_words": [
+        "looking for"
+      ],
+      "core_patterns": [
+        "说清要找的车型和所在的表格。",
+        "先认盾形轮廓。吉利控股在 2018 年报告里介绍了计划在 2019 年推出的版本，用宇宙意象搭配星光银、太空灰和大地蓝。配色解释仅限那一版。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "looking for"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-china",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/geely.svg",
+        "alt_text": "Geely 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Geely_Auto_2023.svg",
+        "rights_note": "Wikimedia Commons marks this simple text/logo as public domain for copyright-threshold purposes; trademark rights may still apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-geely-bilingual-list-0edac572fc93",
+      "stable_key": "global-car-logos-model-geely-bilingual-list-0edac572fc93",
+      "unit_id": "car-models-china",
+      "lesson_id": "car-day-geely-bilingual-list",
+      "day": 3,
+      "order": 2,
+      "english": "The Chinese name is in the next column.",
+      "chinese": "中文名在旁边一列。",
+      "scene": "朋友在英文车型表中找星瑞，却搜不到中文拼音。试着用同一份资料里的中英文对照，保留完整后缀。",
+      "difficulty": "elementary",
+      "core_words": [
+        "in the next column"
+      ],
+      "core_patterns": [
+        "在双语对照表中指明相邻的一列。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "in the next column"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-china",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-geely-bilingual-list-d5e0b6f0a248",
+      "stable_key": "global-car-logos-model-geely-bilingual-list-d5e0b6f0a248",
+      "unit_id": "car-models-china",
+      "lesson_id": "car-day-geely-bilingual-list",
+      "day": 3,
+      "order": 3,
+      "english": "Geely lists the Boyue L and the Xingyue L separately.",
+      "chinese": "吉利把博越 L 和星越 L 分开列出。",
+      "scene": "朋友在英文车型表中找星瑞，却搜不到中文拼音。试着用同一份资料里的中英文对照，保留完整后缀。",
+      "difficulty": "elementary",
+      "core_words": [
+        "separately"
+      ],
+      "core_patterns": [
+        "list 在这里是动词，表示列出。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "separately"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-china",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-geely-bilingual-list-7ee52df2128e",
+      "stable_key": "global-car-logos-model-geely-bilingual-list-7ee52df2128e",
+      "unit_id": "car-models-china",
+      "lesson_id": "car-day-geely-bilingual-list",
+      "day": 3,
+      "order": 4,
+      "english": "Both names end in L, so check the first word.",
+      "chinese": "两个名字都以 L 结尾，所以要核对第一个词。",
+      "scene": "朋友在英文车型表中找星瑞，却搜不到中文拼音。试着用同一份资料里的中英文对照，保留完整后缀。",
+      "difficulty": "elementary",
+      "core_words": [
+        "end in L"
+      ],
+      "core_patterns": [
+        "end in 说的是名称末尾，不能只按末尾字母匹配。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "end in L"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-china",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-xpeng-model-codes-10da5a69e8f0",
+      "stable_key": "global-car-logos-model-xpeng-model-codes-10da5a69e8f0",
+      "unit_id": "car-models-china",
+      "lesson_id": "car-day-xpeng-model-codes",
+      "day": 4,
+      "order": 1,
+      "english": "XPENG lists the P7 and the P7+ separately.",
+      "chinese": "小鹏把 P7 和 P7+ 分开列出。",
+      "scene": "照片文件名里只写了几个字母和数字。整理展车照片时要保留 P7+ 的加号，把车名和年款分开。",
+      "difficulty": "elementary",
+      "core_words": [
+        "lists the P7 and the P7+ separately"
+      ],
+      "core_patterns": [
+        "用 separately 表示两项各自列出。",
+        "小鹏在 2021 年说明，图形取自 eXplorer 中向四方延伸的 X，象征探索和突破边界，也像鲲鹏展开双翼。看到 XPENG 字标时，可以用首字母 X 联想图形。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "lists the P7 and the P7+ separately"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-china",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/xpeng.svg",
+        "alt_text": "XPENG 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://commons.wikimedia.org/wiki/File:XPeng_logo.svg",
+        "rights_note": "Wikimedia Commons marks this simple text/logo as public domain for copyright-threshold purposes; trademark rights may still apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-xpeng-model-codes-bbae8e2f0733",
+      "stable_key": "global-car-logos-model-xpeng-model-codes-bbae8e2f0733",
+      "unit_id": "car-models-china",
+      "lesson_id": "car-day-xpeng-model-codes",
+      "day": 4,
+      "order": 2,
+      "english": "Keep the plus sign in the model name.",
+      "chinese": "保留车名里的加号。",
+      "scene": "照片文件名里只写了几个字母和数字。整理展车照片时要保留 P7+ 的加号，把车名和年款分开。",
+      "difficulty": "elementary",
+      "core_words": [
+        "the plus sign"
+      ],
+      "core_patterns": [
+        "plus sign 指符号 +，输入时别漏掉它。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "the plus sign"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-china",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-xpeng-model-codes-526f699860c8",
+      "stable_key": "global-car-logos-model-xpeng-model-codes-526f699860c8",
+      "unit_id": "car-models-china",
+      "lesson_id": "car-day-xpeng-model-codes",
+      "day": 4,
+      "order": 3,
+      "english": "Use a separate column for the model year.",
+      "chinese": "给年款单独留一列。",
+      "scene": "照片文件名里只写了几个字母和数字。整理展车照片时要保留 P7+ 的加号，把车名和年款分开。",
+      "difficulty": "elementary",
+      "core_words": [
+        "the model year"
+      ],
+      "core_patterns": [
+        "model year 说的是年款，不能直接当作登记日期。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "the model year"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-china",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-xpeng-model-codes-b415844751c1",
+      "stable_key": "global-car-logos-model-xpeng-model-codes-b415844751c1",
+      "unit_id": "car-models-china",
+      "lesson_id": "car-day-xpeng-model-codes",
+      "day": 4,
+      "order": 4,
+      "english": "The XPENG G9 is an SUV, but the X9 is an MPV.",
+      "chinese": "小鹏 G9 是 SUV，X9 则是 MPV。",
+      "scene": "照片文件名里只写了几个字母和数字。整理展车照片时要保留 P7+ 的加号，把车名和年款分开。",
+      "difficulty": "elementary",
+      "core_words": [
+        "the X9 is an MPV"
+      ],
+      "core_patterns": [
+        "两个名字都有 9，开头的字母不同，车型类别也不同。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "the X9 is an MPV"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-china",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "content_version": "0.1.0",
+  "status": "draft"
+}

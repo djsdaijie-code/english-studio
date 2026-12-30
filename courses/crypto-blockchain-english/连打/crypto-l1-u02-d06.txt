@@ -1,0 +1,1 @@
+I think the daily trading volume ended up in the TVL column. For these Layer 2 pools, TVL is a snapshot of the value of pooled assets at midnight. The volume column shows the dollar value of trades over the previous 24 hours.

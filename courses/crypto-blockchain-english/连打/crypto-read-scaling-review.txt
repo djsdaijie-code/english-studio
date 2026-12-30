@@ -1,0 +1,1 @@
+Today's upgrade affected only the testnet. The sequencer came back online at noon and started producing blocks again. All queued batches have now been posted to L1. Of the three messages we tracked from L2 to L1, two have arrived and one is still in transit.

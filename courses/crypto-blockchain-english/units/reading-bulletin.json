@@ -1,0 +1,1074 @@
+{
+  "specification_version": "1.0",
+  "content_version": "0.1.0",
+  "unit_id": "crypto-topics-bulletin",
+  "stable_key": "crypto-blockchain-english-topic-bulletin",
+  "course_id": "crypto-blockchain-english",
+  "level_id": "crypto-path-screens",
+  "order": 5,
+  "title": "服务公告与生效范围",
+  "description": "找到服务范围、时间、例外和仍未恢复的项目。",
+  "difficulty": "elementary",
+  "estimated_days": 6,
+  "learning_goals": [
+    "找到服务范围、时间、例外和仍未恢复的项目。",
+    "从一条状态提示读到一则有时间限制的公告。"
+  ],
+  "core_vocabulary": [
+    "UTC",
+    "scheduled for",
+    "in progress",
+    "back online",
+    "deposits",
+    "withdrawals",
+    "temporarily suspended",
+    "resume",
+    "listing",
+    "trading pair",
+    "spot trading",
+    "selected regions",
+    "delist",
+    "open orders",
+    "remain available",
+    "unaffected",
+    "token migration",
+    "ticker",
+    "snapshot",
+    "eligible",
+    "as of",
+    "was due to",
+    "until further notice",
+    "revised schedule"
+  ],
+  "core_patterns": [
+    "scheduled for",
+    "temporarily suspended",
+    "will list",
+    "delist the NIVOX/EUR trading pair",
+    "support the PAVU token migration"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 5,
+    "unit_days": 6,
+    "review_day": 6,
+    "assessment_day": 6
+  },
+  "lessons": [
+    {
+      "lesson_id": "crypto-read-maintenance-window",
+      "stable_key": "crypto-blockchain-english-read-maintenance-window",
+      "unit_id": "crypto-topics-bulletin",
+      "day": 1,
+      "order": 1,
+      "title": "区分预计结束与实际恢复",
+      "lesson_type": "new_content",
+      "description": "早班交接时，对照维护预告与状态更新，判断能否写上“服务已恢复”。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 UTC、scheduled for 等在本场景里的意思。",
+        "用 10 分钟逐句练习。原计划已变。用英语预告维护改到 UTC 9 时开始，预计持续两小时。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-maintenance-window-13fc589a56ed",
+        "crypto-line-maintenance-window-15f81b9eae45",
+        "crypto-line-maintenance-window-25ce150a4a21",
+        "crypto-line-maintenance-window-32287dd803c0"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-maintenance-window-13fc589a56ed",
+            "crypto-line-maintenance-window-15f81b9eae45",
+            "crypto-line-maintenance-window-25ce150a4a21",
+            "crypto-line-maintenance-window-32287dd803c0"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-maintenance-window-13fc589a56ed",
+            "crypto-line-maintenance-window-15f81b9eae45",
+            "crypto-line-maintenance-window-25ce150a4a21",
+            "crypto-line-maintenance-window-32287dd803c0"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-network-suspension",
+      "stable_key": "crypto-blockchain-english-read-network-suspension",
+      "unit_id": "crypto-topics-bulletin",
+      "day": 2,
+      "order": 2,
+      "title": "按网络分清充值和提现状态",
+      "lesson_type": "new_content",
+      "description": "平台支持同一代币在两条网络上充提，需要给同事说清哪条网络暂停了哪项服务。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 deposits、withdrawals 等在本场景里的意思。",
+        "用 10 分钟逐句练习。把情况换成只有 Lake 网络的提现暂停，充值照常。用英语写一条状态更新。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-network-suspension-81d3dece5b5a",
+        "crypto-line-network-suspension-8952c3d3eaeb",
+        "crypto-line-network-suspension-7951fa0fe2af",
+        "crypto-line-network-suspension-c06018f9f7a0"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-network-suspension-81d3dece5b5a",
+            "crypto-line-network-suspension-8952c3d3eaeb",
+            "crypto-line-network-suspension-7951fa0fe2af",
+            "crypto-line-network-suspension-c06018f9f7a0"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-network-suspension-81d3dece5b5a",
+            "crypto-line-network-suspension-8952c3d3eaeb",
+            "crypto-line-network-suspension-7951fa0fe2af",
+            "crypto-line-network-suspension-c06018f9f7a0"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-listing-hours",
+      "stable_key": "crypto-blockchain-english-read-listing-hours",
+      "unit_id": "crypto-topics-bulletin",
+      "day": 3,
+      "order": 3,
+      "title": "看懂新币上架的开放时间和地区限制",
+      "lesson_type": "new_content",
+      "description": "整理新币上架简报时，分开标注充值时间、现货交易时间和适用地区。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 listing、trading pair 等在本场景里的意思。",
+        "用 10 分钟逐句练习。现货交易改到 UTC 14 时，且仅向 A 区用户开放。用一句英文概括新安排。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-listing-hours-5997516d2920",
+        "crypto-line-listing-hours-d7f7ada49ace",
+        "crypto-line-listing-hours-55e3603c332f",
+        "crypto-line-listing-hours-e909c7c7cdb6",
+        "crypto-line-listing-hours-2d1fe65c8097"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-listing-hours-5997516d2920",
+            "crypto-line-listing-hours-d7f7ada49ace",
+            "crypto-line-listing-hours-55e3603c332f",
+            "crypto-line-listing-hours-e909c7c7cdb6",
+            "crypto-line-listing-hours-2d1fe65c8097"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-listing-hours-5997516d2920",
+            "crypto-line-listing-hours-d7f7ada49ace",
+            "crypto-line-listing-hours-55e3603c332f",
+            "crypto-line-listing-hours-e909c7c7cdb6",
+            "crypto-line-listing-hours-2d1fe65c8097"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-pair-removal",
+      "stable_key": "crypto-blockchain-english-read-pair-removal",
+      "unit_id": "crypto-topics-bulletin",
+      "day": 4,
+      "order": 4,
+      "title": "确认下架的是哪个交易对",
+      "lesson_type": "new_content",
+      "description": "有人看到下架标题，想知道同一代币的其他交易对和提现服务是否也会停止。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 delist、open orders 等在本场景里的意思。",
+        "用 10 分钟逐句练习。公告改为下架 PAVU/USD，同时明确保留 PAVU/EUR。用英文对照写出这两个交易对的安排。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-pair-removal-b40dd9667421",
+        "crypto-line-pair-removal-de2f7829ef73",
+        "crypto-line-pair-removal-8292ba01f421",
+        "crypto-line-pair-removal-1d5ecfc15fa2",
+        "crypto-line-pair-removal-562c7a9d6551"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-pair-removal-b40dd9667421",
+            "crypto-line-pair-removal-de2f7829ef73",
+            "crypto-line-pair-removal-8292ba01f421",
+            "crypto-line-pair-removal-1d5ecfc15fa2",
+            "crypto-line-pair-removal-562c7a9d6551"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-pair-removal-b40dd9667421",
+            "crypto-line-pair-removal-de2f7829ef73",
+            "crypto-line-pair-removal-8292ba01f421",
+            "crypto-line-pair-removal-1d5ecfc15fa2",
+            "crypto-line-pair-removal-562c7a9d6551"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-migration-record",
+      "stable_key": "crypto-blockchain-english-read-migration-record",
+      "unit_id": "crypto-topics-bulletin",
+      "day": 5,
+      "order": 5,
+      "title": "从官方迁移公告核对资格和时间",
+      "lesson_type": "new_content",
+      "description": "核对一则代币迁移通知，分清余额快照、代币代码变更和另行通知的事项。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 token migration、ticker 等在本场景里的意思。",
+        "用 10 分钟逐句练习。换一则公告，平台将在 8 月 12 日 UTC 15 时记录余额快照。用英文表达这项尚未发生的安排。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-migration-record-7c3935b5d61b",
+        "crypto-line-migration-record-b644cee58dbb",
+        "crypto-line-migration-record-152da8b78d8d",
+        "crypto-line-migration-record-6b7eb83a340d",
+        "crypto-line-migration-record-d19433cb5c60"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-migration-record-7c3935b5d61b",
+            "crypto-line-migration-record-b644cee58dbb",
+            "crypto-line-migration-record-152da8b78d8d",
+            "crypto-line-migration-record-6b7eb83a340d",
+            "crypto-line-migration-record-d19433cb5c60"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-migration-record-7c3935b5d61b",
+            "crypto-line-migration-record-b644cee58dbb",
+            "crypto-line-migration-record-152da8b78d8d",
+            "crypto-line-migration-record-6b7eb83a340d",
+            "crypto-line-migration-record-d19433cb5c60"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-bulletin-review",
+      "stable_key": "crypto-blockchain-english-read-bulletin-review",
+      "unit_id": "crypto-topics-bulletin",
+      "day": 6,
+      "order": 6,
+      "title": "综合复习 · 用最新公告修正交接记录",
+      "lesson_type": "review",
+      "description": "接班时收到两版消息，按时间顺序核实哪些服务已经恢复，哪些变动还在计划中。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 as of、was due to 等在本场景里的意思。",
+        "用 10 分钟逐句练习。简报原本写着两条网络均已恢复提现。更正为截至 UTC 17 时仅 Pine 恢复，Lake 暂停至另行通知。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "crypto-line-maintenance-window-13fc589a56ed",
+        "crypto-line-network-suspension-81d3dece5b5a",
+        "crypto-line-listing-hours-5997516d2920",
+        "crypto-line-pair-removal-b40dd9667421",
+        "crypto-line-migration-record-7c3935b5d61b"
+      ],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-maintenance-window-13fc589a56ed",
+            "crypto-line-network-suspension-81d3dece5b5a",
+            "crypto-line-listing-hours-5997516d2920",
+            "crypto-line-pair-removal-b40dd9667421",
+            "crypto-line-migration-record-7c3935b5d61b"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-maintenance-window-13fc589a56ed",
+            "crypto-line-network-suspension-81d3dece5b5a",
+            "crypto-line-listing-hours-5997516d2920",
+            "crypto-line-pair-removal-b40dd9667421",
+            "crypto-line-migration-record-7c3935b5d61b"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "crypto-line-maintenance-window-13fc589a56ed",
+      "stable_key": "crypto-blockchain-english-line-maintenance-window-13fc589a56ed",
+      "unit_id": "crypto-topics-bulletin",
+      "lesson_id": "crypto-read-maintenance-window",
+      "day": 1,
+      "order": 1,
+      "english": "Maintenance is scheduled for 06:00 UTC.",
+      "chinese": "维护计划于 UTC 6 时开始。",
+      "scene": "早班交接时，对照维护预告与状态更新，判断能否写上“服务已恢复”。",
+      "difficulty": "elementary",
+      "core_words": [
+        "scheduled for"
+      ],
+      "core_patterns": [
+        "用 scheduled for 预告开始时间，安排仍可能调整。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-bulletin",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-maintenance-window-15f81b9eae45",
+      "stable_key": "crypto-blockchain-english-line-maintenance-window-15f81b9eae45",
+      "unit_id": "crypto-topics-bulletin",
+      "lesson_id": "crypto-read-maintenance-window",
+      "day": 1,
+      "order": 2,
+      "english": "We expect the work to take an hour.",
+      "chinese": "我们预计维护需要一小时。",
+      "scene": "早班交接时，对照维护预告与状态更新，判断能否写上“服务已恢复”。",
+      "difficulty": "elementary",
+      "core_words": [
+        "expect the work to take"
+      ],
+      "core_patterns": [
+        "用 expect 加对象和 to do 表达预期，保留时长上的不确定性。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-bulletin",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-maintenance-window-25ce150a4a21",
+      "stable_key": "crypto-blockchain-english-line-maintenance-window-25ce150a4a21",
+      "unit_id": "crypto-topics-bulletin",
+      "lesson_id": "crypto-read-maintenance-window",
+      "day": 1,
+      "order": 3,
+      "english": "Maintenance is still in progress.",
+      "chinese": "维护仍在进行。",
+      "scene": "早班交接时，对照维护预告与状态更新，判断能否写上“服务已恢复”。",
+      "difficulty": "elementary",
+      "core_words": [
+        "still in progress"
+      ],
+      "core_patterns": [
+        "超过原定时间后，可用 still 说明工作仍未结束。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-bulletin",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-maintenance-window-32287dd803c0",
+      "stable_key": "crypto-blockchain-english-line-maintenance-window-32287dd803c0",
+      "unit_id": "crypto-topics-bulletin",
+      "lesson_id": "crypto-read-maintenance-window",
+      "day": 1,
+      "order": 4,
+      "english": "Our services are back online.",
+      "chinese": "我们的服务已恢复在线。",
+      "scene": "早班交接时，对照维护预告与状态更新，判断能否写上“服务已恢复”。",
+      "difficulty": "elementary",
+      "core_words": [
+        "back online"
+      ],
+      "core_patterns": [
+        "描述当前已恢复的状态，具体恢复时刻要另看时间记录。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-bulletin",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-network-suspension-81d3dece5b5a",
+      "stable_key": "crypto-blockchain-english-line-network-suspension-81d3dece5b5a",
+      "unit_id": "crypto-topics-bulletin",
+      "lesson_id": "crypto-read-network-suspension",
+      "day": 2,
+      "order": 1,
+      "english": "Deposits on the Pine network are temporarily suspended.",
+      "chinese": "Pine 网络的充值服务暂时停用。",
+      "scene": "平台支持同一代币在两条网络上充提，需要给同事说清哪条网络暂停了哪项服务。",
+      "difficulty": "elementary",
+      "core_words": [
+        "temporarily suspended"
+      ],
+      "core_patterns": [
+        "看清暂停的是 deposits 还是 withdrawals。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-bulletin",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-network-suspension-8952c3d3eaeb",
+      "stable_key": "crypto-blockchain-english-line-network-suspension-8952c3d3eaeb",
+      "unit_id": "crypto-topics-bulletin",
+      "lesson_id": "crypto-read-network-suspension",
+      "day": 2,
+      "order": 2,
+      "english": "Withdrawals on Pine are still available.",
+      "chinese": "Pine 网络仍可提现。",
+      "scene": "平台支持同一代币在两条网络上充提，需要给同事说清哪条网络暂停了哪项服务。",
+      "difficulty": "elementary",
+      "core_words": [
+        "still available"
+      ],
+      "core_patterns": [
+        "still 表示这项服务在公告发布时仍然可用。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-bulletin",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-network-suspension-7951fa0fe2af",
+      "stable_key": "crypto-blockchain-english-line-network-suspension-7951fa0fe2af",
+      "unit_id": "crypto-topics-bulletin",
+      "lesson_id": "crypto-read-network-suspension",
+      "day": 2,
+      "order": 3,
+      "english": "The pause applies only to Pine.",
+      "chinese": "此次暂停仅涉及 Pine 网络。",
+      "scene": "平台支持同一代币在两条网络上充提，需要给同事说清哪条网络暂停了哪项服务。",
+      "difficulty": "elementary",
+      "core_words": [
+        "applies only to"
+      ],
+      "core_patterns": [
+        "看 only 后面列出了哪些受影响的对象。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-bulletin",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-network-suspension-c06018f9f7a0",
+      "stable_key": "crypto-blockchain-english-line-network-suspension-c06018f9f7a0",
+      "unit_id": "crypto-topics-bulletin",
+      "lesson_id": "crypto-read-network-suspension",
+      "day": 2,
+      "order": 4,
+      "english": "Deposits have resumed on both networks.",
+      "chinese": "两条网络的充值服务均已恢复。",
+      "scene": "平台支持同一代币在两条网络上充提，需要给同事说清哪条网络暂停了哪项服务。",
+      "difficulty": "elementary",
+      "core_words": [
+        "have resumed"
+      ],
+      "core_patterns": [
+        "另一份公告里，两条网络都曾暂停充值。have resumed 表示现已恢复。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-bulletin",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-listing-hours-5997516d2920",
+      "stable_key": "crypto-blockchain-english-line-listing-hours-5997516d2920",
+      "unit_id": "crypto-topics-bulletin",
+      "lesson_id": "crypto-read-listing-hours",
+      "day": 3,
+      "order": 1,
+      "english": "The exchange will list NIVOX on May 6.",
+      "chinese": "该平台将于 5 月 6 日上架 NIVOX。",
+      "scene": "整理新币上架简报时，分开标注充值时间、现货交易时间和适用地区。",
+      "difficulty": "elementary",
+      "core_words": [
+        "will list"
+      ],
+      "core_patterns": [
+        "list 作动词表示上架，公告标题里常用名词 listing。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-bulletin",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-listing-hours-d7f7ada49ace",
+      "stable_key": "crypto-blockchain-english-line-listing-hours-d7f7ada49ace",
+      "unit_id": "crypto-topics-bulletin",
+      "lesson_id": "crypto-read-listing-hours",
+      "day": 3,
+      "order": 2,
+      "english": "Deposits open at 08:00 UTC.",
+      "chinese": "充值将于 UTC 8 时开放。",
+      "scene": "整理新币上架简报时，分开标注充值时间、现货交易时间和适用地区。",
+      "difficulty": "elementary",
+      "core_words": [
+        "Deposits open"
+      ],
+      "core_patterns": [
+        "时间表里常用一般现在时说明开放安排。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-bulletin",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-listing-hours-55e3603c332f",
+      "stable_key": "crypto-blockchain-english-line-listing-hours-55e3603c332f",
+      "unit_id": "crypto-topics-bulletin",
+      "lesson_id": "crypto-read-listing-hours",
+      "day": 3,
+      "order": 3,
+      "english": "Spot trading starts two hours later.",
+      "chinese": "现货交易将在两小时后开始。",
+      "scene": "整理新币上架简报时，分开标注充值时间、现货交易时间和适用地区。",
+      "difficulty": "elementary",
+      "core_words": [
+        "two hours later"
+      ],
+      "core_patterns": [
+        "先找上文提到的时刻，再计算开通时间。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-bulletin",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-listing-hours-e909c7c7cdb6",
+      "stable_key": "crypto-blockchain-english-line-listing-hours-e909c7c7cdb6",
+      "unit_id": "crypto-topics-bulletin",
+      "lesson_id": "crypto-read-listing-hours",
+      "day": 3,
+      "order": 4,
+      "english": "This pair is available only in selected regions.",
+      "chinese": "这个交易对仅在部分指定地区开放。",
+      "scene": "整理新币上架简报时，分开标注充值时间、现货交易时间和适用地区。",
+      "difficulty": "elementary",
+      "core_words": [
+        "only in selected regions"
+      ],
+      "core_patterns": [
+        "地区范围受限，具体名单要看公告有没有列出。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-bulletin",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-listing-hours-2d1fe65c8097",
+      "stable_key": "crypto-blockchain-english-line-listing-hours-2d1fe65c8097",
+      "unit_id": "crypto-topics-bulletin",
+      "lesson_id": "crypto-read-listing-hours",
+      "day": 3,
+      "order": 5,
+      "english": "The opening time is subject to change.",
+      "chinese": "开放时间可能调整。",
+      "scene": "整理新币上架简报时，分开标注充值时间、现货交易时间和适用地区。",
+      "difficulty": "elementary",
+      "core_words": [
+        "subject to change"
+      ],
+      "core_patterns": [
+        "转述安排时保留可能变动的含义。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-bulletin",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-pair-removal-b40dd9667421",
+      "stable_key": "crypto-blockchain-english-line-pair-removal-b40dd9667421",
+      "unit_id": "crypto-topics-bulletin",
+      "lesson_id": "crypto-read-pair-removal",
+      "day": 4,
+      "order": 1,
+      "english": "We will delist the NIVOX/EUR trading pair on July 3.",
+      "chinese": "我们将于 7 月 3 日下架 NIVOX/EUR 交易对。",
+      "scene": "有人看到下架标题，想知道同一代币的其他交易对和提现服务是否也会停止。",
+      "difficulty": "elementary",
+      "core_words": [
+        "delist the NIVOX/EUR trading pair"
+      ],
+      "core_patterns": [
+        "先看 delist 的宾语，确认公告点名的是交易对还是代币。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-bulletin",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-pair-removal-de2f7829ef73",
+      "stable_key": "crypto-blockchain-english-line-pair-removal-de2f7829ef73",
+      "unit_id": "crypto-topics-bulletin",
+      "lesson_id": "crypto-read-pair-removal",
+      "day": 4,
+      "order": 2,
+      "english": "Trading in this pair ends at 16:00 UTC.",
+      "chinese": "这个交易对将于 UTC 16 时停止交易。",
+      "scene": "有人看到下架标题，想知道同一代币的其他交易对和提现服务是否也会停止。",
+      "difficulty": "elementary",
+      "core_words": [
+        "Trading in this pair"
+      ],
+      "core_patterns": [
+        "in this pair 把停止交易的范围限定在前文提到的交易对。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-bulletin",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-pair-removal-8292ba01f421",
+      "stable_key": "crypto-blockchain-english-line-pair-removal-8292ba01f421",
+      "unit_id": "crypto-topics-bulletin",
+      "lesson_id": "crypto-read-pair-removal",
+      "day": 4,
+      "order": 3,
+      "english": "We will cancel all open orders for this pair.",
+      "chinese": "我们将取消这个交易对的所有未结订单。",
+      "scene": "有人看到下架标题，想知道同一代币的其他交易对和提现服务是否也会停止。",
+      "difficulty": "elementary",
+      "core_words": [
+        "open orders"
+      ],
+      "core_patterns": [
+        "open 表示订单仍然有效，取消范围只涉及尚未成交的部分。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-bulletin",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-pair-removal-1d5ecfc15fa2",
+      "stable_key": "crypto-blockchain-english-line-pair-removal-1d5ecfc15fa2",
+      "unit_id": "crypto-topics-bulletin",
+      "lesson_id": "crypto-read-pair-removal",
+      "day": 4,
+      "order": 4,
+      "english": "NIVOX will remain available in other trading pairs.",
+      "chinese": "NIVOX 仍可通过其他交易对交易。",
+      "scene": "有人看到下架标题，想知道同一代币的其他交易对和提现服务是否也会停止。",
+      "difficulty": "elementary",
+      "core_words": [
+        "remain available"
+      ],
+      "core_patterns": [
+        "说明同一代币保留了哪些交易渠道。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-bulletin",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-pair-removal-562c7a9d6551",
+      "stable_key": "crypto-blockchain-english-line-pair-removal-562c7a9d6551",
+      "unit_id": "crypto-topics-bulletin",
+      "lesson_id": "crypto-read-pair-removal",
+      "day": 4,
+      "order": 5,
+      "english": "NIVOX deposits and withdrawals are unaffected.",
+      "chinese": "NIVOX 的充值和提现不受影响。",
+      "scene": "有人看到下架标题，想知道同一代币的其他交易对和提现服务是否也会停止。",
+      "difficulty": "elementary",
+      "core_words": [
+        "are unaffected"
+      ],
+      "core_patterns": [
+        "表达某项变动对这些服务没有影响，原有状态保持不变。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-bulletin",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-migration-record-7c3935b5d61b",
+      "stable_key": "crypto-blockchain-english-line-migration-record-7c3935b5d61b",
+      "unit_id": "crypto-topics-bulletin",
+      "lesson_id": "crypto-read-migration-record",
+      "day": 5,
+      "order": 1,
+      "english": "The exchange will support the PAVU token migration.",
+      "chinese": "该平台将支持 PAVU 代币迁移。",
+      "scene": "核对一则代币迁移通知，分清余额快照、代币代码变更和另行通知的事项。",
+      "difficulty": "elementary",
+      "core_words": [
+        "support the PAVU token migration"
+      ],
+      "core_patterns": [
+        "support 说明平台会提供支持，具体涉及哪些余额还要看下文。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-bulletin",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-migration-record-b644cee58dbb",
+      "stable_key": "crypto-blockchain-english-line-migration-record-b644cee58dbb",
+      "unit_id": "crypto-topics-bulletin",
+      "lesson_id": "crypto-read-migration-record",
+      "day": 5,
+      "order": 2,
+      "english": "The ticker will change from PAVU to PAVX.",
+      "chinese": "代币代码将从 PAVU 变为 PAVX。",
+      "scene": "核对一则代币迁移通知，分清余额快照、代币代码变更和另行通知的事项。",
+      "difficulty": "elementary",
+      "core_words": [
+        "will change from"
+      ],
+      "core_patterns": [
+        "from 后是旧代码，to 后是新代码。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-bulletin",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-migration-record-152da8b78d8d",
+      "stable_key": "crypto-blockchain-english-line-migration-record-152da8b78d8d",
+      "unit_id": "crypto-topics-bulletin",
+      "lesson_id": "crypto-read-migration-record",
+      "day": 5,
+      "order": 3,
+      "english": "The exchange took a snapshot of balances at 12:00 UTC.",
+      "chinese": "平台在 UTC 12 时记录了余额快照。",
+      "scene": "核对一则代币迁移通知，分清余额快照、代币代码变更和另行通知的事项。",
+      "difficulty": "elementary",
+      "core_words": [
+        "a snapshot of balances"
+      ],
+      "core_patterns": [
+        "时间指余额的记录时刻，迁移完成时间可能不同。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-bulletin",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-migration-record-6b7eb83a340d",
+      "stable_key": "crypto-blockchain-english-line-migration-record-6b7eb83a340d",
+      "unit_id": "crypto-topics-bulletin",
+      "lesson_id": "crypto-read-migration-record",
+      "day": 5,
+      "order": 4,
+      "english": "Only spot balances in the snapshot are eligible.",
+      "chinese": "只有快照中记录的现货账户余额符合条件。",
+      "scene": "核对一则代币迁移通知，分清余额快照、代币代码变更和另行通知的事项。",
+      "difficulty": "elementary",
+      "core_words": [
+        "in the snapshot"
+      ],
+      "core_patterns": [
+        "核对账户类型和快照记录，两条限制要同时满足。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-bulletin",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-migration-record-d19433cb5c60",
+      "stable_key": "crypto-blockchain-english-line-migration-record-d19433cb5c60",
+      "unit_id": "crypto-topics-bulletin",
+      "lesson_id": "crypto-read-migration-record",
+      "day": 5,
+      "order": 5,
+      "english": "The official notice gives no date for the switch.",
+      "chinese": "官方公告没有给出切换日期。",
+      "scene": "核对一则代币迁移通知，分清余额快照、代币代码变更和另行通知的事项。",
+      "difficulty": "elementary",
+      "core_words": [
+        "gives no date"
+      ],
+      "core_patterns": [
+        "只说明这份公告未列日期，不能据此推断计划取消。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-bulletin",
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "status": "draft"
+}

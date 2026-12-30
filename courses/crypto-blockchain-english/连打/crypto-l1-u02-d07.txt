@@ -1,0 +1,1 @@
+I checked the audit report linked on the pool page. It covers only the original smart contract. The new contract went live a month later, so please name the version in our summary and link to the report.

@@ -1,0 +1,1 @@
+Return the stock counts as valid JSON. If a count is missing, use null. Keep zero as zero. Before answering, check that each product is listed once.

@@ -1,0 +1,930 @@
+{
+  "specification_version": "1.1",
+  "unit_id": "car-models-japanmore",
+  "stable_key": "global-car-logos-unit-japanmore",
+  "course_id": "global-car-logos",
+  "level_id": "car-stage-east",
+  "order": 10,
+  "title": "斯巴鲁、三菱、铃木与英菲尼迪",
+  "description": "结合资料所属市场与年代来辨认名字。",
+  "difficulty": "elementary",
+  "estimated_days": 5,
+  "learning_goals": [
+    "结合资料所属市场与年代来辨认名字。",
+    "读英文资料，能区分已知事实和仍需核对的信息。"
+  ],
+  "core_vocabulary": [
+    "on the website",
+    "model code",
+    "next to",
+    "was built in",
+    "went on sale",
+    "a newer version",
+    "show guide",
+    "saloon",
+    "body style",
+    "model name",
+    "brochure",
+    "both names"
+  ],
+  "core_patterns": [
+    "Which brand makes ...?",
+    "What does ... mean here?",
+    "Does the listing say ...?"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 4,
+    "unit_days": 5,
+    "review_day": 5,
+    "assessment_day": 5
+  },
+  "lessons": [
+    {
+      "lesson_id": "car-day-subaru-market-notice",
+      "stable_key": "global-car-logos-lesson-subaru-market-notice",
+      "unit_id": "car-models-japanmore",
+      "day": 1,
+      "order": 1,
+      "title": "森林人和傲虎，停售表里看代号",
+      "lesson_type": "new_content",
+      "description": "中国官网的产品菜单和停售表里都有森林人。读英文说明时，先把车系名、车型代号和适用市场分开。　Forester 森林人 · Crosstrek 旭豹 · Outback 傲虎 · Legacy 力狮 · BRZ 斯巴鲁 BRZ",
+      "learning_goals": [
+        "回想 5 分钟　在网站上、车型代号用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　把问题换成询问力狮的车型代号。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-subaru-market-notice-144a0434761e",
+        "car-line-subaru-market-notice-1f48c745ebd1",
+        "car-line-subaru-market-notice-0d139752a197",
+        "car-line-subaru-market-notice-230a979faf33"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-subaru-market-notice-144a0434761e",
+            "car-line-subaru-market-notice-1f48c745ebd1",
+            "car-line-subaru-market-notice-0d139752a197",
+            "car-line-subaru-market-notice-230a979faf33"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-subaru-market-notice-144a0434761e",
+            "car-line-subaru-market-notice-1f48c745ebd1",
+            "car-line-subaru-market-notice-0d139752a197",
+            "car-line-subaru-market-notice-230a979faf33"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-mitsubishi-production-history",
+      "stable_key": "global-car-logos-lesson-mitsubishi-production-history",
+      "unit_id": "car-models-japanmore",
+      "day": 2,
+      "order": 2,
+      "title": "读广汽三菱旧闻，分清生产与销售",
+      "lesson_type": "new_content",
+      "description": "你找到一份欧蓝德旧公告，想弄清楚哪年开始在中国生产，哪年推出了新款。　Outlander 欧蓝德 · ASX 劲炫 · Eclipse Cross 奕歌 · Pajero 帕杰罗",
+      "learning_goals": [
+        "回想 5 分钟　曾在某地生产、上市，开始销售用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　把上市时间的问题换成询问劲炫何时开始在当地生产。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-mitsubishi-production-history-7c04dec066c0",
+        "car-line-mitsubishi-production-history-0d0c1e375bdc",
+        "car-line-mitsubishi-production-history-1fbf7512ea1d",
+        "car-line-mitsubishi-production-history-e6f9c1568f3e"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-mitsubishi-production-history-7c04dec066c0",
+            "car-line-mitsubishi-production-history-0d0c1e375bdc",
+            "car-line-mitsubishi-production-history-1fbf7512ea1d",
+            "car-line-mitsubishi-production-history-e6f9c1568f3e"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-mitsubishi-production-history-7c04dec066c0",
+            "car-line-mitsubishi-production-history-0d0c1e375bdc",
+            "car-line-mitsubishi-production-history-1fbf7512ea1d",
+            "car-line-mitsubishi-production-history-e6f9c1568f3e"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-suzuki-show-guide",
+      "stable_key": "global-car-logos-lesson-suzuki-show-guide",
+      "unit_id": "car-models-japanmore",
+      "day": 3,
+      "order": 3,
+      "title": "上海车展旧展单里的奥拓和雨燕",
+      "lesson_type": "new_content",
+      "description": "整理 2009 年上海车展的英文预告。对照中英文名称，看看 SX4 后面多出的单词说明了什么。　Alto 奥拓 · Swift 雨燕 · SX4 天语 · Grand Vitara 超级维特拉 · Jimny 吉姆尼",
+      "learning_goals": [
+        "回想 5 分钟　车展指南或介绍、三厢轿车，常见于英式英语用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　用英语问吉姆尼是否也出现在这份车展介绍中。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-suzuki-show-guide-0f55127f4d23",
+        "car-line-suzuki-show-guide-31a68505ba1d",
+        "car-line-suzuki-show-guide-900a5597edd0",
+        "car-line-suzuki-show-guide-94655ae8d294"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-suzuki-show-guide-0f55127f4d23",
+            "car-line-suzuki-show-guide-31a68505ba1d",
+            "car-line-suzuki-show-guide-900a5597edd0",
+            "car-line-suzuki-show-guide-94655ae8d294"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-suzuki-show-guide-0f55127f4d23",
+            "car-line-suzuki-show-guide-31a68505ba1d",
+            "car-line-suzuki-show-guide-900a5597edd0",
+            "car-line-suzuki-show-guide-94655ae8d294"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-infiniti-model-codes",
+      "stable_key": "global-car-logos-lesson-infiniti-model-codes",
+      "unit_id": "car-models-japanmore",
+      "day": 4,
+      "order": 4,
+      "title": "Q50L 和 QX50，数字相同就一样吗",
+      "lesson_type": "new_content",
+      "description": "同事把旧车册里的轿车归到了 SUV 一栏。你需要核对完整名称，再解释这两辆车的区别。　Q50L 英菲尼迪 Q50L · QX50 英菲尼迪 QX50 · QX60 英菲尼迪 QX60 · QX55 英菲尼迪 QX55",
+      "learning_goals": [
+        "回想 5 分钟　车型名称、介绍车型的小册子用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　请同事确认照片里的车是 QX50 还是 QX60。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-infiniti-model-codes-1e034af6b8f5",
+        "car-line-infiniti-model-codes-1759fd793497",
+        "car-line-infiniti-model-codes-7524af5d3797",
+        "car-line-infiniti-model-codes-5d143b7e0908"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-infiniti-model-codes-1e034af6b8f5",
+            "car-line-infiniti-model-codes-1759fd793497",
+            "car-line-infiniti-model-codes-7524af5d3797",
+            "car-line-infiniti-model-codes-5d143b7e0908"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-infiniti-model-codes-1e034af6b8f5",
+            "car-line-infiniti-model-codes-1759fd793497",
+            "car-line-infiniti-model-codes-7524af5d3797",
+            "car-line-infiniti-model-codes-5d143b7e0908"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-review-japanmore",
+      "stable_key": "global-car-logos-recap-japanmore",
+      "unit_id": "car-models-japanmore",
+      "day": 5,
+      "order": 5,
+      "title": "综合复习 · discontinued / used car",
+      "lesson_type": "review",
+      "description": "结合资料所属市场与年代来辨认名字。 复习原句后，练一整段新任务。",
+      "learning_goals": [
+        "用 5 分钟回想 已停产或停售，视上下文而定、二手车、仍可买到 的英文。",
+        "花 10 分钟读懂原句和车名，10 分钟练变体与整段跟打。",
+        "余下 5 分钟不看参考，读新资料并写出下一步。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "car-line-subaru-market-notice-144a0434761e",
+        "car-line-mitsubishi-production-history-7c04dec066c0",
+        "car-line-suzuki-show-guide-0f55127f4d23",
+        "car-line-infiniti-model-codes-1e034af6b8f5"
+      ],
+      "activities": [
+        {
+          "activity_type": "reinforcement",
+          "sentence_ids": [
+            "car-line-subaru-market-notice-144a0434761e",
+            "car-line-mitsubishi-production-history-7c04dec066c0",
+            "car-line-suzuki-show-guide-0f55127f4d23",
+            "car-line-infiniti-model-codes-1e034af6b8f5"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-subaru-market-notice-144a0434761e",
+            "car-line-mitsubishi-production-history-7c04dec066c0",
+            "car-line-suzuki-show-guide-0f55127f4d23",
+            "car-line-infiniti-model-codes-1e034af6b8f5"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "car-line-subaru-market-notice-144a0434761e",
+      "stable_key": "global-car-logos-model-subaru-market-notice-144a0434761e",
+      "unit_id": "car-models-japanmore",
+      "lesson_id": "car-day-subaru-market-notice",
+      "day": 1,
+      "order": 1,
+      "english": "Subaru lists the Forester and the Crosstrek on its Chinese website.",
+      "chinese": "斯巴鲁中国官网列出了森林人和旭豹。",
+      "scene": "中国官网的产品菜单和停售表里都有森林人。读英文说明时，先把车系名、车型代号和适用市场分开。",
+      "difficulty": "elementary",
+      "core_words": [
+        "lists"
+      ],
+      "core_patterns": [
+        "官网列出什么，用 list 作动词。",
+        "Subaru 是昴星团的日语名称。椭圆中的六颗星也呼应了富士重工业与五家相关企业合为一体的历史。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "lists"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japanmore",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/subaru.svg",
+        "alt_text": "Subaru 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Subaru_logo.svg",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-subaru-market-notice-1f48c745ebd1",
+      "stable_key": "global-car-logos-model-subaru-market-notice-1f48c745ebd1",
+      "unit_id": "car-models-japanmore",
+      "lesson_id": "car-day-subaru-market-notice",
+      "day": 1,
+      "order": 2,
+      "english": "The same site also lists older versions of the Forester.",
+      "chinese": "同一个网站还列出了旧款森林人。",
+      "scene": "中国官网的产品菜单和停售表里都有森林人。读英文说明时，先把车系名、车型代号和适用市场分开。",
+      "difficulty": "elementary",
+      "core_words": [
+        "older versions"
+      ],
+      "core_patterns": [
+        "用 older versions 指较早的版本。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "older versions"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japanmore",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-subaru-market-notice-0d139752a197",
+      "stable_key": "global-car-logos-model-subaru-market-notice-0d139752a197",
+      "unit_id": "car-models-japanmore",
+      "lesson_id": "car-day-subaru-market-notice",
+      "day": 1,
+      "order": 3,
+      "english": "Which model codes are listed for the Outback?",
+      "chinese": "表中列出了傲虎的哪些车型代号？",
+      "scene": "中国官网的产品菜单和停售表里都有森林人。读英文说明时，先把车系名、车型代号和适用市场分开。",
+      "difficulty": "elementary",
+      "core_words": [
+        "model codes"
+      ],
+      "core_patterns": [
+        "在表里分清车名和代号。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "model codes"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japanmore",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-subaru-market-notice-230a979faf33",
+      "stable_key": "global-car-logos-model-subaru-market-notice-230a979faf33",
+      "unit_id": "car-models-japanmore",
+      "lesson_id": "car-day-subaru-market-notice",
+      "day": 1,
+      "order": 4,
+      "english": "Check the model code before you look up when sales ended.",
+      "chinese": "先核对车型代号，再查停售时间。",
+      "scene": "中国官网的产品菜单和停售表里都有森林人。读英文说明时，先把车系名、车型代号和适用市场分开。",
+      "difficulty": "elementary",
+      "core_words": [
+        "sales ended"
+      ],
+      "core_patterns": [
+        "时间表列的是哪一代、哪个代号的停售时间？"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "sales ended"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japanmore",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-mitsubishi-production-history-7c04dec066c0",
+      "stable_key": "global-car-logos-model-mitsubishi-production-history-7c04dec066c0",
+      "unit_id": "car-models-japanmore",
+      "lesson_id": "car-day-mitsubishi-production-history",
+      "day": 2,
+      "order": 1,
+      "english": "The Mitsubishi Outlander was built in China.",
+      "chinese": "三菱欧蓝德曾在中国生产。",
+      "scene": "你找到一份欧蓝德旧公告，想弄清楚哪年开始在中国生产，哪年推出了新款。",
+      "difficulty": "elementary",
+      "core_words": [
+        "was built in"
+      ],
+      "core_patterns": [
+        "用过去时说明历史产地。",
+        "三菱集团将三颗菱形的来历追溯到土佐藩的三叶纹和岩崎家的三层菱形家纹。日语中的 mitsu 表示三，hishi 可指菱形。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "was built in"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japanmore",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/mitsubishi.svg",
+        "alt_text": "Mitsubishi 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.mitsubishi.com",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-mitsubishi-production-history-0d0c1e375bdc",
+      "stable_key": "global-car-logos-model-mitsubishi-production-history-0d0c1e375bdc",
+      "unit_id": "car-models-japanmore",
+      "lesson_id": "car-day-mitsubishi-production-history",
+      "day": 2,
+      "order": 2,
+      "english": "Local production began in 2016.",
+      "chinese": "本地生产始于 2016 年。",
+      "scene": "你找到一份欧蓝德旧公告，想弄清楚哪年开始在中国生产，哪年推出了新款。",
+      "difficulty": "elementary",
+      "core_words": [
+        "Local production"
+      ],
+      "core_patterns": [
+        "描述当地生产，注意与全球首发区分。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "Local production"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japanmore",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-mitsubishi-production-history-1fbf7512ea1d",
+      "stable_key": "global-car-logos-model-mitsubishi-production-history-1fbf7512ea1d",
+      "unit_id": "car-models-japanmore",
+      "lesson_id": "car-day-mitsubishi-production-history",
+      "day": 2,
+      "order": 3,
+      "english": "A new Outlander went on sale in China in 2022.",
+      "chinese": "新款欧蓝德于 2022 年在中国上市。",
+      "scene": "你找到一份欧蓝德旧公告，想弄清楚哪年开始在中国生产，哪年推出了新款。",
+      "difficulty": "elementary",
+      "core_words": [
+        "went on sale"
+      ],
+      "core_patterns": [
+        "在这里指开始销售。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "went on sale"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japanmore",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-mitsubishi-production-history-e6f9c1568f3e",
+      "stable_key": "global-car-logos-model-mitsubishi-production-history-e6f9c1568f3e",
+      "unit_id": "car-models-japanmore",
+      "lesson_id": "car-day-mitsubishi-production-history",
+      "day": 2,
+      "order": 4,
+      "english": "The Eclipse Cross went on sale there in 2018.",
+      "chinese": "奕歌于 2018 年在当地上市。",
+      "scene": "你找到一份欧蓝德旧公告，想弄清楚哪年开始在中国生产，哪年推出了新款。",
+      "difficulty": "elementary",
+      "core_words": [
+        "there"
+      ],
+      "core_patterns": [
+        "there 承接前句中的中国。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "there"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japanmore",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-suzuki-show-guide-0f55127f4d23",
+      "stable_key": "global-car-logos-model-suzuki-show-guide-0f55127f4d23",
+      "unit_id": "car-models-japanmore",
+      "lesson_id": "car-day-suzuki-show-guide",
+      "day": 3,
+      "order": 1,
+      "english": "Suzuki listed the Alto and the Swift in its 2009 show guide.",
+      "chinese": "铃木在 2009 年的车展介绍中列出了奥拓和雨燕。",
+      "scene": "整理 2009 年上海车展的英文预告。对照中英文名称，看看 SX4 后面多出的单词说明了什么。",
+      "difficulty": "elementary",
+      "core_words": [
+        "show guide"
+      ],
+      "core_patterns": [
+        "在车展资料里找车型名称。",
+        "铃木于 1958 年 10 月采用 S 形标记。2025 年公布的新标志保留了 S 的轮廓，厂商用它表达持续重视顾客的理念，造型则改为扁平设计。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "show guide"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japanmore",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/suzuki.svg",
+        "alt_text": "Suzuki 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.suzuki.ie",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-suzuki-show-guide-31a68505ba1d",
+      "stable_key": "global-car-logos-model-suzuki-show-guide-31a68505ba1d",
+      "unit_id": "car-models-japanmore",
+      "lesson_id": "car-day-suzuki-show-guide",
+      "day": 3,
+      "order": 2,
+      "english": "The guide also lists the SX4 and the SX4 Saloon.",
+      "chinese": "这份介绍还列出了天语 SX4 和它的三厢版。",
+      "scene": "整理 2009 年上海车展的英文预告。对照中英文名称，看看 SX4 后面多出的单词说明了什么。",
+      "difficulty": "elementary",
+      "core_words": [
+        "The guide also lists"
+      ],
+      "core_patterns": [
+        "接着介绍同一资料里的其他条目。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "The guide also lists"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japanmore",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-suzuki-show-guide-900a5597edd0",
+      "stable_key": "global-car-logos-model-suzuki-show-guide-900a5597edd0",
+      "unit_id": "car-models-japanmore",
+      "lesson_id": "car-day-suzuki-show-guide",
+      "day": 3,
+      "order": 3,
+      "english": "Here, saloon is another word for sedan.",
+      "chinese": "这里的 saloon 和 sedan 都指三厢轿车。",
+      "scene": "整理 2009 年上海车展的英文预告。对照中英文名称，看看 SX4 后面多出的单词说明了什么。",
+      "difficulty": "elementary",
+      "core_words": [
+        "another word for"
+      ],
+      "core_patterns": [
+        "解释同一个概念的另一种说法。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "another word for"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japanmore",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-suzuki-show-guide-94655ae8d294",
+      "stable_key": "global-car-logos-model-suzuki-show-guide-94655ae8d294",
+      "unit_id": "car-models-japanmore",
+      "lesson_id": "car-day-suzuki-show-guide",
+      "day": 3,
+      "order": 4,
+      "english": "The Jimny is a small off-road vehicle.",
+      "chinese": "吉姆尼是一款小型越野车。",
+      "scene": "整理 2009 年上海车展的英文预告。对照中英文名称，看看 SX4 后面多出的单词说明了什么。",
+      "difficulty": "elementary",
+      "core_words": [
+        "off-road vehicle"
+      ],
+      "core_patterns": [
+        "读全球车型介绍时辨认车辆类别。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "off-road vehicle"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japanmore",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-infiniti-model-codes-1e034af6b8f5",
+      "stable_key": "global-car-logos-model-infiniti-model-codes-1e034af6b8f5",
+      "unit_id": "car-models-japanmore",
+      "lesson_id": "car-day-infiniti-model-codes",
+      "day": 4,
+      "order": 1,
+      "english": "I found the INFINITI Q50L in an old Chinese brochure.",
+      "chinese": "我在一本旧的中国市场车型册里找到了英菲尼迪 Q50L。",
+      "scene": "同事把旧车册里的轿车归到了 SUV 一栏。你需要核对完整名称，再解释这两辆车的区别。",
+      "difficulty": "elementary",
+      "core_words": [
+        "in an old Chinese brochure"
+      ],
+      "core_patterns": [
+        "交代信息来源和年代。",
+        "英菲尼迪用向前延伸的道路表达不断开拓的精神。厂商称这一设计为 The Infinite Road。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "in an old Chinese brochure"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japanmore",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/infiniti.svg",
+        "alt_text": "Infiniti 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.infiniti.com",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-infiniti-model-codes-1759fd793497",
+      "stable_key": "global-car-logos-model-infiniti-model-codes-1759fd793497",
+      "unit_id": "car-models-japanmore",
+      "lesson_id": "car-day-infiniti-model-codes",
+      "day": 4,
+      "order": 2,
+      "english": "The Q50L is a sedan, and the QX50 is an SUV.",
+      "chinese": "Q50L 是轿车，QX50 是 SUV。",
+      "scene": "同事把旧车册里的轿车归到了 SUV 一栏。你需要核对完整名称，再解释这两辆车的区别。",
+      "difficulty": "elementary",
+      "core_words": [
+        "a sedan"
+      ],
+      "core_patterns": [
+        "用轿车和 SUV 区分两款车。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "a sedan"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japanmore",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-infiniti-model-codes-7524af5d3797",
+      "stable_key": "global-car-logos-model-infiniti-model-codes-7524af5d3797",
+      "unit_id": "car-models-japanmore",
+      "lesson_id": "car-day-infiniti-model-codes",
+      "day": 4,
+      "order": 3,
+      "english": "Both names include the number 50.",
+      "chinese": "两个名字都含有数字 50。",
+      "scene": "同事把旧车册里的轿车归到了 SUV 一栏。你需要核对完整名称，再解释这两辆车的区别。",
+      "difficulty": "elementary",
+      "core_words": [
+        "Both names"
+      ],
+      "core_patterns": [
+        "比较两个名称共有的部分。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "Both names"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japanmore",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-infiniti-model-codes-5d143b7e0908",
+      "stable_key": "global-car-logos-model-infiniti-model-codes-5d143b7e0908",
+      "unit_id": "car-models-japanmore",
+      "lesson_id": "car-day-infiniti-model-codes",
+      "day": 4,
+      "order": 4,
+      "english": "Look at the letters before you label the photo.",
+      "chinese": "给照片加标签前先看看字母。",
+      "scene": "同事把旧车册里的轿车归到了 SUV 一栏。你需要核对完整名称，再解释这两辆车的区别。",
+      "difficulty": "elementary",
+      "core_words": [
+        "label the photo"
+      ],
+      "core_patterns": [
+        "label 作动词，意思是给照片加标签。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "label the photo"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-japanmore",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "content_version": "0.1.0",
+  "status": "draft"
+}

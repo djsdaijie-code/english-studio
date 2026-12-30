@@ -70,8 +70,7 @@ def run_acceptance_smoke(context, window: MainWindow, report_path: Path, action:
             for unit in level.units
         ),
         "course_page_opened": (
-            window.stack.currentWidget() is window.learning_content_page
-            and window.learning_content_page.current_section() == "courses"
+            window.stack.currentWidget() is window.course_page
         ),
         "day_page_opened": (
             window.course_page.view_stack.currentWidget()
@@ -127,6 +126,7 @@ def main() -> int:
     configure_https_certificates()
     app = QApplication(sys.argv)
     app.setApplicationName("English Studio")
+    app.setApplicationVersion(__version__)
     app.setApplicationDisplayName(APP_NAME)
     app.setWindowIcon(QIcon(str(resource_root() / "icons" / "shiju.svg")))
     context = None

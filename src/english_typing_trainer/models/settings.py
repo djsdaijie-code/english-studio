@@ -3,6 +3,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 
+DEFAULT_DAILY_GOAL_MINUTES = 30
+
+
 @dataclass(slots=True)
 class AppSettings:
     section_target_characters: int = 500
@@ -26,7 +29,7 @@ class AppSettings:
     vocabulary_typing_count: int = 5
     vocabulary_auto_enrich: bool = True
     vocabulary_audio_preference: str = "dictionary"
-    daily_learning_goal_minutes: int = 15
+    daily_learning_goal_minutes: int = DEFAULT_DAILY_GOAL_MINUTES
     learning_idle_timeout_seconds: int = 90
     checkin_animation_enabled: bool = True
     health_reminders_enabled: bool = True
@@ -34,3 +37,4 @@ class AppSettings:
     fsrs_desired_retention: float = 0.90
     fsrs_new_cards_per_day: int = 20
     fsrs_review_soft_limit: int = 100
+    review_auto_gloss: bool = False

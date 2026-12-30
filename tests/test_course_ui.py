@@ -9,7 +9,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QKeyEvent
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QPushButton
 
 from english_typing_trainer.application.context import build_app_context
 from english_typing_trainer.courses.repository import CourseRepository
@@ -110,8 +110,8 @@ def test_course_page_lists_hierarchy_progress_and_arbitrary_day(tmp_path: Path) 
         assert page.view_stack.currentWidget() is page.browser
         assert page.course_title_label.text() == "AI 与大模型英语"
         assert page.course_count.text() == "3"
-        assert "5 个阶段" in page.course_meta.text()
-        assert "8 个单元" in page.course_meta.text()
+        assert "已完成 0 / 56 天" in page.course_meta.text()
+        assert page.course_progress.value() == 0
         assert "176 句" in page.course_meta.text()
         card = page.course_list.itemWidget(page.course_list.item(0))
         assert isinstance(card, CourseListCard)
@@ -120,22 +120,20 @@ def test_course_page_lists_hierarchy_progress_and_arbitrary_day(tmp_path: Path) 
         assert card.statistics_label.text() == "56 天  ·  未开始"
         assert card.progress_bar.isHidden()
         assert page._progress_activity_type("listening") == "review"
-        assert page.stage.count() == 5
-        assert page.stage.currentText() == "第 1 阶段   基础使用"
-        assert page.unit_panels["ai-l1-u01"].body.isVisible()
-        assert page.unit_panels["ai-l1-u02"].body.isHidden()
+        assert len(page.stages) == 5
+        first, second = list(page.stages.values())[:2]
+        assert "基础使用" in first.label.text()
+        assert first.body.isVisible() and second.body.isHidden()
         assert page.lesson_rows[DAY_ONE].action.text() == "开始学习"
-        assert page.lesson_rows[DAY_TWO].action is None
-        units, lessons = set(), set()
-        for i in range(page.stage.count()):
-            page.stage.setCurrentIndex(i)
-            units.update(page.unit_panels)
-            lessons.update(page.lesson_rows)
-        assert len(units) == 8 and len(lessons) == 56
+        assert page.lesson_rows[DAY_TWO].action.text() == "开始"
+        assert len(page.lesson_rows) == 56
+        assert len({unit for _, unit, _, _ in page._lesson_index.values()}) == 8
+        first.header.click()
+        assert not first.body.isVisible()
         assert page.locate_button.isVisibleTo(page)
         page.locate_button.click()
         app.processEvents()
-        assert page.stage.currentIndex() == 0
+        assert first.body.isVisible()
         QTest.mouseClick(page.lesson_rows[DAY_TWO], Qt.MouseButton.LeftButton)
         assert page.view_stack.currentWidget() is page.lesson_view
         assert page.back_to_course_button.text().startswith("←")
@@ -143,8 +141,8 @@ def test_course_page_lists_hierarchy_progress_and_arbitrary_day(tmp_path: Path) 
         assert "第 2 天" in page.lesson_title_label.text()
         assert "前面的课程尚未全部完成" in page.lesson_warning_label.text()
         assert page.capability_buttons["tts"].isVisibleTo(page)
-        assert page.capability_buttons["vocabulary"].isVisibleTo(page)
-        assert set(page.capability_buttons) == {"tts", "vocabulary"}
+        assert set(page.capability_buttons) == {"tts"}
+        assert "查看与收藏单词" not in {b.text() for b in page.lesson_view.findChildren(QPushButton)}
         page.start_lesson_button.click()
         assert requested == [(COURSE_ID, DAY_TWO, "manual")]
     finally:
@@ -209,9 +207,11 @@ def test_main_window_course_typing_updates_state_without_article_writes(tmp_path
         assert "未接入课程词汇能力" not in window.sentence_practice_view.expressions_label.text()
         assert window.sentence_practice_view.text_browser._word_collection_enabled
         assert hasattr(window.sentence_practice_view, "speech_controls")
-        assert window.sentence_practice_view.course_words_button.isVisibleTo(
-            window.sentence_practice_view
-        )
+        view = window.sentence_practice_view
+        assert "查看单词" not in {b.text() for b in view.findChildren(QPushButton)}
+        assert view.review.buttons
+        assert all(play.isVisibleTo(view) and star.isVisibleTo(view)
+                   for play, star in view.review.buttons.values())
         connection = context.database.connect()
         assert connection.execute("SELECT COUNT(*) FROM articles").fetchone()[0] == 0
         assert connection.execute("SELECT COUNT(*) FROM sentence_attempts").fetchone()[0] == 0
@@ -336,7 +336,9 @@ def test_course_capability_ui_exposes_ai_read_aloud_without_follow_reading(
         assert not hasattr(window, "pronunciation_page")
         requested = []
         window._request_course_speech = lambda *args, **kwargs: requested.append((args, kwargs))
-        window._start_course_capability(COURSE_ID, DAY_TWO, "tts")
+        window._show_courses()
+        window.course_page.show_lesson(COURSE_ID, DAY_TWO)
+        window.course_page.capability_buttons["tts"].click()
         app.processEvents()
         assert requested
         assert requested[0][0][0] == "Save this useful response."
@@ -364,8 +366,8 @@ def test_course_exit_preserves_in_progress_and_reopens_at_unfinished_item(tmp_pa
         app.processEvents()
         assert context.course_progress_service.get_item_progress(COURSE_ID, FIRST_ITEM).status == "in_progress"
         window._leave_practice_view()
-        assert window.stack.currentWidget() is window.learning_content_page
-        assert window.learning_content_page.current_section() == "courses"
+        assert window.stack.currentWidget() is window.course_page
+        assert window.nav_buttons[window.PAGE_COURSES].property("active") == "true"
         assert "学习中" in window.course_page.lesson_progress_label.text()
         window._start_course_lesson(COURSE_ID, DAY_ONE, "manual")
         assert window.current_course_session is not None
@@ -453,13 +455,45 @@ def test_paused_course_has_no_automatic_next_but_day_remains_browsable(tmp_path:
         context.course_progress_service.set_enrollment_status(COURSE_ID, "paused")
         page.reload()
         page.show_course(COURSE_ID)
-        assert all(row.action is None for row in page.lesson_rows.values())
+        assert not any(row.property("current") for row in page.lesson_rows.values())
+        assert page.locate_button.isHidden()
+        assert page.lesson_rows[DAY_TWO].action.text() == "开始"
         assert "不提供自动下一课" in page.recommended_label.text()
         page.show_lesson(COURSE_ID, DAY_TWO)
         assert page.start_lesson_button.isEnabled()
     finally:
         page.close()
         context.database.close()
+
+
+def test_recent_course_and_last_practiced_lesson_survive_reopen(tmp_path):
+    app = _app()
+    ctx = _context(tmp_path)
+    course = ctx.course_repository.get_course("global-car-logos")
+    unit = course.levels[-1].units[-1]
+    item = unit.sentences[-1]
+    ctx.course_progress_service.start_item(course.course_id, item.stable_key)
+    ctx.database.close()
+    w = MainWindow(ctx)
+    try:
+        w.show()
+        w.course_page.search.setText("AI")
+        w.home_page.course_card.action_button.click()
+        app.processEvents()
+        page = w.course_page
+        assert page.course_list.currentRow() == 0
+        assert page.current_course_id == course.course_id
+        row = page.lesson_rows[item.lesson_id]
+        assert row.property("lastStudied") and row.isVisibleTo(page)
+        assert page.outline.viewport().rect().intersects(row.geometry().translated(
+            row.parentWidget().mapTo(page.outline.viewport(), row.rect().topLeft())))
+        assert not page.search.text()
+        assert w.nav_buttons[w.PAGE_LEARNING_CONTENT].text() == "自主学习"
+        w.nav_buttons[w.PAGE_LEARNING_CONTENT].click()
+        assert w.learning_content_page.content_stack.count() == 3
+    finally:
+        w.close()
+        ctx.database.close()
 
 
 def test_course_index_filters_and_handles_empty_matches_without_writes(tmp_path: Path) -> None:
@@ -474,11 +508,20 @@ def test_course_index_filters_and_handles_empty_matches_without_writes(tmp_path:
         position = view.visualItemRect(view.item(1)).center()
         QTest.mouseClick(view.viewport(), Qt.MouseButton.LeftButton, pos=position)
         assert page.current_course_id == "global-car-logos"
-        assert page.stage.count() == 1
+        cars = context.course_repository.get_course("global-car-logos")
+        assert cars is not None
+        assert list(page.stages) == [level.level_id for level in cars.levels]
         assert page.course_title_label.text() == "全球汽车品牌与车标英语"
+        assert list(page.lesson_rows) == list(cars.lesson_days)
+        page.stages[cars.levels[-1].level_id].header.setChecked(True)
+        assert page.lesson_rows[next(reversed(cars.lesson_days))].isVisibleTo(page)
         page.search.setText("defi")
         assert page.course_count.text() == "1"
         assert page.current_course_id == "crypto-blockchain-english"
+        crypto = context.course_repository.get_course(page.current_course_id)
+        assert crypto is not None
+        assert list(page.stages) == [level.level_id for level in crypto.levels]
+        assert page.stages[crypto.levels[0].level_id].body.isVisibleTo(page)
         page.search.setText("没有这门课程")
         assert page.empty_label.isVisibleTo(page)
         assert not page.lesson_rows and not page.current_course_id
@@ -503,8 +546,7 @@ def test_course_browser_switches_units_and_returns_to_the_right_day(tmp_path: Pa
     page = CoursePage(context.course_repository, context.course_progress_service)
     try:
         page.show()
-        page.stage.setCurrentIndex(1)
-        panel = page.unit_panels["ai-l2-u04"]
+        panel = list(page.stages.values())[1]
         panel.header.click()
         app.processEvents()
         assert panel.body.isVisibleTo(page)
@@ -512,11 +554,11 @@ def test_course_browser_switches_units_and_returns_to_the_right_day(tmp_path: Pa
         assert "跳学" in page.lesson_warning_label.text()
         page.back_to_course_button.click()
         app.processEvents()
-        assert page.stage.currentIndex() == 1
-        assert page.unit_panels["ai-l2-u04"].body.isVisibleTo(page)
+        assert list(page.stages.values())[1].body.isVisibleTo(page)
+        assert page.lesson_rows["ai-l2-u04-d01"].isVisibleTo(page)
         assert page.locate_button.isVisibleTo(page)
         page.locate_button.click()
-        assert page.stage.currentIndex() == 0
+        assert list(page.stages.values())[0].body.isVisibleTo(page)
         assert page.lesson_rows[DAY_ONE].isVisibleTo(page)
         assert context.course_progress_service.get_enrollment(COURSE_ID) is None
     finally:
@@ -542,9 +584,11 @@ def test_course_panel_layout_at_minimum_window_and_theme_change(tmp_path: Path) 
                 card = page.course_list.itemWidget(page.course_list.item(index))
                 assert page.course_list.viewport().rect().contains(card.geometry())
                 visible = [row for row in page.lesson_rows.values() if row.isVisibleTo(page)]
-                assert len(visible) == 7
+                assert len(visible) == sum(len(u.lessons) for u in context.course_repository.list_courses()[index].levels[0].units)
                 assert min(row.height() for row in visible) >= 40
-                assert page.outline.verticalScrollBar().maximum() == 0
+                assert page.outline.horizontalScrollBar().maximum() == 0
+                assert not window.vocabulary_quick_access.book_button.isVisible()
+                assert page.outline.viewport().rect().contains(visible[0].mapTo(page.outline.viewport(), visible[0].rect().center()))
                 assert visible[0].action.isVisibleTo(page)
                 assert visible[0].action.height() <= visible[0].height()
     finally:
@@ -565,10 +609,57 @@ def test_lesson_statuses_batch_reads_and_switching_stages_does_not_query(tmp_pat
         assert len(states) == 56 and states[DAY_ONE] == "in_progress"
         assert len([q for q in sql if q.strip().upper().startswith("SELECT")]) == 2
         sql.clear()
-        for i in range(page.stage.count()):
-            page.stage.setCurrentIndex(i)
+        for panel in page.stages.values():
+            panel.header.click()
+        page.lesson_search.setText("Day 42")
+        page.locate_button.click()
         assert not sql
     finally:
         db.set_trace_callback(None)
+        page.close()
+        context.database.close()
+
+
+def test_outline_search_across_units_filters_and_start_without_writes(tmp_path: Path) -> None:
+    app = _app()
+    context = _context(tmp_path)
+    page = CoursePage(context.course_repository, context.course_progress_service)
+    page.resize(1000, 590)
+    page.show()
+    app.processEvents()
+    course = context.course_repository.get_course(COURSE_ID)
+    requested = []
+    page.lesson_start_requested.connect(lambda *args: requested.append(args))
+    try:
+        last = course.levels[-1].units[-1].lessons[-1]
+        row = page.lesson_rows[last.lesson_id]
+        assert last.day == 7 and "第 56 天" in row.accessibleName()
+        for query in ("Day 56", "第 56 天", "56", last.title):
+            page.lesson_search.setText(query)
+            app.processEvents()
+            assert row.isVisibleTo(page) and not page.lesson_rows[DAY_ONE].isVisibleTo(page)
+        page.lesson_search.setText("56")
+        page.outline_filter.setCurrentIndex(2)
+        assert page.no_match.isVisibleTo(page)
+        page.outline_filter.setCurrentIndex(1)
+        assert not page.no_match.isVisibleTo(page)
+        row.action.click()
+        assert requested == [(COURSE_ID, last.lesson_id, "manual")]
+        row.click()
+        assert "第 56 天" in page.lesson_title_label.text()
+        page.back_to_course_button.click()
+        QTest.qWait(20)
+        viewport = page.outline.viewport()
+        button = page.lesson_rows[last.lesson_id].action
+        assert viewport.rect().contains(button.mapTo(viewport, button.rect().center()))
+        page.lesson_search.setText("不存在的关键词")
+        page.outline_filter.setCurrentIndex(2)
+        page.locate_button.click()
+        QTest.qWait(20)
+        assert not page.lesson_search.text() and page.outline_filter.currentIndex() == 0
+        first = page.lesson_rows[DAY_ONE].action
+        assert viewport.rect().contains(first.mapTo(viewport, first.rect().center()))
+        assert context.course_progress_service.get_enrollment(COURSE_ID) is None
+    finally:
         page.close()
         context.database.close()

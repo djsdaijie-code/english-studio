@@ -1,0 +1,1 @@
+The transfer on Network A already has a transaction hash. Its status is still pending because the transaction has yet to be included in a block. The gas fee shown here is an estimate.

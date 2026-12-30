@@ -1,0 +1,715 @@
+{
+  "specification_version": "1.1",
+  "unit_id": "car-models-asia",
+  "stable_key": "global-car-logos-unit-asia",
+  "course_id": "global-car-logos",
+  "level_id": "car-stage-east",
+  "order": 11,
+  "title": "现代、起亚与塔塔",
+  "description": "用厂商信息核对不同国家市场的产品。",
+  "difficulty": "elementary",
+  "estimated_days": 4,
+  "learning_goals": [
+    "用厂商信息核对不同国家市场的产品。",
+    "读英文资料，能区分已知事实和仍需核对的信息。"
+  ],
+  "core_vocabulary": [
+    "both sedans",
+    "a Chinese label",
+    "the full model name",
+    "list a car as a sedan",
+    "a model year",
+    "part of the name",
+    "a hatchback",
+    "body style",
+    "check the spelling"
+  ],
+  "core_patterns": [
+    "Which brand makes ...?",
+    "What does ... mean here?",
+    "Does the listing say ...?"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 4,
+    "unit_days": 4,
+    "review_day": 4,
+    "assessment_day": 4
+  },
+  "lessons": [
+    {
+      "lesson_id": "car-day-hyundai-market-labels",
+      "stable_key": "global-car-logos-lesson-hyundai-market-labels",
+      "unit_id": "car-models-asia",
+      "day": 1,
+      "order": 1,
+      "title": "读懂伊兰特、索纳塔和途胜的展签",
+      "lesson_type": "new_content",
+      "description": "朋友拍了一张北京现代的展签。先分清轿车和 SUV，再看中文车名末尾的字母有没有抄全。　ELANTRA 伊兰特 · SONATA 索纳塔 · TUCSON 途胜（本例为途胜L） · SANTA FE 胜达 · CUSTO 库斯途 · IONIQ 5",
+      "learning_goals": [
+        "回想 5 分钟　两款都是轿车、一张中文标签用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　换成核对胜达的英文拼写，提醒朋友注意中间的空格。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-hyundai-market-labels-b10e701025bf",
+        "car-line-hyundai-market-labels-ecaf10b0d426",
+        "car-line-hyundai-market-labels-ecb6c64ba919",
+        "car-line-hyundai-market-labels-88dbb2628e36"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-hyundai-market-labels-b10e701025bf",
+            "car-line-hyundai-market-labels-ecaf10b0d426",
+            "car-line-hyundai-market-labels-ecb6c64ba919",
+            "car-line-hyundai-market-labels-88dbb2628e36"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-hyundai-market-labels-b10e701025bf",
+            "car-line-hyundai-market-labels-ecaf10b0d426",
+            "car-line-hyundai-market-labels-ecb6c64ba919",
+            "car-line-hyundai-market-labels-88dbb2628e36"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-kia-names-and-years",
+      "stable_key": "global-car-logos-lesson-kia-names-and-years",
+      "unit_id": "car-models-asia",
+      "day": 2,
+      "order": 2,
+      "title": "从起亚展车名单看懂 K5 与狮铂拓界",
+      "lesson_type": "new_content",
+      "description": "整理一份起亚车展笔记。要把车系名、年款和车型类别分栏写清楚，尤其注意 K5 和 EV5 的数字。　K5 · K3 · Sportage 狮铂拓界 · Seltos 赛图斯 · Carnival 嘉华 · EV5",
+      "learning_goals": [
+        "回想 5 分钟　将一款车列为轿车、一个车型年款用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　把笔记里的车换成起亚 EV5，告诉朋友数字 5 属于车名。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-kia-names-and-years-377fac1989ff",
+        "car-line-kia-names-and-years-20afcada61fa",
+        "car-line-kia-names-and-years-3fdeddb5ffc7",
+        "car-line-kia-names-and-years-9f75f1c523a7"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-kia-names-and-years-377fac1989ff",
+            "car-line-kia-names-and-years-20afcada61fa",
+            "car-line-kia-names-and-years-3fdeddb5ffc7",
+            "car-line-kia-names-and-years-9f75f1c523a7"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-kia-names-and-years-377fac1989ff",
+            "car-line-kia-names-and-years-20afcada61fa",
+            "car-line-kia-names-and-years-3fdeddb5ffc7",
+            "car-line-kia-names-and-years-9f75f1c523a7"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-tata-india-body-styles",
+      "stable_key": "global-car-logos-lesson-tata-india-body-styles",
+      "unit_id": "car-models-asia",
+      "day": 3,
+      "order": 3,
+      "title": "在印度车型表里分清 Tiago 与 Tigor",
+      "lesson_type": "new_content",
+      "description": "同事在旧报表里把两个拼写相近的车名填反了。读印度厂商年报，利用车身类别核对名称，再把 SUV 单独列出来。　Tiago · Tigor · Punch · Nexon · Harrier · Safari",
+      "learning_goals": [
+        "回想 5 分钟　掀背车，本例为两厢车、车身形式用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　请同事用车身形式来区分 Tiago 和 Tigor。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-tata-india-body-styles-a8936f88509c",
+        "car-line-tata-india-body-styles-95eea766552b",
+        "car-line-tata-india-body-styles-3e2094fdf532",
+        "car-line-tata-india-body-styles-9eb77465b1ed"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-tata-india-body-styles-a8936f88509c",
+            "car-line-tata-india-body-styles-95eea766552b",
+            "car-line-tata-india-body-styles-3e2094fdf532",
+            "car-line-tata-india-body-styles-9eb77465b1ed"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-tata-india-body-styles-a8936f88509c",
+            "car-line-tata-india-body-styles-95eea766552b",
+            "car-line-tata-india-body-styles-3e2094fdf532",
+            "car-line-tata-india-body-styles-9eb77465b1ed"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-review-asia",
+      "stable_key": "global-car-logos-recap-asia",
+      "unit_id": "car-models-asia",
+      "day": 4,
+      "order": 4,
+      "title": "综合复习 · local range / launch",
+      "lesson_type": "review",
+      "description": "用厂商信息核对不同国家市场的产品。 复习原句后，练一整段新任务。",
+      "learning_goals": [
+        "用 5 分钟回想 当地产品系列、发布或上市、有现货 的英文。",
+        "花 10 分钟读懂原句和车名，10 分钟练变体与整段跟打。",
+        "余下 5 分钟不看参考，读新资料并写出下一步。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "car-line-hyundai-market-labels-b10e701025bf",
+        "car-line-kia-names-and-years-377fac1989ff",
+        "car-line-tata-india-body-styles-a8936f88509c"
+      ],
+      "activities": [
+        {
+          "activity_type": "reinforcement",
+          "sentence_ids": [
+            "car-line-hyundai-market-labels-b10e701025bf",
+            "car-line-kia-names-and-years-377fac1989ff",
+            "car-line-tata-india-body-styles-a8936f88509c"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-hyundai-market-labels-b10e701025bf",
+            "car-line-kia-names-and-years-377fac1989ff",
+            "car-line-tata-india-body-styles-a8936f88509c"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "car-line-hyundai-market-labels-b10e701025bf",
+      "stable_key": "global-car-logos-model-hyundai-market-labels-b10e701025bf",
+      "unit_id": "car-models-asia",
+      "lesson_id": "car-day-hyundai-market-labels",
+      "day": 1,
+      "order": 1,
+      "english": "The Hyundai ELANTRA and SONATA are both sedans.",
+      "chinese": "现代伊兰特和索纳塔都是轿车。",
+      "scene": "朋友拍了一张北京现代的展签。先分清轿车和 SUV，再看中文车名末尾的字母有没有抄全。",
+      "difficulty": "elementary",
+      "core_words": [
+        "both sedans"
+      ],
+      "core_patterns": [
+        "说两辆车属于同一类别，用 both。",
+        "辨认时找椭圆框中向一侧倾斜的 H。本课用它区别于本田的 H，只按车标外形记忆。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "both sedans"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-asia",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/hyundai.svg",
+        "alt_text": "Hyundai 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.hyundai.com",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-hyundai-market-labels-ecaf10b0d426",
+      "stable_key": "global-car-logos-model-hyundai-market-labels-ecaf10b0d426",
+      "unit_id": "car-models-asia",
+      "lesson_id": "car-day-hyundai-market-labels",
+      "day": 1,
+      "order": 2,
+      "english": "The TUCSON and SANTA FE are SUVs.",
+      "chinese": "途胜和胜达都是 SUV。",
+      "scene": "朋友拍了一张北京现代的展签。先分清轿车和 SUV，再看中文车名末尾的字母有没有抄全。",
+      "difficulty": "elementary",
+      "core_words": [
+        "are SUVs"
+      ],
+      "core_patterns": [
+        "提到两款车时，SUV 后面加小写 s。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "are SUVs"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-asia",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-hyundai-market-labels-ecb6c64ba919",
+      "stable_key": "global-car-logos-model-hyundai-market-labels-ecb6c64ba919",
+      "unit_id": "car-models-asia",
+      "lesson_id": "car-day-hyundai-market-labels",
+      "day": 1,
+      "order": 3,
+      "english": "Look at the last letter on the Chinese label.",
+      "chinese": "看看中文展签上的最后一个字母。",
+      "scene": "朋友拍了一张北京现代的展签。先分清轿车和 SUV，再看中文车名末尾的字母有没有抄全。",
+      "difficulty": "elementary",
+      "core_words": [
+        "the last letter"
+      ],
+      "core_patterns": [
+        "核对车系名后面有没有附加字母。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "the last letter"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-asia",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-hyundai-market-labels-88dbb2628e36",
+      "stable_key": "global-car-logos-model-hyundai-market-labels-88dbb2628e36",
+      "unit_id": "car-models-asia",
+      "lesson_id": "car-day-hyundai-market-labels",
+      "day": 1,
+      "order": 4,
+      "english": "Keep the L when you copy the full model name.",
+      "chinese": "抄写完整车型名称时要保留 L。",
+      "scene": "朋友拍了一张北京现代的展签。先分清轿车和 SUV，再看中文车名末尾的字母有没有抄全。",
+      "difficulty": "elementary",
+      "core_words": [
+        "the full model name"
+      ],
+      "core_patterns": [
+        "这里特指展签上的途胜L，别把 L 加到所有市场的车名上。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "the full model name"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-asia",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-kia-names-and-years-377fac1989ff",
+      "stable_key": "global-car-logos-model-kia-names-and-years-377fac1989ff",
+      "unit_id": "car-models-asia",
+      "lesson_id": "car-day-kia-names-and-years",
+      "day": 2,
+      "order": 1,
+      "english": "Kia lists the K5 as a sedan in China.",
+      "chinese": "起亚在中国把 K5 列为轿车。",
+      "scene": "整理一份起亚车展笔记。要把车系名、年款和车型类别分栏写清楚，尤其注意 K5 和 EV5 的数字。",
+      "difficulty": "elementary",
+      "core_words": [
+        "lists the K5 as"
+      ],
+      "core_patterns": [
+        "list ... as ... 表示把某款车归入某一类别。",
+        "起亚把连写的标志概括为对称、韵律和上扬。连续的线条体现持续演进，向上的斜笔呼应品牌名中 Ki 的上升之意。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "lists the K5 as"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-asia",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/kia.svg",
+        "alt_text": "Kia 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.kia.com",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-kia-names-and-years-20afcada61fa",
+      "stable_key": "global-car-logos-model-kia-names-and-years-20afcada61fa",
+      "unit_id": "car-models-asia",
+      "lesson_id": "car-day-kia-names-and-years",
+      "day": 2,
+      "order": 2,
+      "english": "The Sportage is an SUV with a different name in Chinese.",
+      "chinese": "Sportage 是一款 SUV，中文名称与英文不同。",
+      "scene": "整理一份起亚车展笔记。要把车系名、年款和车型类别分栏写清楚，尤其注意 K5 和 EV5 的数字。",
+      "difficulty": "elementary",
+      "core_words": [
+        "a different name"
+      ],
+      "core_patterns": [
+        "这里的中国车型名是狮铂拓界，查英文资料时认 Sportage。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "a different name"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-asia",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-kia-names-and-years-3fdeddb5ffc7",
+      "stable_key": "global-car-logos-model-kia-names-and-years-3fdeddb5ffc7",
+      "unit_id": "car-models-asia",
+      "lesson_id": "car-day-kia-names-and-years",
+      "day": 2,
+      "order": 3,
+      "english": "My notes say 2025 Kia K5.",
+      "chinese": "我笔记里写的是 2025 款起亚 K5。",
+      "scene": "整理一份起亚车展笔记。要把车系名、年款和车型类别分栏写清楚，尤其注意 K5 和 EV5 的数字。",
+      "difficulty": "elementary",
+      "core_words": [
+        "My notes say"
+      ],
+      "core_patterns": [
+        "说笔记或标签上写了什么时，英语可以用 say。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "My notes say"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-asia",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-kia-names-and-years-9f75f1c523a7",
+      "stable_key": "global-car-logos-model-kia-names-and-years-9f75f1c523a7",
+      "unit_id": "car-models-asia",
+      "lesson_id": "car-day-kia-names-and-years",
+      "day": 2,
+      "order": 4,
+      "english": "The first number tells me the model year.",
+      "chinese": "第一个数字告诉我这辆车的年款。",
+      "scene": "整理一份起亚车展笔记。要把车系名、年款和车型类别分栏写清楚，尤其注意 K5 和 EV5 的数字。",
+      "difficulty": "elementary",
+      "core_words": [
+        "the model year"
+      ],
+      "core_patterns": [
+        "在这个例子中，2025 是年款，K5 里的 5 属于车名。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "the model year"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-asia",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-tata-india-body-styles-a8936f88509c",
+      "stable_key": "global-car-logos-model-tata-india-body-styles-a8936f88509c",
+      "unit_id": "car-models-asia",
+      "lesson_id": "car-day-tata-india-body-styles",
+      "day": 3,
+      "order": 1,
+      "english": "I'm checking an old list of Tata cars from India.",
+      "chinese": "我在核对一份旧的印度塔塔汽车名录。",
+      "scene": "同事在旧报表里把两个拼写相近的车名填反了。读印度厂商年报，利用车身类别核对名称，再把 SUV 单独列出来。",
+      "difficulty": "elementary",
+      "core_words": [
+        "an old list"
+      ],
+      "core_patterns": [
+        "先交代资料是旧名录，避免把记录时间说成现在。",
+        "塔塔集团的品牌史记载，1969 年公司与戴姆勒-奔驰长期合作结束之际，车上的星形标记换成了 T。这个年份说明当时的标记变化，辨认本课图形时可从 T 形轮廓入手辨认。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "an old list"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-asia",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/tata.svg",
+        "alt_text": "Tata 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.tatasteel.com/media/media-kit/logos-usage-guidelines",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-tata-india-body-styles-95eea766552b",
+      "stable_key": "global-car-logos-model-tata-india-body-styles-95eea766552b",
+      "unit_id": "car-models-asia",
+      "lesson_id": "car-day-tata-india-body-styles",
+      "day": 3,
+      "order": 2,
+      "english": "The Tiago is a hatchback, while the Tigor is a sedan.",
+      "chinese": "Tiago 是两厢车，而 Tigor 是三厢轿车。",
+      "scene": "同事在旧报表里把两个拼写相近的车名填反了。读印度厂商年报，利用车身类别核对名称，再把 SUV 单独列出来。",
+      "difficulty": "elementary",
+      "core_words": [
+        "while the Tigor"
+      ],
+      "core_patterns": [
+        "这里 while 用来对照两种车身形式。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "while the Tigor"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-asia",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-tata-india-body-styles-3e2094fdf532",
+      "stable_key": "global-car-logos-model-tata-india-body-styles-3e2094fdf532",
+      "unit_id": "car-models-asia",
+      "lesson_id": "car-day-tata-india-body-styles",
+      "day": 3,
+      "order": 3,
+      "english": "I put the Punch and the Nexon under SUVs.",
+      "chinese": "我把 Punch 和 Nexon 放在 SUV 栏。",
+      "scene": "同事在旧报表里把两个拼写相近的车名填反了。读印度厂商年报，利用车身类别核对名称，再把 SUV 单独列出来。",
+      "difficulty": "elementary",
+      "core_words": [
+        "under SUVs"
+      ],
+      "core_patterns": [
+        "在清单里，under 可以表示归在哪个栏目下。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "under SUVs"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-asia",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-tata-india-body-styles-9eb77465b1ed",
+      "stable_key": "global-car-logos-model-tata-india-body-styles-9eb77465b1ed",
+      "unit_id": "car-models-asia",
+      "lesson_id": "car-day-tata-india-body-styles",
+      "day": 3,
+      "order": 4,
+      "english": "Please check the spelling before you send the list.",
+      "chinese": "请在发出清单前核对拼写。",
+      "scene": "同事在旧报表里把两个拼写相近的车名填反了。读印度厂商年报，利用车身类别核对名称，再把 SUV 单独列出来。",
+      "difficulty": "elementary",
+      "core_words": [
+        "check the spelling"
+      ],
+      "core_patterns": [
+        "两个车名相似时，可请同事再核对一下拼写。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "check the spelling"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-asia",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "content_version": "0.1.0",
+  "status": "draft"
+}

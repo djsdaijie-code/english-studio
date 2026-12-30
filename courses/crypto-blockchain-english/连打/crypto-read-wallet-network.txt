@@ -1,0 +1,1 @@
+The wallet supports deposits on both Pine and Lake. Pine is the selected network. The address on this page is valid only on Pine.

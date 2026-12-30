@@ -1,0 +1,1 @@
+Start with reasoning off. Include the discount and shipping cost in the question. Then turn on reasoning and repeat the question with the same model. Check both totals against the order.

@@ -43,7 +43,7 @@ def main():
             card.lookup()
             settle()
             assert "阅读" in card.output.toPlainText()
-            assert card.isVisible() and not window.isVisible()
+            assert card.isVisible() and window.isVisible()
             assert card.grab().save(str(output / f"card-{theme}.png"))
             card.pin_button.setChecked(True)
             settle()

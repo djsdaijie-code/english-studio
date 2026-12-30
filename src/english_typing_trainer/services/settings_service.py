@@ -4,13 +4,20 @@ from dataclasses import asdict
 
 from english_typing_trainer.database.manager import DatabaseManager
 from english_typing_trainer.database.repositories import SettingsRepository
-from english_typing_trainer.models.settings import AppSettings
+from english_typing_trainer.models.settings import AppSettings, DEFAULT_DAILY_GOAL_MINUTES
 
 
 class SettingsService:
     def __init__(self, database: DatabaseManager) -> None:
         self._database = database
         self._repository = SettingsRepository(database.connect)
+
+    def initialize_daily_goal(self) -> None:
+        """Replace the historical schema seed only when creating a new profile."""
+        with self._database.transaction() as connection:
+            self._repository.set_many(
+                connection, {"daily_learning_goal_minutes": str(DEFAULT_DAILY_GOAL_MINUTES)}
+            )
 
     def get_settings(self) -> AppSettings:
         raw_values = self._repository.get_all()
@@ -35,8 +42,9 @@ class SettingsService:
             tts_speed=float(raw_values.get("tts_speed", 1.0)),
             vocabulary_typing_count=int(raw_values.get("vocabulary_typing_count", 5)),
             vocabulary_auto_enrich=self._to_bool(raw_values.get("vocabulary_auto_enrich"), True),
+            review_auto_gloss=self._to_bool(raw_values.get("review_auto_gloss"), False),
             vocabulary_audio_preference=raw_values.get("vocabulary_audio_preference", "dictionary"),
-            daily_learning_goal_minutes=int(raw_values.get("daily_learning_goal_minutes", 15)),
+            daily_learning_goal_minutes=int(raw_values.get("daily_learning_goal_minutes", DEFAULT_DAILY_GOAL_MINUTES)),
             learning_idle_timeout_seconds=int(raw_values.get("learning_idle_timeout_seconds", 90)),
             checkin_animation_enabled=self._to_bool(raw_values.get("checkin_animation_enabled"), True),
             health_reminders_enabled=self._to_bool(raw_values.get("health_reminders_enabled"), True),
@@ -68,6 +76,7 @@ class SettingsService:
             "tts_speed": str(settings.tts_speed),
             "vocabulary_typing_count": str(settings.vocabulary_typing_count),
             "vocabulary_auto_enrich": "1" if settings.vocabulary_auto_enrich else "0",
+            "review_auto_gloss": "1" if settings.review_auto_gloss else "0",
             "vocabulary_audio_preference": settings.vocabulary_audio_preference,
             "daily_learning_goal_minutes": str(settings.daily_learning_goal_minutes),
             "learning_idle_timeout_seconds": str(settings.learning_idle_timeout_seconds),

@@ -1,0 +1,1 @@
+The demo wallet shows a public address and the current balance. This page is for viewing only. The address alone cannot restore access to the wallet. The private key and recovery phrase stay hidden.

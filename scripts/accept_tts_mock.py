@@ -61,8 +61,9 @@ def main() -> int:
     main_window_module.MiniMaxTTSProvider=MockMiniMaxProvider
     window=MainWindow(context); window.show()
     try:
-        window._show_settings(); apply_theme(window,"light"); window.resize(1280,720); window.settings_page.set_tts_api_key_status("••••••••1234"); window.settings_page.scroll_area.ensureWidgetVisible(window.settings_page.tts_model_combo, 20, 20)
-        capture(window,args.screenshots/"01-settings-speech-light-1280x720.png",app)
+        window._show_settings(); window.settings_page.tabs[3].click(); apply_theme(window,"light"); window.resize(1280,720); window.settings_page.set_tts_api_key_status("••••••••1234"); window.settings_page.scroll_area.ensureWidgetVisible(window.settings_page.tts_model_combo, 20, 20)
+        capture(window.settings_dialog,args.screenshots/"01-settings-speech-light-1280x720.png",app)
+        window.settings_page.cancel_button.click()
 
         window._show_library(); window.practice_mode_control.button("sentence").click(); window.continue_button.click(); app.processEvents()
         sentence=window.sentence_practice_view; capture(window,args.screenshots/"02-sentence-speech-button-light.png",app)
@@ -82,8 +83,9 @@ def main() -> int:
         continuous._handle_input_event(key_event("L")); assert continuous.session.position==1
 
         apply_theme(window,"dark"); window.resize(1920,1080); capture(window,args.screenshots/"06-continuous-speech-dark-1920x1080.png",app)
-        window.current_practice_saved=True; window._show_settings(); stats=context.tts_service.stats(); window.settings_page.set_tts_cache_stats(stats.file_count,stats.total_size_bytes); window.settings_page.scroll_area.ensureWidgetVisible(window.settings_page.tts_cache_label,20,20)
-        capture(window,args.screenshots/"07-cache-info-dark.png",app)
+        window.current_practice_saved=True; window._show_settings(); window.settings_page.tabs[3].click(); stats=context.tts_service.stats(); window.settings_page.set_tts_cache_stats(stats.file_count,stats.total_size_bytes); window.settings_page.scroll_area.ensureWidgetVisible(window.settings_page.tts_cache_label,20,20)
+        capture(window.settings_dialog,args.screenshots/"07-cache-info-dark.png",app)
+        window.settings_page.cancel_button.click()
         window._show_library(); window.practice_mode_control.button("sentence").click(); window.continue_button.click(); capture(window,args.screenshots/"08-sentence-speech-dark.png",app)
         window.current_practice_saved=True; window.close()
     finally: context.database.close()

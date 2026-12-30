@@ -1,0 +1,1 @@
+The rise in TVL caught my eye, so I checked the pool balance. The pool holds just one type of token, and both snapshots show 500 tokens. The higher dollar value comes from the change in price.

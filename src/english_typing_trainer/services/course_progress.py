@@ -11,6 +11,7 @@ from english_typing_trainer.courses.models import (
     CourseUnit,
 )
 from english_typing_trainer.courses.repository import CourseRepository
+from english_typing_trainer.services.lesson_history import LessonHistory
 from english_typing_trainer.database.course_progress_repository import CourseProgressRepository
 from english_typing_trainer.models.course_progress import (
     CourseActivityProgress,
@@ -61,6 +62,7 @@ class CourseProgressService:
     ) -> None:
         self.courses = courses
         self.progress = progress
+        self.history = LessonHistory(progress.database)
         self._now_provider = now_provider or (lambda: datetime.now(timezone.utc))
 
     def enroll(self, course_id: str) -> CourseEnrollment:
@@ -158,6 +160,7 @@ class CourseProgressService:
         course_id: str,
         item_stable_key: str,
         score: float | None = None,
+        *, record_pass=None,
     ) -> CourseItemProgress:
         course = self._require_course(course_id)
         unit, lesson, item = self._require_item(course, item_stable_key)
@@ -192,6 +195,7 @@ class CourseProgressService:
                 existing=existing,
             ),
             now,
+            record_pass=record_pass,
         )
         self._save_activity_state(
             course,

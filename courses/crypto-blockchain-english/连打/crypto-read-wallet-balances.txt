@@ -1,0 +1,1 @@
+My wallet shows a total balance of 40 tokens. That includes 10 tokens on hold. So my available balance is only 30 tokens.

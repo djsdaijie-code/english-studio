@@ -164,12 +164,12 @@ def credential_storage_label() -> str:
 def mask_api_key(api_key: str | None) -> str:
     if not api_key:
         return "未保存"
-    suffix = api_key[-4:] if len(api_key) >= 4 else api_key
+    suffix = api_key[-4:] if len(api_key) > 4 else ""
     return f"sk-****{suffix}"
 
 
 def mask_secret(secret: str | None) -> str:
     if not secret:
         return "未保存"
-    suffix = secret[-4:] if len(secret) >= 4 else secret
+    suffix = secret[-4:] if len(secret) > 4 else ""
     return f"••••••••{suffix}"

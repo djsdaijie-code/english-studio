@@ -295,9 +295,10 @@ def test_course_version_upgrade_notice_preserves_completed_stable_state(
         assert "1.0.0" in page.version_notice_label.text()
         assert "1.1.0" in page.version_notice_label.text()
         assert page.view_new_content_button.isVisibleTo(page)
-        page.stage.setCurrentIndex(1)
+        page.lesson_search.setText("第 32 天")
+        assert page.lesson_rows["ai-l1-u01-d02"].isHidden()
         page.view_new_content_button.click()
-        assert page.stage.currentIndex() == 0
+        assert page.lesson_search.text() == ""
         row = page.lesson_rows["ai-l1-u01-d02"]
         assert row.isVisibleTo(page) and row.property("current")
         assert row.action.text() == "继续学习"

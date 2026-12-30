@@ -1,0 +1,1 @@
+Our wallet lists two versions of this stablecoin on Pine. They share a ticker but have different contract addresses. Today's name change affects only the version managed by the bridge operator. The native token will keep its current name.

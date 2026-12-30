@@ -1,0 +1,2 @@
+# Preserve the exact bytes recorded in the course's ASSET_SOURCES.json.
+courses/global-car-logos/assets/logos/*.svg -text

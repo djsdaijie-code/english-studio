@@ -1,0 +1,1 @@
+The price impact figure in the screenshot was an estimate based on the size of the swap. That quote expired after thirty seconds. The report uses the updated quote and the execution price to show actual slippage.

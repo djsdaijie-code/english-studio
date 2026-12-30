@@ -1,0 +1,1 @@
+I checked both records for the same transfer. The receipt shows what the exchange charged for the withdrawal. The blockchain record shows what the exchange paid in network fees. The withdrawal fee already covered that cost.

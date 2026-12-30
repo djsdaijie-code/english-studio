@@ -1,0 +1,1 @@
+Summarize the customer feedback from each store. Check and save each summary. If you can't read a file, record which step failed and when, then ask me for another copy. Wait until all three summaries are ready before combining them.

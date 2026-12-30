@@ -13,7 +13,11 @@ from english_typing_trainer.services.fsrs_review import FsrsReviewService
 from english_typing_trainer.ui.fsrs_review_page import FsrsReviewPage
 from english_typing_trainer.ui.main_window import MainWindow
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QKeyEvent
+from PySide6.QtTest import QTest
+from english_typing_trainer.services.adaptive_review import AdaptiveReview, Attempt
+from english_typing_trainer.services.daily_study import DailyStudy
+from english_typing_trainer.services.word_books import WordBooks
+from english_typing_trainer.models.settings import AppSettings
 from PySide6.QtWidgets import QApplication
 
 
@@ -319,71 +323,50 @@ def test_retention_profiles_and_local_midnight_bounds(tmp_path: Path) -> None:
 
 
 def test_review_page_strict_spelling_and_rating_ui(tmp_path: Path) -> None:
-    application = QApplication.instance() or QApplication([])
-    clock = Clock(datetime(2026, 7, 13, 8, 0, tzinfo=timezone.utc))
-    context, service = make_service(tmp_path, clock)
+    app = QApplication.instance() or QApplication([])
+    context, service = make_service(tmp_path, Clock(datetime.now(timezone.utc)))
+    page = FsrsReviewPage()
     try:
         add_word(context, "English")
-        item = service.build_today_queue().items[0]
-        page = FsrsReviewPage()
-        ratings: list[tuple[int, str]] = []
-        page.rating_requested.connect(lambda card_id, rating: ratings.append((card_id, rating)))
-        page.load_queue([item])
-        for character in "english":
-            page._key(QKeyEvent(QKeyEvent.Type.KeyPress, 0, Qt.KeyboardModifier.NoModifier, character))
-        assert page.input.toPlainText() == "english"
-        assert page.errors == 1
-        assert all(not button.isHidden() for button in page.rating_buttons)
-        page._rate("again")
-        application.processEvents()
-        assert ratings == [(item.card.id, "again")]
+        daily = DailyStudy(service)
+        state, items = daily.review(AppSettings(), start=True, extra=True)
+        page.load_queue(items, state=state, books=WordBooks(context), adaptive=AdaptiveReview(daily))
+        QTest.keyClicks(page.input, "english")
+        page.confirm.click()
+        assert page.attempt.wrong and page.current and page.prompt.text()=="English"
+        for _ in range(3):
+            QTest.keyClicks(page.input, "English")
+            QTest.keyClick(page.input, Qt.Key_Return)
+        assert not page.current
+        assert list(map(tuple,context.database.connect().execute("SELECT rating FROM vocabulary_review_logs"))) == [("again",)]
     finally:
+        page.close()
         context.database.close()
 
 
 def test_review_page_hides_answers_and_blocks_duplicate_ratings(tmp_path: Path) -> None:
-    application = QApplication.instance() or QApplication([])
-    clock = Clock(datetime(2026, 7, 13, 8, 0, tzinfo=timezone.utc))
-    context, service = make_service(tmp_path, clock)
+    app = QApplication.instance() or QApplication([])
+    context, service = make_service(tmp_path, Clock(datetime.now(timezone.utc)))
+    page = FsrsReviewPage()
     try:
         sentence = "Don’t stop. Don't give up."
-        add_word(context, "Don't", sentence)
-        add_word(context, "English", "")
-        queue = service.build_today_queue()
-        page = FsrsReviewPage()
-        ratings = []
-        page.rating_requested.connect(lambda card_id, rating: ratings.append((card_id, rating)))
-        page.load_queue(queue.items)
-        assert page.context.text() == "___ stop. ___ give up."
-        page._key(QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_Return, Qt.KeyboardModifier.NoModifier, "\r"))
-        assert page.typed == ""
-        page._rate("good")
-        assert not ratings
-        page.reveal.click()
-        assert "Don't" in page.feedback.text()
-        assert page.context.text() == sentence
-        page.rating_buttons[0].click()
-        page.rating_buttons[0].click()
-        application.processEvents()
-        assert ratings == [(queue.items[0].card.id, "again")]
-        assert page.current == queue.items[1]
-        assert page.input.isHidden()
-        page._skip()
-        assert not page.input.isHidden()
-        page._defer()
-        page.reveal.click()
-        page.rating_buttons[2].click()
+        result=context.vocabulary_learning_service.collect_dictionary_word("Don't","不要",sentence)
+        daily = DailyStudy(service)
+        adaptive = AdaptiveReview(daily)
+        state, items = daily.review(AppSettings(), start=True, extra=True)
+        adaptive.save(Attempt(daily.today().isoformat(), result.entry.id, 4, stage=4))
+        page.load_queue(items, state=state, books=WordBooks(context), adaptive=adaptive)
+        assert page.context.text().count("______")==2
+        assert "Don't" not in page.context.text()
+        page.confirm.click()
+        assert not page.attempt.wrong
+        QTest.keyClicks(page.input, "on't")
+        page.confirm.click()
+        page.confirm.click()
         assert page.current is None
-        assert not page.feedback.text()
-        assert page.prompt.text() == "已评分 2 张"
-        assert page.context.text() == "稍后复习 1 张 · 跳过 1 张"
-        page.load_queue([queue.items[2]])
-        page.reveal.click()
-        assert "English" in page.feedback.text()
-        page._rate("hard")
-        assert page.prompt.text() == "已评分 1 张"
-        assert page.context.text() == "稍后复习 0 张 · 跳过 0 张"
+        assert context.database.connect().execute("SELECT COUNT(*) FROM vocabulary_review_logs").fetchone()[0]==1
     finally:
+        page.close()
         context.database.close()
 
 
@@ -393,7 +376,8 @@ def test_special_practice_today_review_routes_to_fsrs_queue(tmp_path: Path) -> N
     try:
         context.vocabulary_learning_service.collect("English", sentence="English helps people communicate.")
         window = MainWindow(context)
-        window.special_practice_page.start_today_review_requested.emit()
+        window._review_section("words")
+        window.vocabulary_page.extra_review.click()
         application.processEvents()
         assert window.stack.currentWidget() is window.fsrs_review_page
         assert window.fsrs_review_page.current is not None

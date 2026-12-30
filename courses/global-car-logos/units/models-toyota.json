@@ -1,0 +1,756 @@
+{
+  "specification_version": "1.1",
+  "unit_id": "car-models-toyota",
+  "stable_key": "global-car-logos-unit-toyota",
+  "course_id": "global-car-logos",
+  "level_id": "car-stage-china-global",
+  "order": 4,
+  "title": "丰田 · 两家合资厂商与全球车系",
+  "description": "区分家族名称、完整车名和车身形式。",
+  "difficulty": "elementary",
+  "estimated_days": 4,
+  "learning_goals": [
+    "区分家族名称、完整车名和车身形式。",
+    "读英文资料，能区分已知事实和仍需核对的信息。"
+  ],
+  "core_vocabulary": [
+    "a sedan",
+    "an SUV",
+    "on my booking",
+    "end in",
+    "the first few letters",
+    "an MPV",
+    "an old brochure",
+    "a model family",
+    "the market and year"
+  ],
+  "core_patterns": [
+    "Which brand makes ...?",
+    "What does ... mean here?",
+    "Does the listing say ...?"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 5,
+    "unit_days": 4,
+    "review_day": 4,
+    "assessment_day": 4
+  },
+  "lessons": [
+    {
+      "lesson_id": "car-day-toyota-faw-lineup",
+      "stable_key": "global-car-logos-lesson-toyota-faw-lineup",
+      "unit_id": "car-models-toyota",
+      "day": 1,
+      "order": 1,
+      "title": "一汽丰田｜卡罗拉和卡罗拉锐放",
+      "lesson_type": "new_content",
+      "description": "帮朋友读一张英文租车单。车名只多一个 Cross，车身类别就变了。看清完整车名，再找车型分类。　Corolla 卡罗拉 · Corolla Cross 卡罗拉锐放 · RAV4 荣放 · Avalon 亚洲龙 · Crown Kluger 皇冠陆放 · Granvia 格瑞维亚",
+      "learning_goals": [
+        "回想 5 分钟　一辆轿车、一辆运动型多用途车用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　把核对对象换成亚洲龙，问预订单上写的是不是 Avalon。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-toyota-faw-lineup-ed8d4f14ff78",
+        "car-line-toyota-faw-lineup-80cda81e39d5",
+        "car-line-toyota-faw-lineup-e699c1d49d00",
+        "car-line-toyota-faw-lineup-e448e7df5043"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-toyota-faw-lineup-ed8d4f14ff78",
+            "car-line-toyota-faw-lineup-80cda81e39d5",
+            "car-line-toyota-faw-lineup-e699c1d49d00",
+            "car-line-toyota-faw-lineup-e448e7df5043"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-toyota-faw-lineup-ed8d4f14ff78",
+            "car-line-toyota-faw-lineup-80cda81e39d5",
+            "car-line-toyota-faw-lineup-e699c1d49d00",
+            "car-line-toyota-faw-lineup-e448e7df5043"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-toyota-gac-lineup",
+      "stable_key": "global-car-logos-lesson-toyota-gac-lineup",
+      "unit_id": "car-models-toyota",
+      "day": 2,
+      "order": 2,
+      "title": "广汽丰田｜区分汉兰达和威兰达",
+      "lesson_type": "new_content",
+      "description": "同事抄录了几张英文车展标签。两个英文车名都以 lander 结尾，另一个展签只写了 MPV。帮他按全名和类别对上中文。　Camry 凯美瑞 · Levin 雷凌（目录写作雷凌L） · Highlander 汉兰达 · Wildlander 威兰达 · Sienna 赛那",
+      "learning_goals": [
+        "回想 5 分钟　以……结尾、开头几个字母用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　请同事看完整名称，确认写的是汉兰达还是威兰达。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-toyota-gac-lineup-f6e97b459161",
+        "car-line-toyota-gac-lineup-491ba897bc69",
+        "car-line-toyota-gac-lineup-1e95a5203495",
+        "car-line-toyota-gac-lineup-55a0e94a28ec"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-toyota-gac-lineup-f6e97b459161",
+            "car-line-toyota-gac-lineup-491ba897bc69",
+            "car-line-toyota-gac-lineup-1e95a5203495",
+            "car-line-toyota-gac-lineup-55a0e94a28ec"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-toyota-gac-lineup-f6e97b459161",
+            "car-line-toyota-gac-lineup-491ba897bc69",
+            "car-line-toyota-gac-lineup-1e95a5203495",
+            "car-line-toyota-gac-lineup-55a0e94a28ec"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-day-toyota-world-names",
+      "stable_key": "global-car-logos-lesson-toyota-world-names",
+      "unit_id": "car-models-toyota",
+      "day": 3,
+      "order": 3,
+      "title": "丰田全球车系｜读懂 Land Cruiser 后面的词",
+      "lesson_type": "new_content",
+      "description": "你在核对一份旧车展资料。Land Cruiser 后面跟着数字或 Prado 时，应保留哪些信息？再看日本和英国资料里出现的混动车与皮卡。　Land Cruiser 200 兰德酷路泽（200 系列） · Land Cruiser Prado 普拉多 · Prius 普锐斯 · Hilux Hilux（皮卡） · Alphard 埃尔法 · Crown 皇冠",
+      "learning_goals": [
+        "回想 5 分钟　一份旧宣传册、一个车系家族用英语怎么说？",
+        "理解 10 分钟　读懂车名及其适用市场，核对品牌标志。",
+        "练习 10 分钟　想核对普锐斯的资料，请问这份宣传册是否面向日本市场。 然后选「整段跟打」。",
+        "自测 5 分钟　到配套练习单读陌生车名，找出品牌依据。"
+      ],
+      "new_sentence_ids": [
+        "car-line-toyota-world-names-21c4ddcd19e5",
+        "car-line-toyota-world-names-99dbebd8e455",
+        "car-line-toyota-world-names-4cf3e918afb8",
+        "car-line-toyota-world-names-3d177d19e9e6",
+        "car-line-toyota-world-names-e5338ec9c407"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "car-line-toyota-world-names-21c4ddcd19e5",
+            "car-line-toyota-world-names-99dbebd8e455",
+            "car-line-toyota-world-names-4cf3e918afb8",
+            "car-line-toyota-world-names-3d177d19e9e6",
+            "car-line-toyota-world-names-e5338ec9c407"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-toyota-world-names-21c4ddcd19e5",
+            "car-line-toyota-world-names-99dbebd8e455",
+            "car-line-toyota-world-names-4cf3e918afb8",
+            "car-line-toyota-world-names-3d177d19e9e6",
+            "car-line-toyota-world-names-e5338ec9c407"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "car-review-toyota",
+      "stable_key": "global-car-logos-recap-toyota",
+      "unit_id": "car-models-toyota",
+      "day": 4,
+      "order": 4,
+      "title": "综合复习 · full name / vehicle class",
+      "lesson_type": "review",
+      "description": "区分家族名称、完整车名和车身形式。 复习原句后，练一整段新任务。",
+      "learning_goals": [
+        "用 5 分钟回想 全名、车辆类别、或同类车型 的英文。",
+        "花 10 分钟读懂原句和车名，10 分钟练变体与整段跟打。",
+        "余下 5 分钟不看参考，读新资料并写出下一步。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "car-line-toyota-faw-lineup-ed8d4f14ff78",
+        "car-line-toyota-gac-lineup-f6e97b459161",
+        "car-line-toyota-world-names-21c4ddcd19e5"
+      ],
+      "activities": [
+        {
+          "activity_type": "reinforcement",
+          "sentence_ids": [
+            "car-line-toyota-faw-lineup-ed8d4f14ff78",
+            "car-line-toyota-gac-lineup-f6e97b459161",
+            "car-line-toyota-world-names-21c4ddcd19e5"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "car-line-toyota-faw-lineup-ed8d4f14ff78",
+            "car-line-toyota-gac-lineup-f6e97b459161",
+            "car-line-toyota-world-names-21c4ddcd19e5"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "car-line-toyota-faw-lineup-ed8d4f14ff78",
+      "stable_key": "global-car-logos-model-toyota-faw-lineup-ed8d4f14ff78",
+      "unit_id": "car-models-toyota",
+      "lesson_id": "car-day-toyota-faw-lineup",
+      "day": 1,
+      "order": 1,
+      "english": "FAW Toyota makes both the Corolla and the Avalon.",
+      "chinese": "一汽丰田生产卡罗拉和亚洲龙。",
+      "scene": "帮朋友读一张英文租车单。车名只多一个 Cross，车身类别就变了。看清完整车名，再找车型分类。",
+      "difficulty": "elementary",
+      "core_words": [
+        "both the Corolla and the Avalon"
+      ],
+      "core_patterns": [
+        "both ... and ... 把两款车放在一起说。",
+        "丰田在 1989 年发布车标时解释，椭圆的两个焦点寓意顾客的心和产品的心。三个椭圆里，内侧一横一竖两个椭圆组合成 Toyota 的首字母 T。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "both the Corolla and the Avalon"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-toyota",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/toyota.svg",
+        "alt_text": "Toyota 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.toyota.com/brandguidelines/logo/",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-toyota-faw-lineup-80cda81e39d5",
+      "stable_key": "global-car-logos-model-toyota-faw-lineup-80cda81e39d5",
+      "unit_id": "car-models-toyota",
+      "lesson_id": "car-day-toyota-faw-lineup",
+      "day": 1,
+      "order": 2,
+      "english": "Toyota lists the Corolla as a sedan in China.",
+      "chinese": "丰田在中国把卡罗拉列为轿车。",
+      "scene": "帮朋友读一张英文租车单。车名只多一个 Cross，车身类别就变了。看清完整车名，再找车型分类。",
+      "difficulty": "elementary",
+      "core_words": [
+        "lists the Corolla as a sedan"
+      ],
+      "core_patterns": [
+        "list A as B 表示把 A 列为 B，in China 限定市场。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "lists the Corolla as a sedan"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-toyota",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-toyota-faw-lineup-e699c1d49d00",
+      "stable_key": "global-car-logos-model-toyota-faw-lineup-e699c1d49d00",
+      "unit_id": "car-models-toyota",
+      "lesson_id": "car-day-toyota-faw-lineup",
+      "day": 1,
+      "order": 3,
+      "english": "The Corolla Cross is an SUV, like the RAV4.",
+      "chinese": "卡罗拉锐放和荣放一样，都是 SUV。",
+      "scene": "帮朋友读一张英文租车单。车名只多一个 Cross，车身类别就变了。看清完整车名，再找车型分类。",
+      "difficulty": "elementary",
+      "core_words": [
+        "like the RAV4"
+      ],
+      "core_patterns": [
+        "like 在这里表示二者同为 SUV，不能据此说是同一款车。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "like the RAV4"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-toyota",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-toyota-faw-lineup-e448e7df5043",
+      "stable_key": "global-car-logos-model-toyota-faw-lineup-e448e7df5043",
+      "unit_id": "car-models-toyota",
+      "lesson_id": "car-day-toyota-faw-lineup",
+      "day": 1,
+      "order": 4,
+      "english": "Could you check the full model name on my booking?",
+      "chinese": "能帮我核对预订单上的完整车型名吗？",
+      "scene": "帮朋友读一张英文租车单。车名只多一个 Cross，车身类别就变了。看清完整车名，再找车型分类。",
+      "difficulty": "elementary",
+      "core_words": [
+        "the full model name"
+      ],
+      "core_patterns": [
+        "看到车名被截短时，要求查看全名。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "the full model name"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-toyota",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-toyota-gac-lineup-f6e97b459161",
+      "stable_key": "global-car-logos-model-toyota-gac-lineup-f6e97b459161",
+      "unit_id": "car-models-toyota",
+      "lesson_id": "car-day-toyota-gac-lineup",
+      "day": 2,
+      "order": 1,
+      "english": "GAC Toyota makes the Camry and the Levin in China.",
+      "chinese": "广汽丰田在中国生产凯美瑞和雷凌。",
+      "scene": "同事抄录了几张英文车展标签。两个英文车名都以 lander 结尾，另一个展签只写了 MPV。帮他按全名和类别对上中文。",
+      "difficulty": "elementary",
+      "core_words": [
+        "GAC Toyota"
+      ],
+      "core_patterns": [
+        "GAC Toyota 指广汽丰田，两款车的品牌都是 Toyota。",
+        "丰田在 1989 年发布车标时解释，椭圆的两个焦点寓意顾客的心和产品的心。三个椭圆里，内侧一横一竖两个椭圆组合成 Toyota 的首字母 T。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "GAC Toyota"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-toyota",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/toyota.svg",
+        "alt_text": "Toyota 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.toyota.com/brandguidelines/logo/",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-toyota-gac-lineup-491ba897bc69",
+      "stable_key": "global-car-logos-model-toyota-gac-lineup-491ba897bc69",
+      "unit_id": "car-models-toyota",
+      "lesson_id": "car-day-toyota-gac-lineup",
+      "day": 2,
+      "order": 2,
+      "english": "The Highlander and the Wildlander are two different SUVs.",
+      "chinese": "汉兰达和威兰达是两款不同的 SUV。",
+      "scene": "同事抄录了几张英文车展标签。两个英文车名都以 lander 结尾，另一个展签只写了 MPV。帮他按全名和类别对上中文。",
+      "difficulty": "elementary",
+      "core_words": [
+        "two different SUVs"
+      ],
+      "core_patterns": [
+        "different 提醒你要分别记录这两个名字。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "two different SUVs"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-toyota",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-toyota-gac-lineup-1e95a5203495",
+      "stable_key": "global-car-logos-model-toyota-gac-lineup-1e95a5203495",
+      "unit_id": "car-models-toyota",
+      "lesson_id": "car-day-toyota-gac-lineup",
+      "day": 2,
+      "order": 3,
+      "english": "Both names end in the same six letters.",
+      "chinese": "两个名字的最后六个字母相同。",
+      "scene": "同事抄录了几张英文车展标签。两个英文车名都以 lander 结尾，另一个展签只写了 MPV。帮他按全名和类别对上中文。",
+      "difficulty": "elementary",
+      "core_words": [
+        "end in"
+      ],
+      "core_patterns": [
+        "end in 用来指出相同的词尾。这里是 lander。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "end in"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-toyota",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-toyota-gac-lineup-55a0e94a28ec",
+      "stable_key": "global-car-logos-model-toyota-gac-lineup-55a0e94a28ec",
+      "unit_id": "car-models-toyota",
+      "lesson_id": "car-day-toyota-gac-lineup",
+      "day": 2,
+      "order": 4,
+      "english": "The Sienna is listed under MPVs.",
+      "chinese": "赛那列在 MPV 一栏。",
+      "scene": "同事抄录了几张英文车展标签。两个英文车名都以 lander 结尾，另一个展签只写了 MPV。帮他按全名和类别对上中文。",
+      "difficulty": "elementary",
+      "core_words": [
+        "listed under"
+      ],
+      "core_patterns": [
+        "listed under 后面接目录里的分类名称。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "listed under"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-toyota",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-toyota-world-names-21c4ddcd19e5",
+      "stable_key": "global-car-logos-model-toyota-world-names-21c4ddcd19e5",
+      "unit_id": "car-models-toyota",
+      "lesson_id": "car-day-toyota-world-names",
+      "day": 3,
+      "order": 1,
+      "english": "Toyota used the name Land Cruiser 200 in China.",
+      "chinese": "丰田曾在中国使用 Land Cruiser 200 这个名称。",
+      "scene": "你在核对一份旧车展资料。Land Cruiser 后面跟着数字或 Prado 时，应保留哪些信息？再看日本和英国资料里出现的混动车与皮卡。",
+      "difficulty": "elementary",
+      "core_words": [
+        "used the name"
+      ],
+      "core_patterns": [
+        "used 指过去使用过，不说明今天的销售情况。",
+        "丰田在 1989 年发布车标时解释，椭圆的两个焦点寓意顾客的心和产品的心。三个椭圆里，内侧一横一竖两个椭圆组合成 Toyota 的首字母 T。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "used the name"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-toyota",
+      "visual_prompt": {
+        "prompt_type": "illustrated_word",
+        "asset_path": "assets/logos/toyota.svg",
+        "alt_text": "Toyota 汽车品牌车标",
+        "instruction_zh": "先读车标与车名，再看这句话指哪个市场或版本。",
+        "source_url": "https://www.toyota.com/brandguidelines/logo/",
+        "rights_note": "Source artwork distributed by Simple Icons 16.21.0; no individual license metadata is declared for this icon and trademark rights may apply.",
+        "hide_answer": false
+      },
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-toyota-world-names-99dbebd8e455",
+      "stable_key": "global-car-logos-model-toyota-world-names-99dbebd8e455",
+      "unit_id": "car-models-toyota",
+      "lesson_id": "car-day-toyota-world-names",
+      "day": 3,
+      "order": 2,
+      "english": "The Prado is part of the Land Cruiser family.",
+      "chinese": "普拉多属于 Land Cruiser 家族。",
+      "scene": "你在核对一份旧车展资料。Land Cruiser 后面跟着数字或 Prado 时，应保留哪些信息？再看日本和英国资料里出现的混动车与皮卡。",
+      "difficulty": "elementary",
+      "core_words": [
+        "part of"
+      ],
+      "core_patterns": [
+        "说清所属车系，仍需核对完整名称。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "part of"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-toyota",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-toyota-world-names-4cf3e918afb8",
+      "stable_key": "global-car-logos-model-toyota-world-names-4cf3e918afb8",
+      "unit_id": "car-models-toyota",
+      "lesson_id": "car-day-toyota-world-names",
+      "day": 3,
+      "order": 3,
+      "english": "The model year is a separate detail.",
+      "chinese": "年款是另一项信息。",
+      "scene": "你在核对一份旧车展资料。Land Cruiser 后面跟着数字或 Prado 时，应保留哪些信息？再看日本和英国资料里出现的混动车与皮卡。",
+      "difficulty": "elementary",
+      "core_words": [
+        "model year"
+      ],
+      "core_patterns": [
+        "年款需要另找标注，不能只看车系代号。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "model year"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-toyota",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-toyota-world-names-3d177d19e9e6",
+      "stable_key": "global-car-logos-model-toyota-world-names-3d177d19e9e6",
+      "unit_id": "car-models-toyota",
+      "lesson_id": "car-day-toyota-world-names",
+      "day": 3,
+      "order": 4,
+      "english": "Toyota launched a new Prius hybrid in Japan in 2023.",
+      "chinese": "丰田于 2023 年在日本推出了新一代普锐斯混动车。",
+      "scene": "你在核对一份旧车展资料。Land Cruiser 后面跟着数字或 Prado 时，应保留哪些信息？再看日本和英国资料里出现的混动车与皮卡。",
+      "difficulty": "elementary",
+      "core_words": [
+        "in Japan in 2023"
+      ],
+      "core_patterns": [
+        "先说市场，再说发布时间。发布年份和车辆年款要分开读。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "in Japan in 2023"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-toyota",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "car-line-toyota-world-names-e5338ec9c407",
+      "stable_key": "global-car-logos-model-toyota-world-names-e5338ec9c407",
+      "unit_id": "car-models-toyota",
+      "lesson_id": "car-day-toyota-world-names",
+      "day": 3,
+      "order": 5,
+      "english": "The Hilux is a pickup truck.",
+      "chinese": "Hilux 是一款皮卡。",
+      "scene": "你在核对一份旧车展资料。Land Cruiser 后面跟着数字或 Prado 时，应保留哪些信息？再看日本和英国资料里出现的混动车与皮卡。",
+      "difficulty": "elementary",
+      "core_words": [
+        "pickup truck"
+      ],
+      "core_patterns": [
+        "英国资料也常写 pick-up。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "reading",
+        "translation",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": {
+        "stress_words": [
+          "pickup truck"
+        ],
+        "pause_after": [],
+        "note_zh": "先读车型名，再连读整句。字母和数字以厂商标注为准。"
+      },
+      "review_group": "car-models-toyota",
+      "visual_prompt": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "content_version": "0.1.0",
+  "status": "draft"
+}

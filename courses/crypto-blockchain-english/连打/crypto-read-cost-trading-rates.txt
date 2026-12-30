@@ -1,0 +1,1 @@
+The two fees on this order reflect two separate fills. The first fill took liquidity, so the taker rate applied. The rest of the order added liquidity to the book and qualified for the maker rate when it filled.

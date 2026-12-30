@@ -1,0 +1,1 @@
+I found two transfers to the same address on Network B. Only the smaller transfer's hash matches the one on the test receipt. The receipt lists the gas fee separately from the transfer amount.

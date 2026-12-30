@@ -1,0 +1,1105 @@
+{
+  "specification_version": "1.0",
+  "content_version": "0.1.0",
+  "unit_id": "crypto-topics-spot",
+  "stable_key": "crypto-blockchain-english-topic-spot",
+  "course_id": "crypto-blockchain-english",
+  "level_id": "crypto-path-screens",
+  "order": 4,
+  "title": "现货页面与成交记录",
+  "description": "读懂交易对、买卖价差、部分成交和剩余数量。",
+  "difficulty": "elementary",
+  "estimated_days": 6,
+  "learning_goals": [
+    "读懂交易对、买卖价差、部分成交和剩余数量。",
+    "从一条状态提示读到一则有时间限制的公告。"
+  ],
+  "core_vocabulary": [
+    "trading pair",
+    "base asset",
+    "quote asset",
+    "per token",
+    "order book",
+    "best bid",
+    "best ask",
+    "spread",
+    "limit price",
+    "or lower",
+    "fill",
+    "estimated price",
+    "partially filled",
+    "remaining quantity",
+    "cancellation pending",
+    "unfilled portion",
+    "trade history",
+    "order ID",
+    "fill size",
+    "average fill price",
+    "filled quantity"
+  ],
+  "core_patterns": [
+    "spot page",
+    "bids and asks",
+    "buy limit order",
+    "partially filled",
+    "one row per fill"
+  ],
+  "learning_plan_override": {
+    "new_sentences_per_day": 5,
+    "unit_days": 6,
+    "review_day": 6,
+    "assessment_day": 6
+  },
+  "lessons": [
+    {
+      "lesson_id": "crypto-read-spot-pair",
+      "stable_key": "crypto-blockchain-english-read-spot-pair",
+      "unit_id": "crypto-topics-spot",
+      "day": 1,
+      "order": 1,
+      "title": "看懂现货交易对和报价单位",
+      "lesson_type": "new_content",
+      "description": "同事在虚构的现货页看到 ZAVO/NUQ，想知道价格和数量各用什么单位。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 trading pair、base asset 等在本场景里的意思。",
+        "用 10 分钟逐句练习。另一张图上的交易对是 ZAVO/KEL。用英文向同事确认，价格是否改用 KEL 表示。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-spot-pair-6db5f375ef7f",
+        "crypto-line-spot-pair-4a25659d9e9a",
+        "crypto-line-spot-pair-b61f68b2b67b",
+        "crypto-line-spot-pair-da4154e62e5b",
+        "crypto-line-spot-pair-b74ff6801c8c"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-spot-pair-6db5f375ef7f",
+            "crypto-line-spot-pair-4a25659d9e9a",
+            "crypto-line-spot-pair-b61f68b2b67b",
+            "crypto-line-spot-pair-da4154e62e5b",
+            "crypto-line-spot-pair-b74ff6801c8c"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-spot-pair-6db5f375ef7f",
+            "crypto-line-spot-pair-4a25659d9e9a",
+            "crypto-line-spot-pair-b61f68b2b67b",
+            "crypto-line-spot-pair-da4154e62e5b",
+            "crypto-line-spot-pair-b74ff6801c8c"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-spot-spread",
+      "stable_key": "crypto-blockchain-english-read-spot-spread",
+      "unit_id": "crypto-topics-spot",
+      "day": 2,
+      "order": 2,
+      "title": "分清买一价、卖一价和最新成交价",
+      "lesson_type": "new_content",
+      "description": "一张模拟订单簿截图上有三个相近的价格，需要看出哪两个是当前的买卖报价。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 order book、best bid 等在本场景里的意思。",
+        "用 10 分钟逐句练习。另一张快照的最高买价是 7 NUQ，最低卖价是 7.5 NUQ。用英文一句话概括买卖价差。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-spot-spread-86070c0a7c65",
+        "crypto-line-spot-spread-9d145eadaad3",
+        "crypto-line-spot-spread-9c92f575184a",
+        "crypto-line-spot-spread-b31f5fae7946",
+        "crypto-line-spot-spread-96deb3cce7c2"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-spot-spread-86070c0a7c65",
+            "crypto-line-spot-spread-9d145eadaad3",
+            "crypto-line-spot-spread-9c92f575184a",
+            "crypto-line-spot-spread-b31f5fae7946",
+            "crypto-line-spot-spread-96deb3cce7c2"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-spot-spread-86070c0a7c65",
+            "crypto-line-spot-spread-9d145eadaad3",
+            "crypto-line-spot-spread-9c92f575184a",
+            "crypto-line-spot-spread-b31f5fae7946",
+            "crypto-line-spot-spread-96deb3cce7c2"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-spot-preview",
+      "stable_key": "crypto-blockchain-english-read-spot-preview",
+      "unit_id": "crypto-topics-spot",
+      "day": 3,
+      "order": 3,
+      "title": "读懂限价条件和市价单预估提示",
+      "lesson_type": "new_content",
+      "description": "核对两张模拟订单预览的英文说明，判断哪一个数字是价格限制，哪一个只是预估值。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 limit price、or lower 等在本场景里的意思。",
+        "用 10 分钟逐句练习。模拟单换成限价卖单，限价为 9 NUQ。用英文说明可以成交的价格范围。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-spot-preview-1b05097930da",
+        "crypto-line-spot-preview-d996ed0f53df",
+        "crypto-line-spot-preview-6fab44591555",
+        "crypto-line-spot-preview-16edb072b47e",
+        "crypto-line-spot-preview-585b4718bed3"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-spot-preview-1b05097930da",
+            "crypto-line-spot-preview-d996ed0f53df",
+            "crypto-line-spot-preview-6fab44591555",
+            "crypto-line-spot-preview-16edb072b47e",
+            "crypto-line-spot-preview-585b4718bed3"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-spot-preview-1b05097930da",
+            "crypto-line-spot-preview-d996ed0f53df",
+            "crypto-line-spot-preview-6fab44591555",
+            "crypto-line-spot-preview-16edb072b47e",
+            "crypto-line-spot-preview-585b4718bed3"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-spot-unfilled",
+      "stable_key": "crypto-blockchain-english-read-spot-unfilled",
+      "unit_id": "crypto-topics-spot",
+      "day": 4,
+      "order": 4,
+      "title": "追踪部分成交和撤单后的剩余量",
+      "lesson_type": "new_content",
+      "description": "模拟订单先显示部分成交，之后出现撤单回执，需要向同事解释最后究竟成交了多少。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 partially filled、remaining quantity 等在本场景里的意思。",
+        "用 10 分钟逐句练习。一笔卖单共 12 枚，最终成交 9 枚，剩下的已经撤销。用英文说明结果。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-spot-unfilled-e53a0c9ee47f",
+        "crypto-line-spot-unfilled-20f44287bdf1",
+        "crypto-line-spot-unfilled-df9ea611c263",
+        "crypto-line-spot-unfilled-e0ce1336a1ca",
+        "crypto-line-spot-unfilled-e48882714af6"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-spot-unfilled-e53a0c9ee47f",
+            "crypto-line-spot-unfilled-20f44287bdf1",
+            "crypto-line-spot-unfilled-df9ea611c263",
+            "crypto-line-spot-unfilled-e0ce1336a1ca",
+            "crypto-line-spot-unfilled-e48882714af6"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-spot-unfilled-e53a0c9ee47f",
+            "crypto-line-spot-unfilled-20f44287bdf1",
+            "crypto-line-spot-unfilled-df9ea611c263",
+            "crypto-line-spot-unfilled-e0ce1336a1ca",
+            "crypto-line-spot-unfilled-e48882714af6"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-spot-history",
+      "stable_key": "crypto-blockchain-english-read-spot-history",
+      "unit_id": "crypto-topics-spot",
+      "day": 5,
+      "order": 5,
+      "title": "从多笔成交读出一笔订单的均价",
+      "lesson_type": "new_content",
+      "description": "模拟成交记录里同一个订单号出现了两次，汇总页上的均价又和两行价格都不同。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 trade history、order ID 等在本场景里的意思。",
+        "用 10 分钟逐句练习。同事把每行都算作一笔订单。请用英文问他，这三笔成交的订单编号是否相同。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [
+        "crypto-line-spot-history-201222ad04dd",
+        "crypto-line-spot-history-57455e18e562",
+        "crypto-line-spot-history-d073977382cd",
+        "crypto-line-spot-history-cac7a24b72df"
+      ],
+      "review_sentence_ids": [],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-spot-history-201222ad04dd",
+            "crypto-line-spot-history-57455e18e562",
+            "crypto-line-spot-history-d073977382cd",
+            "crypto-line-spot-history-cac7a24b72df"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-spot-history-201222ad04dd",
+            "crypto-line-spot-history-57455e18e562",
+            "crypto-line-spot-history-d073977382cd",
+            "crypto-line-spot-history-cac7a24b72df"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "lesson_id": "crypto-read-spot-review",
+      "stable_key": "crypto-blockchain-english-read-spot-review",
+      "unit_id": "crypto-topics-spot",
+      "day": 6,
+      "order": 6,
+      "title": "综合核对现货截图和订单回执",
+      "lesson_type": "review",
+      "description": "同事准备把一张模拟行情截图和一张历史订单回执写在同一条备注里，需要分清当前报价、实际成交和撤单数量。",
+      "learning_goals": [
+        "先用 5 分钟回想上一课的两个表达。",
+        "用 10 分钟读懂 best bid、best ask 等在本场景里的意思。",
+        "用 10 分钟逐句练习。同事只发来一张显示卖一价为 11 NUQ 的截图。用英文请他确认，早先那笔订单的成交均价是多少。 再选「整段跟打」。",
+        "最后 5 分钟用练习单读一条新材料，独立写一句，再核对。"
+      ],
+      "new_sentence_ids": [],
+      "review_sentence_ids": [
+        "crypto-line-spot-pair-6db5f375ef7f",
+        "crypto-line-spot-spread-86070c0a7c65",
+        "crypto-line-spot-preview-1b05097930da",
+        "crypto-line-spot-unfilled-e53a0c9ee47f",
+        "crypto-line-spot-history-201222ad04dd"
+      ],
+      "activities": [
+        {
+          "activity_type": "typing",
+          "sentence_ids": [
+            "crypto-line-spot-pair-6db5f375ef7f",
+            "crypto-line-spot-spread-86070c0a7c65",
+            "crypto-line-spot-preview-1b05097930da",
+            "crypto-line-spot-unfilled-e53a0c9ee47f",
+            "crypto-line-spot-history-201222ad04dd"
+          ],
+          "required": true
+        },
+        {
+          "activity_type": "fsrs",
+          "sentence_ids": [
+            "crypto-line-spot-pair-6db5f375ef7f",
+            "crypto-line-spot-spread-86070c0a7c65",
+            "crypto-line-spot-preview-1b05097930da",
+            "crypto-line-spot-unfilled-e53a0c9ee47f",
+            "crypto-line-spot-history-201222ad04dd"
+          ],
+          "required": false
+        }
+      ],
+      "assessment": null,
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "crypto-line-spot-pair-6db5f375ef7f",
+      "stable_key": "crypto-blockchain-english-line-spot-pair-6db5f375ef7f",
+      "unit_id": "crypto-topics-spot",
+      "lesson_id": "crypto-read-spot-pair",
+      "day": 1,
+      "order": 1,
+      "english": "The spot page shows the ZAVO/NUQ trading pair.",
+      "chinese": "现货页显示的是 ZAVO/NUQ 交易对。",
+      "scene": "同事在虚构的现货页看到 ZAVO/NUQ，想知道价格和数量各用什么单位。",
+      "difficulty": "elementary",
+      "core_words": [
+        "spot page"
+      ],
+      "core_patterns": [
+        "指出当前看的市场。交易对中的斜线隔开两个资产代号。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-spot",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-spot-pair-4a25659d9e9a",
+      "stable_key": "crypto-blockchain-english-line-spot-pair-4a25659d9e9a",
+      "unit_id": "crypto-topics-spot",
+      "lesson_id": "crypto-read-spot-pair",
+      "day": 1,
+      "order": 2,
+      "english": "ZAVO is the base asset in this pair.",
+      "chinese": "这个交易对的基础资产是 ZAVO。",
+      "scene": "同事在虚构的现货页看到 ZAVO/NUQ，想知道价格和数量各用什么单位。",
+      "difficulty": "elementary",
+      "core_words": [
+        "base asset"
+      ],
+      "core_patterns": [
+        "用 in this pair 限定范围，同一种资产在别的交易对中可能用来计价。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-spot",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-spot-pair-b61f68b2b67b",
+      "stable_key": "crypto-blockchain-english-line-spot-pair-b61f68b2b67b",
+      "unit_id": "crypto-topics-spot",
+      "lesson_id": "crypto-read-spot-pair",
+      "day": 1,
+      "order": 3,
+      "english": "Which asset is the price quoted in?",
+      "chinese": "价格用哪种资产表示？",
+      "scene": "同事在虚构的现货页看到 ZAVO/NUQ，想知道价格和数量各用什么单位。",
+      "difficulty": "elementary",
+      "core_words": [
+        "quoted in"
+      ],
+      "core_patterns": [
+        "核对报价单位时问 quoted in，回答时可用 in NUQ。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-spot",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-spot-pair-da4154e62e5b",
+      "stable_key": "crypto-blockchain-english-line-spot-pair-da4154e62e5b",
+      "unit_id": "crypto-topics-spot",
+      "lesson_id": "crypto-read-spot-pair",
+      "day": 1,
+      "order": 4,
+      "english": "The amount column shows the number of ZAVO tokens.",
+      "chinese": "数量栏显示 ZAVO 的枚数。",
+      "scene": "同事在虚构的现货页看到 ZAVO/NUQ，想知道价格和数量各用什么单位。",
+      "difficulty": "elementary",
+      "core_words": [
+        "amount column"
+      ],
+      "core_patterns": [
+        "指明要读哪一栏。这里的 amount 指数量，total 指总额。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-spot",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-spot-pair-b74ff6801c8c",
+      "stable_key": "crypto-blockchain-english-line-spot-pair-b74ff6801c8c",
+      "unit_id": "crypto-topics-spot",
+      "lesson_id": "crypto-read-spot-pair",
+      "day": 1,
+      "order": 5,
+      "english": "The last trade was at 4 NUQ per token.",
+      "chinese": "上一笔成交的价格是每枚 4 NUQ。",
+      "scene": "同事在虚构的现货页看到 ZAVO/NUQ，想知道价格和数量各用什么单位。",
+      "difficulty": "elementary",
+      "core_words": [
+        "per token"
+      ],
+      "core_patterns": [
+        "用 at 接成交价，per token 说明这个价格对应一枚代币。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-spot",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-spot-spread-86070c0a7c65",
+      "stable_key": "crypto-blockchain-english-line-spot-spread-86070c0a7c65",
+      "unit_id": "crypto-topics-spot",
+      "lesson_id": "crypto-read-spot-spread",
+      "day": 2,
+      "order": 1,
+      "english": "The order book lists bids and asks.",
+      "chinese": "订单簿列出了买价和卖价。",
+      "scene": "一张模拟订单簿截图上有三个相近的价格，需要看出哪两个是当前的买卖报价。",
+      "difficulty": "elementary",
+      "core_words": [
+        "bids and asks"
+      ],
+      "core_patterns": [
+        "看两侧栏名时，bids 对应买方，asks 对应卖方。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-spot",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-spot-spread-9d145eadaad3",
+      "stable_key": "crypto-blockchain-english-line-spot-spread-9d145eadaad3",
+      "unit_id": "crypto-topics-spot",
+      "lesson_id": "crypto-read-spot-spread",
+      "day": 2,
+      "order": 2,
+      "english": "The highest bid is 10 NUQ.",
+      "chinese": "最高买价是 10 NUQ。",
+      "scene": "一张模拟订单簿截图上有三个相近的价格，需要看出哪两个是当前的买卖报价。",
+      "difficulty": "elementary",
+      "core_words": [
+        "highest bid"
+      ],
+      "core_patterns": [
+        "买价有多档时，highest bid 和 best bid 指同一档。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-spot",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-spot-spread-9c92f575184a",
+      "stable_key": "crypto-blockchain-english-line-spot-spread-9c92f575184a",
+      "unit_id": "crypto-topics-spot",
+      "lesson_id": "crypto-read-spot-spread",
+      "day": 2,
+      "order": 3,
+      "english": "The lowest ask just fell to 10.2 NUQ.",
+      "chinese": "最低卖价刚刚降到了 10.2 NUQ。",
+      "scene": "一张模拟订单簿截图上有三个相近的价格，需要看出哪两个是当前的买卖报价。",
+      "difficulty": "elementary",
+      "core_words": [
+        "lowest ask"
+      ],
+      "core_patterns": [
+        "找卖一价时也可能看到 best ask 或 lowest offer。fell to 后面是降到的价位。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-spot",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-spot-spread-b31f5fae7946",
+      "stable_key": "crypto-blockchain-english-line-spot-spread-b31f5fae7946",
+      "unit_id": "crypto-topics-spot",
+      "lesson_id": "crypto-read-spot-spread",
+      "day": 2,
+      "order": 4,
+      "english": "That leaves a spread of 0.2 NUQ.",
+      "chinese": "这样一来，买卖价差为 0.2 NUQ。",
+      "scene": "一张模拟订单簿截图上有三个相近的价格，需要看出哪两个是当前的买卖报价。",
+      "difficulty": "elementary",
+      "core_words": [
+        "a spread of"
+      ],
+      "core_patterns": [
+        "接在两档报价后报出差额，of 后面写具体数值。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-spot",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-spot-spread-96deb3cce7c2",
+      "stable_key": "crypto-blockchain-english-line-spot-spread-96deb3cce7c2",
+      "unit_id": "crypto-topics-spot",
+      "lesson_id": "crypto-read-spot-spread",
+      "day": 2,
+      "order": 5,
+      "english": "The last price comes from the most recent trade.",
+      "chinese": "最新成交价取自最近一笔成交。",
+      "scene": "一张模拟订单簿截图上有三个相近的价格，需要看出哪两个是当前的买卖报价。",
+      "difficulty": "elementary",
+      "core_words": [
+        "most recent trade"
+      ],
+      "core_patterns": [
+        "界面上的 Last 反映已发生的成交，不能据此确定当前买一价。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-spot",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-spot-preview-1b05097930da",
+      "stable_key": "crypto-blockchain-english-line-spot-preview-1b05097930da",
+      "unit_id": "crypto-topics-spot",
+      "lesson_id": "crypto-read-spot-preview",
+      "day": 3,
+      "order": 1,
+      "english": "The buy limit order has a limit price of 5 NUQ.",
+      "chinese": "这笔限价买单的限价是 5 NUQ。",
+      "scene": "核对两张模拟订单预览的英文说明，判断哪一个数字是价格限制，哪一个只是预估值。",
+      "difficulty": "elementary",
+      "core_words": [
+        "buy limit order"
+      ],
+      "core_patterns": [
+        "读订单类型时，buy 说明方向，limit 说明有价格限制。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-spot",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-spot-preview-d996ed0f53df",
+      "stable_key": "crypto-blockchain-english-line-spot-preview-d996ed0f53df",
+      "unit_id": "crypto-topics-spot",
+      "lesson_id": "crypto-read-spot-preview",
+      "day": 3,
+      "order": 2,
+      "english": "This buy order can fill at 5 NUQ or lower.",
+      "chinese": "这笔买单可以按 5 NUQ 或更低的价格成交。",
+      "scene": "核对两张模拟订单预览的英文说明，判断哪一个数字是价格限制，哪一个只是预估值。",
+      "difficulty": "elementary",
+      "core_words": [
+        "or lower"
+      ],
+      "core_patterns": [
+        "说明买单的价格上限。读限价卖单时留意 or higher，表示该价格或更高。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-spot",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-spot-preview-6fab44591555",
+      "stable_key": "crypto-blockchain-english-line-spot-preview-6fab44591555",
+      "unit_id": "crypto-topics-spot",
+      "lesson_id": "crypto-read-spot-preview",
+      "day": 3,
+      "order": 3,
+      "english": "A fill at that price is not guaranteed.",
+      "chinese": "无法保证能按这个价格成交。",
+      "scene": "核对两张模拟订单预览的英文说明，判断哪一个数字是价格限制，哪一个只是预估值。",
+      "difficulty": "elementary",
+      "core_words": [
+        "not guaranteed"
+      ],
+      "core_patterns": [
+        "这类提示不保证成交。核对实际状态时，open 表示仍在挂单，no fills 表示尚无成交。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-spot",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-spot-preview-16edb072b47e",
+      "stable_key": "crypto-blockchain-english-line-spot-preview-16edb072b47e",
+      "unit_id": "crypto-topics-spot",
+      "lesson_id": "crypto-read-spot-preview",
+      "day": 3,
+      "order": 4,
+      "english": "The market order preview shows an estimated price.",
+      "chinese": "市价单预览中显示的是预估价格。",
+      "scene": "核对两张模拟订单预览的英文说明，判断哪一个数字是价格限制，哪一个只是预估值。",
+      "difficulty": "elementary",
+      "core_words": [
+        "market order preview"
+      ],
+      "core_patterns": [
+        "preview 指预览，看到 estimated 时要保留预估的语气。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-spot",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-spot-preview-585b4718bed3",
+      "stable_key": "crypto-blockchain-english-line-spot-preview-585b4718bed3",
+      "unit_id": "crypto-topics-spot",
+      "lesson_id": "crypto-read-spot-preview",
+      "day": 3,
+      "order": 5,
+      "english": "The actual price may differ from the estimate.",
+      "chinese": "实际价格可能与预估值不同。",
+      "scene": "核对两张模拟订单预览的英文说明，判断哪一个数字是价格限制，哪一个只是预估值。",
+      "difficulty": "elementary",
+      "core_words": [
+        "may differ from"
+      ],
+      "core_patterns": [
+        "比较实际结果和预估值，may 表示有这种可能。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-spot",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-spot-unfilled-e53a0c9ee47f",
+      "stable_key": "crypto-blockchain-english-line-spot-unfilled-e53a0c9ee47f",
+      "unit_id": "crypto-topics-spot",
+      "lesson_id": "crypto-read-spot-unfilled",
+      "day": 4,
+      "order": 1,
+      "english": "The order was only partially filled.",
+      "chinese": "这笔订单只成交了一部分。",
+      "scene": "模拟订单先显示部分成交，之后出现撤单回执，需要向同事解释最后究竟成交了多少。",
+      "difficulty": "elementary",
+      "core_words": [
+        "partially filled"
+      ],
+      "core_patterns": [
+        "只说明有一部分成交了，具体数量要看 Filled 一栏。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-spot",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-spot-unfilled-20f44287bdf1",
+      "stable_key": "crypto-blockchain-english-line-spot-unfilled-20f44287bdf1",
+      "unit_id": "crypto-topics-spot",
+      "lesson_id": "crypto-read-spot-unfilled",
+      "day": 4,
+      "order": 2,
+      "english": "Four of the ten tokens have traded so far.",
+      "chinese": "十枚代币中，目前已有四枚成交。",
+      "scene": "模拟订单先显示部分成交，之后出现撤单回执，需要向同事解释最后究竟成交了多少。",
+      "difficulty": "elementary",
+      "core_words": [
+        "so far"
+      ],
+      "core_patterns": [
+        "表示截至目前的进度，后续回执可能更新这个数字。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-spot",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-spot-unfilled-df9ea611c263",
+      "stable_key": "crypto-blockchain-english-line-spot-unfilled-df9ea611c263",
+      "unit_id": "crypto-topics-spot",
+      "lesson_id": "crypto-read-spot-unfilled",
+      "day": 4,
+      "order": 3,
+      "english": "The remaining quantity is six tokens.",
+      "chinese": "剩余数量是六枚代币。",
+      "scene": "模拟订单先显示部分成交，之后出现撤单回执，需要向同事解释最后究竟成交了多少。",
+      "difficulty": "elementary",
+      "core_words": [
+        "remaining quantity"
+      ],
+      "core_patterns": [
+        "核对剩余量时，可用原始数量减去累计成交量。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-spot",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-spot-unfilled-e0ce1336a1ca",
+      "stable_key": "crypto-blockchain-english-line-spot-unfilled-e0ce1336a1ca",
+      "unit_id": "crypto-topics-spot",
+      "lesson_id": "crypto-read-spot-unfilled",
+      "day": 4,
+      "order": 4,
+      "english": "The cancellation request is still pending.",
+      "chinese": "撤单请求仍在处理中。",
+      "scene": "模拟订单先显示部分成交，之后出现撤单回执，需要向同事解释最后究竟成交了多少。",
+      "difficulty": "elementary",
+      "core_words": [
+        "still pending"
+      ],
+      "core_patterns": [
+        "用于转述请求进度。只有收到请求的提示，还不能说撤单已完成。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-spot",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-spot-unfilled-e48882714af6",
+      "stable_key": "crypto-blockchain-english-line-spot-unfilled-e48882714af6",
+      "unit_id": "crypto-topics-spot",
+      "lesson_id": "crypto-read-spot-unfilled",
+      "day": 4,
+      "order": 5,
+      "english": "Only the unfilled portion was canceled.",
+      "chinese": "只有未成交的部分被撤销了。",
+      "scene": "模拟订单先显示部分成交，之后出现撤单回执，需要向同事解释最后究竟成交了多少。",
+      "difficulty": "elementary",
+      "core_words": [
+        "unfilled portion"
+      ],
+      "core_patterns": [
+        "用 only 限定撤销的范围，已成交的部分仍记在成交记录里。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-spot",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-spot-history-201222ad04dd",
+      "stable_key": "crypto-blockchain-english-line-spot-history-201222ad04dd",
+      "unit_id": "crypto-topics-spot",
+      "lesson_id": "crypto-read-spot-history",
+      "day": 5,
+      "order": 1,
+      "english": "The export lists one row per fill.",
+      "chinese": "导出表里每笔成交占一行。",
+      "scene": "模拟成交记录里同一个订单号出现了两次，汇总页上的均价又和两行价格都不同。",
+      "difficulty": "elementary",
+      "core_words": [
+        "one row per fill"
+      ],
+      "core_patterns": [
+        "解释表格为什么有多行。per 后的名词指出每行对应的记录类型。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-spot",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-spot-history-57455e18e562",
+      "stable_key": "crypto-blockchain-english-line-spot-history-57455e18e562",
+      "unit_id": "crypto-topics-spot",
+      "lesson_id": "crypto-read-spot-history",
+      "day": 5,
+      "order": 2,
+      "english": "Both fills have the same order ID.",
+      "chinese": "这两笔成交的订单编号相同。",
+      "scene": "模拟成交记录里同一个订单号出现了两次，汇总页上的均价又和两行价格都不同。",
+      "difficulty": "elementary",
+      "core_words": [
+        "the same order ID"
+      ],
+      "core_patterns": [
+        "用订单编号核对哪些成交属于同一笔订单。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-spot",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-spot-history-d073977382cd",
+      "stable_key": "crypto-blockchain-english-line-spot-history-d073977382cd",
+      "unit_id": "crypto-topics-spot",
+      "lesson_id": "crypto-read-spot-history",
+      "day": 5,
+      "order": 3,
+      "english": "Three tokens traded at 10 NUQ and one at 6 NUQ.",
+      "chinese": "三枚代币以每枚 10 NUQ 成交，另有一枚以 6 NUQ 成交。",
+      "scene": "模拟成交记录里同一个订单号出现了两次，汇总页上的均价又和两行价格都不同。",
+      "difficulty": "elementary",
+      "core_words": [
+        "traded at"
+      ],
+      "core_patterns": [
+        "逐笔说明数量和单价，后半句省掉重复的 traded。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-spot",
+      "content_version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "sentence_id": "crypto-line-spot-history-cac7a24b72df",
+      "stable_key": "crypto-blockchain-english-line-spot-history-cac7a24b72df",
+      "unit_id": "crypto-topics-spot",
+      "lesson_id": "crypto-read-spot-history",
+      "day": 5,
+      "order": 4,
+      "english": "The average fill price is weighted by quantity.",
+      "chinese": "成交均价按成交数量加权。",
+      "scene": "模拟成交记录里同一个订单号出现了两次，汇总页上的均价又和两行价格都不同。",
+      "difficulty": "elementary",
+      "core_words": [
+        "weighted by quantity"
+      ],
+      "core_patterns": [
+        "数量多的那笔对均价影响更大。这里用总成交额除以总成交数量。"
+      ],
+      "common_mistakes": [],
+      "alternative_expressions": [],
+      "skill_tags": [
+        "typing",
+        "translation",
+        "reading",
+        "fsrs"
+      ],
+      "source_type": "original",
+      "audio_hint": null,
+      "review_group": "crypto-topics-spot",
+      "content_version": "0.1.0",
+      "status": "draft"
+    }
+  ],
+  "status": "draft"
+}
