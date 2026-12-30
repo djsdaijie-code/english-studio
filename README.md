@@ -4,6 +4,8 @@
 
 拾句是一款桌面英语学习应用。你可以跟着系统课程逐句练习，也可以导入自己的文章，边读边查词，再回到原句里复习生词。学习进度保存在本机，还支持中文五笔整篇练习。
 
+**Windows x64 · 2.12.0**　[下载安装版](https://github.com/djsdaijie-code/english-studio/releases/download/v2.12.0/EnglishStudio-2.12.0-Setup.exe) · [下载便携版](https://github.com/djsdaijie-code/english-studio/releases/download/v2.12.0/EnglishStudio-2.12.0-win-x64-portable.zip) · [发行说明与校验值](https://github.com/djsdaijie-code/english-studio/releases/tag/v2.12.0)
+
 [安装与运行](#安装与运行) · [功能说明](#功能) · [更新日志](CHANGELOG.md) · [隐私说明](PRIVACY.md)
 
 ## 从查词到复习
@@ -24,13 +26,13 @@
 
 ## 技术基线
 
-拾句原名 English Studio，保留了原内部包名、`EnglishStudio.exe`、安装升级标识、数据目录与 API Key 凭据标识。已有文章、学习进度、缓存和密钥继续使用原位置。已发布的安装包仍显示历史名称。
+拾句原名 English Studio，保留了原内部包名、`EnglishStudio.exe`、安装升级标识、数据目录与 API Key 凭据标识。已有文章、学习进度、缓存和密钥继续使用原位置。
 
 - Python `>=3.14,<3.15`，当前验证环境 Python 3.14.6
 - PySide6 6.11.1
 - SQLite（标准库 `sqlite3`），schema version 13
 - pytest 9.1.1；PyInstaller 6.21.0
-- 当前源码为 `2.12.0`，已有的本地 Windows 便携测试版为 `2.5.1`，最近正式发布的 Windows 版本为 `2.0.0`。Windows 构建使用 `scripts/package.ps1`，Apple Silicon Mac `2.3.0` 测试版见 [Mac 构建与安装](docs/macos-build.md)
+- 当前源码为 `2.12.0`，Windows x64 正式版为 [2.12.0](https://github.com/djsdaijie-code/english-studio/releases/tag/v2.12.0)。Windows 构建使用 `scripts/package.ps1`，Apple Silicon Mac `2.3.0` 测试版见 [Mac 构建与安装](docs/macos-build.md)
 
 ## 功能
 
@@ -76,6 +78,15 @@
 
 ## 安装与运行
 
+Windows 用户从上方选择一个版本即可，无需安装 Python。升级前请先退出拾句并备份 `%LOCALAPPDATA%\EnglishStudio\`。
+
+- **安装版** 运行 `EnglishStudio-2.12.0-Setup.exe`，按向导安装到当前用户目录，之后从开始菜单打开「拾句」。默认卸载保留学习记录。
+- **便携版** 把 ZIP 完整解压到新文件夹，打开 `EnglishStudio\EnglishStudio.exe`。请保留同目录下的 `_internal` 文件夹。
+
+两版在同一 Windows 账户下共用本机学习记录。复制便携版文件夹不会带走学习记录。
+
+### 从源码运行
+
 ```powershell
 py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
@@ -85,15 +96,15 @@ py -3.14 -m venv .venv
 
 也可运行 `powershell -ExecutionPolicy Bypass -File .\scripts\run.ps1`。
 
-## Windows 发布版
+## 自行构建 Windows 发布版
+
+请在只含公开源码和公开课程的干净副本中构建。打包脚本会复制整个 `courses` 目录，包括被 Git 忽略的文件。
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\package.ps1
 ```
 
-本地 2.5.1 便携测试版位于 `release/EnglishStudio-2.5.1-win-x64-portable.zip`。请完整解压后运行 `EnglishStudio/EnglishStudio.exe`。便携版沿用现有本机数据目录，移动程序文件不会带走学习记录。
-
-在装有 Inno Setup 的环境运行上述构建命令，还会生成 `EnglishStudio-2.12.0-Setup.exe`。安装器默认安装到当前用户目录，不需要管理员权限；卸载默认保留学习数据。未签名构建可能触发 SmartScreen，请先核对 `SHA256SUMS.txt`。
+脚本生成 `release/EnglishStudio-2.12.0-win-x64-portable.zip` 和 `SHA256SUMS.txt`。生成安装版还需 Inno Setup 6。仅构建便携版时，在命令末尾加 `-SkipInstaller`。
 
 ## Mac 测试版
 
@@ -142,7 +153,7 @@ $env:ENGLISH_TYPING_TRAINER_DATA_DIR = "$env:TEMP\EnglishStudio-isolated"
 
 ## 已知限制
 
-- 本地 2.5.1 便携测试版未签名，尚未发布到 GitHub。Windows 安装器与 macOS 版本未随本次更新重新构建。
+- Windows 2.12.0 未做代码签名，可能出现 SmartScreen 提示。请核对下载来源和 [SHA-256 校验值](https://github.com/djsdaijie-code/english-studio/releases/download/v2.12.0/SHA256SUMS.txt)。macOS 仍为 2.3.0 测试版。
 - 真实 DeepSeek 调用需要用户自己的 API Key；自动测试只使用 mock provider。
 - 中途退出时保存 session 级字符进度；已完成句子保存 `sentence_attempts`，未完成句子暂不单独保存 attempt。
 - 真人连续输入和真实 API 联调必须由用户按人工验收清单完成，自动化不能替代。
