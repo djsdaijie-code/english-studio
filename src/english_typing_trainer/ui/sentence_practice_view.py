@@ -489,6 +489,7 @@ class SentencePracticeView(QWidget):
             self.review.display(self.review.source, self.review.database, **options)
 
     def _show_sentence(self) -> None:
+        self.review.gloss_status.clear()
         self.notes.clear()
         sentence = self.current_sentence
         if not sentence or not self.learning: return
@@ -558,7 +559,8 @@ class SentencePracticeView(QWidget):
                 self.expressions_label.hide()
         self.review.display(self.current_sentence.text, store.db if store else None, paragraph=paragraph,
                             core=core, expressions=expressions, translation=translation,
-                            book=topic.book if topic else "", size=self._font_size)
+                            book=topic.book if topic else "", size=self._font_size,
+                            source_key=self.notes.source_keys[index] if index < len(self.notes.source_keys) else "")
         self.translation_scroll.verticalScrollBar().setValue(0)
 
     def _space_translation(self) -> None:

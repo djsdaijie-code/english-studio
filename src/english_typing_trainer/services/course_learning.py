@@ -14,6 +14,7 @@ from english_typing_trainer.courses.models import (
 from english_typing_trainer.courses.repository import CourseRepository
 from english_typing_trainer.models.sentence import ArticleSentence
 from english_typing_trainer.services.course_progress import CourseProgressService
+from english_typing_trainer.services.lesson_history import LessonRun
 
 
 CourseSessionMode = Literal["recommended", "manual", "review"]
@@ -95,6 +96,8 @@ class CourseLearningSession:
     section_text: str
     _started_item_keys: set[str] = field(default_factory=set, repr=False)
     source_numbers: dict[str, int] = field(default_factory=dict)
+    run: LessonRun | None = None
+    settled: bool = False
 
     @property
     def current_item_stable_key(self) -> str | None:
@@ -167,7 +170,16 @@ class CourseLearningService:
 
         selected = content
         effective_mode = session_mode
-        if session_mode != "review":
+        states = self.progress.get_lesson_states(course_id)
+        baseline = self.progress.history.summaries(course, states, initialize=True)[lesson.stable_key]
+        keys = frozenset(s.stable_key for s in content)
+        assigned = keys.intersection(baseline.pending)
+        remaining = {key for key in assigned if baseline.pending[key] is None}
+        if remaining:
+            selected = tuple(s for s in content if s.stable_key in remaining)
+            if baseline.count:
+                effective_mode = "review"
+        elif session_mode != "review":
             selected = tuple(
                 sentence
                 for sentence in content
@@ -178,6 +190,10 @@ class CourseLearningService:
                 selected = content
                 effective_mode = "review"
 
+        # Review sentences from earlier days may already have been completed
+        # and skipped by the original lesson planner. They are not missing scores.
+        required = assigned if remaining else frozenset(s.stable_key for s in selected)
+        own = frozenset(s.stable_key for s in content if s.lesson_id == lesson_id)
         typing_sentences, section_text = self._adapt_sentences(selected)
         return CourseLearningSession(
             course_id=course.course_id,
@@ -202,6 +218,7 @@ class CourseLearningService:
             visual_prompts=tuple(sentence.visual_prompt for sentence in selected),
             section_text=section_text,
             source_numbers={sentence.stable_key: i for i, sentence in enumerate(content, 1)},
+            run=LessonRun(course.stable_key, lesson.stable_key, baseline, own, required),
         )
 
     @staticmethod

@@ -167,7 +167,7 @@ class CourseProgressRepository:
         ).fetchall()
         return tuple(self._map_item_progress(row) for row in rows)
 
-    def save_item_progress(self, progress: CourseItemProgress, now: datetime) -> CourseItemProgress:
+    def save_item_progress(self, progress: CourseItemProgress, now: datetime, *, record_pass=None) -> CourseItemProgress:
         stamp = self._serialize_datetime(now)
         created_at = self._serialize_datetime(progress.created_at or now)
         with self.database.transaction() as connection:
@@ -233,6 +233,8 @@ class CourseProgressRepository:
                 """,
                 (int(enrollment["id"]), progress.item_stable_key),
             ).fetchone()
+            if record_pass is not None:
+                record_pass(connection, now)
         assert row is not None
         return self._map_item_progress(row)
 

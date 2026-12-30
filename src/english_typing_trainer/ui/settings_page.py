@@ -123,6 +123,7 @@ class SettingsPage(QWidget):
         self.tts_speed_combo.currentIndexChanged.connect(self._mark_dirty)
         self.vocabulary_typing_combo.currentIndexChanged.connect(self._mark_dirty)
         self.vocabulary_auto_checkbox.toggled.connect(self._mark_dirty)
+        self.review_gloss_checkbox.toggled.connect(self._mark_dirty)
         self.daily_goal_combo.currentIndexChanged.connect(self._mark_dirty)
         self.learning_idle_combo.currentIndexChanged.connect(self._mark_dirty)
         self.checkin_animation_checkbox.toggled.connect(self._mark_dirty)
@@ -263,8 +264,16 @@ class SettingsPage(QWidget):
         form=_form(); self.vocabulary_typing_combo=ChoiceBox()
         for value in (3,5,10): self.vocabulary_typing_combo.addItem(f"{value} 次",value)
         self.vocabulary_auto_checkbox=SettingSwitch("收藏后自动获取词典和中文讲解")
+        self.vocabulary_auto_checkbox.setToolTip(
+            "收藏后查词典。单句练习中，收藏或再次遇到缺少中文的星标词时，"
+            "仅将该词和当前英文原句发给 DeepSeek，可能产生费用。右键可单独重新获取。"
+        )
+        self.review_gloss_checkbox = SettingSwitch("缺少中文时，用 DeepSeek 按原句补义")
+        self.review_gloss_checkbox.setToolTip("仅发送当前复习词和对应英文原句，可能产生 API 费用。关闭后仍会自动使用本地释义。")
         self.vocabulary_audio_label=QLabel("优先词典音频，无音频时使用 MiniMax")
-        form.addRow("每个单词打字次数",self.vocabulary_typing_combo); form.addRow("自动获取讲解",self.vocabulary_auto_checkbox); form.addRow("发音优先级",self.vocabulary_audio_label)
+        form.addRow("每个单词打字次数",self.vocabulary_typing_combo); form.addRow("自动获取讲解",self.vocabulary_auto_checkbox)
+        form.addRow("复习补义", self.review_gloss_checkbox)
+        form.addRow("发音优先级",self.vocabulary_audio_label)
         layout.addLayout(form); return card
 
     def _build_daily_learning_card(self) -> QFrame:
@@ -336,6 +345,7 @@ class SettingsPage(QWidget):
             index=combo.findData(value); combo.setCurrentIndex(index if index >= 0 else fallback)
         index=self.vocabulary_typing_combo.findData(settings.vocabulary_typing_count); self.vocabulary_typing_combo.setCurrentIndex(index if index>=0 else 1)
         self.vocabulary_auto_checkbox.setChecked(settings.vocabulary_auto_enrich)
+        self.review_gloss_checkbox.setChecked(settings.review_auto_gloss)
         for combo,value,fallback in ((self.daily_goal_combo,settings.daily_learning_goal_minutes,0),(self.learning_idle_combo,settings.learning_idle_timeout_seconds,1)):
             index=combo.findData(value); combo.setCurrentIndex(index if index>=0 else fallback)
         self.checkin_animation_checkbox.setChecked(settings.checkin_animation_enabled)
@@ -367,6 +377,7 @@ class SettingsPage(QWidget):
             tts_speed=float(self.tts_speed_combo.currentData()),
             vocabulary_typing_count=int(self.vocabulary_typing_combo.currentData()),
             vocabulary_auto_enrich=self.vocabulary_auto_checkbox.isChecked(),
+            review_auto_gloss=self.review_gloss_checkbox.isChecked(),
             vocabulary_audio_preference="dictionary",
             daily_learning_goal_minutes=int(self.daily_goal_combo.currentData()),
             learning_idle_timeout_seconds=int(self.learning_idle_combo.currentData()),

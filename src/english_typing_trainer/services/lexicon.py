@@ -59,7 +59,7 @@ def form_note(word, translation=""):
 
 # Phrase boundaries are matched against the source, not the translated text.
 PHRASES = {
-    "quit unexpectedly": "意外退出", "the app freezes": "应用卡住", "should save": "应该保存",
+    "default settings": "默认设置", "quit unexpectedly": "意外退出", "the app freezes": "应用卡住", "should save": "应该保存",
     "not responding": "没有响应", "right away": "立即", "look up": "查找",
     "run out of": "用完", "take care of": "照顾", "as soon as possible": "尽快",
     "original file": "原文件", "test file": "测试文件", "reproduce the issue": "复现问题",

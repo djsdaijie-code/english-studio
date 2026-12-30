@@ -6,7 +6,8 @@ import random
 import re
 from dataclasses import asdict, dataclass
 
-from english_typing_trainer.services.lexicon import lemma, family
+from english_typing_trainer.services.lexicon import lemma
+from english_typing_trainer.services.context_gloss import clean_meaning
 from english_typing_trainer.services.study_words import _BASIC, _HINTS
 
 
@@ -106,21 +107,6 @@ class AdaptiveReview:
             if updated.rowcount != 1:
                 raise ReviewExpired
         self.daily.fsrs.rate(item.card.id, rating, before_record=record)
-
-
-def word_pattern(word):
-    forms = family(word)
-    pieces = [re.escape(s).replace("'", "['‘’]").replace(r"\-", "[-–—]") for s in forms]
-    return re.compile(r"(?<![a-z])(?:" + "|".join(pieces) + r")(?![a-z])", re.I)
-
-
-def clean_meaning(text, word):
-    text = (text or "").strip()
-    if not re.search("[一-龥]", text) or word_pattern(word).search(text):
-        return ""
-    if re.search("暂无|待补充|未找到|无释义|待查询", text):
-        return ""
-    return text
 
 
 def choices(word, meaning, stage, seed, entries, phonetic=""):

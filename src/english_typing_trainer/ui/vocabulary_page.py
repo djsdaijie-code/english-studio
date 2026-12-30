@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QLineEdit,
+    QMenu,
     QPushButton,
     QStackedWidget,
     QTableWidget,
@@ -125,6 +126,7 @@ class VocabularyEditorDialog(QDialog):
 class VocabularyPage(QWidget):
     refresh_requested = Signal()
     add_requested = Signal(str)
+    refresh_gloss_requested = Signal(int)
     save_requested = Signal(int, str, str)
     archive_requested = Signal(int, bool)
     mastery_requested = Signal(int, bool)
@@ -283,6 +285,8 @@ class VocabularyPage(QWidget):
         layout.addWidget(filter_card)
 
         self.table = QTableWidget(0, 10)
+        self.table.setContextMenuPolicy(Qt.CustomContextMenu)
+        self.table.customContextMenuRequested.connect(self._gloss_menu)
         self.row_header = SelectionRowHeader(self.table)
         self.table.setVerticalHeader(self.row_header)
         self.table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
@@ -503,6 +507,27 @@ class VocabularyPage(QWidget):
             play.clicked.connect(lambda checked=False, key=row["id"]: self.play_requested.emit(key))
             self.table.setCellWidget(row_index, 8, play)
             self.table.setCellWidget(row_index, 9, mastery_button(row, self.mastery_requested))
+
+    def _gloss_menu(self, pos):
+        index = self.table.indexAt(pos)
+        if not index.isValid() or index.column() not in (0, 3):
+            return
+        row = self._rows[index.row()]
+        sources = [s for s in row.get("selected_sources", ()) if s.context_id and s.text and " " not in s.form]
+        if not sources:
+            self.set_status_message("按原句重新获取释义需要有英文原句的单词。")
+            return
+        menu = QMenu(self)
+        if len(sources) > 1:
+            menu.addSection("重新获取释义 · 选择原句")
+        menu.setToolTipsVisible(True)
+        for source in sources:
+            label = "重新获取释义" if len(sources) == 1 else self.fontMetrics().elidedText(source.text, Qt.ElideRight, 440)
+            action = menu.addAction(label.replace("&", "&&"))
+            action.setToolTip("仅将该词和这句英文发给 DeepSeek，可能产生费用。")
+            action.triggered.connect(lambda checked=False, cid=source.context_id: self.refresh_gloss_requested.emit(cid))
+        menu.aboutToHide.connect(menu.deleteLater)
+        menu.popup(self.table.viewport().mapToGlobal(pos))
 
     def selected_item_id(self) -> int | None:
         row = self.table.currentRow()

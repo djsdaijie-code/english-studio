@@ -92,9 +92,10 @@ class VocabularyLearningRepository:
         else:
             existing = connection.execute(
                 """SELECT * FROM vocabulary_contexts WHERE vocabulary_entry_id=? AND source_type=? AND article_id IS ?
-                   AND article_sentence_id IS ? AND start_offset=? AND end_offset=?""",
+                   AND article_sentence_id IS ? AND start_offset=? AND end_offset=?
+                   AND (article_sentence_id IS NOT NULL OR source_sentence=?)""",
                 (context.vocabulary_entry_id, context.source_type, context.article_id, context.article_sentence_id,
-                 context.start_offset, context.end_offset),
+                 context.start_offset, context.end_offset, context.source_sentence),
             ).fetchone()
         if existing:
             return self._context(existing), False

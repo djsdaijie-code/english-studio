@@ -1,12 +1,13 @@
 """A read-only projection of existing vocabulary and source contexts into books."""
+import json
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
 from fsrs import Card
 
-from english_typing_trainer.services.lexicon import lemma, PHRASES
-from english_typing_trainer.services.study_words import _HINTS, _BASIC
+from english_typing_trainer.services.lexicon import lemma
+from english_typing_trainer.services.study_words import resolve_meaning
 
 
 @dataclass(frozen=True)
@@ -49,9 +50,14 @@ class WordBooks:
 
     def _source(self, c):
         word = c["source_word"]
-        base = lemma(word)
-        meaning = c["contextual_meaning_zh"] or PHRASES.get(base) or _HINTS.get(base) or _BASIC.get(base, "")
-        args = (meaning, word, c["id"], c["vocabulary_entry_id"])
+        def details(text, translation, expressions=()):
+            meaning = resolve_meaning(
+                word, text, translation, stored=c["contextual_meaning_zh"],
+                pos=c["contextual_part_of_speech"] or c["primary_part_of_speech"],
+                expressions=expressions,
+            )
+            return text, translation, meaning, word, c["id"], c["vocabulary_entry_id"]
+
         if c["course_stable_key"]:
             stable = c["course_stable_key"]
             course = self.courses.get(stable)
@@ -61,9 +67,9 @@ class WordBooks:
             book = "course:" + stable
             if course and sentence and (stable, sentence.lesson_id) in self.days:
                 lesson, day = self.days[stable, sentence.lesson_id]
-                return Source(book, title, title + " · " + day, sentence.english, sentence.chinese, *args,
+                return Source(book, title, title + " · " + day, *details(sentence.english, sentence.chinese),
                               lesson.stable_key, day + " · " + lesson.title, course.course_id, lesson.lesson_id, key)
-            return Source(book, title, title, "", "", *args)
+            return Source(book, title, title, *details("", ""))
         if c["article_id"] is not None:
             book, title, label = "article:" + str(c["article_id"]), c["title"] or "原文章", c["title"] or "原文章"
         elif c["source_type"] == "dictionary" or not c["source_sentence"]:
@@ -71,12 +77,27 @@ class WordBooks:
             label = "随手词典" if c["source_type"] == "dictionary" else "手动添加"
         else:
             book, title, label = "other", "未分类", "未分类"
-        return Source(book, title, label, c["source_sentence"], c["example_zh"], *args)
+        text = c["source_sentence"] or c["example_en"]
+        translation = c["example_zh"] if not c["example_en"] or text == c["example_en"] else ""
+        expressions = ()
+        if text and c["cached_text"] == text:
+            translation = c["cached_zh"] or translation
+            try:
+                expressions = json.loads(c["cached_expressions"] or "[]") or ()
+            except ValueError:
+                pass
+        return Source(book, title, label, *details(text, translation, expressions if isinstance(expressions, list) else ()))
 
     def _load(self):
         contexts = defaultdict(list)
-        for c in self.conn.execute("""SELECT c.*, a.title FROM vocabulary_contexts c
-                LEFT JOIN articles a ON a.id=c.article_id ORDER BY c.is_manual DESC,c.id DESC"""):
+        for c in self.conn.execute("""SELECT c.*, a.title, e.primary_part_of_speech,
+                t.source_text AS cached_text, t.chinese_translation AS cached_zh,
+                t.key_expressions_json AS cached_expressions
+                FROM vocabulary_contexts c JOIN vocabulary_entries e ON e.id=c.vocabulary_entry_id
+                LEFT JOIN articles a ON a.id=c.article_id
+                LEFT JOIN article_sentences s ON s.id=c.article_sentence_id AND s.article_id=c.article_id
+                LEFT JOIN sentence_translations t ON t.sentence_hash=s.sentence_hash AND t.status='completed'
+                ORDER BY c.is_manual DESC,c.id DESC"""):
             contexts[c["vocabulary_entry_id"]].append(self._source(c))
         for e in self.conn.execute("""SELECT e.id, e.normalized_word,e.display_word,e.phonetic,
                 e.primary_part_of_speech,s.status,s.last_practiced_at,s.next_review_at
@@ -91,7 +112,9 @@ class WordBooks:
             self.by_id[e["id"]] = row
         for root, row in self.entries.items():
             if not row["sources"]:
-                row["sources"].append(Source("other","未分类","未分类","","","",row["display_word"],0,row["id"]))
+                word = row["display_word"]
+                meaning = resolve_meaning(word, pos=row["primary_part_of_speech"])
+                row["sources"].append(Source("other","未分类","未分类","","",meaning,word,0,row["id"]))
             row["books"] = {s.book: s.title for s in row["sources"]}
             self.books.update(row["books"])
             self.counts.update(row["books"].keys())

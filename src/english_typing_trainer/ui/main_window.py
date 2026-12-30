@@ -64,6 +64,7 @@ from english_typing_trainer.ui.theme import apply_theme, resource_root
 from english_typing_trainer.ui.vocabulary_page import VocabularyPage
 from english_typing_trainer.services.word_books import WordBooks
 from english_typing_trainer.services.lexicon import lemma
+from english_typing_trainer.services.context_gloss import clean_meaning, word_pattern
 from english_typing_trainer.ui.word_learning_page import WordLearningPage
 from english_typing_trainer.ui.fsrs_review_page import FsrsReviewPage
 from english_typing_trainer.services.daily_study import DailyStudy
@@ -187,6 +188,7 @@ class MainWindow(QMainWindow):
         for view in (self.practice_view, self.sentence_practice_view):
             view.notebook.repository = self.context.course_repository
         self.sentence_practice_view.review.pronounce.connect(self._pronounce_word)
+        self.sentence_practice_view.review.gloss_requested.connect(self._request_inline_gloss)
         self.sentence_practice_view.session_completed.connect(self._handle_session_completed)
         self.sentence_practice_view.back_requested.connect(self._leave_practice_view)
         self.sentence_practice_view.attempt_completed.connect(self._save_sentence_attempt)
@@ -260,6 +262,7 @@ class MainWindow(QMainWindow):
         self.vocabulary_page.sentence_practice_requested.connect(self._start_saved_special_practice)
         self.vocabulary_page.refresh_requested.connect(self._refresh_vocabulary_page)
         self.vocabulary_page.add_requested.connect(self._add_vocabulary_word)
+        self.vocabulary_page.refresh_gloss_requested.connect(self._refresh_book_gloss)
         self.vocabulary_page.save_requested.connect(self._save_vocabulary_item)
         self.vocabulary_page.archive_requested.connect(self._set_vocabulary_archived)
         self.vocabulary_page.mastery_requested.connect(self._set_vocabulary_mastery)
@@ -293,6 +296,8 @@ class MainWindow(QMainWindow):
         self.fsrs_review_page.section_requested.connect(self._review_section)
         self.fsrs_review_page.scope_requested.connect(self._start_fsrs_review)
         self.fsrs_review_page.play_requested.connect(self._play_review_word)
+        self.fsrs_review_page.missing_gloss.connect(self._request_review_gloss)
+        self._review_gloss_tasks = {}
         self.fsrs_review_page.review_finished.connect(self._pause_learning)
         self.fsrs_review_page.rated.connect(self._review_updated)
         self.fsrs_review_page.reload_requested.connect(lambda: self._start_fsrs_review(self._review_scope_key))
@@ -941,8 +946,7 @@ class MainWindow(QMainWindow):
         self._show_vocabulary_added(result.entry.display_word, self._vocabulary_collection_message(result))
         self._refresh_vocabulary_page()
         self._track_learning_activity("meaning_revealed")
-        if result.entry.id and self.settings.vocabulary_auto_enrich:
-            self._start_vocabulary_enrichment(result.entry.id, result.context.id)
+        self._enrich_collection(result)
 
     def _learning_content_section_changed(self, section: str) -> None:
         self._update_vocabulary_quick_access_visibility()
@@ -1054,6 +1058,128 @@ class MainWindow(QMainWindow):
             self._play_word_from_learning(item.entry, item.context, page)
         else:
             self._request_speech(item.target_word, self.settings.tts_speed, page)
+
+    def _request_review_gloss(self, context_id):
+        page = self.fsrs_review_page
+        if (not self.settings.review_auto_gloss or self.stack.currentWidget() is not page
+                or page.gloss or not page.current or page.source.context_id != context_id):
+            return
+        ctx = self.context.vocabulary_learning_service.source_context(context_id)
+        if not ctx or ctx.is_manual or not page.sentence or not page.pattern.search(page.sentence):
+            return
+        if self._start_context_gloss(ctx, page.sentence, origin="review") == "查询中…":
+            page.meaning.setText("正在补充本句词义…")
+
+    def _refresh_book_gloss(self, context_id):
+        ctx = self.context.vocabulary_learning_service.source_context(context_id)
+        if not ctx or ctx.is_manual:
+            self.vocabulary_page.set_status_message("没有可更新的来源，手动填写的释义会保留。")
+            return
+        status = self._start_context_gloss(ctx, ctx.source_sentence, origin="book")
+        self.vocabulary_page.set_status_message({
+            "未配置": "请在设置中配置 DeepSeek 密钥。",
+            "查询中…": "正在按原句查询 " + ctx.source_word + "…",
+        }.get(status, "这次无法查询，请检查原句或稍后重试。"))
+
+    def _request_inline_gloss(self, word, force=False):
+        view = self.sentence_practice_view
+        review = view.review
+        if (not review.isVisible() or review.paragraph or not view.current_sentence
+                or view.current_sentence.text != review.source or not word.here or word.mastered
+                or not any(item is word for item in review.words)):
+            return
+        if not force and (word.meaning or not self.settings.vocabulary_auto_enrich):
+            return
+        try:
+            service = self.context.vocabulary_learning_service
+            if not word.context_id:
+                # A star can belong to another sentence in the same book. Only an
+                # explicit request adds this new source to the existing entry.
+                if not force:
+                    return
+                current = view.current_sentence
+                item = self._current_course_capability_item() if self.current_course_session else None
+                if self.current_course_session and (not item or item.text != review.source):
+                    return
+                result = service.collect(word.text, sentence=current.normalized_text,
+                    article_id=current.article_id, article_sentence_id=current.id,
+                    start_offset=word.start, end_offset=word.end, content_ref=item.ref if item else None,
+                    typing_target_count=self.settings.vocabulary_typing_count)
+                word.context_id = result.context.id
+            ctx = service.source_context(word.context_id)
+            if not ctx or lemma(ctx.source_word) != lemma(word.text):
+                return
+            if ctx.is_manual:
+                review.update_gloss(word, "手动释义", ctx.contextual_meaning_zh)
+                return
+            if not force and (known := clean_meaning(ctx.contextual_meaning_zh, ctx.source_word)):
+                review.update_gloss(word, meaning=known)
+                return
+            if " ".join(ctx.source_sentence.split()) != " ".join(review.source.split()):
+                return
+            status = self._start_context_gloss(ctx, ctx.source_sentence, origin="refresh" if force else "star")
+            review.update_gloss(word, status)
+        except Exception as exc:
+            self._logger.warning("Could not request inline gloss: %s", type(exc).__name__)
+            review.update_gloss(word, "右键重试")
+
+    def _start_context_gloss(self, ctx, sentence, *, origin):
+        """Share a pending request for the same source between practice and today's review."""
+        context_id, word = ctx.id, ctx.source_word
+        refresh = origin in ("refresh", "book")
+        if (not context_id or not sentence or len(sentence) > 500 or not word or " " in word
+                or not word_pattern(word).search(sentence) or (ctx.source_sentence or ctx.example_en) != sentence):
+            return "暂无释义"
+        if context_id in self._review_gloss_tasks:
+            return "查询中…"
+        if (ctx.vocabulary_entry_id, "ai") in self._enrichment_loading:
+            return "右键重试"
+        try:
+            provider = DeepSeekWordExplanationProvider(self.context.credential_store.get() or "",
+                                                       model=self.settings.translation_model)
+        except Exception:
+            return "未配置"
+        task = VocabularyTask(lambda: provider.explain(word=word, lemma=word, sentence=sentence, dictionary_summary=[]))
+        self._review_gloss_tasks[context_id] = task
+
+        def finished(result):
+            if self._review_gloss_tasks.get(context_id) is not task:
+                return
+            del self._review_gloss_tasks[context_id]
+            saved = None
+            allowed = (self.settings.review_auto_gloss if origin == "review"
+                       else refresh or self.settings.vocabulary_auto_enrich)
+            if result and allowed:
+                try:
+                    saved = self.context.vocabulary_learning_service.cache_review_gloss(
+                        context_id, word, sentence, result, save_details=origin != "review",
+                        replace_meaning=ctx.contextual_meaning_zh if refresh else None)
+                except Exception as exc:
+                    self._logger.warning("Unable to cache word gloss: %s", type(exc).__name__)
+            if saved:
+                self._refresh_vocabulary_page()
+                self._refresh_open_word_details(ctx.vocabulary_entry_id, context_id)
+            self._update_word_enrichment_status(ctx.vocabulary_entry_id, context_id)
+            self._display_context_gloss(context_id, saved)
+            if origin == "book" and self.vocabulary_page.isVisible():
+                self.vocabulary_page.set_status_message(
+                    f"已更新 {word} 的本句释义" if saved else f"{word} 未能更新，原释义已保留。")
+
+        task.signals.completed.connect(finished)
+        task.signals.failed.connect(lambda _error: finished(None))
+        self._thread_pool.start(task)
+        return "查询中…"
+
+    def _display_context_gloss(self, context_id, saved):
+        meaning = saved.contextual_meaning_zh if saved else ""
+        self.fsrs_review_page.refresh_gloss(context_id, meaning, saved.contextual_part_of_speech if saved else "")
+        review = self.sentence_practice_view.review
+        if not review.isVisible() or review.paragraph:
+            return
+        for word in review.words:
+            if word.context_id == context_id and word.here and not word.mastered:
+                review.update_gloss(word, "" if meaning else "右键重试", meaning)
+                break
 
     def _review_updated(self):
         self._refresh_home_tasks()
@@ -1291,8 +1417,7 @@ class MainWindow(QMainWindow):
         message=self._vocabulary_collection_message(result)
         self._show_vocabulary_added(result.entry.display_word,message)
         self._refresh_vocabulary_page()
-        if result.entry.id and self.settings.vocabulary_auto_enrich:
-            self._start_vocabulary_enrichment(result.entry.id,result.context.id)
+        self._enrich_collection(result)
 
     def _start_vocabulary_row(self,row) -> None:
         entry_id=row.get("id")
@@ -1899,10 +2024,16 @@ class MainWindow(QMainWindow):
             item_stable_key = self.current_course_session.current_item_stable_key
             if item_stable_key:
                 try:
-                    self.context.course_progress_service.complete_item(
-                        self.current_course_session.course_id,
-                        item_stable_key,
-                    )
+                    progress = self.context.course_progress_service
+                    run = self.current_course_session.run
+                    typing = self.sentence_practice_view.learning.current_session.snapshot()
+
+                    def record_pass(db, now):
+                        if run:
+                            progress.history.record(db, run, item_stable_key, attempt, typing, now)
+
+                    progress.complete_item(self.current_course_session.course_id, item_stable_key,
+                                           record_pass=record_pass)
                     current_index = self.current_course_session.current_index
                     activity_types = self.current_course_session.activity_types_by_item[
                         current_index
@@ -2295,7 +2426,7 @@ class MainWindow(QMainWindow):
         )
         if answer != QMessageBox.StandardButton.Yes:
             return
-        if (self._thread_pool.activeThreadCount() or self._translation_workers or self._vocabulary_workers
+        if (self._thread_pool.activeThreadCount() or self._translation_workers or self._vocabulary_workers or self._review_gloss_tasks
                 or self._proofreading_workers or self._tts_workers or self.reading_controller.workers
                 or getattr(getattr(self, "dictionary_card", None), "_workers", None)
                 or self._bulk_running):
@@ -2315,6 +2446,7 @@ class MainWindow(QMainWindow):
             self.reading_page.pages.setCurrentWidget(self.reading_page.library)
             self.reading_page.populate_articles(self.reading_controller.service.list_articles())
             self._enrichment_errors.clear()
+            self._review_gloss_tasks.clear()
             self._dashboard_day = None
             self.settings = self.context.settings_service.get_settings()
             self._apply_settings()
@@ -2577,8 +2709,9 @@ class MainWindow(QMainWindow):
     def _handle_course_session_completed(self, snapshot) -> None:
         course_session = self.current_course_session
         typing_session = self.sentence_practice_view.session
-        if course_session is None or typing_session is None:
+        if course_session is None or typing_session is None or course_session.settled:
             return
+        course_session.settled = True
         self.current_practice_saved = True
         correct_words = self._count_correct_words(typing_session)
         self.context.learning_time_tracker.activity(
@@ -2836,12 +2969,9 @@ class MainWindow(QMainWindow):
                 self._reactivate(result.entry.id)
                 self._store_review_gloss(result)
                 message=self._vocabulary_collection_message(result)
-                self._show_vocabulary_added(result.entry.display_word,message)
+                self._show_vocabulary_added(result.context.source_word, message, result.context.id)
                 self._refresh_vocabulary_page()
-                if result.entry.id and self.settings.vocabulary_auto_enrich:
-                    self._start_vocabulary_enrichment(
-                        result.entry.id, result.context.id
-                    )
+                self._enrich_collection(result)
             except Exception as exc:
                 QMessageBox.warning(self, "课程词汇不可用", str(exc))
             self.sentence_practice_view._restore_focus()
@@ -2889,9 +3019,29 @@ class MainWindow(QMainWindow):
         self._reactivate(result.entry.id)
         self._store_review_gloss(result)
         message=self._vocabulary_collection_message(result)
-        self._show_vocabulary_added(result.entry.display_word,message)
+        self._show_vocabulary_added(result.context.source_word, message, result.context.id)
         view._restore_focus(); self._refresh_vocabulary_page()
-        if result.entry.id and self.settings.vocabulary_auto_enrich:self._start_vocabulary_enrichment(result.entry.id,result.context.id)
+        self._enrich_collection(result)
+
+    def _enrich_collection(self, result):
+        if not self.settings.vocabulary_auto_enrich or not result.entry.id:
+            return
+        ctx = result.context
+        review = self.sentence_practice_view.review
+        if review.isVisible() and not review.paragraph:
+            token = next((w for w in review.words if w.context_id == ctx.id), None)
+            if token:
+                self._request_inline_gloss(token)
+        elif (not review.isVisible() and not ctx.is_manual and ctx.source_sentence
+              and " " not in ctx.source_word and self.current_course_return is None):
+            # Reading and preview selections can also have a single known
+            # source. Never send an unsegmented section or a practice passage.
+            row = self.books.by_id.get(result.entry.id)
+            source = next((s for s in row["sources"] if s.context_id == ctx.id), None) if row else None
+            if (source and not source.meaning and len(source.text) <= 500
+                    and len(SentenceSegmentationService().split(source.text)) == 1):
+                self._start_context_gloss(ctx, source.text, origin="star")
+        self._start_vocabulary_enrichment(result.entry.id, ctx.id)
 
     def _store_review_gloss(self, result):
         review = self.sentence_practice_view.review
@@ -2910,10 +3060,10 @@ class MainWindow(QMainWindow):
             return "已加入新的来源句。"
         return "该单词已收藏。"
 
-    def _show_vocabulary_added(self, word: str, message: str) -> None:
+    def _show_vocabulary_added(self, word: str, message: str, context_id=None) -> None:
         review = self.sentence_practice_view.review
         if review.isVisible() and not review.paragraph:
-            review.mark_saved(word)
+            review.mark_saved(word, context_id)
             # The inline star already confirms the save. Keep notebook controls clear.
             if review.is_saved(word):
                 return
@@ -2955,6 +3105,8 @@ class MainWindow(QMainWindow):
         self._refresh_open_word_details(entry_id,context_id); self._update_word_enrichment_status(entry_id,context_id)
 
     def _start_word_explanation(self,context_id:int, *, force: bool=False):
+        if context_id in self._review_gloss_tasks:
+            return
         try:
             payload,context=self.context.vocabulary_learning_service.build_explanation_request(context_id)
             if context.is_manual or (context.ai_status in {"ready","failed"} and not force):
@@ -2976,7 +3128,10 @@ class MainWindow(QMainWindow):
         if not context:return
         entry_id=context.vocabulary_entry_id; self._enrichment_loading.discard((entry_id,"ai")); self.context.vocabulary_learning_service.apply_explanation_result(context_id,result); self._refresh_vocabulary_page()
         context=self.context.vocabulary_learning_service.repository.get_context(context_id)
-        if context:self._refresh_open_word_details(context.vocabulary_entry_id,context_id); self._update_word_enrichment_status(context.vocabulary_entry_id,context_id)
+        if context:
+            self._refresh_open_word_details(context.vocabulary_entry_id,context_id)
+            self._update_word_enrichment_status(context.vocabulary_entry_id,context_id)
+            self._display_context_gloss(context_id, context)
 
     def _vocabulary_task_failed(self,entry_id:int,context_id:int|None,kind:str,error,task):
         self._vocabulary_workers.discard(task); self._enrichment_loading.discard((entry_id,kind)); self._enrichment_errors[(entry_id,kind)]=error
@@ -3004,10 +3159,16 @@ class MainWindow(QMainWindow):
             if preferred:
                 allowed = {s.context_id for s in preferred if s.entry_id == target}
                 contexts = [c for c in contexts if c.id in allowed]
-            if entry and state:items.append((entry,contexts,state))
+            if entry and state:items.append((entry,self._with_book_glosses(target, contexts),state))
         if not items:return
         self.word_learning_page.load_queue(items); self.stack.setCurrentWidget(self.word_learning_page); self.sidebar.hide()
         if self.word_learning_page.entry:self._ensure_current_word_enrichment(self.word_learning_page.entry.id)
+
+    def _with_book_glosses(self, entry_id, contexts):
+        row = self.books.by_id.get(entry_id) if getattr(self, "books", None) else None
+        meanings = {s.context_id: s.meaning for s in row["sources"] if s.meaning} if row else {}
+        return [replace(c, contextual_meaning_zh=meanings[c.id]) if not c.contextual_meaning_zh and c.id in meanings
+                else c for c in contexts]
 
     def _current_vocabulary_rows(self):
         return list(getattr(self.vocabulary_page,"_rows",[]))
@@ -3021,14 +3182,14 @@ class MainWindow(QMainWindow):
         entry,contexts,state=self.context.vocabulary_learning_service.detail(entry_id)
         if entry and state:
             allowed = {c.id for c in self.word_learning_page.contexts}
-            self.word_learning_page.update_details(entry, [c for c in contexts if c.id in allowed], state)
+            self.word_learning_page.update_details(entry, self._with_book_glosses(entry_id, [c for c in contexts if c.id in allowed]), state)
 
     def _update_word_enrichment_status(self,entry_id:int,context_id:int|None) -> None:
         if not self._is_current_word(entry_id,context_id):return
         entry=self.context.vocabulary_learning_service.repository.get_entry(entry_id); context=self.context.vocabulary_learning_service.repository.get_context(context_id) if context_id else None
         if not entry:return
         loading_dict = (entry_id, "dictionary") in self._enrichment_loading or entry_id in self._pending_saved_words.values()
-        loading_ai = (entry_id, "ai") in self._enrichment_loading
+        loading_ai = (entry_id, "ai") in self._enrichment_loading or context_id in self._review_gloss_tasks
         dict_error=self._enrichment_errors.get((entry_id,"dictionary")); ai_error=self._enrichment_errors.get((entry_id,"ai"))
         if dict_error or ai_error:
             detail="；".join(filter(None,("词典获取失败" if dict_error else "","中文讲解获取失败" if ai_error else "")))
@@ -3282,6 +3443,7 @@ class MainWindow(QMainWindow):
             worker.cancel()
         for worker in self._proofreading_workers:
             worker.cancel()
+        self._review_gloss_tasks.clear()
         self._thread_pool.clear()
         self._thread_pool.waitForDone(10000)
         super().closeEvent(event)

@@ -437,6 +437,21 @@ QLabel[role="course-day"] {
     font-weight: 600;
 }
 
+QPushButton#LessonBadge {
+    background: #edf4ee; border: 1px solid transparent; border-radius: 13px;
+    padding: 0; margin: 0; min-height: 24px;
+}
+QPushButton#LessonBadge QLabel { color: #34573e; font-size: 14px; background: transparent; border: none; }
+QPushButton#LessonBadge[mastered="true"] { background: #fff4d9; }
+QPushButton#LessonBadge[mastered="true"] QLabel { color: #855c11; }
+QPushButton#LessonBadge:hover, QPushButton#LessonBadge:focus { border-color: #cee0d2; background: #dcebe0; }
+QFrame#LessonDetails { background: #ffffff; border: 1px solid #cee0d2; border-radius: 12px; }
+QFrame#LessonDetails QLabel { color: #172f22; font-size: 14px; background: transparent; border: none; }
+QFrame#LessonDetails QLabel[role="lesson-heading"] { font-size: 17px; font-weight: 700; }
+QFrame#LessonDetails QLabel[role="lesson-muted"] { color: #5a7263; font-size: 13px; }
+QFrame#LessonDetails QLabel[role="lesson-value"] { font-weight: 600; }
+QFrame#LessonDetails QLabel[role="lesson-action"] { color: #116b35; font-weight: 600; }
+
 QPushButton#CourseReload, QPushButton#CourseLink {
     color: #0b6623;
     background: transparent;

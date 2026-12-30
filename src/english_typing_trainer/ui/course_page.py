@@ -18,6 +18,7 @@ from english_typing_trainer.services.course_learning import lesson_typing_paragr
 from english_typing_trainer.services.course_progress import CourseProgressService
 from english_typing_trainer.ui.course_outline import CourseListCard, LessonRow, StagePanel
 from english_typing_trainer.ui.navigation_icons import navigation_icon
+from english_typing_trainer.ui.lesson_badge import LessonBadge
 
 
 _ITEM_STATUS_TEXT = {
@@ -498,6 +499,11 @@ class CoursePage(QWidget):
 
     def _build_outline(self, course: Course, days: dict[str, int], focus: str | None) -> None:
         self._clear_outline()
+        try:
+            study = self.progress.history.summaries(course, self._states)
+        except Exception as exc:
+            self._log_progress_error(course, None, exc)
+            study = {}
         content = QWidget()
         content.setObjectName("CourseUnits")
         layout = QVBoxLayout(content)
@@ -530,6 +536,16 @@ class CoursePage(QWidget):
                         lesson, state, _ITEM_STATUS_TEXT.get(state, "状态不可用"),
                         day_number=days[key], primary=self._start_label if current else "",
                     )
+                    stats = study.get(lesson.stable_key)
+                    row.badge = None
+                    if state == "completed" and stats and stats.count:
+                        row.badge = LessonBadge(lesson.title, stats, partial(
+                            self._set_mastered, course.stable_key, lesson.stable_key))
+                        row.layout().insertWidget(row.layout().indexOf(row.action), row.badge)
+                        if stats.pending:
+                            row.action.setText("继续复习")
+                            row.action.setAccessibleName("继续复习 · " + lesson.title)
+                        row.action.setFixedWidth(76)
                     self.lesson_rows[key] = row
                     text = " ".join((title, unit.title, lesson.title)).casefold()
                     self._lesson_index[key] = (level.level_id, unit.unit_id, days[key], text)
@@ -551,6 +567,14 @@ class CoursePage(QWidget):
         self.outline.setWidget(content)
         if wanted in self.lesson_rows:
             self._scroll_to(self.lesson_rows[wanted])
+
+    def _set_mastered(self, course_key, lesson_key, stats, enabled):
+        try:
+            return self.progress.history.set_mastered(course_key, lesson_key, stats, enabled)
+        except Exception as exc:
+            self._logger.warning("Lesson flag not saved: %s", type(exc).__name__)
+            self._show_list_error("熟练标记未能保存，请重新加载后再试。")
+            return None
 
     def _remember_stage(self, key: str, opened: bool) -> None:
         if self.lesson_search.text().strip() or self.outline_filter.currentIndex():
@@ -666,7 +690,10 @@ class CoursePage(QWidget):
                 f"（{summary.completion_percentage:.0f}%） · {_ITEM_STATUS_TEXT[state]}"
             )
             action = "继续学习" if state == "in_progress" else "开始学习"
-            self.start_lesson_button.setText("重新复习" if summary.is_completed else action)
+            if summary.is_completed:
+                info = self.progress.history.summaries(course, states)[lesson.stable_key]
+                action = "继续复习" if info.pending else "重新复习"
+            self.start_lesson_button.setText(action)
             self.start_lesson_button.setProperty("sessionMode", "review" if summary.is_completed else "manual")
         except Exception as exc:
             self._log_progress_error(course, lesson, exc)

@@ -13,13 +13,15 @@ from english_typing_trainer.ui.navigation_icons import navigation_icon
 from english_typing_trainer.models.fsrs_review import ReviewQueueItem
 from english_typing_trainer.services.vocabulary_learning import DICTIONARY_PUNCTUATION
 from english_typing_trainer.ui.recall_widgets import Option, RecallInput, SoundWave
-from english_typing_trainer.services.adaptive_review import ReviewExpired, choices, clean_meaning, word_pattern
+from english_typing_trainer.services.adaptive_review import ReviewExpired, choices
+from english_typing_trainer.services.context_gloss import clean_meaning, word_pattern, part_label
 
 
 class FsrsReviewPage(QWidget):
     scope_requested = Signal(str)
     section_requested = Signal(str)
     play_requested = Signal()
+    missing_gloss = Signal(int)
     back_requested = Signal()
     review_finished = Signal()
     rated = Signal()
@@ -182,9 +184,6 @@ class FsrsReviewPage(QWidget):
         examples.addWidget(self.context)
         examples.addWidget(self.translation)
         box.addWidget(self.example)
-        self.origin = label(14)
-        self.origin.setProperty("role","subtitle")
-        box.addWidget(self.origin)
         self.feedback = label(17, True)
         box.addWidget(self.feedback)
         self.copy_row = QWidget()
@@ -274,12 +273,9 @@ class FsrsReviewPage(QWidget):
         source = next((s for s in row["sources"] if ctx and s.context_id == ctx.id), row["sources"][0])
         self.sentence = source.text or (ctx.source_sentence or ctx.example_en if ctx else "")
         self.zh = source.translation or (ctx.example_zh if ctx and ctx.example_en == self.sentence else "")
-        if ctx and not source.book.startswith("course:") and ctx.example_en and ctx.example_en != self.sentence:
-            self.zh = ""
         self.source = source
         self.gloss = clean_meaning(source.meaning, self.word)
-        if not self.gloss:
-            self.gloss = next((m for s in row["sources"] if (m := clean_meaning(s.meaning, self.word))), "")
+        self.pos = (ctx.contextual_part_of_speech if ctx else "") or item.entry.primary_part_of_speech
         try:
             self.attempt = self.adaptive.begin(item, row["ids"])
         except ReviewExpired:
@@ -299,7 +295,7 @@ class FsrsReviewPage(QWidget):
         if a.stage == 5 and (" " in self.word or self.word != self.word.lower()):
             self._fallback("保留来源中的大小写和空格，先看词跟打")
         if a.stage >= 3 and not self.gloss:
-            self._fallback("暂无可靠释义，先看词跟打")
+            self._fallback("先看词跟打，保留原阶段")
         if a.stage == 3 and len(self.gloss) > 16:
             self._fallback("释义较长，先结合原句跟打")
         if a.stage in (2,3):
@@ -350,7 +346,7 @@ class FsrsReviewPage(QWidget):
             option.setEnabled(True)
         for shortcut in self.shortcuts:
             shortcut.setEnabled(choice)
-        for label in (self.phonetic, self.meaning, self.origin, self.translation, self.context):
+        for label in (self.phonetic, self.meaning, self.translation, self.context):
             label.clear()
             label.hide()
         self.example.hide()
@@ -389,9 +385,7 @@ class FsrsReviewPage(QWidget):
             phonetic = self.current.entry.phonetic if self.current.entry.display_word.casefold()==self.word.casefold() else ""
             self.phonetic.setText(phonetic)
             self.phonetic.setVisible(bool(phonetic))
-            pos = (self.current.context.contextual_part_of_speech if self.current.context else "") or self.current.entry.primary_part_of_speech
-            gloss = (pos+" " if pos and not self.gloss.startswith(pos) else "") + self.gloss
-            self.meaning.setText("请选择正确的中文意思" if stage == 3 else gloss or "暂无中文释义")
+            self.meaning.setText("请选择正确的中文意思" if stage == 3 else self._meaning_label())
             self.meaning.show()
         if stage in (1,4):
             self._example(stage,green)
@@ -414,6 +408,17 @@ class FsrsReviewPage(QWidget):
             self.confirm.setText("确认输入" if stage == 1 else "检查拼写")
             self.hint.setText("按 Enter 确认")
         self._focus()
+        if stage == 1 and not self.gloss and self.source.context_id and self.sentence:
+            self.missing_gloss.emit(self.source.context_id)
+
+    def refresh_gloss(self, context_id, meaning, pos):
+        """Update the label only. A late reply must never reset the input or reveal an answer."""
+        a = self.attempt
+        if not a or self.source.context_id != context_id or self.gloss or (a.stage != 1 and not a.wrong):
+            return
+        self.gloss = clean_meaning(meaning, self.word)
+        self.pos = pos or self.pos
+        self.meaning.setText(self._meaning_label())
 
     def resizeEvent(self, event):
         super().resizeEvent(event)
@@ -442,9 +447,14 @@ class FsrsReviewPage(QWidget):
         self.translation.setText(zh)
         self.translation.setVisible(bool(zh))
         self.example.setVisible(bool(text))
-        if stage == 1 and self.source.book not in ("daily","other"):
-            self.origin.setText("来自「"+self.source.label+"」")
-            self.origin.show()
+
+    def _meaning_label(self):
+        if not self.gloss:
+            return "暂无中文释义"
+        pos = part_label(self.word, self.gloss, self.pos)
+        if not pos or self.gloss.startswith(pos) or (self.pos and self.gloss.startswith(self.pos)):
+            return self.gloss
+        return f"{pos}  {self.gloss}"
 
     def _focus(self):
         if self.isVisible():

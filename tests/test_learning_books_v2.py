@@ -193,6 +193,91 @@ def test_phrase_positions_local_senses_and_saved_only(context):
     v.close()
 
 
+def test_starred_words_stack_with_existing_phrases_without_moving_controls(context):
+    review = WordReview()
+    review.resize(680, 100)
+    review.display("The beacon is not responding.", context.database, translation="信标没有响应。")
+    review.show()
+    phrase = review.groups[-1][2]
+    assert phrase.meaning == "没有响应" and not review.word_gloss_boxes
+    selected = []
+    heard = []
+
+    def collect(word, start, end):
+        selected.append((word, start, end))
+        context.vocabulary_learning_service.collect(word, sentence=review.source, start_offset=start, end_offset=end)
+        review.mark_saved(word)
+
+    review.collect.connect(collect)
+    review.pronounce.connect(heard.append)
+    try:
+        star = review.buttons[4][1]
+        old_height = review.height()
+        QTest.mouseClick(star, Qt.LeftButton)
+        settle()
+        assert star.text() == "★" and review.height() > old_height
+        gloss, area = review.word_gloss_boxes[4]
+        group, phrase_area, form = review.group_boxes[-1]
+        assert gloss == "响应" and form == "原形 respond"
+        assert group is phrase and group.meaning == "没有响应"
+        assert area.center().x() == review.boxes[4].center().x()
+        assert review.boxes[4].bottom() < area.top() < area.bottom() < phrase_area.top()
+        assert review._hit(area.center()) is None
+        assert review._hit(phrase_area.center()) is phrase
+        assert not phrase.saved
+        review.buttons[4][0].click()
+        review._sound(phrase.text)
+        assert heard == ["responding", "not responding"]
+        review._save(phrase)
+        assert [review.source[a:b] for _, a, b in selected] == ["responding", "not responding"]
+        review.refresh_saved()
+        assert review.word_gloss_boxes[4][0] == "响应"
+        assert review.groups[-1][2].meaning == "没有响应" and review.groups[-1][2].saved
+        review.display(review.source, context.database, paragraph=True)
+        assert not review.word_gloss_boxes and not review.buttons
+        assert review.groups[-1][2].meaning == "没有响应"
+    finally:
+        review.close()
+
+
+def test_more_than_three_starred_words_fit_and_preserve_supplied_phrases(context):
+    review = WordReview()
+    text = "Explain another likely cause in simple English."
+    hints = [{"expression": "likely cause", "meaning": "可能的起因"},
+             {"expression": "cause", "meaning": "原因"}]
+    for i in (0, 2, 3, 4, 5, 6):
+        word = text.split()[i].strip(".")
+        context.vocabulary_learning_service.collect(word, sentence=text, start_offset=text.index(word))
+    review.display(text, context.database, expressions=hints, translation="用简单的英语解释另一种可能的原因。")
+    try:
+        for width in (1020, 310, 128):
+            review._place(width)
+            assert [g for g, _ in review.word_gloss_boxes.values()] == ["解释", "可能的", "原因", "用", "简单的", "英语"]
+            assert review.meaning_for("likely cause") == "可能的起因"
+            assert review.meaning_for("cause") == "原因"
+            assert review._hit(review.group_boxes[2][1].center()).text == "likely cause"
+            areas = [*review.boxes, *(r for _, r in review.word_gloss_boxes.values()),
+                     *(r for _, r, _ in review.group_boxes if r.height())]
+            for i, rect in enumerate(areas):
+                assert rect.left() >= 0 and rect.right() < width and rect.bottom() < review.height()
+                assert not any(rect.intersects(other) for other in areas[i+1:])
+    finally:
+        review.close()
+
+
+def test_saved_word_sense_is_scoped_to_current_sentence(context):
+    vocab = context.vocabulary_learning_service
+    vocab.collect_dictionary_word("bank", "银行", "She visited a bank.")
+    review = WordReview()
+    try:
+        review.display("We sat on the bank.", context.database, translation="我们坐在河岸上。")
+        assert review.word_gloss_boxes[4][0] == "河岸"
+        review.display("She visited a bank.", context.database)
+        assert review.word_gloss_boxes[3][0] == "银行"
+    finally:
+        review.close()
+
+
 def test_course_explanation_is_automatic_once_and_independent_of_notes(window, monkeypatch):
     calls = []
 

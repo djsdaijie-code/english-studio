@@ -33,6 +33,8 @@ _SHAPES = {
     "course": '<path d="M2 9 12 4 22 9 12 14ZM6 11V17Q12 22 18 17V11M22 9V16"/>',
     "practice": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
     "words": '<path d="M6 3H20V21H6Q3 21 3 18V6Q3 3 6 3ZM3 18Q3 15 6 15H20M9 3V11L12 9L15 11V3"/>',
+    "lesson-clock": '<circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2.5"/>',
+    "trophy": '<path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2v2q0 5 5 5M18 5h4v2q0 5-5 5M12 15v4M8 21h8M10 19h4"/>',
     "history": '<path d="M3 10A9 9 0 1 1 5 18M3 5V10H8M12 7V12L16 14"/>',
     "stats": '<path d="M3 3V21H21M8 16V12M13 16V5M18 16V9"/>',
     "settings": '<path d="M3 7H7M13 7H21M3 17H12M18 17H21"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>',

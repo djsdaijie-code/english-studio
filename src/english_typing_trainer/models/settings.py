@@ -37,3 +37,4 @@ class AppSettings:
     fsrs_desired_retention: float = 0.90
     fsrs_new_cards_per_day: int = 20
     fsrs_review_soft_limit: int = 100
+    review_auto_gloss: bool = False

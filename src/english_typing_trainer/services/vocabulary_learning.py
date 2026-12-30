@@ -15,6 +15,7 @@ from english_typing_trainer.services.dictionary_provider import DictionaryProvid
 from english_typing_trainer.services.word_explanation_provider import DeepSeekWordExplanationProvider, WordExplanationResult
 from english_typing_trainer.services.word_normalization import WordNormalizationService
 from english_typing_trainer.services.lexicon import family, lemma
+from english_typing_trainer.services.context_gloss import clean_meaning
 
 
 # Match punctuation variants without changing the example's original positions.
@@ -220,6 +221,38 @@ class VocabularyLearningService:
             except Exception: pass
         return {"word":context.source_word,"lemma":entry.lemma or entry.normalized_word,
                 "sentence":context.source_sentence,"dictionary_summary":definitions},context
+
+    def source_context(self, context_id: int) -> VocabularyContext | None:
+        context = self.repository.get_context(context_id)
+        return self._resolve_context(context) if context else None
+
+    def cache_review_gloss(self, context_id: int, word: str, sentence: str, result: WordExplanationResult,
+                           *, replace_meaning: str | None = None, save_details: bool = False):
+        """Validate the exact source again after the network round trip."""
+        gloss = clean_meaning(result.meaning_in_context_zh, word)
+        if not gloss or len(gloss) > 20 or result.word.casefold() != word.casefold():
+            return None
+        with self.database.transaction() as db:
+            ctx = self.source_context(context_id)
+            if not ctx or ctx.is_manual or ctx.source_word != word:
+                return None
+            if (ctx.source_sentence or ctx.example_en) != sentence:
+                return None
+            # A refresh may replace only the value visible when it started.
+            if replace_meaning is not None:
+                if ctx.contextual_meaning_zh != replace_meaning:
+                    return None
+            elif clean_meaning(ctx.contextual_meaning_zh, word):
+                return ctx
+            if save_details and isinstance(result, WordExplanationResult) and ctx.source_type != "dictionary":
+                self.repository.update_explanation(db, context_id, replace(result, meaning_in_context_zh=gloss))
+            else:
+                db.execute("""UPDATE vocabulary_contexts
+                    SET contextual_meaning_zh=?, contextual_part_of_speech=?, updated_at=?
+                    WHERE id=? AND is_manual=0 AND contextual_meaning_zh=?""",
+                    (gloss, result.part_of_speech or ctx.contextual_part_of_speech, datetime.now().isoformat(timespec="seconds"),
+                     context_id, ctx.contextual_meaning_zh))
+        return self.repository.get_context(context_id)
 
     def apply_explanation_result(self, context_id: int, result: WordExplanationResult) -> VocabularyContext:
         with self.database.transaction() as connection: self.repository.update_explanation(connection,context_id,result)
