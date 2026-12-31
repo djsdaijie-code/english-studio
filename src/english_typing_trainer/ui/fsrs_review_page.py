@@ -275,7 +275,7 @@ class FsrsReviewPage(QWidget):
         self.zh = source.translation or (ctx.example_zh if ctx and ctx.example_en == self.sentence else "")
         self.source = source
         self.gloss = clean_meaning(source.meaning, self.word)
-        self.pos = (ctx.contextual_part_of_speech if ctx else "") or item.entry.primary_part_of_speech
+        self.pos = source.pos
         try:
             self.attempt = self.adaptive.begin(item, row["ids"])
         except ReviewExpired:
@@ -382,7 +382,7 @@ class FsrsReviewPage(QWidget):
         self._fit_exercise()
         self.prompt.setText(headline)
         if stage in (1,3):
-            phonetic = self.current.entry.phonetic if self.current.entry.display_word.casefold()==self.word.casefold() else ""
+            phonetic = self.current.entry.phonetic if self.current.entry.normalized_word == self.word.casefold() else ""
             self.phonetic.setText(phonetic)
             self.phonetic.setVisible(bool(phonetic))
             self.meaning.setText("请选择正确的中文意思" if stage == 3 else self._meaning_label())
@@ -417,7 +417,7 @@ class FsrsReviewPage(QWidget):
         if not a or self.source.context_id != context_id or self.gloss or (a.stage != 1 and not a.wrong):
             return
         self.gloss = clean_meaning(meaning, self.word)
-        self.pos = pos or self.pos
+        self.pos = part_label(self.word, self.gloss, pos or self.pos)
         self.meaning.setText(self._meaning_label())
 
     def resizeEvent(self, event):
@@ -451,7 +451,7 @@ class FsrsReviewPage(QWidget):
     def _meaning_label(self):
         if not self.gloss:
             return "暂无中文释义"
-        pos = part_label(self.word, self.gloss, self.pos)
+        pos = self.pos
         if not pos or self.gloss.startswith(pos) or (self.pos and self.gloss.startswith(self.pos)):
             return self.gloss
         return f"{pos}  {self.gloss}"

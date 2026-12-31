@@ -6,6 +6,7 @@ from dataclasses import replace
 from pathlib import Path
 import logging
 import re
+import sqlite3
 
 from PySide6.QtCore import QPoint, QRect, QEvent, QSignalBlocker, QSize, Qt, QTimer, QUrl, QThreadPool
 from PySide6.QtGui import QAction, QCloseEvent, QDesktopServices, QIcon, QKeySequence, QShortcut
@@ -160,6 +161,7 @@ class MainWindow(QMainWindow):
         self.sentence_practice_view.edit_translation_requested.connect(self._edit_sentence_translation)
         self.sentence_practice_view.translate_article_requested.connect(self._translate_current_article)
         self.sentence_practice_view.speech_requested.connect(self._request_speech)
+        self.sentence_practice_view.speed_selected.connect(self._sentence_speed_selected)
         self.sentence_practice_view.speech_sentence_changed.connect(self._speech_sentence_changed)
         self.sentence_practice_view.content_preparation_requested.connect(
             self._prepare_sentence_content
@@ -180,6 +182,7 @@ class MainWindow(QMainWindow):
         self._proofreading_article_ids: set[int] = set()
         self._proofreading_missing_key_notified = False
         self._tts_workers: set[TTSWorker] = set()
+        self._active_tts_worker: TTSWorker | None = None
         self._active_speech_control = None
         self._active_speech_text = ""
         self._active_speech_ref: LearningContentRef | None = None
@@ -187,6 +190,18 @@ class MainWindow(QMainWindow):
         self.audio_playback = AudioPlaybackService(self)
         self.audio_playback.state_changed.connect(self._speech_playback_state_changed)
         self.audio_playback.playback_failed.connect(self._speech_playback_failed)
+        panel = self.sentence_practice_view.listening
+        panel.bind(self.context, self.audio_playback)
+        panel.request_audio.connect(self._listening_reference)
+        panel.stop_audio.connect(self._stop_listening_audio)
+        panel.play_recording.connect(self._play_local_take)
+        panel.source.lookup_requested.connect(self._lookup_browser)
+        writing = self.sentence_practice_view.writing
+        writing.context = self.context
+        writing.favorites = panel.favorites
+        writing.request_audio.connect(self._writing_audio)
+        writing.collect.connect(self._writing_collect)
+        writing.assess.connect(self.sentence_notes.assess_writing)
 
         self._settings_pause: SettingsPause | None = None
         self._settings_tasks = {}
@@ -671,7 +686,7 @@ class MainWindow(QMainWindow):
             if self.sentence_practice_view.learning is not None:
                 self.current_course_session.sync_index(self.sentence_practice_view.learning.current_index)
             bookmark = None
-            if event_type == "typing_activity":
+            if event_type == "typing_activity" and not page.extra_typing:
                 item_stable_key = self.current_course_session.current_item_stable_key
                 if item_stable_key and self.current_course_session.mark_item_started(item_stable_key):
                     try:
@@ -815,7 +830,7 @@ class MainWindow(QMainWindow):
         if self.settings.theme == "system":
             apply_theme(self, "system")
             self.practice_view.apply_settings(self.settings)
-            self.sentence_practice_view.refresh_colors()
+            self.sentence_practice_view.apply_settings(self.settings)
             if hasattr(self, "dictionary_card"):
                 self.dictionary_card.setStyleSheet(self.styleSheet())
                 self.dictionary_card.quick.refresh_colors()
@@ -826,6 +841,7 @@ class MainWindow(QMainWindow):
             self.dictionary_card.setStyleSheet(self.styleSheet())
             self.dictionary_card.quick.refresh_colors()
         self.practice_view.apply_settings(self.settings)
+        self.sentence_practice_view.preferred_speed = self.context.settings_service.get_sentence_speed()
         self.sentence_practice_view.apply_settings(self.settings)
         self.settings_page.load_settings(self.settings)
         self.preview_content.setStyleSheet(f"font-size: {max(14, self.settings.font_size - 1)}px;")
@@ -983,7 +999,7 @@ class MainWindow(QMainWindow):
             QMessageBox.information(self, "收藏单词", str(exc))
             return
         self._reactivate(result.entry.id)
-        self._show_vocabulary_added(result.entry.display_word, self._vocabulary_collection_message(result))
+        self._show_vocabulary_added(result.context.practice_word, self._vocabulary_collection_message(result))
         self._refresh_vocabulary_page()
         self._track_learning_activity("meaning_revealed")
         self._enrich_collection(result)
@@ -1077,8 +1093,8 @@ class MainWindow(QMainWindow):
         self.audio_playback.stop()
         self._active_speech_control = page
         self._active_course_activity_ref = None
-        if item.entry.display_word == item.target_word:
-            self._play_word_from_learning(item.entry, item.context, page)
+        if item.entry.normalized_word == item.target_word.casefold():
+            self._play_word_from_learning(replace(item.entry, display_word=item.target_word), item.context, page)
         else:
             self._request_speech(item.target_word, self.settings.tts_speed, page)
 
@@ -1234,6 +1250,8 @@ class MainWindow(QMainWindow):
     def _show_settings(self) -> None:
         if self._settings_pause is not None:
             return
+        if self.sentence_practice_view.listening.mode:
+            self.sentence_practice_view.listening.interrupt()
         self._settings_pause = SettingsPause(self)
         self._settings_pause.start()
         self.settings_page.load_settings(self.settings)
@@ -1425,7 +1443,7 @@ class MainWindow(QMainWindow):
             QMessageBox.information(self,"收藏单词",str(exc))
             return
         message=self._vocabulary_collection_message(result)
-        self._show_vocabulary_added(result.entry.display_word,message)
+        self._show_vocabulary_added(result.context.practice_word,message)
         self._refresh_vocabulary_page()
         self._enrich_collection(result)
 
@@ -1686,7 +1704,8 @@ class MainWindow(QMainWindow):
             course_session = self.context.course_learning_service.build_session(
                 course_id,
                 lesson_id,
-                session_mode=session_mode,  # type: ignore[arg-type]
+                session_mode="review" if session_mode == "writing" else session_mode,  # type: ignore[arg-type]
+                include_all=session_mode == "writing",
             )
         except Exception as exc:
             try:
@@ -1744,6 +1763,8 @@ class MainWindow(QMainWindow):
             source_keys=course_session.item_stable_keys,
             source_numbers=course_session.source_numbers,
         )
+        if session_mode == "writing":
+            self.sentence_practice_view._enter_writing(direct=True)
         self.stack.setCurrentWidget(self.sentence_practice_view)
         self.sidebar.hide()
         for button in self.nav_buttons.values():
@@ -1806,8 +1827,93 @@ class MainWindow(QMainWindow):
     def _pronounce_word(self, text):
         view = self.sentence_practice_view
         # A single word must never complete the course's whole-sentence listening task.
-        self._request_speech_internal(text, float(view.speech_controls.speed_combo.currentData()),
+        self._request_speech_internal(text, view.speech_controls.speed,
                                       view.speech_controls, None)
+
+    def _sentence_speed_selected(self, speed: float) -> None:
+        if not self.sentence_practice_view.listening.mode:
+            # Rate clicks always restart, even if the same file is playing or paused.
+            self._stop_listening_audio()
+        try:
+            self.context.settings_service.remember_sentence_speed(speed)
+        except sqlite3.Error:
+            self._logger.warning("Unable to persist sentence speed")
+
+    def _writing_audio(self, text, original):
+        view = self.sentence_practice_view
+        panel = view.writing
+        if not panel.active or not text.strip():
+            return
+        view.listening.stop()
+        ref = None
+        if original and self.current_course_session:
+            item = self.context.course_capability_service.item(self.current_course_session.course_id, panel.key)
+            ref = item.ref if item else None
+        self._request_speech_internal(text, view.speech_controls.speed, panel, ref)
+
+    def _writing_collect(self, hint):
+        panel = self.sentence_practice_view.writing
+        if not panel.active or not self.current_course_session:
+            return
+        try:
+            item = self.context.course_capability_service.item(self.current_course_session.course_id, panel.key)
+            result = self.context.vocabulary_learning_service.collect(
+                hint.word, sentence=item.text, content_ref=item.ref, start_offset=hint.offset,
+                end_offset=hint.offset+len(hint.source), typing_target_count=self.settings.vocabulary_typing_count)
+            self._reactivate(result.entry.id)
+            self._store_review_gloss(result, hint.chinese)
+            self._refresh_vocabulary_page()
+            panel.save_hint.setText("已加入")
+        except (ValueError, LookupError, sqlite3.Error, RuntimeError):
+            panel.notice("这个词暂时无法加入，请稍后重试。")
+
+    def _stop_listening_audio(self):
+        view = self.sentence_practice_view
+        if self._active_speech_control not in (view.speech_controls, view.listening, view.writing) and self.stack.currentWidget() is not view:
+            return
+        self._active_speech_control = None
+        self._active_speech_ref = self._active_course_activity_ref = None
+        self._active_speech_text = ""
+        self.audio_playback.stop()
+        # Release any open WAV before replacing/deleting it on Windows.
+        self.audio_playback.player.setSource(QUrl())
+        view.speech_controls.set_state("ready")
+
+    def _play_local_take(self, path):
+        self._active_speech_control = self.sentence_practice_view.listening
+        self._active_course_activity_ref = self._active_speech_ref = None
+        self._active_speech_text = ""
+        self.audio_playback.toggle(path)
+
+    def _listening_reference(self, index, speed, play):
+        view = self.sentence_practice_view
+        panel = view.listening
+        if index < 0 or index >= len(view.sentences):
+            return
+        text = view.sentences[index].normalized_text
+        item = None
+        if self.current_course_session and panel.key:
+            try:
+                item = self.context.course_capability_service.item(self.current_course_session.course_id, panel.key)
+            except (ValueError, LookupError, RuntimeError, sqlite3.Error):
+                pass
+        ref = item.ref if item else None
+        if play:
+            view._suspend_input()
+            self._request_speech_internal(text, speed, panel, ref,
+                                          mark_listening=bool(item and "listening" in item.activity_types))
+            return
+        request = TTSRequest(text=text, content_type="sentence", model=self.settings.tts_model,
+                             voice_id=self.settings.tts_voice_id, speed=speed)
+        try:
+            service = self.context.tts_service
+            cached = service.get_cached_course(ref, request) if ref else service.get_cached(request)
+            if cached:
+                panel.decoder.load(cached.file_path)
+            else:
+                panel.tracks["standard"].details.setText("点击播放准备示范")
+        except (OSError, ValueError, sqlite3.Error):
+            panel.tracks["standard"].details.setText("点击重试")
 
     def _request_speech(self, text: str, speed: float, controls=None) -> None:
         content_ref = None
@@ -1859,6 +1965,7 @@ class MainWindow(QMainWindow):
             text=text, content_type="sentence", model=self.settings.tts_model,
             voice_id=self.settings.tts_voice_id, speed=speed,
         )
+        self._active_tts_worker = None
         self._active_speech_control = controls
         self._active_speech_text = text
         self._active_speech_ref = content_ref
@@ -1917,12 +2024,19 @@ class MainWindow(QMainWindow):
             self.context.tts_service, provider, request, content_ref=content_ref
         )
         self._tts_workers.add(worker)
+        self._active_tts_worker = worker
+        worker.listening_generation = self.sentence_practice_view.listening.generation
         worker.signals.completed.connect(lambda item, audio, w=worker, ref=content_ref: self._speech_generated(item, audio, w, ref))
         worker.signals.failed.connect(lambda item, error, w=worker, ref=content_ref: self._speech_generation_failed(item, error, w, ref))
         self._thread_pool.start(worker)
 
     def _speech_generated(self, request, audio, worker, content_ref=None) -> None:
         self._tts_workers.discard(worker)
+        if worker is not self._active_tts_worker:
+            return
+        self._active_tts_worker = None
+        if getattr(worker, "listening_generation", None) not in (None, self.sentence_practice_view.listening.generation):
+            return
         if request.text != self._active_speech_text or content_ref != self._active_speech_ref:
             return
         self.context.tts_service.mark_played(audio.cache_key)
@@ -1932,6 +2046,11 @@ class MainWindow(QMainWindow):
 
     def _speech_generation_failed(self, request, error, worker, content_ref=None) -> None:
         self._tts_workers.discard(worker)
+        if worker is not self._active_tts_worker:
+            return
+        self._active_tts_worker = None
+        if getattr(worker, "listening_generation", None) not in (None, self.sentence_practice_view.listening.generation):
+            return
         if request.text == self._active_speech_text and content_ref == self._active_speech_ref:
             if self._active_speech_control:
                 self._active_speech_control.set_state("error", str(error))
@@ -3004,7 +3123,7 @@ class MainWindow(QMainWindow):
         self.vocabulary_page.switch_book()
         message=self._vocabulary_collection_message(result)
         self.vocabulary_page.set_status_message(message)
-        self._show_vocabulary_added(result.entry.display_word,message)
+        self._show_vocabulary_added(result.context.practice_word,message)
         if result.entry.id and self.settings.vocabulary_auto_enrich: self._start_vocabulary_enrichment(result.entry.id,result.context.id)
 
     def _save_vocabulary_item(self, item_id: int, meaning: str, note: str) -> None:
@@ -3090,7 +3209,7 @@ class MainWindow(QMainWindow):
                 self._reactivate(result.entry.id)
                 self._store_review_gloss(result)
                 message=self._vocabulary_collection_message(result)
-                self._show_vocabulary_added(result.context.source_word, message, result.context.id)
+                self._show_vocabulary_added(result.context.practice_word, message, result.context.id)
                 self._refresh_vocabulary_page()
                 self._enrich_collection(result)
             except Exception as exc:
@@ -3140,7 +3259,7 @@ class MainWindow(QMainWindow):
         self._reactivate(result.entry.id)
         self._store_review_gloss(result)
         message=self._vocabulary_collection_message(result)
-        self._show_vocabulary_added(result.context.source_word, message, result.context.id)
+        self._show_vocabulary_added(result.context.practice_word, message, result.context.id)
         view._restore_focus(); self._refresh_vocabulary_page()
         self._enrich_collection(result)
 
@@ -3164,14 +3283,14 @@ class MainWindow(QMainWindow):
                 self._start_context_gloss(ctx, source.text, origin="star")
         self._start_vocabulary_enrichment(result.entry.id, ctx.id)
 
-    def _store_review_gloss(self, result):
+    def _store_review_gloss(self, result, meaning=""):
         review = self.sentence_practice_view.review
-        if review.isVisible():
+        if not meaning and review.isVisible():
             meaning = review.meaning_for(result.context.source_word)
-            if meaning:
-                with self.context.database.transaction() as db:
-                    db.execute("""UPDATE vocabulary_contexts SET contextual_meaning_zh=?
-                        WHERE id=? AND is_manual=0 AND contextual_meaning_zh=''""", (meaning, result.context.id))
+        if meaning:
+            with self.context.database.transaction() as db:
+                db.execute("""UPDATE vocabulary_contexts SET contextual_meaning_zh=?
+                    WHERE id=? AND is_manual=0 AND contextual_meaning_zh=''""", (meaning, result.context.id))
 
     @staticmethod
     def _vocabulary_collection_message(result) -> str:
@@ -3278,8 +3397,8 @@ class MainWindow(QMainWindow):
             target = preferred[0].entry_id if preferred else item_id
             entry,contexts,state=self.context.vocabulary_learning_service.detail(target)
             if preferred:
-                allowed = {s.context_id for s in preferred if s.entry_id == target}
-                contexts = [c for c in contexts if c.id in allowed]
+                by_id = {c.id: c for c in contexts}
+                contexts = [by_id[s.context_id] for s in preferred if s.context_id in by_id and s.entry_id == target]
             if entry and state:items.append((entry,self._with_book_glosses(target, contexts),state))
         if not items:return
         self.word_learning_page.load_queue(items); self.stack.setCurrentWidget(self.word_learning_page); self.sidebar.hide()
@@ -3287,8 +3406,9 @@ class MainWindow(QMainWindow):
 
     def _with_book_glosses(self, entry_id, contexts):
         row = self.books.by_id.get(entry_id) if getattr(self, "books", None) else None
-        meanings = {s.context_id: s.meaning for s in row["sources"] if s.meaning} if row else {}
-        return [replace(c, contextual_meaning_zh=meanings[c.id]) if not c.contextual_meaning_zh and c.id in meanings
+        sources = {s.context_id: s for s in row["sources"]} if row else {}
+        return [replace(c, contextual_meaning_zh=sources[c.id].meaning, contextual_part_of_speech=sources[c.id].pos)
+                if c.id in sources and not c.is_manual
                 else c for c in contexts]
 
     def _current_vocabulary_rows(self):
@@ -3302,8 +3422,9 @@ class MainWindow(QMainWindow):
         if not self._is_current_word(entry_id,context_id):return
         entry,contexts,state=self.context.vocabulary_learning_service.detail(entry_id)
         if entry and state:
-            allowed = {c.id for c in self.word_learning_page.contexts}
-            self.word_learning_page.update_details(entry, self._with_book_glosses(entry_id, [c for c in contexts if c.id in allowed]), state)
+            by_id = {c.id: c for c in contexts}
+            ordered = [by_id[c.id] for c in self.word_learning_page.contexts if c.id in by_id]
+            self.word_learning_page.update_details(entry, self._with_book_glosses(entry_id, ordered), state)
 
     def _update_word_enrichment_status(self,entry_id:int,context_id:int|None) -> None:
         if not self._is_current_word(entry_id,context_id):return
@@ -3361,13 +3482,21 @@ class MainWindow(QMainWindow):
             self.word_learning_page._update_prompt()
 
     def _play_vocabulary_word(self,entry_id:int):
-        entry,contexts,_=self.context.vocabulary_learning_service.detail(entry_id)
-        if entry:self._play_word_from_learning(entry,contexts[0] if contexts else None)
+        row = next((r for r in self._current_vocabulary_rows() if r["id"] == entry_id), {})
+        sources = row.get("selected_sources", ())
+        source = sources[0] if sources else None
+        entry, contexts, _ = self.context.vocabulary_learning_service.detail(source.entry_id if source else entry_id)
+        if entry:
+            selected = next((c for c in contexts if not source or c.id == source.context_id), None)
+            self._play_word_from_learning(entry, selected)
 
     def _play_word_from_learning(self,entry,context,focus_widget=None,speed=None):
         from english_typing_trainer.services.dictionary_provider import parse_dictionary_payload
+        if context and (target := context.practice_word) and target != entry.display_word:
+            entry = replace(entry, display_word=target)
         audio_url=""
         if (self.settings.vocabulary_audio_preference != "minimax"
+                and entry.normalized_word == entry.display_word.casefold()
                 and isinstance(entry.dictionary_payload, list) and entry.dictionary_payload):
             try:audio_url=parse_dictionary_payload(entry.normalized_word,entry.dictionary_payload).audio_url
             except Exception:pass
@@ -3474,6 +3603,8 @@ class MainWindow(QMainWindow):
         if not word:
             return
         zh = ""
+        if browser is self.sentence_practice_view.listening.source:
+            zh = self.sentence_practice_view.listening.translation
         if browser is self.sentence_practice_view.text_browser:
             view = self.sentence_practice_view
             if view._course_mode and view.learning.current_index < len(view._course_translations):

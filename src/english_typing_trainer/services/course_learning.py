@@ -140,6 +140,8 @@ class CourseLearningService:
         course_id: str,
         lesson_id: str,
         session_mode: CourseSessionMode = "manual",
+        *,
+        include_all: bool = False,
     ) -> CourseLearningSession:
         if session_mode not in {"recommended", "manual", "review"}:
             raise ValueError(f"Unsupported course session mode: {session_mode!r}")
@@ -175,11 +177,11 @@ class CourseLearningService:
         keys = frozenset(s.stable_key for s in content)
         assigned = keys.intersection(baseline.pending)
         remaining = {key for key in assigned if baseline.pending[key] is None}
-        if remaining:
+        if remaining and not include_all:
             selected = tuple(s for s in content if s.stable_key in remaining)
             if baseline.count:
                 effective_mode = "review"
-        elif session_mode != "review":
+        elif session_mode != "review" and not include_all:
             selected = tuple(
                 sentence
                 for sentence in content

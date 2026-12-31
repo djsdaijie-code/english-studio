@@ -46,6 +46,9 @@ _BASIC = {
 _WORD = re.compile(r"[a-zA-Z]+(?:['’\-][a-zA-Z]+)*")
 
 
+def is_known_word(key):
+    return key in _HINTS or key in _BASIC
+
 
 @dataclass
 class StudyWord:
@@ -69,10 +72,7 @@ def _short(value: str) -> str:
     return ""
 
 
-def resolve_meaning(word, sentence="", translation="", *, stored="", pos="", expressions=()):
-    """Prefer this source's saved sense, then its exact bilingual annotations."""
-    if existing := clean_meaning(stored, word):
-        return existing
+def annotated_meaning(word, expressions):
     key = word.casefold().replace("’", "'")
     for item in expressions:
         if not isinstance(item, dict):
@@ -82,6 +82,14 @@ def resolve_meaning(word, sentence="", translation="", *, stored="", pos="", exp
                 and expression.strip().casefold().replace("’", "'") == key
                 and (value := clean_meaning(meaning, word))):
             return value
+    return ""
+
+
+def resolve_meaning(word, sentence="", translation="", *, stored="", pos="", expressions=()):
+    """Prefer this source's saved sense, then its exact bilingual annotations."""
+    if existing := clean_meaning(stored, word) or annotated_meaning(word, expressions):
+        return existing
+    key = word.casefold().replace("’", "'")
     base = lemma(key)
     return (sentence_gloss(key, sentence, translation, pos)
             or PHRASES.get(base) or _HINTS.get(key) or _HINTS.get(base) or _BASIC.get(base, ""))

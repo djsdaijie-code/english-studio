@@ -1,27 +1,171 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <title>Shiju: a book of collected sentences</title>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="1024" viewBox="0 0 448 448">
+  <title>拾句 · 书页上的「句」字键</title>
   <defs>
-    <linearGradient id="ink" x1="180" y1="90" x2="850" y2="970" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#00a86b"/>
-      <stop offset="0.55" stop-color="#075120"/>
-      <stop offset="1" stop-color="#173323"/>
+    <linearGradient id="rim" x1=".35" y1="0" x2=".55" y2="1">
+      <stop stop-color="#e4d9c9"/>
+      <stop offset=".45" stop-color="#f9f2e8"/>
+      <stop offset=".84" stop-color="#dacbb5"/>
+      <stop offset="1" stop-color="#c3ad8c"/>
     </linearGradient>
-    <linearGradient id="paper" x1="532" y1="345" x2="812" y2="710" gradientUnits="userSpaceOnUse">
+    <linearGradient id="base" x1=".2" y1="0" x2=".62" y2="1">
+      <stop stop-color="#fffdf7"/>
+      <stop offset=".055" stop-color="#fbf6eb"/>
+      <stop offset=".55" stop-color="#f4ebdc"/>
+      <stop offset="1" stop-color="#e8dac1"/>
+    </linearGradient>
+    <linearGradient id="light" x1=".2" y1="0" x2=".88" y2=".88">
       <stop stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#e4f0e9"/>
+      <stop offset=".24" stop-color="#fffdf7" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#fffdf7" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="gold" x1="568" y1="420" x2="746" y2="568" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#f5cc80"/>
-      <stop offset="1" stop-color="#dca951"/>
+    <radialGradient id="shadow">
+      <stop stop-color="#49290a" stop-opacity=".82"/>
+      <stop offset=".68" stop-color="#684d2c" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#694d2d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="keyEdge" x1="0" y1="0" x2=".85" y2=".7">
+      <stop stop-color="#45945a"/>
+      <stop offset=".22" stop-color="#0d4d28"/>
+      <stop offset=".62" stop-color="#0a341e"/>
+      <stop offset=".96" stop-color="#052c18"/>
+      <stop offset="1" stop-color="#032513"/>
     </linearGradient>
+    <linearGradient id="jade" x1=".16" y1="0" x2=".5" y2="1">
+      <stop stop-color="#1a5b34"/>
+      <stop offset=".35" stop-color="#104427"/>
+      <stop offset=".77" stop-color="#073620"/>
+      <stop offset="1" stop-color="#001f10"/>
+    </linearGradient>
+    <linearGradient id="glint" x1=".03" y1="0" x2=".54" y2=".52">
+      <stop stop-color="#8bda91"/>
+      <stop offset=".16" stop-color="#54ab63"/>
+      <stop offset=".48" stop-color="#3a9755" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#398351" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="keyTop" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#79cc84" stop-opacity=".7"/>
+      <stop offset=".08" stop-color="#55b567" stop-opacity=".2"/>
+      <stop offset=".3" stop-color="#449652" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="letter" x1=".6" y1="0" x2=".46" y2="1">
+      <stop stop-color="#fffef9"/>
+      <stop offset=".3" stop-color="#fcf5e6"/>
+      <stop offset=".75" stop-color="#f7eddb"/>
+      <stop offset="1" stop-color="#efe4cd"/>
+    </linearGradient>
+    <linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#01190d"/>
+      <stop offset=".28" stop-color="#064426"/>
+      <stop offset=".41" stop-color="#256438"/>
+      <stop offset=".5" stop-color="#0a3b21"/>
+      <stop offset=".66" stop-color="#031d10"/>
+      <stop offset="1" stop-color="#07441e"/>
+    </linearGradient>
+    <linearGradient id="leaves" x1=".06" y1="0" x2=".22" y2="1">
+      <stop stop-color="#fff4dc"/>
+      <stop offset=".36" stop-color="#ffeccc"/>
+      <stop offset=".7" stop-color="#c9b08d"/>
+      <stop offset="1" stop-color="#907451"/>
+    </linearGradient>
+    <linearGradient id="sheet" x1=".48" y1="0" x2=".41" y2="1">
+      <stop stop-color="#ab8d62"/>
+      <stop offset=".32" stop-color="#dfcbae"/>
+      <stop offset=".65" stop-color="#f6edd8"/>
+      <stop offset=".95" stop-color="#d1bc9d"/>
+    </linearGradient>
+    <linearGradient id="paper" x1=".46" y1=".18" x2=".33" y2=".52">
+      <stop stop-color="#fcf7ec"/>
+      <stop offset=".51" stop-color="#fffdf5"/>
+      <stop offset=".82" stop-color="#f7edda"/>
+      <stop offset="1" stop-color="#e0c9a4"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".5" y1=".23" x2=".43" y2=".48">
+      <stop stop-color="#e9dec7"/>
+      <stop offset=".54" stop-color="#f6eddc"/>
+      <stop offset="1" stop-color="#c5ab82"/>
+    </linearGradient>
+    <linearGradient id="spine">
+      <stop stop-color="#7e592c" stop-opacity=".12"/>
+      <stop offset=".19" stop-color="#f6e9d6" stop-opacity="0"/>
+      <stop offset=".72" stop-color="#b48e5e" stop-opacity="0"/>
+      <stop offset="1" stop-color="#825623" stop-opacity=".38"/>
+    </linearGradient>
+    <linearGradient id="gold" x1=".46" y1="0" x2=".5" y2="1">
+      <stop stop-color="#ffdf77"/>
+      <stop offset=".12" stop-color="#ffed8c"/>
+      <stop offset=".4" stop-color="#f1bf1b"/>
+      <stop offset=".88" stop-color="#cd8500"/>
+      <stop offset="1" stop-color="#a26701"/>
+    </linearGradient>
+
+    <!-- Outlined 句 keeps the same shape even without a CJK font. -->
+    <path id="glyph" fill-rule="evenodd" d="
+      M-46 112 Q-45 108 -41 109 L-21 113 Q-18 114 -19 117 L-25 132
+      H68 Q73 132 73 137 C72 174 72 218 67 243 Q63 272 32 272 H16
+      Q13 272 13 269 L8 252 Q7 249 11 249 H28 Q42 249 44 235
+      Q48 206 48 154 H-36 L-46 170 H18 Q22 170 22 174 V234 Q22 238 18 238
+      H-31 V240 Q-31 243 -35 243 H-51 Q-55 243 -55 239 V181 L-65 193
+      Q-67 196 -70 193 L-82 182 Q-85 180 -82 177 Q-57 151 -46 112 Z
+      M-31 191 V219 H-1 V191 Z"/>
+    <path id="key" d="M-145 297 V121 C-145 87 -119 61 -86 61 H86
+      C119 61 145 87 145 121 V297 L0 375 Z"/>
+    <path id="cap" d="M-122 289 V108 Q-122 70 -84 70 H84 Q122 70 122 108 V289 L0 373 Z"/>
+    <path id="cover" d="M-189 354 H189 Q186 368 178 383 H57
+      C36 383 45 398 13 398 H-13 C-45 398 -36 383 -57 383 H-178 Q-186 368 -189 354 Z"/>
+    <g id="pages">
+      <path fill="url(#leaves)" stroke="#cfbda2" stroke-width=".9"
+        d="M-192 314 L-173 294 L-179 279 C-91 281 -14 321 0 354 V370
+           L-21 374 C-54 345 -122 358 -187 359 Q-193 336 -192 314 Z"/>
+      <path fill="url(#sheet)" d="M-191 343 C-113 335 -49 335 -10 371
+        L-24 372 C-68 340 -132 354 -189 354 Z"/>
+      <path fill="url(#sheet)" d="M-192 327 C-122 324 -45 325 -7 365
+        L-15 370 C-66 331 -139 341 -192 343 Z"/>
+      <path fill="url(#sheet)" d="M-180 296 L-192 314 C-113 307 -37 318 -11 363
+        L-4 365 C-19 314 -122 296 -180 296 Z"/>
+      <path fill="none" stroke="#fffbef" stroke-width="2" d="
+        M-190 313 C-111 308 -38 320 -10 364
+        M-191 331 C-113 325 -53 326 -14 365
+        M-190 345 C-116 336 -56 338 -17 368"/>
+      <path fill="none" stroke="#fff9e8" stroke-width="1.4"
+        d="M-187 351 C-112 344 -48 348 -23 369 M-189 339 C-118 332 -52 332 -15 366"/>
+      <path fill="url(#spine)" d="M-192 314 L-173 294 L-179 279 C-91 281 -14 321 0 354 V370
+        L-21 374 C-54 345 -122 358 -187 359 Q-193 336 -192 314 Z"/>
+      <path fill="url(#fold)" d="M-182 277 L-170 297 C-102 301 -28 325 -8 368 L0 370 V351
+        C-16 315 -67 284 -182 277 Z"/>
+      <path fill="url(#paper)" d="M-182 277 Q-169 265 -164 251
+        C-115 267 -22 284 0 351 V366 C-45 285 -124 290 -182 277 Z"/>
+      <path fill="none" stroke="#fffdf3" stroke-width="1.9"
+        d="M-181 277 C-124 290 -45 285 0 365"/>
+    </g>
   </defs>
-  <rect x="40" y="40" width="944" height="944" rx="224" fill="url(#ink)"/>
-  <rect x="46" y="46" width="932" height="932" rx="218" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="4"/>
-  <path d="M232 357C318 330 411 337 492 379V728C411 686 318 678 232 704C223 707 216 700 216 691V378C216 368 222 360 232 357Z" fill="#faf7ee"/>
-  <path d="M532 379C613 337 706 330 792 357C802 360 808 368 808 378V691C808 700 801 707 792 704C706 678 613 686 532 728Z" fill="url(#paper)"/>
-  <path d="M492 728Q512 742 532 728" fill="none" stroke="#e5eee9" stroke-width="16" stroke-linecap="round"/>
-  <path d="M280 433Q353 421 428 443M280 497Q353 485 428 507M280 561Q337 552 389 564" fill="none" stroke="#88a495" stroke-width="20" stroke-linecap="round"/>
-  <path d="M577 422H643V478C643 519 621 548 584 559V530C603 522 613 507 615 490H577Z" fill="url(#gold)"/>
-  <path d="M674 422H740V478C740 519 718 548 681 559V530C700 522 710 507 712 490H674Z" fill="url(#gold)"/>
-  <path d="M584 613Q655 595 738 607" fill="none" stroke="#88a495" stroke-width="20" stroke-linecap="round"/>
+  <g transform="translate(224 5) scale(1.055 1)">
+    <rect x="-206" y="0" width="412" height="438" rx="111" fill="url(#rim)"/>
+    <rect x="-204" y="2" width="408" height="433" rx="109" fill="url(#base)"/>
+    <rect x="-201" y="5" width="402" height="427" rx="106" fill="none" stroke="url(#light)" stroke-width="4"/>
+    <ellipse cy="371" rx="182" ry="63" fill="url(#shadow)"/>
+    <ellipse cx="3" cy="212" rx="187" ry="202" fill="url(#shadow)" opacity=".45"/>
+    <use xlink:href="#key" transform="translate(3 14)" stroke="#553316" stroke-width="30" fill="#553316" opacity=".018"/>
+    <use xlink:href="#key" transform="translate(3 12)" stroke="#553316" stroke-width="20" fill="#553316" opacity=".025"/>
+    <use xlink:href="#key" transform="translate(2 10)" stroke="#553316" stroke-width="12" fill="#553316" opacity=".04"/>
+    <use xlink:href="#key" transform="translate(2 9)" stroke="#553316" stroke-width="6" fill="#553316" opacity=".06"/>
+    <use xlink:href="#key" transform="translate(1 6)" fill="#563617" opacity=".11"/>
+    <use xlink:href="#key" fill="url(#keyEdge)" stroke="#003315" stroke-width="1"/>
+    <use xlink:href="#cap" stroke="url(#glint)" stroke-width="13" opacity=".35"/>
+    <use xlink:href="#cap" stroke="url(#glint)" stroke-width="7" opacity=".57"/>
+    <use xlink:href="#cap" stroke="url(#glint)" stroke-width="4"/>
+    <use xlink:href="#cap" fill="url(#jade)" stroke="url(#keyTop)" stroke-width="3"/>
+    <use xlink:href="#cap" fill="none" stroke="url(#glint)" stroke-width="9" opacity=".18"/>
+    <use xlink:href="#glyph" transform="translate(0 3)" fill="#001c0a" stroke="#002414" stroke-width="5" opacity=".3"/>
+    <use xlink:href="#glyph" transform="translate(0 1)" fill="#b8a78f" stroke="#091e15" stroke-width="1"/>
+    <use xlink:href="#glyph" fill="url(#letter)" stroke="#fff9ec" stroke-width=".9"/>
+    <use xlink:href="#cover" transform="translate(0 5)" fill="#745531" opacity=".18"/>
+    <use xlink:href="#cover" fill="url(#cloth)"/>
+    <use xlink:href="#pages"/>
+    <use xlink:href="#pages" transform="scale(-1 1)"/>
+    <path fill="#4e2d00" opacity=".21" d="M-25 365 H25 V420 L0 407 L-25 420 Z"/>
+    <path fill="url(#gold)" stroke="#955d00" stroke-width="1.6" stroke-linejoin="round"
+      d="M-20 362 H20 Q23 362 23 365 V413 Q23 417 20 415 L0 402 L-20 415 Q-23 417 -23 413 V365 Q-23 362 -20 362 Z"/>
+    <path fill="none" stroke="#fff699" stroke-width="1.4" opacity=".84" d="M-21 413 V364 H21 V412"/>
+  </g>
 </svg>

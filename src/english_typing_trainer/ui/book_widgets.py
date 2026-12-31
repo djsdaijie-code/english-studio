@@ -143,18 +143,20 @@ class Sources(QFrame):
         if not row or not row.get("selected_sources"):
             return
         self.row = row
-        self.word.setText(self.word.fontMetrics().elidedText(row["display_word"], Qt.ElideRight, 158))
         self.items = row["selected_sources"] + [s for s in row["sources"] if s not in row["selected_sources"]]
         with QSignalBlocker(self.combo):
             self.combo.clear()
             for source in self.items:
-                self.combo.addItem(source.label + "  ·  " + source.form)
+                gloss = " ".join(filter(None, (source.pos, source.meaning)))
+                self.combo.addItem("  ·  ".join(filter(None, (source.label, source.form, gloss))))
         self.display(0)
 
     def display(self, idx):
         if idx < 0:
             return
         source = self.items[idx]
+        self.word.setText(self.word.fontMetrics().elidedText(source.form, Qt.ElideRight, 158))
+        self.combo.setToolTip(self.combo.itemText(idx))
         self.jump.setVisible(bool(source.course_id))
         self.text.setHtml(source_html(self.row, source))
 

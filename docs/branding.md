@@ -4,14 +4,14 @@
 
 ## 应用图标
 
-图标以展开书页和金色引号表达“阅读、理解、积累句子”。深蓝底色延续界面色系，浅色书页与金色引号提供对比；图形不使用文字，方便在任务栏小尺寸中识别。
+米白底上的绿色「句」字键帽代表跟打练习，展开的书页和金色书签代表阅读与积累。「句」字采用矢量轮廓，在没有中文字体的系统上也能显示。
 
 - SVG 源文件：resources/icons/shiju.svg，可直接修改矢量路径与颜色。
 - 高清 PNG：resources/icons/shiju.png，1024×1024，圆角外透明。
 - Windows：resources/icons/shiju.ico，包含 16、24、32、48、64、128、256px 七档尺寸。
 - macOS：resources/icons/shiju.icns，包含 16～1024px 图像；作为后续 Mac 构建资源预备，尚未在真实 macOS Dock 中验收。
 
-运行窗口与侧栏使用 SVG，PyInstaller EXE 和 Inno Setup 使用 ICO。旧 english-studio.svg 留作历史资源，当前程序不再引用。
+运行窗口与侧栏使用 SVG，桌面源码快捷方式、PyInstaller EXE 和 Inno Setup 使用同一份 ICO。修改 SVG 后应重新导出全部尺寸，避免窗口与桌面显示不同图标。旧 english-studio.svg 留作历史资源，当前程序不再引用。
 
 ## 导出
 

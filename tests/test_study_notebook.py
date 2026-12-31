@@ -264,6 +264,10 @@ def choose_day(book, index):
 def test_course_scroll_cursor_browse_return_and_failure(window, monkeypatch):
     view = window.sentence_practice_view
     book = view.notebook
+    assert book.isHidden()
+    view.draft_button.click()
+    QApplication.processEvents()
+    assert book.isVisible()
     initial = book.topic
     assert book.days.count() == 56 and book.days.currentText().startswith("Day 01")
     assert all(x.isHidden() for x in (book.new, book.prev, book.next, book.number, book.history, book.back_today))

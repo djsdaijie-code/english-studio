@@ -6,6 +6,7 @@ import sqlite3
 from PySide6.QtCore import QEvent, QRectF, QTimer, Qt, Signal
 from PySide6.QtGui import (
     QColor,
+    QFont,
     QIcon,
     QKeyEvent,
     QKeySequence,
@@ -30,6 +31,9 @@ from english_typing_trainer.statistics.metrics import calculate_cpm, calculate_w
 from english_typing_trainer.typing_engine.session import SessionSnapshot, TypingSession
 from english_typing_trainer.ui.theme import resource_root
 from english_typing_trainer.ui.study_notebook import StudyNotebook
+from english_typing_trainer.ui.listening_panel import ListeningPanel
+from english_typing_trainer.ui.shadow_tracks import SentenceSteps, button, group, icon, strip
+from english_typing_trainer.ui.writing_panel import WritingPanel
 from english_typing_trainer.ui.lesson_notes import NotePanel
 from english_typing_trainer.ui.review_widgets import ExplanationText, ExplainSwitch, ReviewIcon, smooth_font
 from english_typing_trainer.ui.word_review import WordReview
@@ -54,6 +58,7 @@ class SentencePracticeView(QWidget):
     edit_translation_requested = Signal(object)
     translate_article_requested = Signal()
     speech_requested = Signal(str, float, object)
+    speed_selected = Signal(float)
     speech_sentence_changed = Signal(str)
     content_preparation_requested = Signal(object, float)
     word_collection_requested = Signal(str, int, int)
@@ -77,18 +82,23 @@ class SentencePracticeView(QWidget):
         self._course_core_patterns: tuple[tuple[str, ...], ...] = ()
         self._course_visual_prompts: tuple[CourseVisualPrompt | None, ...] = ()
         self._auto_read_sentence_index = -1
+        self.preferred_speed: float | None = None
         self._prepared_sentence_index = -1
         self._section_start_offset = 0
         self._timer = QTimer(self)
         self._timer.setInterval(250)
         self._timer.timeout.connect(self._update_stats)
         self.review_indices: set[int] = set()
+        self._live_stats = True
+        self._typing_home = None
+        self._extra_typing = {}
         self._build_ui()
         self.notebook.editor.entered.connect(self.learning_paused.emit)
         self.input_edit.focus_left.connect(self._suspend_input)
         for widget in self.findChildren(QWidget):
             if not self.notebook.isAncestorOf(widget):
                 widget.installEventFilter(self)
+        self.notebook.editor.installEventFilter(self)
 
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
@@ -100,10 +110,15 @@ class SentencePracticeView(QWidget):
         self.title_label = QLabel("逐句学习"); self.title_label.setProperty("role", "page-title")
         self.title_label.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         self.sentence_label = QLabel("第 0 / 0 句"); self.sentence_label.setProperty("role", "subtitle")
+        self.steps = SentenceSteps()
         self.progress_label = QLabel("进度 0 / 0"); self.progress_label.setProperty("role", "subtitle")
         self.pause_button = QPushButton("暂停"); self.pause_button.clicked.connect(self._toggle_pause)
         self.end_button = QPushButton("结束"); self.end_button.setProperty("variant", "danger"); self.end_button.clicked.connect(self.back_requested.emit)
-        for widget, stretch in ((self.back_button, 0), (self.title_label, 1), (self.sentence_label, 0), (self.progress_label, 0), (self.pause_button, 0), (self.end_button, 0)):
+        self.draft_button = QPushButton("草稿本  Tab")
+        self.draft_button.setIcon(icon("book"))
+        self.draft_button.clicked.connect(self._toggle_draft)
+        self.draft_button.hide()
+        for widget, stretch in ((self.back_button, 0), (self.title_label, 1), (self.sentence_label, 0), (self.steps, 0), (self.progress_label, 0), (self.draft_button, 0), (self.pause_button, 0), (self.end_button, 0)):
             top.addWidget(widget, stretch=stretch)
         layout.addLayout(top)
 
@@ -125,7 +140,12 @@ class SentencePracticeView(QWidget):
         self.main_splitter.addWidget(self.notebook)
         self.main_splitter.setStretchFactor(0, 3); self.main_splitter.setStretchFactor(1, 2)
         self.main_splitter.setSizes([800, 500])
-        layout.addWidget(self.main_splitter, stretch=1)
+        layout.insertWidget(1, self.main_splitter, stretch=1)
+        self.shortcuts = QLabel()
+        self.shortcuts.setProperty("role", "subtitle")
+        self.shortcuts.setAlignment(Qt.AlignCenter)
+        self.shortcuts.hide()
+        layout.addWidget(self.shortcuts)
 
     def _build_practice_panel(self) -> QWidget:
         panel = QWidget(); panel.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
@@ -135,12 +155,37 @@ class SentencePracticeView(QWidget):
         source_heading = QHBoxLayout(); self.source_title = QLabel("当前句原文"); self.source_title.setProperty("role", "section-title")
         from english_typing_trainer.ui.speech_controls import SpeechControls
 
-        self.speech_controls = SpeechControls()
+        self.speech_controls = SpeechControls(quick_speed=True)
         self.speech_controls.play_requested.connect(self._request_speech)
+        self.speech_controls.speed_buttons.activated.connect(self._select_speed)
         self.source_title.setFont(smooth_font(self.source_title.font()))
         source_heading.addWidget(self.source_title)
         source_heading.addStretch(1)
         source_heading.addWidget(self.speech_controls)
+        self.writing = WritingPanel()
+        self.writing.position_changed.connect(self._writing_position)
+        self.writing.comparison_changed.connect(self._writing_shortcuts)
+        self.writing.explain.connect(lambda i: self.note_requested.emit(self.sentences[i], self.note_model))
+        self.return_typing = button("逐句跟打", self._to_typing, symbol="keyboard")
+        self.write_button = button("看中写英", self._enter_writing, symbol="pencil")
+        self.listen_button = button("听说练习", lambda: self._listen("speak"), symbol="headset")
+        self.modes = group(self.return_typing, self.write_button, self.listen_button)
+        self.modes.setFixedHeight(46)
+        self.resume_typing = button("", self._restore_course_typing, symbol="again")
+        self.resume_typing.hide()
+        self.modebar = strip(self.modes, self.resume_typing, None, self.writing.tools)
+        self.modebar.hide()
+        layout.addWidget(self.modebar)
+        self.write_scroll = QScrollArea()
+        self.write_scroll.setFrameShape(QFrame.NoFrame)
+        self.write_scroll.setWidgetResizable(True)
+        self.write_scroll.setWidget(self.writing)
+        self.write_scroll.hide()
+        layout.addWidget(self.write_scroll, 3)
+        self.retype_button = QPushButton("再练本句")
+        self.retype_button.hide()
+        self.retype_button.clicked.connect(self._repeat_paragraph)
+        source_heading.addWidget(self.retype_button)
         source_layout.addLayout(source_heading)
         self.typing_box = QWidget()
         typing = QVBoxLayout(self.typing_box)
@@ -175,7 +220,28 @@ class SentencePracticeView(QWidget):
         self.next_button.hide()
         heading.addWidget(self.next_button)
         vertical = QSplitter(Qt.Orientation.Vertical); vertical.setChildrenCollapsible(False); vertical.addWidget(source); vertical.addWidget(input_card); vertical.setStretchFactor(0, 3); vertical.setStretchFactor(1, 2); vertical.setSizes([490, 210])
-        layout.addWidget(vertical)
+        self.source_card = source
+        self.input_card = input_card
+        self.practice_panel = panel
+        self.vertical = vertical
+        self.listen_scroll = QScrollArea()
+        self.listen_scroll.setFrameShape(QFrame.NoFrame)
+        self.listen_scroll.setWidgetResizable(True)
+        self.listen_scroll.setMinimumHeight(138)
+        self.listen_scroll.setStyleSheet("QScrollArea { background:transparent; border:none; }")
+        self.listening = ListeningPanel()
+        self.writing.stop_audio.connect(self.listening.stop)
+        self.listening.speed_selected.connect(self._select_speed)
+        self.listening.mode_requested.connect(self._listen)
+        self.listening.return_focus.connect(self._listen_focus)
+        self.listening.recording_changed.connect(self._listen_shortcuts)
+        self.listening.advance.connect(self._listen_next)
+        self.listening.practice_again.connect(self._listen_again)
+        self.listening.position = self._dictation_position
+        self.listen_scroll.setWidget(self.listening)
+        self.listen_scroll.hide()
+        layout.addWidget(self.listen_scroll, 3)
+        layout.addWidget(vertical, 2)
         return panel
 
     def _build_translation_panel(self) -> QWidget:
@@ -339,6 +405,21 @@ class SentencePracticeView(QWidget):
         self._start_session(material, sentences, settings)
 
     def _start_session(self, material: PracticeMaterial, sentences: list[ArticleSentence], settings: AppSettings) -> None:
+        if self.writing.active:
+            self._leave_writing()
+        self.writing.reset()
+        self._typing_home = None
+        self._extra_typing.clear()
+        self.resume_typing.hide()
+        if self.listening.mode:
+            self._leave_listening()
+        self._live_stats = settings.show_live_stats
+        self._font_size = max(18, min(26, settings.font_size + 4))
+        self._lesson_theme(settings.theme)
+        self.draft_button.setVisible(self._course_mode)
+        self.notebook.setVisible(not self._course_mode)
+        self.back_button.setText("‹  课程目录" if self._course_mode else "返回")
+        self.layout().insertWidget(1 if self._course_mode else 3, self.main_splitter, 1)
         self.material = material; self.sentences = sentences; self._emitted_attempts = 0; self._prepared_sentence_index = -1; self._auto_read_sentence_index = -1
         leading_whitespace = len(material.section_text) - len(material.section_text.lstrip())
         self._section_start_offset = sentences[0].start_offset - leading_whitespace
@@ -361,7 +442,7 @@ class SentencePracticeView(QWidget):
         self.note_model = settings.translation_model
         self._auto_translate = settings.translation_auto_on_demand
         self._expressions = ()
-        self.speech_controls.set_speed(settings.tts_speed)
+        self.speech_controls.set_speed(self.preferred_speed or settings.tts_speed)
         self._font_size = max(18, min(26, settings.font_size + 4))
         self._apply_font()
         self._show_sentence()
@@ -370,7 +451,9 @@ class SentencePracticeView(QWidget):
         QTimer.singleShot(0, self._restore_focus)
 
     def _handle_key(self, event: QKeyEvent) -> None:
-        if not self.learning or not self.session: return
+        if not self.learning or not self.session or self.writing.active: return
+        if self.listening.mode == "speak" or self.listening.extra_dictation:
+            return
         if event.key() == Qt.Key.Key_Escape: self._toggle_pause(); return
         if self.learning.state == SentenceLearningState.LEARNING_PAUSED:
             self._set_input_active(False)
@@ -400,6 +483,8 @@ class SentencePracticeView(QWidget):
         self._emit_new_attempts(); self._refresh()
         if self.learning.state == SentenceLearningState.LEARNING_PAUSED:
             self.learning_activity.emit("sentence_completed")
+            if self.listening.mode:
+                self._leave_listening()
             if self._course_mode:
                 self._show_course_translation()
             elif self._show_translation and self._auto_translate:
@@ -442,6 +527,13 @@ class SentencePracticeView(QWidget):
 
     def _toggle_pause(self) -> None:
         if not self.learning: return
+        if self.writing.active:
+            self.writing.pause()
+            self.pause_button.setText("继续" if self.writing.paused else "暂停")
+            self.modes.setEnabled(not self.writing.paused)
+            return
+        if self.listening.mode:
+            self._leave_listening()
         self.learning.toggle_manual_pause(wait_for_input=True)
         self._update_stats()
         if self.learning.state == SentenceLearningState.MANUAL_PAUSED:
@@ -450,6 +542,298 @@ class SentencePracticeView(QWidget):
             self.input_edit.setFocus(Qt.FocusReason.OtherFocusReason)
         else:
             self._restore_focus()
+
+    def _listen_only(self):
+        return self.writing.active or self.listening.mode == "speak" or self.listening.extra_dictation
+
+    def _dictation_position(self):
+        if self.listening.extra_dictation:
+            return len(self.listening.extra_input.text())
+        return self.learning.current_session.position
+
+    def _listen_focus(self):
+        if self._lookup_active or self.notebook.editor.hasFocus():
+            return
+        if self.writing.active:
+            self.writing.focus_answer()
+        elif self.listening.mode == "speak":
+            self.listening.setFocus(Qt.OtherFocusReason)
+        elif self.listening.extra_dictation:
+            self.listening.extra_input.setFocus(Qt.OtherFocusReason)
+        else:
+            self.input_edit.setFocus(Qt.OtherFocusReason)
+            self._restore_focus()
+
+    def _toggle_draft(self):
+        if self.notebook.isHidden():
+            self._suspend_input()
+            self.listening.cancel_record()
+            self.notebook.show()
+            self.main_splitter.setSizes([820, 420])
+            self.notebook.editor.setFocus()
+        else:
+            self.notebook.hide()
+            self._listen_focus()
+
+    def _writing_position(self, index, total):
+        indices = self.writing.indices
+        self.steps.show_step(indices.index(index), len(indices))
+        self.sentence_label.setText(f"第 {indices.index(index)+1} / {len(indices)} 句")
+        self.write_scroll.verticalScrollBar().setValue(0)
+
+    def _writing_shortcuts(self, comparing):
+        self.shortcuts.setText("空格   听原句　　　 F2   讲解　　　 Tab   草稿本" if comparing
+                               else "Esc   暂停　　　 Ctrl + D   查词　　　 Tab   草稿本")
+
+    def _enter_writing(self, *, direct=False):
+        if self.writing.active or not self.learning or self.listening.recording:
+            return
+        index = self.listening.index if self.listening.mode else self.learning.current_index
+        if self.learning.state in (SentenceLearningState.MANUAL_PAUSED, SentenceLearningState.COMPLETED):
+            (self.listen_button if self.listening.mode else self.return_typing).setChecked(True)
+            return
+        self._leave_listening()
+        self.resume_typing.hide()
+        self._suspend_input()
+        self.learning_paused.emit()
+        self.write_button.setChecked(True)
+        self.vertical.hide()
+        self.stats_frame.hide()
+        self.progress_label.hide()
+        self.state_label.hide()
+        self.shortcuts.show()
+        self.writing.layout().insertWidget(0, self.modebar)
+        self.modebar.show()
+        self.write_scroll.show()
+        self.writing.begin(self, index)
+        if not direct and self.writing.index == index and not self.writing.comparing:
+            self.writing.assistance("switch")
+
+    def _leave_writing(self):
+        panel = self.writing
+        panel.remember()
+        self.listening.stop()
+        panel.active = False
+        panel.paused = False
+        self.modes.setEnabled(True)
+        self.pause_button.setText("暂停")
+        self.return_typing.setChecked(True)
+        self.practice_panel.layout().insertWidget(0, self.modebar)
+        self.modebar.show()
+        self.write_scroll.hide()
+        panel.tools.hide()
+        self.shortcuts.hide()
+        self.vertical.show()
+        self.stats_frame.setVisible(self._live_stats)
+        self.progress_label.show()
+        self.state_label.show()
+        index = self.learning.current_index
+        self.sentence_label.setText(f"第 {index+1} / {len(self.sentences)} 句")
+        self.steps.show_step(index, len(self.sentences))
+
+    def _to_typing(self):
+        if self.writing.active:
+            index = self.writing.index
+            self._leave_writing()
+            if index >= 0 and index != self.learning.current_index:
+                self._switch_course_typing(index)
+        self._leave_listening()
+        self.resume_typing.setVisible(self.extra_typing)
+        self._listen_focus()
+
+    @property
+    def extra_typing(self):
+        return self._typing_home is not None
+
+    def _restore_course_typing(self):
+        if self._typing_home:
+            self._switch_course_typing(self._typing_home[0].current_index)
+            self._listen_focus()
+
+    def _switch_course_typing(self, index):
+        # Practise the selected sentence without skipping a partially typed
+        # course item or recording a full lesson for an out-of-order drill.
+        self._suspend_input()
+        snapshot = (self.learning, self.session, self._first_pass,
+                    self._auto_read_sentence_index, self._prepared_sentence_index)
+        if self._typing_home is None:
+            self._typing_home = snapshot
+        else:
+            self._extra_typing[self.learning.current_index] = snapshot
+        if index == self._typing_home[0].current_index:
+            saved, self._typing_home = self._typing_home, None
+        else:
+            saved = self._extra_typing.pop(index, None)
+        if saved:
+            (self.learning, self.session, self._first_pass, self._auto_read_sentence_index,
+             self._prepared_sentence_index) = saved
+        else:
+            self.learning = SentenceLearningSession(
+                self.sentences, case_sensitive=self.learning.case_sensitive,
+                idle_pause_seconds=self.learning.idle_pause_seconds, start_sentence_index=index)
+            self.session = TypingSession(self.material.section_text, case_sensitive=self.learning.case_sensitive,
+                                         start_position=self.current_sentence.start_offset - self._section_start_offset)
+            self._first_pass = None
+            self._auto_read_sentence_index = self._prepared_sentence_index = -1
+        self._displayed_state = None
+        self._show_sentence()
+        if self.learning.state == SentenceLearningState.LEARNING_PAUSED:
+            self._show_course_translation()
+            self._completed_review()
+
+    def _listen(self, mode, index=None):
+        if not self.learning or not self._course_mode:
+            return
+        if self.learning.state == SentenceLearningState.MANUAL_PAUSED:
+            self.return_typing.setChecked(True)
+            self.state_label.setText("当前已暂停，按 Esc 继续后可进入听说练习。")
+            return
+        if self.learning.state == SentenceLearningState.COMPLETED:
+            return
+        panel = self.listening
+        current = self.learning.current_index
+        if self.writing.active:
+            index = self.writing.index if self.writing.index >= 0 else current
+            self._leave_writing()
+        if index is None:
+            index = panel.index if panel.mode else current
+        if index in self.review_indices or panel.recording:
+            return
+        if panel.mode == mode and panel.index == index:
+            return
+        self._suspend_input()
+        self.learning_paused.emit()
+        if not panel.mode:
+            self._draft_before_listening = not self.notebook.isHidden()
+            self.notebook.hide()
+        if panel.index != index:
+            key = self.notes.source_keys[index] if index < len(self.notes.source_keys) else ""
+            chinese = self._course_translations[index] if index < len(self._course_translations) else ""
+            words = self._course_core_words[index] if index < len(self._course_core_words) else ()
+            panel.open_sentence(index, key, self.sentences[index].normalized_text, chinese,
+                                words, self.speech_controls.speed)
+        else:
+            panel.stop()
+            panel.message()
+        panel.extra_dictation = mode == "dictate" and (
+            current != index or self.learning.state == SentenceLearningState.LEARNING_PAUSED)
+        panel.show_mode(mode)
+        self.resume_typing.hide()
+        self.source_card.hide()
+        self.vertical.setVisible(not self._listen_only())
+        self.listen_scroll.show()
+        self.listen_scroll.verticalScrollBar().setValue(0)
+        self.listen_button.setChecked(True)
+        self.progress_label.hide()
+        self.sentence_label.setText(f"第 {index + 1} / {len(self.sentences)} 句")
+        self.steps.show_step(index, len(self.sentences))
+        self.stats_frame.setVisible(self._live_stats and not self._listen_only())
+        self.state_label.setVisible(not self._listen_only())
+        self.shortcuts.show()
+        self._listen_shortcuts(False)
+        self._listen_focus()
+
+    def _listen_shortcuts(self, recording):
+        self.write_button.setEnabled(not recording and bool(self.notes.source_keys and self.writing.context))
+        if recording:
+            self.shortcuts.setText("空格   停止并保存　　　 Esc   取消录音")
+            return
+        self.shortcuts.setText("空格   对比播放　　　 R   录音　　　 Enter   下一句"
+                               if self.listening.mode == "speak" else "Ctrl + R   重听　　　 Tab   草稿本")
+        if self.listening.index != self.learning.current_index:
+            self.shortcuts.setText(self.shortcuts.text() + f"　　　 跟打保留在第 {self.learning.current_index + 1} 句")
+
+    def _leave_listening(self):
+        if not self.listening.mode:
+            return
+        self.listening.leave()
+        self.resume_typing.setVisible(self.extra_typing)
+        self.listen_scroll.hide()
+        self.return_typing.setChecked(True)
+        self.shortcuts.hide()
+        self.vertical.show()
+        self.source_card.show()
+        self.stats_frame.setVisible(self._live_stats)
+        self.state_label.show()
+        self.progress_label.show()
+        self.sentence_label.setText(f"第 {self.learning.current_index + 1} / {len(self.sentences)} 句")
+        self.steps.show_step(self.learning.current_index, len(self.sentences))
+        self.notebook.setVisible(self._draft_before_listening)
+        self._listen_focus()
+
+    def _listen_again(self):
+        panel = self.listening
+        if panel.index != self.learning.current_index:
+            self._listen("dictate")
+            panel.extra_input.clear()
+            return
+        self._leave_listening()
+        if self.learning.state == SentenceLearningState.LEARNING_PAUSED:
+            self._repeat_paragraph()
+
+    def _listen_next(self):
+        # Only the typing engine can complete an item. Previewing later recordings
+        # is independent of the saved course cursor and never invents a keystroke.
+        index = self.listening.index
+        if index == self.learning.current_index and self.learning.state == SentenceLearningState.LEARNING_PAUSED:
+            self._leave_listening()
+            self._next_sentence()
+            if self.learning.state == SentenceLearningState.WAITING_FIRST_INPUT:
+                self._listen("speak")
+        elif index + 1 < len(self.sentences) and index + 1 not in self.review_indices:
+            self._listen("speak", index + 1)
+        else:
+            self._leave_listening()
+            self.input_feedback.setText("跟读结束，继续原来的跟打")
+
+    def _listen_key(self, watched, event):
+        if self._lookup_active:
+            return False
+        key = event.key()
+        panel = self.listening
+        if key in (Qt.Key_Tab, Qt.Key_Backtab) and event.modifiers() in (Qt.NoModifier, Qt.ShiftModifier):
+            if event.isAutoRepeat():
+                return True
+            if watched is self.notebook.editor:
+                self.notebook.hide()
+                self._listen_focus()
+            else:
+                self.listening.cancel_record()
+                if self.notebook.isHidden():
+                    self._toggle_draft()
+                else:
+                    self.notebook.editor.setFocus()
+            return True
+        if not panel.mode or watched is self.notebook.editor:
+            return False
+        if panel.mode == "dictate" and key == Qt.Key_R and event.modifiers() == Qt.ControlModifier:
+            if not event.isAutoRepeat():
+                panel.play("standard")
+            return True
+        if event.modifiers() != Qt.NoModifier:
+            return False
+        if key == Qt.Key_Escape:
+            if not event.isAutoRepeat():
+                if panel.recording:
+                    panel.cancel_record()
+                else:
+                    self._leave_listening()
+            return True
+        if panel.mode != "speak":
+            return False
+        if key not in (Qt.Key_Space, Qt.Key_R, Qt.Key_Enter, Qt.Key_Return):
+            return False
+        if not event.isAutoRepeat():
+            if panel.recording:
+                if key == Qt.Key_Space:
+                    panel.toggle_record()
+            elif key == Qt.Key_Space:
+                panel.play_comparison()
+            elif key == Qt.Key_R:
+                panel.toggle_record()
+            else:
+                self._listen_next()
+        return True
 
     def _repeat_paragraph(self):
         if not self.learning or self.learning.state != SentenceLearningState.LEARNING_PAUSED:
@@ -470,6 +854,9 @@ class SentencePracticeView(QWidget):
 
     def _next_sentence(self) -> None:
         if not self.learning or self.learning.state != SentenceLearningState.LEARNING_PAUSED: return
+        if self.extra_typing:
+            self._restore_course_typing()
+            return
         if self._first_pass:
             self.learning, self.session = self._first_pass
             self._first_pass = None
@@ -489,6 +876,18 @@ class SentencePracticeView(QWidget):
             self.review.display(self.review.source, self.review.database, **options)
 
     def _show_sentence(self) -> None:
+        if self.listening.mode:
+            self._leave_listening()
+        self.modebar.setVisible(self._course_mode and self.learning.current_index not in self.review_indices)
+        self.write_button.setEnabled(bool(self.notes.source_keys and self.writing.context))
+        self.return_typing.setChecked(True)
+        self.resume_typing.setVisible(self.extra_typing)
+        if self.extra_typing:
+            self.resume_typing.setText(f"回到跟打进度 · 第 {self._typing_home[0].current_index + 1} 句")
+        self.retype_button.hide()
+        self.steps.show_step(self.learning.current_index, len(self.sentences) if self._course_mode else 0)
+        self._compact_typing(self._course_mode and self.learning.current_index not in self.review_indices
+                             and self._current_visual_prompt() is None)
         self.review.gloss_status.clear()
         self.notes.clear()
         sentence = self.current_sentence
@@ -502,6 +901,8 @@ class SentencePracticeView(QWidget):
         self.translation_status.setVisible(not self._course_mode)
         self.explanation_card.hide()
         self.next_button.setText("下一句（Enter）")
+        if self.extra_typing:
+            self.next_button.setText("回到跟打进度（Enter）")
         self.note_button.hide()
         self.note_button.setChecked(False)
         self.note_button.setText("展开  F2  ∨" if self._course_mode else "这句怎么讲  F2")
@@ -523,8 +924,10 @@ class SentencePracticeView(QWidget):
         self.speech_sentence_changed.emit(sentence.normalized_text)
 
     def _completed_review(self, expressions=()) -> None:
+        self._compact_typing(False)
         index = self.learning.current_index
         paragraph = index in self.review_indices
+        self.retype_button.setVisible(self._course_mode and not paragraph)
         self.typing_box.hide()
         self.translation_scroll.show()
         self.source_title.setText("整段回顾" if paragraph else "当前句原文")
@@ -659,6 +1062,13 @@ class SentencePracticeView(QWidget):
     def _copy_translation(self) -> None:
         QApplication.clipboard().setText(self.translation_text.text())
 
+    def _select_speed(self, speed: float) -> None:
+        self.preferred_speed = speed
+        self.speech_controls.set_speed(speed)
+        self.speed_selected.emit(speed)
+        if not self.listening.mode:
+            self._request_speech(speed)
+
     def _request_speech(self, speed: float) -> None:
         self._suspend_input()
         if self.current_sentence:
@@ -679,15 +1089,26 @@ class SentencePracticeView(QWidget):
         self._prepared_sentence_index = sentence_index
         self.content_preparation_requested.emit(
             self.current_sentence,
-            float(self.speech_controls.speed_combo.currentData()),
+            self.speech_controls.speed,
         )
 
     def _repeat_current_sentence(self) -> None:
         if not self.learning or self.learning.state != SentenceLearningState.LEARNING_PAUSED:
             return
-        self._request_speech(float(self.speech_controls.speed_combo.currentData()))
+        self._request_speech(self.speech_controls.speed)
 
     def eventFilter(self, watched, event) -> bool:  # type: ignore[override]
+        if event.type() == QEvent.KeyPress and self._course_mode and self.learning:
+            if self._listen_key(watched, event):
+                return True
+        if watched is self.notebook.editor or watched is self.listening.extra_input:
+            return False
+        if self.writing.active and event.type() == QEvent.KeyPress:
+            if event.key() == Qt.Key_Escape and not self._lookup_active:
+                if not event.isAutoRepeat():
+                    self._toggle_pause()
+                return True
+            return not self._lookup_active and self.writing.handle_key(event)
         if event.type() == QEvent.Type.FontChange and watched is self.translation_text:
             self._space_translation()
         if event.type() == QEvent.Type.KeyPress and event.key() == Qt.Key.Key_F2 and self.note_button.isVisible():
@@ -722,6 +1143,7 @@ class SentencePracticeView(QWidget):
             return True
         should_repeat = (
             event.type() == QEvent.Type.KeyPress
+            and not self.listening.mode
             and event.key() == Qt.Key.Key_Space
             and not event.isAutoRepeat()
             and bool(self.learning)
@@ -739,10 +1161,10 @@ class SentencePracticeView(QWidget):
         if sentence_index == self._auto_read_sentence_index:
             return
         self._auto_read_sentence_index = sentence_index
-        self._request_speech(float(self.speech_controls.speed_combo.currentData()))
+        self._request_speech(self.speech_controls.speed)
 
     def _emit_new_attempts(self) -> None:
-        if not self.learning or self._first_pass: return
+        if not self.learning or self._first_pass or self.extra_typing: return
         while self._emitted_attempts < len(self.learning.attempts):
             self.attempt_completed.emit(self.learning.attempts[self._emitted_attempts]); self._emitted_attempts += 1
 
@@ -812,7 +1234,7 @@ class SentencePracticeView(QWidget):
     def _render_source(self, current: TypingSession) -> None:
         dark = self.palette().window().color().lightness() < 128
         selections=[]
-        if current.position: selections.append(self._selection(0,current.position,QColor("#99ac9c" if dark else "#728c69")))
+        if current.position: selections.append(self._selection(0,current.position,QColor("#93deb7" if dark else "#136637")))
         for typed in current.typed_characters:
             if not typed.is_correct: selections.append(self._selection(typed.position,typed.position+1,QColor("#fecaca" if dark else "#b42318"),QColor("#4a2528" if dark else "#fee4e2"),True))
         if not current.is_complete: selections.append(self._selection(current.position,current.position+1,self.palette().text().color(),QColor("#174a35" if dark else "#dff6e9"),False))
@@ -866,8 +1288,10 @@ class SentencePracticeView(QWidget):
         box=QHBoxLayout(); label=QLabel(title); label.setProperty("role","metric-title"); value=QLabel("-"); value.setStyleSheet("font-size:21px; font-weight:600;"); box.addWidget(label); box.addWidget(value); row.addLayout(box); return value
 
     def apply_settings(self, settings: AppSettings):
-        self.stats_frame.setVisible(settings.show_live_stats)
+        self._live_stats = settings.show_live_stats
+        self.stats_frame.setVisible(settings.show_live_stats and not self._listen_only())
         self._font_size = max(18, min(26, settings.font_size + 4))
+        self._lesson_theme(settings.theme)
         self._show_translation = settings.show_translation_after_sentence
         self.note_model = settings.translation_model
         self._auto_translate = settings.translation_auto_on_demand
@@ -879,8 +1303,45 @@ class SentencePracticeView(QWidget):
             self._render_source(self.learning.current_session)
             self._render_input(self.learning.current_session)
 
+    def _lesson_theme(self, theme):
+        from english_typing_trainer.ui.theme import resolve_theme
+        self.listening.theme(theme)
+        self.writing.theme(theme, self._font_size + 12)
+        dark = resolve_theme(theme) == "dark"
+        bg, ink, mint, accent, line = (("#193229","#d1ebe2","#22563e","#aff1bf","#365844") if dark
+                                      else ("#ffffff","#243e37","#d9f8e2","#0c7033","#c5e5d2"))
+        self.modebar.setStyleSheet(f"""
+            QWidget#pills {{border:1px solid {line};border-radius:22px;background:{bg};}}
+            QPushButton#plain {{color:{ink};font-size:17px;background:transparent;
+                                 border:0;padding:7px 14px;min-height:28px;border-radius:20px;}}
+            QPushButton#plain:checked, QPushButton#plain:hover {{color:{accent};background:{mint};font-weight:600;}}
+        """)
+        self.write_scroll.viewport().setStyleSheet("background:transparent")
+        self.speech_controls.speed_buttons.theme(theme)
+        self.setObjectName("LessonPage")
+        self.setAttribute(Qt.WA_StyledBackground, True)
+        bg = "#12241e" if resolve_theme(theme) == "dark" else "#eaf9f3"
+        self.setStyleSheet(f"QWidget#LessonPage, QWidget#LessonPanel, QSplitter#LessonSplit "
+                           f"{{ background:{bg}; }}" if self._course_mode else "")
+        self.main_splitter.setObjectName("LessonSplit")
+        self.practice_panel.setObjectName("LessonPanel")
+        self.listen_scroll.viewport().setStyleSheet("background:transparent")
+
+    def _compact_typing(self, compact):
+        self._compact = compact
+        self.source_card.setMaximumHeight(215 if compact else 16777215)
+        self.input_card.setMaximumHeight(166 if compact else 16777215)
+        self.vertical.setMaximumHeight(390 if compact else 16777215)
+        self._apply_font()
+
     def _apply_font(self) -> None:
-        for editor in (self.text_browser,self.input_edit): font=editor.font(); font.setPixelSize(self._font_size); editor.setFont(font); editor.document().setDefaultFont(font)
+        for editor in (self.text_browser, self.input_edit):
+            font = editor.font()
+            large = getattr(self, "_compact", False)
+            font.setPixelSize(self._font_size + (10 if large else 0))
+            font.setWeight(QFont.Weight.DemiBold if large else QFont.Weight.Normal)
+            editor.setFont(smooth_font(font))
+            editor.document().setDefaultFont(font)
 
     def resizeEvent(self,event) -> None:
         super().resizeEvent(event); self.main_splitter.setOrientation(Qt.Orientation.Vertical if self.width()<1100 else Qt.Orientation.Horizontal)
@@ -893,6 +1354,8 @@ class SentencePracticeView(QWidget):
     def begin_lookup(self) -> None:
         if self._lookup_active:
             return
+        if self.listening.mode:
+            self.listening.interrupt()
         self._lookup_in_notebook = self.notebook.editor.hasFocus()
         self._lookup_active = True
         self._suspend_input()
@@ -907,16 +1370,28 @@ class SentencePracticeView(QWidget):
             if getattr(self, "_lookup_in_notebook", False):
                 self.notebook.editor.setFocus()
                 return
+            if self.listening.mode or self.writing.active:
+                self._listen_focus()
+                return
             self.input_edit.setFocus(Qt.FocusReason.OtherFocusReason)
             self._restore_focus()
 
     def event(self, event: QEvent) -> bool:
         if event.type() == QEvent.Type.Hide:
+            if self.listening.mode:
+                self.listening.interrupt()
+            elif self.writing.active:
+                self.listening.stop()
             self._timer.stop()
             self._suspend_input()
         elif event.type() == QEvent.Type.Show and self.learning and self.learning.state != SentenceLearningState.COMPLETED:
             self._timer.start()
         elif event.type() == QEvent.Type.WindowDeactivate and self.isVisible() and self.learning and not self._lookup_active:
+            if self.listening.mode:
+                self.listening.interrupt()
+                self._suspend_input()
+                self.learning_paused.emit()
+                return super().event(event)
             state = self.learning.state
             if state in {SentenceLearningState.TYPING, SentenceLearningState.IDLE_PAUSED}:
                 self.learning.focus_lost()
@@ -926,6 +1401,9 @@ class SentencePracticeView(QWidget):
         return super().event(event)
 
     def _restore_focus(self) -> None:
+        if self._listen_only():
+            self._listen_focus()
+            return
         if self.notebook.editor.hasFocus() or self._lookup_active or not self.learning or self.learning.state in {SentenceLearningState.LEARNING_PAUSED, SentenceLearningState.MANUAL_PAUSED, SentenceLearningState.COMPLETED}:
             self._set_input_active(False); return
         self._set_input_active(True); self.input_edit.setFocus(Qt.FocusReason.OtherFocusReason); cursor=self.input_edit.textCursor(); cursor.movePosition(QTextCursor.MoveOperation.End); self.input_edit.setTextCursor(cursor); self.input_edit.ensureCursorVisible()

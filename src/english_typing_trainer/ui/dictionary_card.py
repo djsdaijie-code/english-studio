@@ -747,9 +747,13 @@ class DictionaryCard(QWidget):
                 self.save_word_button.setText("收藏词组")
                 self.save_word_button.show()
         pos = self.dictionary_result.primary_part_of_speech if self.dictionary_result else ""
-        if self._preview_root and not pos:
+        if self._preview_root:
             entry = self._entry()
-            pos = entry["primary_part_of_speech"] if entry else ""
+            if entry:
+                source = next((s for s in entry["sources"] if s.form == term and
+                               (s.text, s.translation) == self._origin), None)
+                if source:
+                    pos, meaning = source.pos, source.meaning
         self.quick.display(term, meaning, pos, example, translation, details, bool(self._origin[0]), whole)
         self._sync_status()
 

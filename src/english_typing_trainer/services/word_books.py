@@ -8,6 +8,7 @@ from fsrs import Card
 
 from english_typing_trainer.services.lexicon import lemma
 from english_typing_trainer.services.study_words import resolve_meaning
+from english_typing_trainer.services.word_usage import context_usage, practice_form
 
 
 @dataclass(frozen=True)
@@ -21,6 +22,7 @@ class Source:
     form: str
     context_id: int
     entry_id: int
+    pos: str = ""
     lesson: str = ""
     day: str = ""
     course_id: str = ""
@@ -51,12 +53,14 @@ class WordBooks:
     def _source(self, c):
         word = c["source_word"]
         def details(text, translation, expressions=()):
-            meaning = resolve_meaning(
+            pos, meaning = context_usage(
                 word, text, translation, stored=c["contextual_meaning_zh"],
-                pos=c["contextual_part_of_speech"] or c["primary_part_of_speech"],
+                offset=c["start_offset"], manual=c["is_manual"],
+                context_pos=c["contextual_part_of_speech"], dictionary_pos=c["primary_part_of_speech"],
                 expressions=expressions,
             )
-            return text, translation, meaning, word, c["id"], c["vocabulary_entry_id"]
+            form = practice_form(word, text, c["start_offset"])
+            return text, translation, meaning, form, c["id"], c["vocabulary_entry_id"], pos
 
         if c["course_stable_key"]:
             stable = c["course_stable_key"]
@@ -114,13 +118,14 @@ class WordBooks:
             if not row["sources"]:
                 word = row["display_word"]
                 meaning = resolve_meaning(word, pos=row["primary_part_of_speech"])
-                row["sources"].append(Source("other","未分类","未分类","","",meaning,word,0,row["id"]))
+                row["sources"].append(Source("other","未分类","未分类","","",meaning,word,0,row["id"],
+                                             row["primary_part_of_speech"]))
             row["books"] = {s.book: s.title for s in row["sources"]}
             self.books.update(row["books"])
             self.counts.update(row["books"].keys())
             row["forms"] = list(dict.fromkeys(s.form for s in row["sources"] if s.form))
-            if root != row["normalized_word"]:
-                row["display_word"] = root
+            row["display_word"] = row["sources"][0].form or row["display_word"]
+            row["primary_part_of_speech"] = row["sources"][0].pos
         self.books.setdefault("daily", "日常生词")
         self.counts["all"] = len(self.entries)
 
@@ -145,9 +150,10 @@ class WordBooks:
                 q in field.casefold() for s in sources for field in (s.form, s.meaning, s.text, s.label)
             ):
                 continue
-            meaning = next((s.meaning for s in sources if s.meaning), "")
+            meaning = sources[0].meaning
             label = sources[0].label if not sources[0].day or book == "all" else sources[0].day
             rows.append(e | dict(selected_sources=sources, meaning_zh=meaning, occurrence_count=len(sources),
+                                 display_word=sources[0].form or e["display_word"], primary_part_of_speech=sources[0].pos,
                                  article_title=label, is_archived=False, note="", meaning=meaning, mastery_level=0))
         return rows
 

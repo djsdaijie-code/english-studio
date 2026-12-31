@@ -19,6 +19,16 @@ class SettingsService:
                 connection, {"daily_learning_goal_minutes": str(DEFAULT_DAILY_GOAL_MINUTES)}
             )
 
+    def get_sentence_speed(self) -> float | None:
+        value = self._repository.get("sentence_speed")
+        return float(value) if value in ("0.8", "1.0", "1.2") else None
+
+    def remember_sentence_speed(self, speed: float) -> None:
+        if speed not in (0.8, 1.0, 1.2) or speed == self.get_sentence_speed():
+            return
+        with self._database.transaction() as connection:
+            self._repository.set_many(connection, {"sentence_speed": f"{speed:.1f}"})
+
     def get_settings(self) -> AppSettings:
         raw_values = self._repository.get_all()
         return AppSettings(
@@ -87,6 +97,9 @@ class SettingsService:
             "fsrs_new_cards_per_day": str(settings.fsrs_new_cards_per_day),
             "fsrs_review_soft_limit": str(settings.fsrs_review_soft_limit),
         }
+        # An explicit change to the global default also applies to the next lesson.
+        if settings.tts_speed != float(self._repository.get("tts_speed") or 1.0):
+            values["sentence_speed"] = f"{settings.tts_speed:.1f}"
         with self._database.transaction() as connection:
             self._repository.set_many(connection, values)
         return self.get_settings()

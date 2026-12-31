@@ -46,7 +46,7 @@ class ReviewQueueItem:
     @property
     def target_word(self) -> str:
         if self.context and self.context.source_word:
-            return self.context.source_word
+            return self.context.practice_word
         return self.entry.display_word or self.entry.normalized_word
 
 

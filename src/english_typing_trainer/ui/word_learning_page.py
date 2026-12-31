@@ -119,7 +119,7 @@ class WordLearningPage(QWidget):
     def current_target_word(self) -> str:
         context=self.current_context
         if context and context.source_word:
-            return context.source_word
+            return context.practice_word
         if self.entry and self.entry.display_word:
             return self.entry.display_word
         return self.entry.normalized_word if self.entry else ""
@@ -185,6 +185,8 @@ class WordLearningPage(QWidget):
     def _context_index_changed(self):
         c=self.current_context
         if not c: return
+        part = c.contextual_part_of_speech or self.entry.primary_part_of_speech
+        self.phonetic.setText("  ".join(filter(None, (self.entry.phonetic or "暂无音标", part))))
         self.meaning.setText(c.contextual_meaning_zh or "等待获取中文讲解")
         translation = c.example_zh if c.source_type == "dictionary" else ""
         self.explanation.setText(c.explanation_zh or translation or "已有收藏可离线学习；联网后可补充讲解。")
@@ -199,7 +201,11 @@ class WordLearningPage(QWidget):
         if not self.entry:return
         c=self.current_context
         hide_answer = self.mode == "sentence_cloze" and c is not None and c.source_type == "dictionary"
-        self.word.setText("原句填空" if hide_answer else self.entry.display_word)
+        headword = self.current_target_word
+        if c and c.source_type == "dictionary" and headword.translate(DICTIONARY_PUNCTUATION) != headword:
+            # Retain the typed dictionary spelling for typographic quotes and dashes.
+            headword = self.entry.display_word
+        self.word.setText("原句填空" if hide_answer else headword)
         for i in range(self.context_combo.count()):
             source = self.contexts[i]
             label = "随手词典" if source.source_type == "dictionary" else "来源"
@@ -214,14 +220,14 @@ class WordLearningPage(QWidget):
             self.prompt.setText(self.current_target_word); self.progress.setText(f"已完成 {self.repeat_index} 次 · 共 {target} 次")
             self.repeat_progress.setRange(0,max(1,target)); self.repeat_progress.setValue(self.repeat_index); self.repeat_progress.show()
         elif self.mode=="sentence_cloze":
-            sentence=c.source_sentence if c else ""; word=self.current_target_word
+            sentence=c.source_sentence if c else ""; word=c.source_word if c else self.current_target_word
             if c and 0<=c.start_offset<c.end_offset<=len(sentence) and sentence[c.start_offset:c.end_offset]==word:
                 sentence=sentence[:c.start_offset]+"___"+sentence[c.end_offset:]
             else: sentence=sentence.replace(word,"___",1)
             if hide_answer:
                 self.sentence.setText(sentence or "暂无来源句")
             self.prompt.setText(sentence); self.progress.setText("输入原句中的正确词形"); self.repeat_progress.hide()
-        else: self.prompt.setText(f"{self.entry.display_word}\n{c.source_sentence if c else ''}"); self.progress.setText("先回忆中文意思，再点击显示"); self.repeat_progress.hide()
+        else: self.prompt.setText(f"{self.current_target_word}\n{c.source_sentence if c else ''}"); self.progress.setText("先回忆中文意思，再点击显示"); self.repeat_progress.hide()
 
     def _stop_timers(self):
         self.advance_timer.stop()

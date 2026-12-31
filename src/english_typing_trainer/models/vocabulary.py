@@ -98,6 +98,11 @@ class VocabularyContext:
     item_stable_key: str = ""
     content_version: str = ""
 
+    @property
+    def practice_word(self) -> str:
+        from english_typing_trainer.services.word_usage import practice_form
+        return practice_form(self.source_word, self.source_sentence or self.example_en, self.start_offset)
+
 
 @dataclass(slots=True)
 class VocabularyLearningState:

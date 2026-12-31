@@ -16,6 +16,7 @@ from english_typing_trainer.services.word_explanation_provider import DeepSeekWo
 from english_typing_trainer.services.word_normalization import WordNormalizationService
 from english_typing_trainer.services.lexicon import family, lemma
 from english_typing_trainer.services.context_gloss import clean_meaning
+from english_typing_trainer.services.word_usage import practice_form
 
 
 # Match punctuation variants without changing the example's original positions.
@@ -76,7 +77,8 @@ class VocabularyLearningService:
         entry=self.repository.get_by_word(normalized); created=entry is None
         with self.database.transaction() as connection:
             if entry is None:
-                entry=self.repository.create_entry(connection,VocabularyEntry(normalized,display if display.lower() == normalized else normalized,lemma=normalized))
+                headword = practice_form(display, sentence, start_offset)
+                entry=self.repository.create_entry(connection,VocabularyEntry(normalized,headword,lemma=normalized))
             assert entry.id is not None
             context,context_created=self.repository.add_context(connection,VocabularyContext(
                 entry.id,
@@ -112,7 +114,7 @@ class VocabularyLearningService:
             created = entry is None
             if entry is None:
                 entry = self.repository.create_entry(
-                    connection, VocabularyEntry(normalized, display if display.lower() == normalized else normalized, lemma=normalized)
+                    connection, VocabularyEntry(normalized, practice_form(display, example), lemma=normalized)
                 )
             assert entry.id is not None
             entry_id = entry.id

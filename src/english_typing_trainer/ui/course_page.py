@@ -249,6 +249,10 @@ class CoursePage(QWidget):
         self.start_lesson_button.clicked.connect(self._emit_current_lesson)
         top.addWidget(self.back_to_course_button)
         top.addStretch(1)
+        self.write_button = QPushButton("看中写英")
+        self.write_button.clicked.connect(lambda: self.lesson_start_requested.emit(
+            self.current_course_id, self.current_lesson_id, "writing"))
+        top.addWidget(self.write_button)
         top.addWidget(self.start_lesson_button)
         layout.addLayout(top)
 
@@ -564,6 +568,13 @@ class CoursePage(QWidget):
                             row.action.setText("继续复习")
                             row.action.setAccessibleName("继续复习 · " + lesson.title)
                         row.action.setFixedWidth(76)
+                    row.write = QPushButton("看中写英")
+                    row.write.setObjectName("CourseLink")
+                    row.write.setAccessibleName("看中写英 · " + lesson.title)
+                    row.write.setEnabled(row.action.isEnabled())
+                    row.write.setCursor(Qt.PointingHandCursor)
+                    row.write.clicked.connect(partial(self._start_row, course.course_id, key, "writing"))
+                    row.layout().insertWidget(row.layout().indexOf(row.badge or row.action), row.write)
                     self.lesson_rows[key] = row
                     text = " ".join((title, unit.title, lesson.title)).casefold()
                     self._lesson_index[key] = (level.level_id, unit.unit_id, days[key], text)
@@ -720,6 +731,7 @@ class CoursePage(QWidget):
             self.start_lesson_button.setProperty("sessionMode", "manual")
         has_content = bool(referenced_ids) and not missing
         self.start_lesson_button.setEnabled(has_content)
+        self.write_button.setEnabled(has_content)
         if not referenced_ids:
             self.lesson_error_label.setText("本课还没有可学习的句子。")
         self._configure_read_aloud(course, lesson, referenced_ids, sentences)
