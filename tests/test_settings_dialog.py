@@ -90,7 +90,7 @@ def test_tabs_small_and_large(window, theme):
     window._apply_settings()
     window._show_settings()
     p, d = window.settings_page, window.settings_dialog
-    assert [t.text() for t in p.tabs] == ["通用", "打字练习", "单词复习", "翻译与语音", "数据管理"]
+    assert [t.text() for t in p.tabs] == ["通用", "打字练习", "单词复习", "AI 服务", "数据管理"]
     for width, height in [(520, 355), (780, 720)]:
         d.resize(width, height)
         for i, tab in enumerate(p.tabs):

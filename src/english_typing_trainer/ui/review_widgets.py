@@ -47,7 +47,7 @@ class ExplainSwitch(QCheckBox):
         super().__init__("自动讲解")
         self.setFocusPolicy(Qt.NoFocus)
         self.setCursor(Qt.PointingHandCursor)
-        self.setToolTip("课程单句打完后自动显示讲解。优先读本机缓存，未缓存时仅发送本句英文给 DeepSeek，可能产生费用。")
+        self.setToolTip("课程单句打完后自动显示讲解。优先读本机缓存，未缓存时仅发送本句英文给所选服务，可能产生费用。")
 
     def sizeHint(self):
         return QSize(41 + self.fontMetrics().horizontalAdvance(self.text()), max(24, self.fontMetrics().height()))

@@ -12,7 +12,7 @@ from english_typing_trainer.database.vocabulary_learning_repository import Vocab
 from english_typing_trainer.models.vocabulary import VocabularyAttempt, VocabularyContext, VocabularyEntry
 from english_typing_trainer.models.learning_content import LearningContentRef
 from english_typing_trainer.services.dictionary_provider import DictionaryProvider, DictionaryProviderError, DictionaryResult
-from english_typing_trainer.services.word_explanation_provider import DeepSeekWordExplanationProvider, WordExplanationResult
+from english_typing_trainer.services.word_explanation_provider import WordExplanationMixin, WordExplanationResult
 from english_typing_trainer.services.word_normalization import WordNormalizationService
 from english_typing_trainer.services.lexicon import family, lemma
 from english_typing_trainer.services.context_gloss import clean_meaning
@@ -265,7 +265,7 @@ class VocabularyLearningService:
     def mark_explanation_failed(self, context_id: int) -> None:
         with self.database.transaction() as connection: self.repository.mark_ai_failed(connection,context_id)
 
-    def explain_context(self, context_id: int, provider: DeepSeekWordExplanationProvider, *, force: bool=False) -> VocabularyContext:
+    def explain_context(self, context_id: int, provider: WordExplanationMixin, *, force: bool=False) -> VocabularyContext:
         context=self.repository.get_context(context_id)
         if not context: raise ValueError("未找到来源语境。")
         context=self._resolve_context(context)

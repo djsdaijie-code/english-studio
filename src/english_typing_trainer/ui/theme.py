@@ -41,6 +41,7 @@ def build_app_font(font_size: int = 14) -> QFont:
         Path(r"C:\Windows\Fonts\msyh.ttc"),
         Path(r"C:\Windows\Fonts\msyhbd.ttc"),
         Path(r"C:\Windows\Fonts\segoeui.ttf"),
+        Path(r"C:\Windows\Fonts\seguibl.ttf"),
     ):
         if font_path.exists():
             QFontDatabase.addApplicationFont(str(font_path))

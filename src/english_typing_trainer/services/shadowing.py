@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import os
 import struct
+from contextlib import suppress
 import tempfile
 import wave
 from dataclasses import dataclass
@@ -39,11 +40,19 @@ class Take:
 class Recordings:
     first: Take | None = None
     latest: Take | None = None
-    first_deleted: bool = False
+    deleted_number: int = 0
 
     @property
     def count(self):
-        return self.latest.number if self.latest else int(self.first_deleted)
+        return self.latest.number if self.latest else self.deleted_number
+
+    @property
+    def first_deleted(self):
+        return self.first is None and self.count > 0
+
+    @property
+    def shared(self):
+        return self.first is not None and self.first == self.latest
 
 
 def comparison(mode: str, records: Recordings) -> tuple[str, ...]:
@@ -51,7 +60,7 @@ def comparison(mode: str, records: Recordings) -> tuple[str, ...]:
         return ()
     if mode == "original":
         return ("standard", "latest")
-    if not records.first or records.first == records.latest:
+    if not records.first or records.shared:
         return ()
     if mode == "growth":
         return ("first", "latest")
@@ -84,6 +93,12 @@ def _read(path: Path) -> Take | None:
             return Take(path, number, date.decode("ascii"), frames / stream.getframerate(), peaks(pcm))
 
 
+def _discard(path: Path) -> None:
+    # Cleanup after committing a new take must not turn a success into a retry.
+    with suppress(OSError):
+        path.unlink(missing_ok=True)
+
+
 class RecordingStore:
     def __init__(self, data_dir: Path):
         self.root = data_dir / "shadowing"
@@ -96,8 +111,16 @@ class RecordingStore:
     def load(self, key: str) -> Recordings:
         directory = self.folder(key)
         first = _read(directory / "first.wav")
-        deleted = first is None and (directory / "first.deleted").is_file()
-        return Recordings(first, _read(directory / "latest.wav") or first, deleted)
+        marker = directory / "first.deleted"
+        deleted_number = 0
+        if first is None and marker.is_file():
+            # Versions through 2.16.3 left an empty marker for take 1.
+            deleted_number = int(marker.read_text("ascii").strip() or "1")
+        latest = _read(directory / "latest.wav")
+        # A crash or a locked file may have left the previous latest behind.
+        if latest and latest.number <= (first.number if first else deleted_number):
+            latest = None
+        return Recordings(first, latest or first, deleted_number)
 
     def save(self, key: str, pcm: bytes, rate: int) -> Recordings:
         if not 8000 <= rate <= 192000 or len(pcm) % 2 or len(pcm) < rate * 0.4:
@@ -111,7 +134,7 @@ class RecordingStore:
             raise OSError("录音正在保存")
         try:
             old = self.load(key)
-            target = folder / ("latest.wav" if old.count else "first.wav")
+            target = folder / ("latest.wav" if old.first else "first.wav")
             day = datetime.now().date().isoformat().encode("ascii")
             raw = tempfile.NamedTemporaryFile(dir=folder, delete=False, suffix=".tmp")
             temp = Path(raw.name)
@@ -128,7 +151,15 @@ class RecordingStore:
                     os.fsync(raw.fileno())
                 result = Take(target, old.count + 1, day.decode(), len(pcm) / (2 * rate), peaks(pcm))
                 os.replace(temp, target)
-                return Recordings(old.first if old.count else result, result, old.first_deleted)
+                # A previous assessment never belongs to the replacement take.
+                _discard(target.with_suffix(".feedback.json"))
+                if old.first_deleted:
+                    # Only retire the old latest once the new first is durable.
+                    if old.latest:
+                        _discard(old.latest.path)
+                        _discard(old.latest.path.with_suffix(".feedback.json"))
+                    _discard(folder / "first.deleted")
+                return Recordings(old.first or result, result)
             finally:
                 temp.unlink(missing_ok=True)
         finally:
@@ -143,9 +174,11 @@ class RecordingStore:
             records = self.load(key)
             if not records.first or records.first != expected:
                 raise ValueError("录音已改变，请重新确认。")
-            # An empty marker keeps the ordinal even when this was the only file.
-            (directory / "first.deleted").touch()
+            # Persist the ordinal before deleting a shared take, even after several resets.
+            number = records.first.number
+            (directory / "first.deleted").write_text(str(number), encoding="ascii")
             records.first.path.unlink()
-            return Recordings(None, records.latest if records.count > 1 else None, True)
+            _discard(records.first.path.with_suffix(".feedback.json"))
+            return Recordings(None, None if records.shared else records.latest, number)
         finally:
             lock.unlock()

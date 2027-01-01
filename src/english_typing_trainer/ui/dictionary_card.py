@@ -15,6 +15,7 @@ from english_typing_trainer.services.sentence_segmentation import SentenceSegmen
 from english_typing_trainer.ui.dictionary_views import ParallelText, QuickResult, action, label, line
 from english_typing_trainer.ui.navigation_icons import navigation_icon
 from english_typing_trainer.models.sentence import ArticleSentence
+from english_typing_trainer.services.ai_services import text_provider
 from english_typing_trainer.services.translation_provider import (
     PROMPT_VERSION, DeepSeekTranslationProvider, TranslationProviderError,
 )
@@ -686,8 +687,9 @@ class DictionaryCard(QWidget):
             version = WORD_LOOKUP_VERSION if self._word else PROMPT_VERSION
             try:
                 options = {"system_prompt": WORD_LOOKUP_PROMPT} if self._word else {}
-                provider = DeepSeekTranslationProvider(self.context.credential_store.get() or "",
-                                                       model=settings.translation_model, timeout=8, **options)
+                task = "word" if self._word or self._phrase else "daily"
+                provider = text_provider(self.context, settings, "bulk" if self._active_mode else task,
+                                         DeepSeekTranslationProvider, timeout=8, **options)
                 service.recover_interrupted(part.sentence_hash)
                 decision = service.prepare(part, provider=provider.name, model=provider.model, retry=bool(cached),
                                            prompt_version=version)
@@ -696,7 +698,7 @@ class DictionaryCard(QWidget):
             except Exception as exc:
                 self._busy = False
                 self._show_word_fallback()
-                self.status.setText(str(exc) if isinstance(exc, (TranslationProviderError, ValueError)) else "无法读取凭据，请在设置中检查 DeepSeek Key。")
+                self.status.setText(str(exc) if isinstance(exc, (TranslationProviderError, ValueError)) else "无法读取凭据，请在设置中检查 AI 服务密钥。")
                 return
             task = TranslationWorker(service, provider, part)
             self._workers.add(task)

@@ -565,7 +565,7 @@ class VocabularyPage(QWidget):
         for source in sources:
             label = "重新获取释义" if len(sources) == 1 else self.fontMetrics().elidedText(source.text, Qt.ElideRight, 440)
             action = menu.addAction(label.replace("&", "&&"))
-            action.setToolTip("仅将该词和这句英文发给 DeepSeek，可能产生费用。")
+            action.setToolTip("仅将该词和这句英文发给所选服务，可能产生费用。")
             action.triggered.connect(lambda checked=False, cid=source.context_id: self.refresh_gloss_requested.emit(cid))
         menu.aboutToHide.connect(menu.deleteLater)
         menu.popup(self.table.viewport().mapToGlobal(pos))

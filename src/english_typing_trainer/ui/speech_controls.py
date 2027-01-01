@@ -57,6 +57,7 @@ class SpeedButtons(QFrame):
         self.setStyleSheet(f"""
             QFrame#SpeedButtons {{ background:{bg}; border:1px solid {edge}; border-radius:19px; }}
             QFrame#SpeedDivider {{ background:{edge}; border:0; }}
+            QToolTip {{ background:{bg}; color:{text}; border:1px solid {edge}; padding:4px 8px; font-size:15px; }}
             #SpeedButtons QPushButton {{ background:transparent; color:{text}; border:0;
                 min-width:60px; max-width:60px; min-height:30px; max-height:30px;
                 padding:0; margin:0; border-radius:5px; font-size:16px; }}

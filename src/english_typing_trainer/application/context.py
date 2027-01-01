@@ -52,6 +52,7 @@ class AppContext:
     special_practice_service: SpecialPracticeService
     translation_service: TranslationService
     credential_store: CredentialStore
+    openai_credential_store: CredentialStore
     tts_service: TTSService
     pronunciation_service: TTSPronunciationService
     tts_credential_store: CredentialStore
@@ -77,6 +78,8 @@ def build_app_context(
     credential_store: CredentialStore | None = None,
     tts_credential_store: CredentialStore | None = None,
     courses_root: Path | None = None,
+    *,
+    openai_credential_store: CredentialStore | None = None,
 ) -> AppContext:
     path_service = AppPathService(base_dir=data_dir)
     paths = path_service.ensure_directories()
@@ -131,6 +134,8 @@ def build_app_context(
         credential_store = MemoryCredentialStore() if os.environ.get("PYTEST_CURRENT_TEST") else create_credential_store("deepseek")
     if tts_credential_store is None:
         tts_credential_store = MemoryCredentialStore() if os.environ.get("PYTEST_CURRENT_TEST") else create_credential_store("tts")
+    if openai_credential_store is None:
+        openai_credential_store = MemoryCredentialStore() if os.environ.get("PYTEST_CURRENT_TEST") else create_credential_store("openai")
     special_practice_service = SpecialPracticeService(
         database,
         normalization=normalization_service,
@@ -151,6 +156,7 @@ def build_app_context(
         special_practice_service=special_practice_service,
         translation_service=translation_service,
         credential_store=credential_store,
+        openai_credential_store=openai_credential_store,
         tts_service=tts_service,
         pronunciation_service=pronunciation_service,
         tts_credential_store=tts_credential_store,

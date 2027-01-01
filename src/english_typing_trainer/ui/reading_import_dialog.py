@@ -54,7 +54,7 @@ class ReadingImportDialog(QDialog):
             self.title_input.setText(document.title)
             self.text_input.setPlainText(document.content)
             self.source_input.hide()
-            self.description.setText("可修改标题和正文，保留原文换行。已配置 DeepSeek 时，确认后将发送正文进行文章检测。")
+            self.description.setText("可修改标题和正文，保留原文换行。已配置校对服务时，确认后将发送正文进行文章检测。")
             self.next_button.setText("确认导入")
 
     def _edit(self) -> None:

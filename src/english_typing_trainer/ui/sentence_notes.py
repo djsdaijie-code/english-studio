@@ -8,6 +8,7 @@ import logging
 
 from PySide6.QtCore import QObject, QSaveFile, QIODevice, Slot
 
+from english_typing_trainer.services.ai_services import text_provider
 from english_typing_trainer.services.translation_provider import DeepSeekTranslationProvider, TranslationProviderError
 from english_typing_trainer.ui.translation_tasks import TranslationWorker
 
@@ -76,15 +77,14 @@ class SentenceNotes(QObject):
         if cached:
             self._display(key, cached)
             return
-        self._display(key, "正在请 DeepSeek 讲这一句，按 Enter 可直接继续。")
+        self._display(key, "正在生成本句讲解，按 Enter 可直接继续。")
         if key in self.pending:
             return
         try:
-            provider = DeepSeekTranslationProvider(
-                self.context.credential_store.get() or "", model=model, timeout=10.0, system_prompt=POINT_PROMPT,
-            )
+            provider = text_provider(self.context, self.context.settings_service.get_settings(),
+                                     "lesson", DeepSeekTranslationProvider, timeout=10, system_prompt=POINT_PROMPT)
         except Exception:
-            self._display(key, "请在设置中检查 DeepSeek 密钥。", retry=True)
+            self._display(key, "请在设置中检查课程讲解的服务密钥。", retry=True)
             return
         # request() forwards only this sentence. No translation prepare/complete,
         # no surrounding dialogue and no writes to the translation database.
@@ -115,10 +115,10 @@ class SentenceNotes(QObject):
                   "是否自然，允许合理改写和语序差异。不确定时直说。只返回 JSON 对象，translation 为不超过 120 字的反馈，"
                   "key_expressions 为空数组。")
         try:
-            provider = DeepSeekTranslationProvider(self.context.credential_store.get() or "",
-                model=self.view.note_model, timeout=10, system_prompt=prompt)
+            provider = text_provider(self.context, self.context.settings_service.get_settings(),
+                                     "writing", DeepSeekTranslationProvider, timeout=10, system_prompt=prompt)
         except Exception:
-            panel.notice("未配置可用的 DeepSeek 服务，请自行对照。")
+            panel.notice("未配置可用的 AI 服务，请自行对照。")
             return
         data = json.dumps({"题干": panel.translation, "原句": panel.reference, "学生表达": answer}, ensure_ascii=False)
         request = replace(panel.sentences[index], normalized_text=data)

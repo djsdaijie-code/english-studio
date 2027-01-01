@@ -38,8 +38,8 @@ from english_typing_trainer.models.practice import PracticeMaterial
 from english_typing_trainer.models.sentence import ArticleSentence
 from english_typing_trainer.services.credential_store import mask_api_key, mask_secret, credential_storage_label
 from english_typing_trainer.database.sentence_repositories import SentenceAttemptRepository
+from english_typing_trainer.services.ai_services import probe_openai, speech_provider, speech_request, text_provider
 from english_typing_trainer.services.translation_provider import DeepSeekTranslationProvider, TranslationProviderError
-from english_typing_trainer.models.tts import TTSRequest
 from english_typing_trainer.services.audio_playback import AudioPlaybackService
 from english_typing_trainer.services.practice_feedback import mistaken_sentences, record_result
 from english_typing_trainer.services.tts_provider import MiniMaxTTSProvider, TTSProviderError
@@ -214,6 +214,10 @@ class MainWindow(QMainWindow):
         self.settings_page.export_diagnostics_button.clicked.connect(self._export_diagnostics)
         self.settings_page.about_button.clicked.connect(self._show_about)
         self.settings_page.save_api_key_button.clicked.connect(self._save_api_key)
+        self.settings_page.save_openai_key_button.clicked.connect(self._save_openai_key)
+        self.settings_page.delete_openai_key_button.clicked.connect(
+            lambda: self._confirm_delete_key("OpenAI", lambda: self._save_openai_key(delete=True)))
+        self.settings_page.test_openai_button.clicked.connect(self._test_openai)
         self.settings_page.delete_api_key_button.clicked.connect(lambda: self._confirm_delete_key("DeepSeek", self._delete_api_key))
         self.settings_page.test_api_button.clicked.connect(self._test_api_connection)
         self.settings_page.save_tts_key_button.clicked.connect(self._save_tts_key)
@@ -537,7 +541,7 @@ class MainWindow(QMainWindow):
         action_row.addWidget(self.restart_button)
         action_row.addWidget(self.more_button)
         self.proofread_button = QPushButton("重新检测")
-        self.proofread_button.setToolTip("使用 DeepSeek 检查文章格式、拼写和单词错误")
+        self.proofread_button.setToolTip("使用所选服务检查文章格式、拼写和单词错误")
         self.proofread_button.clicked.connect(self._proofread_selected_article)
         action_row.addWidget(self.proofread_button)
         action_row.addStretch(1)
@@ -1114,7 +1118,7 @@ class MainWindow(QMainWindow):
             return
         status = self._start_context_gloss(ctx, ctx.source_sentence, origin="book")
         self.vocabulary_page.set_status_message({
-            "未配置": "请在设置中配置 DeepSeek 密钥。",
+            "未配置": "请在设置中配置单词查询密钥。",
             "查询中…": "正在按原句查询 " + ctx.source_word + "…",
         }.get(status, "这次无法查询，请检查原句或稍后重试。"))
 
@@ -1172,8 +1176,7 @@ class MainWindow(QMainWindow):
         if (ctx.vocabulary_entry_id, "ai") in self._enrichment_loading:
             return "右键重试"
         try:
-            provider = DeepSeekWordExplanationProvider(self.context.credential_store.get() or "",
-                                                       model=self.settings.translation_model)
+            provider = text_provider(self.context, self.settings, "word", DeepSeekWordExplanationProvider)
         except Exception:
             return "未配置"
         task = VocabularyTask(lambda: provider.explain(word=word, lemma=word, sentence=sentence, dictionary_summary=[]))
@@ -1261,6 +1264,10 @@ class MainWindow(QMainWindow):
             self.settings_page.set_tts_api_key_status(mask_secret(self.context.tts_credential_store.get()))
         except Exception:
             self.settings_page.set_tts_api_key_status("读取失败")
+        try:
+            self.settings_page.openai_status.setText(mask_secret(self.context.openai_credential_store.get()))
+        except Exception:
+            self.settings_page.openai_status.setText("读取失败")
         self._refresh_voice_cache()
         self.settings_dialog.present()
 
@@ -1516,13 +1523,10 @@ class MainWindow(QMainWindow):
         if article is None:
             return
         try:
-            provider = DeepSeekArticleProofreadingProvider(
-                self.context.credential_store.get() or "",
-                model=self.settings.translation_model,
-                timeout=30.0,
-            )
+            provider = text_provider(self.context, self.settings, "proofread",
+                                     DeepSeekArticleProofreadingProvider, timeout=30.0)
         except Exception as exc:
-            message = str(exc) if isinstance(exc, ArticleProofreadingError) else "无法读取 DeepSeek API Key。"
+            message = str(exc) if isinstance(exc, (ArticleProofreadingError, TranslationProviderError)) else "无法读取校对服务密钥。"
             if not automatic or not self._proofreading_missing_key_notified:
                 QMessageBox.information(self, "未执行文章检测", f"{message}\n文章已经正常保存，可在配置 Key 后点击“重新检测”。")
                 self._proofreading_missing_key_notified = True
@@ -1902,8 +1906,7 @@ class MainWindow(QMainWindow):
             self._request_speech_internal(text, speed, panel, ref,
                                           mark_listening=bool(item and "listening" in item.activity_types))
             return
-        request = TTSRequest(text=text, content_type="sentence", model=self.settings.tts_model,
-                             voice_id=self.settings.tts_voice_id, speed=speed)
+        request = speech_request(self.settings, text, speed)
         try:
             service = self.context.tts_service
             cached = service.get_cached_course(ref, request) if ref else service.get_cached(request)
@@ -1960,10 +1963,7 @@ class MainWindow(QMainWindow):
         *,
         mark_listening: bool = False,
     ) -> None:
-        request = TTSRequest(
-            text=text, content_type="sentence", model=self.settings.tts_model,
-            voice_id=self.settings.tts_voice_id, speed=speed,
-        )
+        request = speech_request(self.settings, text, speed)
         self._active_tts_worker = None
         self._active_speech_control = controls
         self._active_speech_text = text
@@ -2004,13 +2004,12 @@ class MainWindow(QMainWindow):
             self.audio_playback.toggle(cached.file_path)
             return
         try:
-            key = self.context.tts_credential_store.get()
-            provider = MiniMaxTTSProvider(key or "", timeout=15.0)
+            provider = speech_provider(self.context, request, MiniMaxTTSProvider)
         except Exception as exc:
             message = (
                 str(exc)
                 if isinstance(exc, TTSProviderError)
-                else "无法读取 MiniMax 凭据，请在设置中重新配置。"
+                else "无法读取朗读服务凭据，请在设置中重新配置。"
             )
             if controls:
                 controls.set_state("error", message)
@@ -2089,13 +2088,7 @@ class MainWindow(QMainWindow):
         speed: float,
         content_ref: LearningContentRef | None = None,
     ) -> None:
-        request = TTSRequest(
-            text=text,
-            content_type="sentence",
-            model=self.settings.tts_model,
-            voice_id=self.settings.tts_voice_id,
-            speed=speed,
-        )
+        request = speech_request(self.settings, text, speed)
         try:
             cached = (
                 self.context.tts_service.get_cached_course(content_ref, request)
@@ -2104,8 +2097,7 @@ class MainWindow(QMainWindow):
             )
             if cached:
                 return
-            key = self.context.tts_credential_store.get()
-            provider = MiniMaxTTSProvider(key or "", timeout=15.0)
+            provider = speech_provider(self.context, request, MiniMaxTTSProvider)
         except Exception as exc:
             self._logger.info(
                 "sentence speech prefetch skipped reason=%s", type(exc).__name__
@@ -2226,10 +2218,9 @@ class MainWindow(QMainWindow):
             self._sentence_attempts.attach_to_session(connection, self._sentence_attempt_ids, session.persisted_session_id)
 
     def _request_sentence_translation(self, sentence, retry: bool = False, *, prefetch: bool = False) -> None:
+        service, model = self.settings.route("daily")
         decision = self.context.translation_service.prepare(
-            sentence,
-            provider="deepseek",
-            model=self.settings.translation_model,
+            sentence, provider=service, model=model,
             prompt_version=self.settings.translation_prompt_version,
             retry=retry,
         )
@@ -2249,8 +2240,7 @@ class MainWindow(QMainWindow):
         if not prefetch:
             self._handle_learning_update(self.context.learning_time_tracker.suspend_for_network())
         try:
-            api_key = self.context.credential_store.get()
-            provider = DeepSeekTranslationProvider(api_key or "", model=self.settings.translation_model, timeout=10.0)
+            provider = text_provider(self.context, self.settings, "daily", DeepSeekTranslationProvider, timeout=10.0)
         except Exception as exc:
             error = exc if isinstance(exc, TranslationProviderError) else TranslationProviderError("credential", "无法读取 API Key。")
             self.context.translation_service.fail(sentence.sentence_hash, error)
@@ -2338,7 +2328,7 @@ class MainWindow(QMainWindow):
 
     def _save_settings(self) -> None:
         if self.settings_page.pending_key():
-            QMessageBox.information(self.settings_dialog, "密钥尚未保存", "请在「翻译与语音」单独保存密钥或清空输入框。")
+            QMessageBox.information(self.settings_dialog, "密钥尚未保存", "请在「AI 服务」单独保存密钥或清空输入框。")
             return
         try:
             self.settings = self.context.settings_service.save_settings(self.settings_page.build_settings())
@@ -2364,6 +2354,9 @@ class MainWindow(QMainWindow):
 
     def _change_key(self, service, store, field, display, mask, *, delete=False):
         key = field.text().strip()
+        if service == "OpenAI" and key and not delete and (not key.isascii() or not key.isprintable() or " " in key):
+            QMessageBox.information(self.settings_dialog, "密钥格式有误", "请粘贴完整的项目密钥，去掉空格和换行。")
+            return
         if not key and not delete:
             QMessageBox.information(self.settings_dialog, "未输入密钥", f"请输入 {service} API 密钥。")
             return
@@ -2379,6 +2372,22 @@ class MainWindow(QMainWindow):
         display(mask(None if delete else key))
         if not delete:
             QMessageBox.information(self.settings_dialog, "保存成功", f"{service} 密钥已保存到{credential_storage_label()}。")
+
+    def _save_openai_key(self, *, delete=False):
+        page = self.settings_page
+        self._change_key("OpenAI", self.context.openai_credential_store, page.openai_input,
+                         page.openai_status.setText, mask_secret, delete=delete)
+
+    def _test_openai(self):
+        settings = self.settings_page.build_settings()
+        if QMessageBox.question(
+            self.settings_dialog, "测试 OpenAI",
+            "将分别测试所选文字模型、Realtime 朗读和口语评测模型。仅发送测试文字和合成音频，"
+            "不使用麦克风。可能产生费用，赠送额度用完后可能扣除购买余额。继续吗？",
+            QMessageBox.Yes | QMessageBox.Cancel, QMessageBox.Cancel,
+        ) == QMessageBox.Yes:
+            self._run_settings_task(self.settings_page.test_openai_button,
+                                    lambda: probe_openai(self.context, settings), "OpenAI")
 
     def _save_api_key(self, *, delete=False):
         page = self.settings_page
@@ -2397,7 +2406,7 @@ class MainWindow(QMainWindow):
         self._save_tts_key(delete=True)
 
     def _test_api_connection(self):
-        model = self.settings_page.translation_model_combo.currentData()
+        model = self.settings_page.build_settings().translation_model
 
         def test():
             provider = DeepSeekTranslationProvider(self.context.credential_store.get() or "", model=model, timeout=10.0)
@@ -2406,12 +2415,12 @@ class MainWindow(QMainWindow):
         self._run_settings_task(self.settings_page.test_api_button, test, "DeepSeek")
 
     def _voice_request(self, text):
-        page = self.settings_page
-        return TTSRequest(text=text, model=page.tts_model_combo.currentData(),
-                          voice_id=page.tts_voice_combo.currentData(), speed=page.tts_speed_combo.currentData())
+        settings = self.settings_page.build_settings()
+        return speech_request(settings, text, settings.tts_speed)
 
     def _test_tts_connection(self):
-        request = self._voice_request("Hello.")
+        settings = self.settings_page.build_settings()
+        request = speech_request(replace(settings, tts_provider="minimax"), "Hello.", settings.tts_speed)
 
         def test():
             provider = MiniMaxTTSProvider(self.context.tts_credential_store.get() or "", timeout=10.0)
@@ -2427,7 +2436,7 @@ class MainWindow(QMainWindow):
             cached = service.get_cached(request)
             if cached:
                 return cached
-            provider = MiniMaxTTSProvider(self.context.tts_credential_store.get() or "", timeout=10.0)
+            provider = speech_provider(self.context, request, MiniMaxTTSProvider, timeout=10)
             return service.get_or_generate(provider, request)
 
         self._run_settings_task(self.settings_page.preview_voice_button, preview, "试听")
@@ -2447,6 +2456,8 @@ class MainWindow(QMainWindow):
                 return
             if not success:
                 QMessageBox.warning(self.settings_dialog, "请求失败", f"{name}失败，请检查已保存的密钥、模型和网络。")
+            elif name == "OpenAI":
+                QMessageBox.information(self.settings_dialog, "OpenAI 测试结果", result)
             elif name == "试听":
                 if self._preview_audio is None:
                     self._preview_audio = AudioPlaybackService(self.settings_dialog)
@@ -2506,10 +2517,7 @@ class MainWindow(QMainWindow):
             QMessageBox.information(self, "整篇翻译", "没有需要发送的新句子，已有译文或正在翻译的句子会自动复用。")
             return
         try:
-            api_key = self.context.credential_store.get()
-            if not api_key:
-                raise TranslationProviderError("missing_key", "请先在设置中保存 DeepSeek API Key。")
-            provider = DeepSeekTranslationProvider(api_key, model=self.settings.translation_model, timeout=10.0)
+            provider = text_provider(self.context, self.settings, "bulk", DeepSeekTranslationProvider, timeout=10.0)
         except Exception as exc:
             QMessageBox.warning(self, "无法开始翻译", str(exc))
             return
@@ -2575,7 +2583,15 @@ class MainWindow(QMainWindow):
             return
         retryable = getattr(error, "category", None) in {"rate_limit", "server", "timeout", "network"}
         retry_count = self._bulk_retry_counts.get(sentence.sentence_hash, 0)
-        if retryable and retry_count < 2:
+        if self._bulk_provider.name == "openai" and getattr(error, "category", None) in {
+            "quota", "invalid_key", "permission", "rate_limit", "model", "request"
+        }:
+            self._bulk_running = False
+            self._bulk_queue.clear()
+            self._bulk_progress.setLabelText(f"已停止整篇翻译，完成 {self._bulk_success} 句。{error}")
+            self._bulk_progress.setCancelButtonText("关闭")
+            return
+        if self._bulk_provider.name != "openai" and retryable and retry_count < 2:
             self._bulk_retry_counts[sentence.sentence_hash] = retry_count + 1
             self._bulk_queue.appendleft(sentence)
             delay_ms = 1000 * (2 ** retry_count)
@@ -3403,7 +3419,7 @@ class MainWindow(QMainWindow):
             payload,context=self.context.vocabulary_learning_service.build_explanation_request(context_id)
             if context.is_manual or (context.ai_status in {"ready","failed"} and not force):
                 self._update_word_enrichment_status(context.vocabulary_entry_id,context_id); return
-            provider=DeepSeekWordExplanationProvider(self.context.credential_store.get() or "",model=self.settings.translation_model)
+            provider = text_provider(self.context, self.settings, "word", DeepSeekWordExplanationProvider)
         except Exception as exc:
             entry_id=context.vocabulary_entry_id if "context" in locals() else 0
             if entry_id:self._enrichment_errors[(entry_id,"ai")]=str(exc); self._update_word_enrichment_status(entry_id,context_id)
@@ -3487,7 +3503,7 @@ class MainWindow(QMainWindow):
         dict_error=self._enrichment_errors.get((entry_id,"dictionary")); ai_error=self._enrichment_errors.get((entry_id,"ai"))
         if dict_error or ai_error:
             detail="；".join(filter(None,("词典获取失败" if dict_error else "","中文讲解获取失败" if ai_error else "")))
-            if ai_error and "Key" in ai_error:self.word_learning_page.set_enrichment_status("未配置 DeepSeek Key",True)
+            if ai_error and "Key" in ai_error:self.word_learning_page.set_enrichment_status("未配置单词查询密钥",True)
             else:self.word_learning_page.set_enrichment_status(f"{detail}，可重试",True)
             return
         labels=[]
@@ -3547,7 +3563,7 @@ class MainWindow(QMainWindow):
         if context and (target := context.practice_word) and target != entry.display_word:
             entry = replace(entry, display_word=target)
         audio_url=""
-        if (self.settings.vocabulary_audio_preference != "minimax"
+        if (self.settings.vocabulary_audio_preference == "dictionary"
                 and entry.normalized_word == entry.display_word.casefold()
                 and isinstance(entry.dictionary_payload, list) and entry.dictionary_payload):
             try:audio_url=parse_dictionary_payload(entry.normalized_word,entry.dictionary_payload).audio_url

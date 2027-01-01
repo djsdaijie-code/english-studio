@@ -11,7 +11,8 @@ from PySide6.QtWidgets import (
 
 from english_typing_trainer import __version__
 from english_typing_trainer.branding import APP_NAME
-from english_typing_trainer.models.settings import AppSettings
+from english_typing_trainer.models.settings import (AppSettings, OPENAI_TEXT_MODELS, OPENAI_VOICES,
+                                                  REALTIME_MODELS, TEXT_TASKS, recommended_model)
 from english_typing_trainer.services.credential_store import credential_storage_label
 from english_typing_trainer.ui.controls import ChoiceBox, DecimalField, IntegerField, SettingSwitch
 
@@ -113,7 +114,7 @@ class SettingsPage(QWidget):
     """One unsaved draft shared by the five categories. Credentials stay separate."""
     cancel_requested = Signal()
     close_requested = Signal()
-    categories = ("通用", "打字练习", "单词复习", "翻译与语音", "数据管理")
+    categories = ("通用", "打字练习", "单词复习", "AI 服务", "数据管理")
 
     def __init__(self, data_dir: str, parent=None):
         super().__init__(parent)
@@ -203,9 +204,7 @@ class SettingsPage(QWidget):
             "review_auto_gloss": self.review_gloss_checkbox,
             "vocabulary_audio_preference": self.audio_preference,
             "translation_auto_on_demand": self.translation_auto_checkbox,
-            "translation_model": self.translation_model_combo,
-            "tts_model": self.tts_model_combo,
-            "tts_voice_id": self.tts_voice_combo, "tts_speed": self.tts_speed_combo,
+            "tts_speed": self.tts_speed_combo,
         }
         for field in self.fields.values():
             if isinstance(field, ChoiceBox):
@@ -278,19 +277,20 @@ class SettingsPage(QWidget):
         section.group("释义与发音")
         self.vocabulary_auto_checkbox = SettingSwitch("")
         self.review_gloss_checkbox = SettingSwitch("")
-        self.audio_preference = _choice([("词典优先", "dictionary"), ("仅用 MiniMax", "minimax")])
+        # The legacy "minimax" value means bypass dictionary audio. The reader is chosen separately.
+        self.audio_preference = _choice([("词典优先", "dictionary"), ("仅用所选语音", "minimax")])
         section.row("收藏后自动获取讲解", self.vocabulary_auto_checkbox, "查词典，缺少中文时按原句补义")
-        section.row("复习时补充释义", self.review_gloss_checkbox, "优先使用本地释义，缺少时再请求 DeepSeek")
-        section.row("发音优先级", self.audio_preference, "词典优先时，缺少音频会使用 MiniMax")
+        section.row("复习时补充释义", self.review_gloss_checkbox, "优先使用本地释义，缺少时再请求所选服务")
+        section.row("发音优先级", self.audio_preference, "词典优先时，缺少音频会使用所选朗读服务")
         section.body.addSpacing(10)
-        section.note("在线补义会将单词及所在英文原句发给 DeepSeek。补义和在线语音可能产生费用。")
+        section.note("在线补义会将单词及所在英文原句发给所选服务。补义和在线语音可能产生费用。")
 
     def _keys(self, section, service):
         state = _label("尚未读取", "PreferencesHint")
         manage = _button("管理密钥")
         manage.setCheckable(True)
         test = _button("测试连接")
-        section.row("API 密钥", test, state, extra=manage)
+        section.row(service + " 密钥", test, state, extra=manage)
         panel = QFrame()
         panel.setObjectName("PreferencesKey")
         box = QHBoxLayout(panel)
@@ -309,38 +309,195 @@ class SettingsPage(QWidget):
         panel.hide()
         manage.toggled.connect(panel.setVisible)
         manage.toggled.connect(lambda visible: key.setFocus() if visible else None)
-        self.key_menus.append(manage)
+        self._key_controls[service] = manage
         return state, key, save, delete, test
 
+
     def _services(self, section):
-        self.key_menus = []
-        section.group("DeepSeek 翻译")
-        self.translation_model_combo = _choice([("DeepSeek V4 Flash", "deepseek-v4-flash"),
-                                               ("DeepSeek V4 Pro", "deepseek-v4-pro")], 210)
+        self._key_controls = {}
+        self.all_openai = _button("全部使用 OpenAI")
+        self.all_openai.setProperty("variant", "primary")
+        self.restore_ai = _button("恢复原有配置")
+        self.all_openai.clicked.connect(self._use_openai)
+        self.restore_ai.clicked.connect(self._restore_services)
+        section.row("服务方案", self.all_openai, extra=self.restore_ai)
+        section.note("一份 OpenAI 密钥可用于所有项目。切换后点保存生效，不会自动改用其他付费服务。")
+        section.group("文字服务")
+        self.text_controls = {}
+        for task, title in TEXT_TASKS.items():
+            provider = _choice([("DeepSeek", "deepseek"), ("OpenAI", "openai")], 122)
+            model = _choice([], 184)
+            provider.setAccessibleName(title + "服务商")
+            self.text_controls[task] = (provider, model)
+            provider.currentIndexChanged.connect(lambda _, key=task: self._text_changed(key))
+            model.currentIndexChanged.connect(self._mark_dirty)
+            section.row(title, model, extra=provider)
+        self.translation_model_combo = self.text_controls["daily"][1]
         self.translation_auto_checkbox = SettingSwitch("")
-        section.row("翻译模型", self.translation_model_combo)
         section.row("按需自动翻译当前句", self.translation_auto_checkbox)
-        (self.api_key_status, self.api_key_input, self.save_api_key_button, self.delete_api_key_button,
-         self.test_api_button) = self._keys(section, "DeepSeek")
-        section.group("MiniMax 语音")
-        self.tts_model_combo = _choice([("Speech-2.8-HD", "speech-2.8-hd"),
-                                       ("Speech-2.8-Turbo", "speech-2.8-turbo")], 210)
-        self.tts_voice_combo = _choice([("英语 · 表现力旁白", "English_expressive_narrator"),
-                                       ("英语 · 磁性男声", "English_magnetic_voiced_man"),
-                                       ("英语 · 明亮女声", "English_radiant_girl")], 210)
-        self.tts_speed_combo = _choice([(f"{v}×", v) for v in (.8, 1.0, 1.2)], 210)
+
+        section.group("语音朗读")
+        self.reader = _choice([("MiniMax", "minimax"), ("OpenAI", "openai")], 122)
+        self.tts_model_combo = _choice([], 184)
+        self.tts_voice_combo = _choice([], 184)
+        self.tts_speed_combo = _choice([(f"{v}×", v) for v in (.8, 1.0, 1.2)], 184)
         self.preview_voice_button = _button("试听")
-        section.row("语音模型", self.tts_model_combo)
-        section.row("音色", self.tts_voice_combo, extra=self.preview_voice_button)
+        section.row("服务商与模型", self.tts_model_combo, extra=self.reader)
+        section.row("音色", self.tts_voice_combo, "AI 合成语音，试听可能产生费用", extra=self.preview_voice_button)
         section.row("默认语速", self.tts_speed_combo)
-        (self.tts_api_key_status, self.tts_api_key_input, self.save_tts_key_button,
-         self.delete_tts_key_button, self.test_tts_button) = self._keys(section, "MiniMax")
+        self.reader.currentIndexChanged.connect(self._reader_changed)
+        self.tts_model_combo.currentIndexChanged.connect(self._mark_dirty)
+        self.tts_voice_combo.currentIndexChanged.connect(self._mark_dirty)
         self.tts_cache_label = _label("", "PreferencesHint")
         self.clear_tts_cache_button = _button("清理缓存")
         section.row("语音缓存", self.clear_tts_cache_button, self.tts_cache_label)
-        section.body.addSpacing(8)
-        section.note(f"密钥单独存入{credential_storage_label()}，保存或删除立即生效。测试和试听使用已保存的密钥。")
-        section.note("翻译、测试和语音合成可能产生费用。MiniMax 按字符计费，重播缓存音频不重复收费。")
+
+        section.group("口语评测")
+        self.assessor = _choice([("关闭", "off"), ("OpenAI · GPT-6.3 Astra", "openai")], 228)
+        self.auto_assess = SettingSwitch("")
+        section.row("跟读评测", self.assessor, "可单独评测首次或最近录音")
+        section.row("录音后自动评测", self.auto_assess, "每次录音保存后将本次录音和目标句发给 OpenAI，可能产生费用。")
+        self.assessor.currentIndexChanged.connect(self._assessor_changed)
+        self.auto_assess.toggled.connect(self._confirm_auto)
+
+        section.group("服务密钥")
+        section.note(f"密钥单独存入{credential_storage_label()}，保存或删除立即生效。测试使用已保存的密钥，可能产生费用。")
+        (self.openai_status, self.openai_input, self.save_openai_key_button,
+         self.delete_openai_key_button, self.test_openai_button) = self._keys(section, "OpenAI")
+        (self.api_key_status, self.api_key_input, self.save_api_key_button, self.delete_api_key_button,
+         self.test_api_button) = self._keys(section, "DeepSeek")
+        (self.tts_api_key_status, self.tts_api_key_input, self.save_tts_key_button,
+         self.delete_tts_key_button, self.test_tts_button) = self._keys(section, "MiniMax")
+        self.key_menus = [self._key_controls[name] for name in ("DeepSeek", "MiniMax", "OpenAI")]
+        section.note("OpenAI 测试分别验证文字、朗读和评测。赠送额度用完后可能扣除购买余额。")
+
+    @staticmethod
+    def _select(combo, value, choices=None):
+        if choices is not None:
+            combo.clear()
+            for label, code in choices:
+                combo.addItem(label, code)
+        if combo.findData(value) == -1:
+            combo.addItem(str(value), value)
+        combo.setCurrentIndex(combo.findData(value))
+
+    def _text_changed(self, task):
+        if self._loading:
+            return
+        supplier, model = self.text_controls[task]
+        name = supplier.currentData()
+        default = recommended_model(task) if name == "openai" else self._ai_base.translation_model
+        self._load_text(task, name, self._models[task].get(name, default))
+
+    def _load_text(self, task, name, value):
+        provider, model = self.text_controls[task]
+        models = OPENAI_TEXT_MODELS if name == "openai" else (
+            ("V4 Flash", "deepseek-v4-flash"), ("V4 Pro", "deepseek-v4-pro"))
+        if model.currentData() and task in self._active:
+            self._models[task][self._active[task]] = model.currentData()
+        self._active[task] = name
+        self._select(provider, name)
+        self._select(model, value, models)
+
+    def _reader_changed(self):
+        if not self._loading:
+            self._load_reader(self.reader.currentData())
+
+    def _load_reader(self, name):
+        if "reader" in self._active:
+            self._voices[self._active["reader"]] = (self.tts_model_combo.currentData(), self.tts_voice_combo.currentData())
+        self._active["reader"] = name
+        self._select(self.reader, name)
+        model, voice = self._voices[name]
+        if name == "openai":
+            models = [(v.replace("gpt-realtime-", "Realtime "), v) for v in REALTIME_MODELS]
+            voices = [(v.title(), v) for v in OPENAI_VOICES]
+        else:
+            models = [("Speech-2.8-HD", "speech-2.8-hd"), ("Speech-2.8-Turbo", "speech-2.8-turbo")]
+            voices = [("英语 · 表现力旁白", "English_expressive_narrator"),
+                      ("英语 · 磁性男声", "English_magnetic_voiced_man"), ("英语 · 明亮女声", "English_radiant_girl")]
+        self._select(self.tts_model_combo, model, models)
+        self._select(self.tts_voice_combo, voice, voices)
+
+    def _assessor_changed(self):
+        enabled = self.assessor.currentData() == "openai"
+        self.auto_assess.setEnabled(enabled)
+        if not enabled:
+            self.auto_assess.setChecked(False)
+        self._mark_dirty()
+
+    def _confirm_auto(self, enabled):
+        if enabled and not self._loading:
+            if QMessageBox.question(self, "开启录音后自动评测",
+                    "每次跟读成功保存后，将自动发送这段录音和目标句给 OpenAI 评测。可能产生费用。"
+                    "已有录音不会批量发送。确认开启吗？", QMessageBox.Yes | QMessageBox.Cancel,
+                    QMessageBox.Cancel) != QMessageBox.Yes:
+                self.auto_assess.setChecked(False)
+        self._mark_dirty()
+
+    def _load_ai(self, settings):
+        self._ai_base = settings
+        self._active = {}
+        self._models = {k: {} for k in TEXT_TASKS}
+        self._voices = {"minimax": (settings.tts_model, settings.tts_voice_id),
+                        "openai": (settings.openai_tts_model, settings.openai_voice)}
+        for task in TEXT_TASKS:
+            self._load_text(task, *settings.route(task))
+        self._load_reader(settings.tts_provider)
+        self._select(self.assessor, settings.speaking_provider)
+        self.auto_assess.setChecked(settings.auto_assess and settings.speaking_provider == "openai")
+        self._assessor_changed()
+        self.restore_ai.setEnabled(bool(settings.previous_ai))
+
+    def _ai_values(self):
+        routes = {k: [a.currentData(), b.currentData()] for k, (a, b) in self.text_controls.items()}
+        values = dict(self._voices)
+        reader = self.reader.currentData()
+        values[reader] = (self.tts_model_combo.currentData(), self.tts_voice_combo.currentData())
+        base = self._ai_base
+        provider, model = routes["daily"]
+        if all(list(base.route(task)) == route for task, route in routes.items()):
+            routes = base.text_routes
+        return dict(text_routes=routes, previous_ai=base.previous_ai, translation_provider=provider,
+                    translation_model=model if provider == "deepseek" else base.translation_model,
+                    openai_model=model if provider == "openai" else base.openai_model,
+                    tts_provider=reader, tts_model=values["minimax"][0], tts_voice_id=values["minimax"][1],
+                    openai_tts_model=values["openai"][0], openai_voice=values["openai"][1],
+                    speaking_provider=self.assessor.currentData(), auto_assess=self.auto_assess.isChecked())
+
+    def _use_openai(self):
+        current = self._ai_values()
+        previous = current.pop("previous_ai")
+        if not previous:
+            previous = dict(current, vocabulary_audio_preference=self.audio_preference.currentData(),
+                            tts_speed=self.tts_speed_combo.currentData())
+        current.update(translation_provider="openai", tts_provider="openai",
+                       text_routes={k: ["openai", recommended_model(k)] for k in TEXT_TASKS},
+                       speaking_provider="openai", previous_ai=previous)
+        self._switch_ai(current, "minimax", self.tts_speed_combo.currentData())
+
+    def _restore_services(self):
+        previous = self._ai_base.previous_ai
+        allowed = self._ai_values().keys() - {"previous_ai"}
+        updates = {k: previous[k] for k in allowed if k in previous}
+        updates["previous_ai"] = {}
+        self._switch_ai(updates, previous.get("vocabulary_audio_preference", "dictionary"), previous.get("tts_speed", 1.0))
+
+    def _switch_ai(self, updates, preference, speed):
+        # Restoring an older profile must not silently resume audio sharing after the user opted out.
+        reconfirm = updates.get("auto_assess") and not self.auto_assess.isChecked()
+        if reconfirm:
+            updates["auto_assess"] = False
+        self._loading = True
+        try:
+            self._load_ai(replace(self._baseline, **updates))
+            self._select(self.audio_preference, preference)
+            self._select(self.tts_speed_combo, speed)
+        finally:
+            self._loading = False
+        if reconfirm:
+            self.auto_assess.setChecked(True)
+        self._mark_dirty()
 
     def _data(self, section, data_dir):
         section.group("本机数据")
@@ -381,11 +538,12 @@ class SettingsPage(QWidget):
             key: field.currentData() if isinstance(field, ChoiceBox)
             else field.isChecked() if isinstance(field, SettingSwitch) else field.value()
             for key, field in self.fields.items()
-        }
+        } | self._ai_values()
 
     def load_settings(self, settings: AppSettings) -> None:
         self._loading = True
         self._baseline = replace(settings)
+        self._load_ai(settings)
         for key, field in self.fields.items():
             value = getattr(settings, key)
             if isinstance(field, ChoiceBox):
@@ -407,10 +565,10 @@ class SettingsPage(QWidget):
         return replace(self._baseline, **edits)
 
     def pending_key(self):
-        return bool(self.api_key_input.text() or self.tts_api_key_input.text())
+        return bool(self.api_key_input.text() or self.tts_api_key_input.text() or self.openai_input.text())
 
     def reset_keys(self):
-        for field in (self.api_key_input, self.tts_api_key_input):
+        for field in (self.api_key_input, self.tts_api_key_input, self.openai_input):
             field.clear()
         for menu in self.key_menus:
             menu.setChecked(False)

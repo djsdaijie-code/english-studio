@@ -15,6 +15,7 @@ from english_typing_trainer.ui.controls import ChoiceBox
 from english_typing_trainer.services.lesson_notes import (
     CATEGORIES, NoteStore, PROMPT, local_note, enrich, summarize,
 )
+from english_typing_trainer.services.ai_services import text_provider
 from english_typing_trainer.services.translation_provider import DeepSeekTranslationProvider
 from english_typing_trainer.ui.review_widgets import ReviewIcon, smooth_font
 from english_typing_trainer.ui.notebook_pdf import export_book
@@ -107,7 +108,7 @@ class NotePanel(QFrame):
         self.auto.triggered.connect(self.confirm_auto)
         self.options.setMenu(menu)
         self.generate = QPushButton("AI 补充")
-        self.generate.setToolTip("仅将本句英文提交给 DeepSeek，结果随笔记保存在本机。")
+        self.generate.setToolTip("仅将本句英文提交给所选服务，结果随笔记保存在本机。")
         self.generate.clicked.connect(self.request)
         self.collapse = QPushButton("收起")
         self.collapse.clicked.connect(self.toggle)
@@ -280,7 +281,7 @@ class NotePanel(QFrame):
     def confirm_auto(self, checked):
         if checked:
             reply = QMessageBox.question(self, "本课自动生成",
-                "本次练习中，每句打完后将英文原句发给 DeepSeek 补充笔记，可能产生费用。已缓存的句子会跳过。开启吗？",
+                "本次练习中，每句打完后将英文原句发给所选服务补充笔记，可能产生费用。已缓存的句子会跳过。开启吗？",
                 QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
             self.auto.setChecked(reply == QMessageBox.Yes)
             if self.auto.isChecked():
@@ -290,11 +291,11 @@ class NotePanel(QFrame):
         if not self.current or self.current.ai or self.token in self.pending:
             return
         try:
-            provider = DeepSeekTranslationProvider(self.context.credential_store.get() or "",
-                model=self.context.settings_service.get_settings().translation_model, timeout=16, system_prompt=PROMPT)
+            provider = text_provider(self.context, self.context.settings_service.get_settings(),
+                                     "notes", DeepSeekTranslationProvider, timeout=16, system_prompt=PROMPT)
         except Exception:
             self.auto.setChecked(False)
-            self.status("请先在设置中配置 DeepSeek。现有笔记仍可查看。")
+            self.status("请先在设置中配置笔记服务。现有笔记仍可查看。")
             return
         worker = TranslationWorker(self.context.translation_service, provider, self.sentence_ref)
         self.jobs[worker.signals] = (worker, self.token, self.topic, self.current)

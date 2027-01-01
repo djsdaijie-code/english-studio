@@ -239,6 +239,7 @@ class SentencePracticeView(QWidget):
         self.listening.practice_again.connect(self._listen_again)
         self.listening.position = self._dictation_position
         self.listen_scroll.setWidget(self.listening)
+        self.listening.feedback.result_ready.connect(self._reveal_score, Qt.QueuedConnection)
         self.listen_scroll.hide()
         layout.addWidget(self.listen_scroll, 3)
         layout.addWidget(vertical, 2)
@@ -313,7 +314,7 @@ class SentencePracticeView(QWidget):
         self.note_button.setProperty("variant", "ghost")
         self.note_button.setCheckable(True)
         self.note_button.setFocusPolicy(Qt.NoFocus)
-        self.note_button.setToolTip("仅发送当前英文句给 DeepSeek，已有讲解直接从本机读取")
+        self.note_button.setToolTip("仅发送当前英文句给所选服务，已有讲解直接从本机读取")
         self.note_button.clicked.connect(self._toggle_note)
         self.note_button.hide()
         header.addWidget(self.note_button)
@@ -439,7 +440,7 @@ class SentencePracticeView(QWidget):
         self.title_label.setText(material.article_title)
         self.title_label.setToolTip(material.article_title)
         self._show_translation = settings.show_translation_after_sentence
-        self.note_model = settings.translation_model
+        self.note_model = settings.route("lesson")[1]
         self._auto_translate = settings.translation_auto_on_demand
         self._expressions = ()
         self.speech_controls.set_speed(self.preferred_speed or settings.tts_speed)
@@ -545,6 +546,13 @@ class SentencePracticeView(QWidget):
 
     def _listen_only(self):
         return self.writing.active or self.listening.mode == "speak" or self.listening.extra_dictation
+
+    def _reveal_score(self):
+        feedback = self.listening.feedback
+        if feedback.card.isVisible() and not self.listening.recording:
+            # A short viewport may not fit the full feedback. Keep the score in view.
+            target = feedback if feedback.height() <= self.listen_scroll.viewport().height() else feedback.score
+            self.listen_scroll.ensureWidgetVisible(target, 0, 8)
 
     def _dictation_position(self):
         if self.listening.extra_dictation:
@@ -824,14 +832,11 @@ class SentencePracticeView(QWidget):
         if key not in (Qt.Key_Space, Qt.Key_R, Qt.Key_Enter, Qt.Key_Return):
             return False
         if not event.isAutoRepeat():
-            if panel.recording:
-                if key == Qt.Key_Space:
-                    panel.toggle_record()
+            if key == Qt.Key_R or (key == Qt.Key_Space and panel.recording):
+                panel.toggle_record()
             elif key == Qt.Key_Space:
                 panel.play_comparison()
-            elif key == Qt.Key_R:
-                panel.toggle_record()
-            else:
+            elif not panel.recording:
                 self._listen_next()
         return True
 
@@ -1293,7 +1298,7 @@ class SentencePracticeView(QWidget):
         self._font_size = max(18, min(26, settings.font_size + 4))
         self._lesson_theme(settings.theme)
         self._show_translation = settings.show_translation_after_sentence
-        self.note_model = settings.translation_model
+        self.note_model = settings.route("lesson")[1]
         self._auto_translate = settings.translation_auto_on_demand
         self.refresh_colors()
 

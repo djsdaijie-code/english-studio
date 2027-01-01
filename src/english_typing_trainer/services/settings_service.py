@@ -1,10 +1,20 @@
 from __future__ import annotations
 
-from dataclasses import asdict
+import json
 
 from english_typing_trainer.database.manager import DatabaseManager
 from english_typing_trainer.database.repositories import SettingsRepository
-from english_typing_trainer.models.settings import AppSettings, DEFAULT_DAILY_GOAL_MINUTES
+from english_typing_trainer.models.settings import (
+    AppSettings, DEFAULT_DAILY_GOAL_MINUTES, DEFAULT_OPENAI_MODEL, OPENAI_VOICES, REALTIME_MODELS,
+)
+
+
+def _mapping(value):
+    try:
+        items = json.loads(value)
+        return items if isinstance(items, dict) else {}
+    except (TypeError, ValueError):
+        return {}
 
 
 class SettingsService:
@@ -45,6 +55,13 @@ class SettingsService:
             translation_auto_on_demand=self._to_bool(raw_values.get("translation_auto_on_demand"), True),
             translation_provider=raw_values.get("translation_provider", "deepseek"),
             translation_model=raw_values.get("translation_model", "deepseek-v4-flash"),
+            openai_model=raw_values.get("openai_model", DEFAULT_OPENAI_MODEL),
+            text_routes=_mapping(raw_values.get("text_routes")),
+            previous_ai=_mapping(raw_values.get("previous_ai")),
+            openai_tts_model=raw_values.get("openai_tts_model", REALTIME_MODELS[0]),
+            openai_voice=raw_values.get("openai_voice", OPENAI_VOICES[0]),
+            speaking_provider=raw_values.get("speaking_provider", "off"),
+            auto_assess=self._to_bool(raw_values.get("auto_assess"), False),
             translation_prompt_version=raw_values.get("translation_prompt_version", "sentence-v1"),
             tts_provider=raw_values.get("tts_provider", "minimax"),
             tts_model=raw_values.get("tts_model", "speech-2.8-hd"),
@@ -79,6 +96,13 @@ class SettingsService:
             "translation_auto_on_demand": "1" if settings.translation_auto_on_demand else "0",
             "translation_provider": settings.translation_provider,
             "translation_model": settings.translation_model,
+            "openai_model": settings.openai_model,
+            "text_routes": json.dumps(settings.text_routes),
+            "previous_ai": json.dumps(settings.previous_ai),
+            "openai_tts_model": settings.openai_tts_model,
+            "openai_voice": settings.openai_voice,
+            "speaking_provider": settings.speaking_provider,
+            "auto_assess": "1" if settings.auto_assess else "0",
             "translation_prompt_version": settings.translation_prompt_version,
             "tts_provider": settings.tts_provider,
             "tts_model": settings.tts_model,

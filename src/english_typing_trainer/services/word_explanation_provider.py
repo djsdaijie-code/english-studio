@@ -21,7 +21,7 @@ class WordExplanationResult:
     example_zh: str
 
 
-class DeepSeekWordExplanationProvider(DeepSeekTranslationProvider):
+class WordExplanationMixin:
     def explain(self, *, word: str, lemma: str, sentence: str, dictionary_summary: list[dict[str, object]], cancel_event: Event | None = None) -> WordExplanationResult:
         if cancel_event and cancel_event.is_set(): raise TranslationProviderError("cancelled", "请求已取消。")
         system = ("Explain one English word in its sentence for a beginner Chinese learner. Return strict JSON only with keys "
@@ -34,6 +34,8 @@ class DeepSeekWordExplanationProvider(DeepSeekTranslationProvider):
         content = self._chat_json(system, user, cancel_event=cancel_event)
         return parse_word_explanation(content)
 
+
+class DeepSeekWordExplanationProvider(WordExplanationMixin, DeepSeekTranslationProvider):
     def _chat_json(self, system: str, user: str, *, cancel_event=None) -> str:
         import socket
         import urllib.error

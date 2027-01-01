@@ -143,6 +143,12 @@ class MacOSCredentialStore:
 
 def create_credential_store(service: str, *, platform: str | None = None) -> CredentialStore:
     platform = platform or sys.platform
+    if service == "openai":
+        if platform == "darwin":
+            return MacOSCredentialStore("English Studio/OpenAI API", "OpenAI API")
+        if platform == "win32":
+            return WindowsCredentialStore("English Studio/OpenAI API", "OpenAI API")
+        raise OSError("当前系统没有受支持的安全凭据存储。")
     if service not in {"deepseek", "tts"}:
         raise ValueError("未知凭据服务。")
     target, user, legacy = (

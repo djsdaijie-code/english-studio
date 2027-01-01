@@ -169,8 +169,6 @@ class Track(QFrame):
             self.action.activated.connect(panel.speed_changed)
         elif kind == "first":
             self.action = button("已锁定", panel.delete_first, "locked")
-            self.action.setIcon(icon("lock", "#df8011"))
-            self.action.setToolTip("首次录音受保护。点击可确认删除。")
         else:
             self.action = button("我来读", panel.toggle_record, "outline", "mic")
         if kind != "standard":
@@ -202,7 +200,7 @@ class Track(QFrame):
         self.wave.update()
         self.time.setText(clock(seconds) if seconds else "--:--")
 
-    def set_take(self, take, shared=False):
+    def set_take(self, take, *, shared=False, pending=False):
         if take:
             self.display(take.seconds, take.samples)
         else:
@@ -210,12 +208,17 @@ class Track(QFrame):
         self.play.setEnabled(bool(take))
         self.details.setText(f"{take.date} · 第 {take.number} 次" if take else "尚未录音")
         if shared:
-            self.details.setToolTip("目前只有一次录音，首次与最近共用同一份。")
+            self.details.setToolTip("首次与最近共用同一份录音。再录一次即可对比。")
         else:
             self.details.setToolTip("")
         if self.kind == "first":
             self.action.setEnabled(bool(take))
-            self.action.setText("已锁定" if take else "首次保留")
+            self.action.setIcon(icon("lock", "#df8011") if take else QIcon())
+            self.action.setToolTip("首次录音受保护。点击可确认删除。" if take else "")
+            self.action.setText("已锁定" if take else "待录音" if pending else "首次保留")
+            if pending:
+                self.details.setText("下次录音将自动锁定")
         else:
             self.action.setText("重新录音" if take else "我来读")
+            self.action.setToolTip("按 R 开始录音，再按 R 停止并保存")
             self.action.setIcon(icon("again" if take else "mic"))

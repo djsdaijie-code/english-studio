@@ -24,7 +24,7 @@ class ArticleProofreadingDialog(QDialog):
         parent=None,
     ) -> None:
         super().__init__(parent)
-        self.setWindowTitle("DeepSeek 文章检测")
+        self.setWindowTitle("文章检测")
         self.setMinimumSize(920, 640)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(24, 24, 24, 24)
@@ -42,7 +42,7 @@ class ArticleProofreadingDialog(QDialog):
         issue_text = "\n".join(
             f"{index}. [{self._type_name(item.issue_type)}] {item.original or '（格式）'} → {item.suggestion or '（删除）'}\n   {item.reason}"
             for index, item in enumerate(result.issues, start=1)
-        ) or "DeepSeek 建议调整文章格式，但未返回逐项说明。"
+        ) or "AI 建议调整文章格式，但未返回逐项说明。"
         issues = QTextEdit()
         issues.setObjectName("ProofreadingIssues")
         issues.setReadOnly(True)

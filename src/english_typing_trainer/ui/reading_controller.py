@@ -5,6 +5,7 @@ from threading import Event
 from PySide6.QtCore import QObject, QTimer, Signal
 
 from english_typing_trainer.services.reading_service import ReadingService
+from english_typing_trainer.services.ai_services import text_provider
 from english_typing_trainer.services.translation_provider import DeepSeekTranslationProvider, TranslationProviderError
 from english_typing_trainer.ui.translation_tasks import TranslationWorker
 
@@ -32,9 +33,7 @@ class ReadingController(QObject):
 
     def _provider(self):
         settings = self.settings_provider()
-        return DeepSeekTranslationProvider(
-            self.context.credential_store.get() or "", model=settings.translation_model, timeout=10.0
-        )
+        return text_provider(self.context, settings, "daily", DeepSeekTranslationProvider, timeout=10.0)
 
     def open_article(self, article_id: int, *, restart: bool = False) -> None:
         material = self.service.load(article_id, restart=restart)
@@ -65,7 +64,7 @@ class ReadingController(QObject):
         try:
             provider = self.provider_factory()
         except Exception as exc:
-            message = str(exc) if isinstance(exc, TranslationProviderError) else "无法读取 DeepSeek 配置，请在设置中检查。"
+            message = str(exc) if isinstance(exc, TranslationProviderError) else "无法读取翻译配置，请在设置中检查。"
             self.page.show_status(message)
             return
         settings = self.settings_provider()

@@ -183,7 +183,7 @@ class ArticleProofreadingService:
     @staticmethod
     def _validate_chunk(original: str, corrected: str) -> None:
         if not corrected or (len(original) >= 80 and not 0.6 <= len(corrected) / len(original) <= 1.4):
-            raise ArticleProofreadingError("unsafe_result", "DeepSeek 建议文本长度异常，已停止应用以保护原文。")
+            raise ArticleProofreadingError("unsafe_result", "校对后的文本长度异常，已停止应用以保护原文。")
 
 
 def parse_proofreading_content(content: str) -> ArticleProofreadingResult:

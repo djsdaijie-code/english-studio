@@ -197,7 +197,7 @@ class WordReview(QWidget):
         if status == "查询中…":
             return "正在按本句查询，可直接进入下一句"
         if status == "未配置":
-            return "请在设置中配置 DeepSeek 密钥后右键重试"
+            return "请在设置中配置单词查询密钥后右键重试"
         if status == "右键重试":
             return "这次没查到，右键可重新获取释义"
         if status == "手动释义":
@@ -402,7 +402,7 @@ class WordReview(QWidget):
             if word:
                 menu = QMenu(self)
                 action = menu.addAction("重新获取释义")
-                action.setToolTip("仅将单词和本句发送给 DeepSeek，可能产生费用")
+                action.setToolTip("仅将单词和本句发送给所选服务，可能产生费用")
                 menu.setToolTipsVisible(True)
                 status = self.gloss_status.get(lemma(word.text))
                 if status in ("查询中…", "手动释义"):

@@ -7,7 +7,8 @@ from pathlib import Path
 import pytest
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QEvent, QTimer, Qt
+from PySide6.QtGui import QKeyEvent
 from PySide6.QtMultimedia import QMediaPlayer
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QMessageBox
@@ -57,7 +58,69 @@ def test_first_is_locked_latest_is_atomic_and_sentence_keys_are_isolated(tmp_pat
     without_first = store.delete_first("one", third.first)
     assert without_first.count == 3 and without_first.first is None
     fourth = store.save("one", clip(4), 8000)
-    assert fourth.first is None and fourth.count == 4
+    assert fourth.shared and fourth.first.number == fourth.count == 4
+    assert not fourth.first_deleted and not third.latest.path.exists()
+    assert RecordingStore(tmp_path).load("one") == fourth
+    assert comparison("full", fourth) == ()
+    fifth = store.save("one", clip(5), 8000)
+    assert fifth.first == fourth.first and fifth.latest.number == 5
+    assert comparison("growth", fifth) == ("first", "latest")
+    assert comparison("full", fifth) == ("standard", "first", "latest")
+
+
+@pytest.mark.parametrize("has_latest", [False, True])
+def test_reset_handles_legacy_deletion_failure_and_repeated_deletes(tmp_path, has_latest, monkeypatch):
+    store = RecordingStore(tmp_path)
+    initial = store.save("one", clip(), 8000)
+    if has_latest:
+        store.save("one", clip(2), 8000)
+    store.delete_first("one", initial.first)
+    marker = store.folder("one") / "first.deleted"
+    marker.write_bytes(b"")  # 2.16.3 left this marker empty.
+    waiting = RecordingStore(tmp_path).load("one")
+    assert waiting.first_deleted and waiting.count == (2 if has_latest else 1)
+    assert bool(waiting.latest) == has_latest
+    if has_latest:
+        previous = waiting.latest.path.read_bytes()
+
+    with monkeypatch.context() as patch:
+        def fail(*_):
+            raise OSError("no space")
+        patch.setattr(os, "replace", fail)
+        with pytest.raises(OSError, match="no space"):
+            store.save("one", clip(3), 8000)
+    assert store.load("one") == waiting
+    if has_latest:
+        assert waiting.latest.path.read_bytes() == previous
+
+    for number in range(waiting.count + 1, waiting.count + 4):
+        reset = RecordingStore(tmp_path).save("one", clip(number), 8000)
+        assert reset.shared and reset.count == reset.first.number == number
+        assert not marker.exists() and store.load("one") == reset
+        with wave.open(str(reset.first.path)) as audio:
+            assert audio.readframes(4000) == clip(number)
+        cleared = store.delete_first("one", reset.first)
+        assert not cleared.first and not cleared.latest and cleared.count == number
+        assert RecordingStore(tmp_path).load("one") == cleared
+
+
+def test_previous_latest_cannot_reappear_after_reset(tmp_path, monkeypatch):
+    store = RecordingStore(tmp_path)
+    store.save("one", clip(), 8000)
+    second = store.save("one", clip(2), 8000)
+    store.delete_first("one", second.first)
+    # Simulate a Windows player still holding the previous latest file.
+    unlink = Path.unlink
+    def busy(path, *args, **kwargs):
+        if path == second.latest.path:
+            raise PermissionError("in use")
+        return unlink(path, *args, **kwargs)
+    monkeypatch.setattr(Path, "unlink", busy)
+    third = store.save("one", clip(3), 8000)
+    assert second.latest.path.exists() and RecordingStore(tmp_path).load("one") == third
+    store.delete_first("one", third.first)
+    assert store.load("one").count == 3 and store.load("one").latest is None
+    assert store.save("one", clip(4), 8000).first.number == 4
 
 
 @pytest.fixture
@@ -83,6 +146,38 @@ def lesson(tmp_path, monkeypatch):
         window.close()
         app.processEvents()
         ctx.database.close()
+
+
+def test_assessment_scrolls_into_view_without_touching_input_or_mic(lesson):
+    from dataclasses import replace
+    from english_typing_trainer.ui.speaking_feedback import _fingerprint
+
+    window, view, panel, mic = lesson
+    fb = panel.feedback
+    settings = fb.context.settings_service
+    settings.save_settings(replace(settings.get_settings(), speaking_provider="openai"))
+    window.resize(1280, 740)
+    QTest.keyClicks(view.input_edit, "Start ")
+    view.listen_button.click()
+    QTest.qWait(50)
+    panel.records = panel.store.save(panel.key, clip(), 8000)
+    take = panel.records.latest
+    fb.refresh()
+    result = dict(score=100, pronunciation="清楚", fluency="流畅", tip="连读 try again，注意重音。")
+    fb._finish((take, panel.original, _fingerprint(take, panel.original), result, ""))
+    QTest.qWait(50)
+    viewport = view.listen_scroll.viewport()
+    position = fb.score.mapTo(viewport, fb.score.rect().topLeft())
+    assert fb.score.isVisible() and position.y() >= 0
+    assert position.y() + fb.score.height() <= viewport.height()
+    assert fb.score.font().pixelSize() > fb.caption.font().pixelSize() * 3
+    assert not mic and view.input_edit.toPlainText() == "Start "
+    for theme in ("dark", "light"):
+        panel.theme(theme)
+        QTest.qWait(20)
+        assert fb.score.text() == "100" and fb.card.isVisible()
+        assert not view.listen_scroll.horizontalScrollBar().maximum()
+        assert all(note.height() >= note.heightForWidth(note.width()) for note in fb.notes.values())
 
 
 def test_switch_keeps_typed_text_timing_and_draft_keys(lesson, monkeypatch):
@@ -158,6 +253,95 @@ def test_switch_keeps_typed_text_timing_and_draft_keys(lesson, monkeypatch):
     assert v.input_edit.toPlainText() == "r " and mic.count("start") == 2
 
 
+def test_r_toggles_recording_once_per_press(lesson):
+    _, view, panel, mic = lesson
+    QTest.keyClicks(view.input_edit, "Star")
+    assert not mic
+    view.listen_button.click()
+    QTest.keyClick(panel, Qt.Key_R)
+    assert panel.recording and "按 R 或空格" in panel.notice.text()
+
+    def held_r():
+        repeat = QKeyEvent(QEvent.KeyPress, Qt.Key_R, Qt.NoModifier, "r", True, 2)
+        QApplication.sendEvent(panel, repeat)
+
+    held_r()
+    QTest.keyClick(panel, Qt.Key_Return)
+    assert panel.recording and panel.records.count == 0
+    QTest.keyClick(panel, Qt.Key_R)
+    held_r()
+    assert not panel.recording and mic == ["start"]
+    assert panel.store.load(panel.key).count == 1
+    first = panel.records.first
+    QTest.keyClick(panel, Qt.Key_R)
+    QTest.keyClick(panel, Qt.Key_R)
+    assert not panel.recording and panel.records.count == 2 and panel.records.first == first
+    QTest.keyClick(panel, Qt.Key_R)
+    QTest.keyClick(panel, Qt.Key_Escape)
+    assert not panel.recording and panel.store.load(panel.key).count == 2
+    assert view.input_edit.toPlainText() == "Star" and not view.learning.attempts
+
+
+@pytest.mark.parametrize(("theme", "color"), [("light", "#ffffff"), ("dark", "#202d29")])
+def test_recording_dialog_is_opaque_and_defaults_to_cancel(lesson, theme, color, monkeypatch):
+    from dataclasses import replace
+    _, view, panel, _ = lesson
+    settings = panel.feedback.context.settings_service
+    settings.save_settings(replace(settings.get_settings(), speaking_provider="openai"))
+    view.listen_button.click()
+    panel.theme(theme)
+    panel.records = panel.store.save(panel.key, clip(), 8000)
+    panel.refresh_records()
+    submissions = []
+    monkeypatch.setattr(panel.feedback, "_start", lambda: submissions.append(True))
+    seen = []
+
+    def inspect():
+        box = QApplication.activeModalWidget()
+        try:
+            surface = box.grab().toImage().pixelColor(2, 2)
+            foreground = box.palette().windowText().color()
+            seen.append((surface.name(), surface.alpha(), foreground.lightness() > surface.lightness(),
+                         box.button(QMessageBox.Yes).text(), box.defaultButton().text()))
+        finally:
+            QTest.keyClick(box, Qt.Key_Return)
+
+    QTimer.singleShot(0, inspect)
+    panel.feedback.submit.click()
+    QTimer.singleShot(0, inspect)
+    panel.tracks["first"].action.click()
+    assert seen == [(color, 255, theme == "dark", text, "取消") for text in ("开始评测", "确认删除")]
+    assert not submissions and panel.store.load(panel.key).first is not None
+
+
+def test_next_saved_take_becomes_first_after_reset(lesson, monkeypatch):
+    _, view, panel, _ = lesson
+    view.listen_button.click()
+    for n in (1, 2):
+        panel.records = panel.store.save(panel.key, clip(n), 8000)
+    panel.refresh_records()
+    first = panel.tracks["first"]
+    latest = panel.tracks["latest"]
+    old = panel.records.latest
+    QTimer.singleShot(0, lambda: QApplication.activeModalWidget().button(QMessageBox.Yes).click())
+    first.action.click()
+    assert "下次录音" in first.details.text() and not first.play.isEnabled()
+    assert panel.records.latest == old and panel.records.count == 2
+    QTest.keyClick(panel, Qt.Key_R)
+    QTest.keyClick(panel, Qt.Key_Escape)
+    assert panel.records.first_deleted and panel.store.load(panel.key).latest == old
+    for n in (3, 4):
+        monkeypatch.setattr(panel.mic, "finish", lambda: (clip(n), 8000))
+        QTest.keyClick(panel, Qt.Key_R)
+        QTest.keyClick(panel, Qt.Key_R)
+        assert panel.records == panel.store.load(panel.key)
+        assert panel.records.count == n and panel.records.first.number == 3
+        assert first.play.isEnabled() and first.action.text() == "已锁定"
+        assert f"第 {n} 次" in latest.details.text()
+        assert ("共用" in latest.details.toolTip()) == (n == 3)
+    assert comparison("growth", panel.records) == ("first", "latest")
+
+
 def test_record_failure_cancel_delete_and_return(lesson, monkeypatch):
     window, v, p, mic = lesson
     v.listen_button.click()
@@ -173,10 +357,10 @@ def test_record_failure_cancel_delete_and_return(lesson, monkeypatch):
     monkeypatch.setattr(p.mic, "finish", lambda: (b"", 8000))
     p.toggle_record()
     assert not p.recording and p.records == old and "太短" in p.notice.text()
-    monkeypatch.setattr(QMessageBox, "question", lambda *_: QMessageBox.No)
+    QTimer.singleShot(0, lambda: QTest.keyClick(QApplication.activeModalWidget(), Qt.Key_Escape))
     p.tracks["first"].action.click()
     assert p.store.load(p.key) == old
-    monkeypatch.setattr(QMessageBox, "question", lambda *_: QMessageBox.Yes)
+    QTimer.singleShot(0, lambda: QApplication.activeModalWidget().button(QMessageBox.Yes).click())
     p.tracks["first"].action.click()
     deleted = p.store.load(p.key)
     assert deleted.count == 1 and not deleted.latest and not old.first.path.exists()
@@ -190,6 +374,39 @@ def test_record_failure_cancel_delete_and_return(lesson, monkeypatch):
     monkeypatch.setattr(p.mic, "start", unavailable)
     QTest.keyClick(p, Qt.Key_R)
     assert not p.recording and "麦克风" in p.notice.text()
+
+
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_replay_and_recording_tooltips_have_readable_background(lesson, theme):
+    from PySide6.QtGui import QHelpEvent
+    _, view, panel, mic = lesson
+    view.listen_button.click()
+    view._lesson_theme(theme)
+    QApplication.processEvents()
+
+    def check_tip(button):
+        center = button.rect().center()
+        QApplication.sendEvent(button, QHelpEvent(QEvent.ToolTip, center, button.mapToGlobal(center)))
+        tip = next(w for w in QApplication.topLevelWidgets() if w.windowType() == Qt.ToolTip and w.isVisible())
+        try:
+            assert tip.text() == button.toolTip() and tip.text()
+            surface = tip.grab().toImage().pixelColor(4, 4)
+            ink = tip.palette().toolTipText().color()
+            assert surface.alpha() == 255
+            assert (ink.lightness() > surface.lightness()) == (theme == "dark")
+            assert abs(surface.lightness() - ink.lightness()) > 120
+        finally:
+            tip.hide()
+            QApplication.processEvents()
+
+    rates = panel.tracks["standard"].action
+    original = rates.speed
+    for i in range(3):
+        check_tip(rates.group.button(i))
+    check_tip(panel.tracks["latest"].action)
+    assert rates.speed == original and not mic
+    view.return_typing.click()
+    check_tip(view.speech_controls.speed_buttons.group.button(0))
 
 
 def test_rate_replays_from_start_follows_sentences_and_leaves_recording_alone(lesson, monkeypatch):

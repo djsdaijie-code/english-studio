@@ -175,7 +175,7 @@ class TTSService:
             try:
                 return provider.synthesize(request, cancel_event=cancel_event)
             except TTSProviderError as exc:
-                if exc.category not in retryable or attempt == 2:
+                if request.provider == "openai" or exc.category not in retryable or attempt == 2:
                     raise
                 delay = 0.2 * (2 ** attempt)
                 if cancel_event and cancel_event.wait(delay):

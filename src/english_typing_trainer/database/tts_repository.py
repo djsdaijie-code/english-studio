@@ -18,14 +18,14 @@ class TTSAudioCacheRepository:
         connection.execute(
             """
             INSERT INTO tts_audio_cache(cache_key, provider, model, voice_id, speed, volume, pitch,
-                text_hash, text_preview, file_path, audio_format, duration_ms, size_bytes, created_at, status)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'completed')
-            ON CONFLICT(cache_key) DO UPDATE SET file_path=excluded.file_path, duration_ms=excluded.duration_ms,
+                text_hash, text_preview, file_path, audio_format, duration_ms, size_bytes, created_at, source_type, status)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'completed')
+            ON CONFLICT(cache_key) DO UPDATE SET source_type=excluded.source_type, file_path=excluded.file_path, duration_ms=excluded.duration_ms,
                 size_bytes=excluded.size_bytes, status='completed', error_message=''
             """,
             (cache_key, request.provider, request.model, request.voice_id, request.speed, request.volume,
              request.pitch, text_hash, request.text.strip()[:80], file_path, request.audio_format,
-             duration_ms, size_bytes, _now()),
+             duration_ms, size_bytes, _now(), request.provider),
         )
 
     def complete_course(
@@ -44,9 +44,9 @@ class TTSAudioCacheRepository:
             INSERT INTO tts_audio_cache(
                 cache_key, provider, model, voice_id, speed, volume, pitch,
                 text_hash, text_preview, file_path, audio_format, duration_ms,
-                size_bytes, created_at, status
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, ?, ?, ?, 'completed')
-            ON CONFLICT(cache_key) DO UPDATE SET
+                size_bytes, created_at, source_type, status
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, ?, ?, ?, ?, 'completed')
+            ON CONFLICT(cache_key) DO UPDATE SET source_type=excluded.source_type,
                 file_path=excluded.file_path,
                 duration_ms=excluded.duration_ms,
                 size_bytes=excluded.size_bytes,
@@ -68,6 +68,7 @@ class TTSAudioCacheRepository:
                 duration_ms,
                 size_bytes,
                 _now(),
+                request.provider,
             ),
         )
 

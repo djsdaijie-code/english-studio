@@ -197,7 +197,7 @@ class WritingPanel(QFrame):
         self.answer = button("查看原句", self.reveal, "outline", "eye")
         self.note = button("本句讲解  F2", self.toggle_note, "outline", "book")
         self.ai = button("AI 对照", self.ask_ai, "outline")
-        self.ai.setToolTip("仅发送中文题干、课程原句和你的表达给 DeepSeek。可能产生费用，结果仅供参考。")
+        self.ai.setToolTip("仅发送中文题干、课程原句和你的表达给所选服务。可能产生费用，结果仅供参考。")
         self.queue = button("加入再练", self.toggle_queue, "outline", "bookmark")
         self.rewrite = button("再写一次", self.retry, "outline", "again")
         self.submit_button = button("提交对照   Enter", self.confirm, "primary")

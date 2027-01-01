@@ -20,6 +20,7 @@ from english_typing_trainer.ui.shadow_tracks import (
     COLORS, NAMES, Track, button, clock, group, icon, strip,
 )
 from english_typing_trainer.ui.theme import resolve_theme
+from .speaking_feedback import SpeakingFeedback
 
 
 class ListeningPanel(QFrame):
@@ -59,6 +60,7 @@ class ListeningPanel(QFrame):
         self.theme("light")
 
     def bind(self, context, playback):
+        self.feedback.context = context
         self.store = RecordingStore(context.paths.data_dir)
         self.favorites = SavedSentenceService(context.database)
         self.playback = playback
@@ -95,6 +97,7 @@ class ListeningPanel(QFrame):
         self.chinese.setWordWrap(True)
         self.chinese.setObjectName("chinese")
         self.trans_row = strip(self.chinese, button("", self.copy, symbol="copy"), None)
+        self.trans_row.layout().setStretch(0, 1)
         self.trans_row.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Maximum)
         self.trans_row.layout().itemAt(1).widget().setToolTip("复制译文")
         layout.addWidget(self.trans_row)
@@ -124,6 +127,8 @@ class ListeningPanel(QFrame):
         self.compare_row = strip(self.compare, group(*self.choices.values()), self.sequence, gap=16)
         self.compare_row.layout().setStretch(2, 1)
         layout.addWidget(self.compare_row)
+        self.feedback = SpeakingFeedback(self)
+        layout.addWidget(self.feedback)
         self.notice = QLabel()
         self.notice.setWordWrap(True)
         self.notice.setTextFormat(Qt.PlainText)
@@ -156,6 +161,19 @@ class ListeningPanel(QFrame):
         #Listening QTextBrowser#model {{font-size:42px;font-weight:650;padding:0;}}
         #Listening QLineEdit {{font-size:23px;border:1px solid {accent};border-radius:13px;padding:12px;}}
         #Listening QFrame#track {{border-bottom:1px solid {edge};}}
+        #Listening QWidget#speakingFeedback {{border-top:1px solid {edge};padding-top:6px;}}
+        #Listening QFrame#scoreCard {{background:{"#1d392f" if dark else "#f0fbf5"};border:1px solid {"#426956" if dark else "#b9e6cd"};border-radius:17px;}}
+        #Listening QFrame#scoreDivider {{background:{"#456f5e" if dark else "#b2e0c7"};}}
+        #Listening QLabel#scoreCaption {{font-size:22px;font-weight:500;}}
+        #Listening QLabel#scoreValue {{font-family:"Segoe UI";font-size:176px;font-weight:900;max-height:164px;color:{accent};}}
+        #Listening QLabel#scoreValue[compact="true"] {{font-size:96px;max-height:102px;}}
+        #Listening QLabel#scoreScale {{font-size:27px;font-weight:600;color:{muted};padding-bottom:10px;}}
+        #Listening QLabel#scoreComparison {{font-size:18px;color:{muted};}}
+        #Listening QLabel#scoreDelta, #Listening QLabel#scoreDrop {{font-size:18px;font-weight:650;
+            color:{accent};background:{"#28583e" if dark else "#d0f1da"};border-radius:13px;padding:2px 12px;}}
+        #Listening QLabel#scoreDrop {{background:{"#573a26" if dark else "#ffebd8"};color:{"#ffd09c" if dark else "#92410c"};}}
+        #Listening QLabel#scoreLabel {{color:{accent};font-size:25px;font-weight:700;}}
+        #Listening QLabel#scoreNote {{color:{fg};font-size:23px;}}
         #Listening QWidget#footer {{border-top:1px solid {edge};}}
         #Listening QWidget#pills {{border:1px solid {edge};border-radius:17px;}}
         #Listening QPushButton {{color:{fg}; padding:0 9px;min-height:34px; border-radius:16px;font-size:17px;}}
@@ -168,6 +186,19 @@ class ListeningPanel(QFrame):
         #Listening QPushButton#primary:hover {{background:#108539;}}
         #Listening QPushButton#locked {{color:{"#ffb95e" if dark else "#ae5900"};}}
         #Listening QPushButton#outline {{border:1px solid {edge};border-radius:16px;}}
+        /* Child controls are transparent, but a dialog needs its own opaque surface. */
+        #Listening QToolTip {{background:{bg};color:{fg};border:1px solid {edge};padding:4px 8px;font-size:15px;}}
+        #Listening QMessageBox {{background:{bg};color:{fg};}}
+        #Listening QMessageBox QLabel {{color:{fg};font-size:16px;padding:3px 0 8px;}}
+        #Listening QMessageBox QLabel#qt_msgbox_label {{min-width:366px;font-size:20px;font-weight:600;}}
+        #Listening QMessageBox QPushButton {{background:{bg};color:{fg};border:1px solid {edge};
+            border-radius:9px;min-width:72px;min-height:36px;padding:0 14px;font-size:16px;}}
+        #Listening QMessageBox QPushButton:focus {{border:1px solid {accent};}}
+        #Listening QMessageBox QPushButton:hover {{background:{tint};}}
+        #Listening QMessageBox QPushButton#recordConfirm {{background:#086e26;color:white;border:none;}}
+        #Listening QMessageBox QPushButton#recordConfirm:hover, #Listening QMessageBox QPushButton#recordConfirm:focus {{background:#108539;}}
+        #Listening QMessageBox QPushButton#recordDelete {{background:#b6362c;color:white;border:none;}}
+        #Listening QMessageBox QPushButton#recordDelete:hover, #Listening QMessageBox QPushButton#recordDelete:focus {{background:#93261f;}}
         #Listening #footer QPushButton {{min-height:44px;padding:0 21px;border-radius:12px;}}
         """)
         self.tracks["standard"].action.theme(name)
@@ -178,6 +209,7 @@ class ListeningPanel(QFrame):
     def open_sentence(self, index, key, sentence, translation, phrases, speed):
         self.interrupt()
         self.decoder.clear()
+        self.feedback.kind = "latest"
         self.key, self.index = key, index
         self.original, self.translation = sentence, translation
         self.extra_input.clear()
@@ -199,6 +231,7 @@ class ListeningPanel(QFrame):
                 fmt.setUnderlineColor(QColor("#18af4a"))
                 cursor.mergeCharFormat(fmt)
         self.chinese.setText(translation)
+        self.chinese.setMaximumWidth(self.chinese.fontMetrics().horizontalAdvance(translation) + 6)
         self.records = Recordings()
         try:
             if self.store and key:
@@ -220,6 +253,7 @@ class ListeningPanel(QFrame):
 
     def show_mode(self, mode):
         self.mode = mode
+        self.feedback.refresh()
         speaking = mode == "speak"
         self.speak.setChecked(speaking)
         self.dictate.setChecked(not speaking)
@@ -243,6 +277,7 @@ class ListeningPanel(QFrame):
     def leave(self):
         self.interrupt()
         self.decoder.clear()
+        self.feedback.hide()
         self.mode = ""
         self.extra_dictation = False
         self.index = -1
@@ -278,12 +313,10 @@ class ListeningPanel(QFrame):
                 self.message("收藏失败，请稍后再试。")
 
     def refresh_records(self):
+        self.feedback.refresh()
         self.count.setText(f'累计跟读 <b style="font-size:23px;color:{self.accent}">{self.records.count}</b> 次')
-        self.tracks["first"].set_take(self.records.first)
-        self.tracks["latest"].set_take(self.records.latest, self.records.count == 1)
-        if self.records.first_deleted or (self.records.latest and not self.records.first):
-            self.tracks["first"].details.setText("首次录音已删除")
-            self.tracks["first"].action.setText("已删除")
+        self.tracks["first"].set_take(self.records.first, pending=self.records.first_deleted)
+        self.tracks["latest"].set_take(self.records.latest, shared=self.records.shared)
         self.draw_order()
 
     def choose(self, mode):
@@ -348,7 +381,7 @@ class ListeningPanel(QFrame):
             if not self.records.latest:
                 self.message("先点「我来读」保存一次录音，就能和标准原音对比。")
             elif not self.records.first:
-                self.message("首次录音已删除，可以选择「原音对比」。")
+                self.message("下次保存的录音将成为首次录音。现在可以选择「原音对比」。")
             else:
                 self.message("首次和最近是同一条录音。再录一次即可对比，也可以选择「原音对比」。")
             return
@@ -420,6 +453,7 @@ class ListeningPanel(QFrame):
         self.stop()
 
     def _record_controls(self, running):
+        self.feedback.setEnabled(not running)
         self.recording = running
         self.recording_changed.emit(running)
         for item in (self.switch, self.tracks["first"], self.tracks["standard"], self.compare_row,
@@ -430,6 +464,7 @@ class ListeningPanel(QFrame):
             action = self.tracks["latest"].action
             action.setIcon(icon("stop", "#c43931", True))
             action.setText("停止录音")
+            action.setToolTip("按 R 或空格停止并保存，按 Esc 取消")
             self.tracks["latest"].details.setText("录音中")
             self.tracks["latest"].display()
         else:
@@ -452,7 +487,11 @@ class ListeningPanel(QFrame):
                 self.record_error(str(exc) if isinstance(exc, ValueError) else "保存失败，请检查麦克风和磁盘空间。原录音已保留。")
                 return
             self._record_controls(False)
-            self.message("本次录音已保存在本机。")
+            if self.records.shared and self.records.count > 1:
+                self.message("本次录音已保存并锁定为新的首次录音。")
+            else:
+                self.message("本次录音已保存在本机。")
+            self.feedback.after_save()
             return
         self.stop()
         try:
@@ -462,7 +501,7 @@ class ListeningPanel(QFrame):
             self.message(str(exc))
             return
         self._record_controls(True)
-        self.message("正在录音　请在两分钟内按空格保存　·　Esc 取消")
+        self.message("正在录音　·　两分钟内按 R 或空格停止并保存　·　Esc 取消")
 
     def record_error(self, message):
         self._record_controls(False)
@@ -474,18 +513,41 @@ class ListeningPanel(QFrame):
             self._record_controls(False)
             self.message("已取消，原录音已保留。")
 
+    def confirm_recording(self, title, question, details, action, *, destructive=False):
+        box = QMessageBox(self)
+        box.setOption(QMessageBox.Option.DontUseNativeDialog)
+        box.setWindowTitle(title)
+        box.setTextFormat(Qt.PlainText)
+        box.setText(question)
+        box.setInformativeText(details)
+        box.setStandardButtons(QMessageBox.Yes | QMessageBox.Cancel)
+        confirm = box.button(QMessageBox.Yes)
+        confirm.setText(action)
+        confirm.setObjectName("recordDelete" if destructive else "recordConfirm")
+        confirm.style().unpolish(confirm)
+        confirm.style().polish(confirm)
+        box.button(QMessageBox.Cancel).setText("取消")
+        box.setDefaultButton(QMessageBox.Cancel)
+        box.setEscapeButton(QMessageBox.Cancel)
+        try:
+            return box.exec() == QMessageBox.Yes
+        finally:
+            box.deleteLater()
+
     def delete_first(self):
         first = self.records.first
         if not first or self.recording:
             return
         self.stop()
-        info = ("当前只有一条，最近录音也会清空，累计次数保留。" if first == self.records.latest else "最近录音和累计次数将保留。")
-        if QMessageBox.question(self, "删除首次录音", f"确定永久删除本句首次录音吗？{info}",
-                                QMessageBox.Yes | QMessageBox.No, QMessageBox.No) != QMessageBox.Yes:
+        info = ("最近录音与首次共用，删除后仅保留累计次数。" if self.records.shared
+                else "保留最近录音和累计次数。")
+        info += "\n下次保存的录音将自动锁定为新的首次录音。"
+        if not self.confirm_recording("删除首次录音", "永久删除本句的首次录音？", info,
+                                      "确认删除", destructive=True):
             return
         try:
             self.records = self.store.delete_first(self.key, first)
             self.refresh_records()
-            self.message("首次录音已删除。")
+            self.message("首次录音已删除。下次保存的录音将自动锁定为首次录音。")
         except (ValueError, OSError, EOFError, wave.Error):
             self.message("删除失败，请稍后重试。")
