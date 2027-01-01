@@ -42,6 +42,7 @@ class ReviewQueueItem:
     card: VocabularyReviewCard
     entry: VocabularyEntry
     context: VocabularyContext | None
+    sense_review: bool = False
 
     @property
     def target_word(self) -> str:

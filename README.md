@@ -32,7 +32,7 @@
 - PySide6 6.11.1
 - SQLite（标准库 `sqlite3`），schema version 13
 - pytest 9.1.1；PyInstaller 6.21.0
-- 当前源码为 `2.14.1`，Windows x64 正式版为 [2.12.0](https://github.com/djsdaijie-code/english-studio/releases/tag/v2.12.0)。Windows 构建使用 `scripts/package.ps1`，Apple Silicon Mac `2.3.0` 测试版见 [Mac 构建与安装](docs/macos-build.md)
+- 当前源码为 `2.15.0`，Windows x64 正式版为 [2.12.0](https://github.com/djsdaijie-code/english-studio/releases/tag/v2.12.0)。Windows 构建使用 `scripts/package.ps1`，Apple Silicon Mac `2.3.0` 测试版见 [Mac 构建与安装](docs/macos-build.md)
 
 ## 功能
 
@@ -40,13 +40,19 @@
 
 生词本和复习页保留收藏时的原句。常见普通词在句首大写时，跟打和拼写使用日常写法，保留词形。例如「Report any differences」练习的是「report · v. 报告、列出」，「a report」中的「report」是名词。可在生词本切换来源句查看不同用法。判断依据不足时保留已有信息。新旧收藏均在本机按需处理，无需重新收藏。
 
+### 一个单词，多个意思
+
+打开「复习中心 → 生词本」，点击词条右侧的词义数量按钮，查看每个意思的例句和复习状态。多个来源可以切换。标记已掌握或恢复复习仅同步各本中的相同词义。
+
+同一个单词共用五阶段拼写进度。已学单词的新意思可直接结合原句选义，每个意思独立排期。今日复习每天最多为同一词头安排一次。归类只使用本地释义和语境，不能确定同义时保留原有记录。
+
 ### 系统课程中的看中写英
 
 从课时目录点「看中写英」，直接看中文作答，按 Enter 对照。点带虚线的词看局部提示，也可以取句型、听原句或查看答案。对照后可用 F2 查看讲解、空格听原句。无法确认的译法先自行对照，按需点「AI 对照」获取参考意见。
 
 点「掌握记录」查看每句的作答、提示和独立完成天数。按「全部句子」「尚未熟练」「加入再练」切换练习范围。独立完成累计 3 个不同的本地日期即为熟练掌握。同一天只保留最高完成档次，看过原句后当天重写或跨午夜 15 分钟内重写均计为借助答案。这里的作答不计入跟打速度、课时遍数或单词复习。
 
-### 系统课程中的听说练习（源码 2.14.1）
+### 系统课程中的听说练习（源码 2.15.0）
 
 打开「系统课程」中的逐句练习，点击朗读按钮旁的「听说练习」。跟打中切换会保留已输入的字符。按 Tab 可以切换到草稿本。
 
@@ -125,7 +131,7 @@ py -3.14 -m venv .venv
 powershell -ExecutionPolicy Bypass -File .\scripts\package.ps1
 ```
 
-脚本生成 `release/EnglishStudio-2.14.1-win-x64-portable.zip` 和 `SHA256SUMS.txt`。生成安装版还需 Inno Setup 6。仅构建便携版时，在命令末尾加 `-SkipInstaller`。
+脚本生成 `release/EnglishStudio-2.15.0-win-x64-portable.zip` 和 `SHA256SUMS.txt`。生成安装版还需 Inno Setup 6。仅构建便携版时，在命令末尾加 `-SkipInstaller`。
 
 ## Mac 测试版
 

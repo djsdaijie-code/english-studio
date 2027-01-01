@@ -65,7 +65,7 @@ from english_typing_trainer.services.lexicon import lemma
 from english_typing_trainer.services.context_gloss import clean_meaning, word_pattern
 from english_typing_trainer.ui.word_learning_page import WordLearningPage
 from english_typing_trainer.ui.fsrs_review_page import FsrsReviewPage
-from english_typing_trainer.services.daily_study import DailyStudy
+from english_typing_trainer.services.daily_study import BookScope, DailyStudy
 from english_typing_trainer.services.adaptive_review import AdaptiveReview
 from english_typing_trainer.ui.course_page import CoursePage
 from english_typing_trainer.ui.home_page import HomePage
@@ -248,6 +248,8 @@ class MainWindow(QMainWindow):
         self.vocabulary_page.sources.visit.connect(self._visit_word_source)
         self.vocabulary_page.undo_bar.requested.connect(self._undo_mastery)
         self._undo_states = []
+        self._undo_sense = None
+        self.vocabulary_page.sense_panel.changed.connect(self._set_sense_mastery)
         self.vocabulary_page.sentence_practice_requested.connect(self._start_saved_special_practice)
         self.vocabulary_page.refresh_requested.connect(self._refresh_vocabulary_page)
         self.vocabulary_page.add_requested.connect(self._add_vocabulary_word)
@@ -278,6 +280,7 @@ class MainWindow(QMainWindow):
         )
         self.word_learning_page.current_entry_changed.connect(self._ensure_current_word_enrichment)
         self.word_learning_page.context_changed.connect(self._ensure_current_context_enrichment)
+        self.word_learning_page.context_changed.connect(self._show_drill_mastery)
         self.word_learning_page.retry_enrichment_requested.connect(self._retry_current_word_enrichment)
         self.word_learning_page.learning_activity.connect(self._track_learning_activity)
         self.fsrs_review_page = FsrsReviewPage()
@@ -998,7 +1001,7 @@ class MainWindow(QMainWindow):
         except ValueError as exc:
             QMessageBox.information(self, "收藏单词", str(exc))
             return
-        self._reactivate(result.entry.id)
+        self._reactivate(result)
         self._show_vocabulary_added(result.context.practice_word, self._vocabulary_collection_message(result))
         self._refresh_vocabulary_page()
         self._track_learning_activity("meaning_revealed")
@@ -1024,12 +1027,7 @@ class MainWindow(QMainWindow):
         if key == "all":
             return None
         rows = self._current_vocabulary_rows() if key == "filtered" else self.books.rows(key, status="active")
-        scope = {}
-        for row in rows:
-            if row["status"] != "mastered":
-                for source in row["selected_sources"]:
-                    scope.setdefault(source.entry_id, source.context_id)
-        return scope
+        return BookScope(r for r in rows if r["status"] != "mastered")
 
     def _refresh_review_banner(self):
         scope = self._book_scope(self.vocabulary_page.review_scope.currentData())
@@ -1333,6 +1331,7 @@ class MainWindow(QMainWindow):
     def _refresh_vocabulary_page(self) -> None:
         self.vocabulary_page.refresh_sentences()
         self.books = WordBooks(self.context)
+        self.sentence_practice_view.review.sense_for = self.books.sense_for
         self.vocabulary_page.refresh_books(self.books, self.current_vocabulary_article_id)
         self._refresh_review_banner()
         card = getattr(self, "dictionary_card", None)
@@ -1860,8 +1859,8 @@ class MainWindow(QMainWindow):
             result = self.context.vocabulary_learning_service.collect(
                 hint.word, sentence=item.text, content_ref=item.ref, start_offset=hint.offset,
                 end_offset=hint.offset+len(hint.source), typing_target_count=self.settings.vocabulary_typing_count)
-            self._reactivate(result.entry.id)
             self._store_review_gloss(result, hint.chinese)
+            self._reactivate(result)
             self._refresh_vocabulary_page()
             panel.save_hint.setText("已加入")
         except (ValueError, LookupError, sqlite3.Error, RuntimeError):
@@ -3118,7 +3117,7 @@ class MainWindow(QMainWindow):
         except ValueError as exc:
             QMessageBox.warning(self, "无效单词", str(exc))
             return
-        self._reactivate(result.entry.id)
+        self._reactivate(result)
         self.vocabulary_page.shelf.select("daily")
         self.vocabulary_page.switch_book()
         message=self._vocabulary_collection_message(result)
@@ -3138,7 +3137,35 @@ class MainWindow(QMainWindow):
         self.vocabulary_page.set_status_message("生词状态已更新。")
 
     def _set_vocabulary_mastery(self, item_id: int, mastered: bool) -> None:
+        if item_id < 0:
+            self._set_sense_mastery(-item_id, mastered)
+            return
         self._set_vocabulary_mastery_many([item_id], mastered)
+
+    def _show_drill_mastery(self, context_id):
+        books = getattr(self, "books", None)
+        sense = books.sense_for.get(context_id) if books else None
+        page = self.word_learning_page
+        if sense and books.by_id[sense.sample.entry_id]["sense_count"] > 1:
+            page.sense_id = sense.anchor
+            page.mastery_button.setText("重新加入复习" if sense.mastered else "已掌握")
+            page.sense_mastered = sense.mastered
+        else:
+            page.sense_id = None
+
+    def _set_sense_mastery(self, context_id, mastered):
+        books = WordBooks(self.context)
+        sense = books.sense_for.get(context_id)
+        if not sense or sense.mastered == mastered:
+            return
+        books.set_sense_mastered(context_id, mastered)
+        self._after_word_change()
+        self._undo_sense = (context_id, sense.mastered)
+        card = getattr(self, "dictionary_card", None)
+        bar = self.vocabulary_page.undo_bar
+        if card and card.isVisible():
+            bar = card.drawer.undo_bar if card.drawer.isVisible() else card.undo_bar
+        bar.offer(f"「{sense.sample.meaning}」已{'掌握' if mastered else '恢复复习'}，各单词本已同步。")
 
     def _set_vocabulary_mastery_many(self, item_ids: list[int], mastered: bool) -> None:
         books = WordBooks(self.context)
@@ -3157,6 +3184,13 @@ class MainWindow(QMainWindow):
             self.vocabulary_page.set_status_message("已重新加入复习。")
 
     def _undo_mastery(self):
+        if self._undo_sense:
+            cid, flag = self._undo_sense
+            books = WordBooks(self.context)
+            if cid in books.sense_for:
+                books.set_sense_mastered(cid, flag)
+            self._after_word_change()
+            return
         repo = self.context.vocabulary_learning_service.repository
         with self.context.database.transaction() as db:
             for state in self._undo_states:
@@ -3168,6 +3202,7 @@ class MainWindow(QMainWindow):
 
     def _after_word_change(self):
         self._undo_states = []
+        self._undo_sense = None
         self.vocabulary_page.undo_bar.hide()
         card = getattr(self, "dictionary_card", None)
         if card:
@@ -3182,11 +3217,27 @@ class MainWindow(QMainWindow):
         drill = self.word_learning_page
         if drill.isVisible() and drill.entry:
             drill.refresh_mastery(self.context.vocabulary_learning_service.repository.get_state(drill.entry.id))
+            if drill.current_context:
+                self._show_drill_mastery(drill.current_context.id)
         view = self.sentence_practice_view
         if view.translation_scroll.isVisible():
             view.review.refresh_saved()
 
-    def _reactivate(self, item_id):
+    def _reactivate(self, result):
+        item_id = result.entry.id
+        if result.entry_created:
+            return False
+        books = WordBooks(self.context)
+        row = books.by_id[item_id]
+        if row["sense_count"] > 1:
+            sense = books.sense_for[result.context.id]
+            if sense.mastered and not result.context_created:
+                self._set_sense_mastery(sense.anchor, False)
+                return True
+            return False
+        if result.context_created and result.context.source_sentence:
+            # Another sentence for an existing sense is a new source only.
+            return False
         state = self.context.vocabulary_learning_service.repository.get_state(item_id)
         if state and state.status == "mastered":
             self._set_vocabulary_mastery(item_id, False)
@@ -3206,11 +3257,11 @@ class MainWindow(QMainWindow):
                     end_offset=end,
                     typing_target_count=self.settings.vocabulary_typing_count,
                 )
-                self._reactivate(result.entry.id)
                 self._store_review_gloss(result)
+                self._reactivate(result)
                 message=self._vocabulary_collection_message(result)
-                self._show_vocabulary_added(result.context.practice_word, message, result.context.id)
                 self._refresh_vocabulary_page()
+                self._show_vocabulary_added(result.context.practice_word, message, result.context.id)
                 self._enrich_collection(result)
             except Exception as exc:
                 QMessageBox.warning(self, "课程词汇不可用", str(exc))
@@ -3256,11 +3307,12 @@ class MainWindow(QMainWindow):
                 typing_target_count=self.settings.vocabulary_typing_count)
         except ValueError as exc:
             QMessageBox.information(self,"收藏单词",str(exc)); view._restore_focus(); return
-        self._reactivate(result.entry.id)
         self._store_review_gloss(result)
+        self._reactivate(result)
         message=self._vocabulary_collection_message(result)
+        self._refresh_vocabulary_page()
         self._show_vocabulary_added(result.context.practice_word, message, result.context.id)
-        view._restore_focus(); self._refresh_vocabulary_page()
+        view._restore_focus()
         self._enrich_collection(result)
 
     def _enrich_collection(self, result):
@@ -3701,7 +3753,7 @@ class MainWindow(QMainWindow):
                 self._logger.warning("deferred initial review cards: %s", type(exc).__name__)
         if collected.entry.dictionary_status != "ready" and card.dictionary_pending(word):
             self._pending_saved_words[word.casefold()] = collected.entry.id
-        self._reactivate(collected.entry.id)
+        self._reactivate(collected)
         self._after_word_change()
         card.show_save_result(self._vocabulary_collection_message(collected))
 

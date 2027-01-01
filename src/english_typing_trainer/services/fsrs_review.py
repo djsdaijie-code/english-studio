@@ -8,6 +8,7 @@ from fsrs import Card, Rating, Scheduler
 
 from english_typing_trainer.database.fsrs_review_repository import FsrsReviewRepository
 from english_typing_trainer.database.manager import DatabaseManager
+from english_typing_trainer.database.sense_reviews import prepare_senses
 from english_typing_trainer.models.fsrs_review import FsrsProfile, ReviewQueue, ReviewQueueItem, VocabularyReviewCard, VocabularyReviewLog
 from english_typing_trainer.models.vocabulary import VocabularyContext
 
@@ -29,6 +30,7 @@ class FsrsReviewService:
 
     def __init__(self, database: DatabaseManager, *, now_provider=None, local_timezone: tzinfo | None = None) -> None:
         self.database = database
+        self.course_repository = None
         self.repository = FsrsReviewRepository(database.connect)
         self._now_provider = now_provider or (lambda: datetime.now(timezone.utc))
         # None lets the OS resolve local offsets at each midnight, including DST changes.
@@ -193,6 +195,9 @@ class FsrsReviewService:
     def suspend_entry(self, entry_id: int, suspended: bool = True) -> None:
         now = self.now()
         with self.database.transaction() as connection:
+            prepare_senses(connection)
+            connection.execute("UPDATE sense_review_cards SET is_suspended=? WHERE vocabulary_entry_id=?",
+                               (int(suspended), entry_id))
             for card_type in ("spelling", "meaning"):
                 card = self.repository.get_card_for_entry(entry_id, card_type)
                 if card is None:

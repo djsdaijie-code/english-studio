@@ -7,6 +7,7 @@ import sqlite3
 
 from english_typing_trainer.models.fsrs_review import FsrsProfile, VocabularyReviewCard, VocabularyReviewLog
 from english_typing_trainer.models.vocabulary import VocabularyContext, VocabularyEntry
+from english_typing_trainer.database.sense_reviews import prepare_senses
 
 
 def _utc(value: str | None) -> datetime | None:
@@ -41,7 +42,9 @@ class FsrsReviewRepository:
         )
 
     def get_card(self, card_id: int) -> VocabularyReviewCard | None:
-        row = self._connection_provider().execute("SELECT * FROM vocabulary_review_cards WHERE id=?", (card_id,)).fetchone()
+        db = self._connection_provider()
+        prepare_senses(db)
+        row = db.execute("SELECT * FROM all_word_cards WHERE id=?", (card_id,)).fetchone()
         return self._card(row) if row else None
 
     def get_card_for_entry(self, entry_id: int, card_type: str) -> VocabularyReviewCard | None:
@@ -61,16 +64,18 @@ class FsrsReviewRepository:
         return card
 
     def update_card(self, connection: sqlite3.Connection, card: VocabularyReviewCard, now: datetime) -> None:
+        table = "sense_review_cards" if card.id < 0 else "vocabulary_review_cards"
         connection.execute(
-            """UPDATE vocabulary_review_cards SET vocabulary_context_id=?,fsrs_card_json=?,due_at_utc=?,last_reviewed_at_utc=?,
+            f"""UPDATE {table} SET vocabulary_context_id=?,fsrs_card_json=?,due_at_utc=?,last_reviewed_at_utc=?,
                   state=?,is_suspended=?,updated_at=? WHERE id=?""",
             (card.vocabulary_context_id, card.fsrs_card_json, _iso(card.due_at_utc),
              _iso(card.last_reviewed_at_utc) if card.last_reviewed_at_utc else None, card.state, int(card.is_suspended), _iso(now), card.id),
         )
 
     def add_log(self, connection: sqlite3.Connection, log: VocabularyReviewLog, now: datetime) -> VocabularyReviewLog:
+        table = "sense_review_logs" if log.vocabulary_review_card_id < 0 else "vocabulary_review_logs"
         cursor = connection.execute(
-            """INSERT INTO vocabulary_review_logs(vocabulary_review_card_id,rating,review_log_json,previous_card_json,reviewed_at_utc,created_at)
+            f"""INSERT INTO {table}(vocabulary_review_card_id,rating,review_log_json,previous_card_json,reviewed_at_utc,created_at)
                VALUES (?,?,?,?,?,?)""",
             (log.vocabulary_review_card_id, log.rating, log.review_log_json, log.previous_card_json, _iso(log.reviewed_at_utc), _iso(now)),
         )
@@ -100,6 +105,7 @@ class FsrsReviewRepository:
     def load_cards(self, card_ids: list[int]) -> list[tuple[VocabularyReviewCard, VocabularyEntry, VocabularyContext | None]]:
         if not card_ids:
             return []
+        prepare_senses(self._connection_provider())
         placeholders = ",".join("?" for _ in card_ids)
         rows = self._connection_provider().execute(
             f"""SELECT c.*, e.normalized_word entry_normalized_word,e.display_word entry_display_word,e.lemma,e.phonetic,
@@ -108,7 +114,7 @@ class FsrsReviewRepository:
                       x.start_offset,x.end_offset,x.contextual_part_of_speech,x.contextual_meaning_zh,x.explanation_zh,x.common_collocation,
                       x.example_en,x.example_zh,x.ai_status,x.ai_prompt_version,x.ai_generated_at,x.is_manual,x.created_at context_created_at,x.updated_at context_updated_at,
                       x.source_type,x.course_stable_key,x.item_stable_key,x.content_version context_content_version
-               FROM vocabulary_review_cards c JOIN vocabulary_entries e ON e.id=c.vocabulary_entry_id
+               FROM all_word_cards c JOIN vocabulary_entries e ON e.id=c.vocabulary_entry_id
                LEFT JOIN vocabulary_contexts x ON x.id=c.vocabulary_context_id
                WHERE c.id IN ({placeholders})""",
             card_ids,
@@ -144,18 +150,19 @@ class FsrsReviewRepository:
 
     def count_reviewed_new_for_day(self, day_start: datetime, day_end: datetime) -> int:
         # Only the first rating across both card types introduces a word.
+        prepare_senses(self._connection_provider())
         row = self._connection_provider().execute(
             """SELECT COUNT(DISTINCT c.vocabulary_entry_id)
-               FROM vocabulary_review_cards c
+               FROM all_word_cards c
                WHERE c.card_type IN ('spelling','meaning') AND c.last_reviewed_at_utc>=:start
                  AND EXISTS (
-                     SELECT 1 FROM vocabulary_review_logs l
+                     SELECT 1 FROM all_word_logs l
                      WHERE l.vocabulary_review_card_id=c.id
                        AND l.reviewed_at_utc>=:start AND l.reviewed_at_utc<:end
                  )
                  AND NOT EXISTS (
-                     SELECT 1 FROM vocabulary_review_cards sibling
-                     JOIN vocabulary_review_logs previous ON previous.vocabulary_review_card_id=sibling.id
+                     SELECT 1 FROM all_word_cards sibling
+                     JOIN all_word_logs previous ON previous.vocabulary_review_card_id=sibling.id
                      WHERE sibling.vocabulary_entry_id=c.vocabulary_entry_id
                        AND sibling.card_type IN ('spelling','meaning')
                        AND previous.reviewed_at_utc<:start

@@ -34,6 +34,7 @@ from english_typing_trainer.ui.study_art import StudyArt
 from english_typing_trainer.ui.navigation_icons import navigation_icon
 from english_typing_trainer.ui.lesson_notes import NotesLibrary
 from english_typing_trainer.ui.book_widgets import BookList, Sources, UndoBar, mastery_button, sound_button
+from english_typing_trainer.ui.sense_panel import SensePanel
 
 
 def _local_text(value: str | None) -> str:
@@ -291,6 +292,7 @@ class VocabularyPage(QWidget):
         layout.addWidget(filter_card)
 
         self.table = QTableWidget(0, 10)
+        self.table.setMinimumHeight(98)
         self.table.setContextMenuPolicy(Qt.CustomContextMenu)
         self.table.customContextMenuRequested.connect(self._gloss_menu)
         self.row_header = SelectionRowHeader(self.table)
@@ -302,7 +304,7 @@ class VocabularyPage(QWidget):
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         for col in (1,2,6,7):
             self.table.setColumnHidden(col, True)
-        for col, width in ((4,68),(8,60),(9,90)):
+        for col, width in ((4,68),(8,60),(9,108)):
             self.table.horizontalHeader().setSectionResizeMode(col, QHeaderView.Fixed)
             self.table.setColumnWidth(col, width)
         self.table.verticalHeader().setDefaultSectionSize(42)
@@ -310,6 +312,10 @@ class VocabularyPage(QWidget):
         self.table.setStyleSheet("QTableWidget::item { padding: 3px 8px; border-bottom: 1px solid rgba(123,156,139,60); }")
         self.table.horizontalHeader().setDefaultAlignment(Qt.AlignLeft | Qt.AlignVCenter)
         layout.addWidget(self.table, stretch=1)
+        self._expanded_word = None
+        self.sense_panel = SensePanel()
+        self.sense_panel.closed.connect(self._close_senses)
+        layout.addWidget(self.sense_panel)
         self.sources = Sources()
         layout.addWidget(self.sources)
 
@@ -492,12 +498,16 @@ class VocabularyPage(QWidget):
         self.table.setRowCount(len(rows))
         self.empty_label.setVisible(len(rows) == 0)
         for row_index, row in enumerate(rows):
+            multi = row.get("sense_count", 1) > 1
+            selected = {s.context_id for s in row.get("selected_sources", ())}
+            senses = [s for s in row.get("senses", ()) if any(src.context_id in selected for src in s.sources)]
+            summary = " · ".join(dict.fromkeys(s.sample.meaning for s in senses if s.sample.meaning))
             values = [
                 row["display_word"],
                 row.get("occurrence_count") or "-",
                 row.get("phonetic") or "暂无",
-                row.get("meaning_zh") or row.get("meaning") or "待获取",
-                row.get("primary_part_of_speech") or "—",
+                summary if len(senses) > 1 else row.get("meaning_zh") or row.get("meaning") or "待获取",
+                " ".join(dict.fromkeys(s.sample.pos for s in senses)) if len(senses) > 1 else row.get("primary_part_of_speech") or "—",
                 row.get("article_title") or "手动添加",
                 self._status_label(str(row["status"])),
                 _local_text(row.get("last_practiced_at") or row.get("last_reviewed_at") or None),
@@ -514,7 +524,30 @@ class VocabularyPage(QWidget):
             play = sound_button()
             play.clicked.connect(lambda checked=False, key=row["id"]: self.play_requested.emit(key))
             self.table.setCellWidget(row_index, 8, play)
-            self.table.setCellWidget(row_index, 9, mastery_button(row, self.mastery_requested))
+            if multi:
+                action = QPushButton(f'{row["sense_count"]} 个词义  ∨')
+                action.setProperty("variant", "home-outline")
+                action.setStyleSheet("QPushButton{padding:2px 5px;min-height:24px;font-size:13px;}")
+                action.setToolTip("展开全部词义，分别管理掌握状态")
+                action.clicked.connect(lambda checked=False, i=row_index: self._toggle_senses(i))
+            else:
+                action = mastery_button(row, self.mastery_requested)
+            self.table.setCellWidget(row_index, 9, action)
+
+    def _close_senses(self):
+        self._expanded_word = None
+        self.sense_panel.hide()
+
+    def _toggle_senses(self, index):
+        key = self._rows[index]["id"]
+        if key == self._expanded_word and not self.sense_panel.isHidden():
+            self._close_senses()
+            return
+        self.show_source.setChecked(False)
+        self.table.selectRow(index)
+        self._expanded_word = key
+        self._update_action_state()
+        self.table.scrollToItem(self.table.item(index, 0))
 
     def _gloss_menu(self, pos):
         index = self.table.indexAt(pos)
@@ -581,6 +614,11 @@ class VocabularyPage(QWidget):
         expanded = self.show_source.isChecked()
         self.show_source.setText("收起来源" if expanded else "查看来源")
         self.sources.fill(selected_rows[0] if single_selection and expanded else None)
+        if expanded:
+            self._expanded_word = None
+        current = selected_rows[0] if single_selection else None
+        self.sense_panel.fill(current if current and current["id"] == self._expanded_word
+                              and current.get("sense_count", 1) > 1 else None)
         self.selected_count_label.setText(f"已选 {selected_count} 项")
         all_selected = bool(self._rows) and selected_count == len(self._rows)
         self.select_all_button.setText("取消全选" if all_selected else "全选")
@@ -596,8 +634,9 @@ class VocabularyPage(QWidget):
         self.delete_button.setEnabled(has_selection)
         has_unmastered = any(row.get("status") != "mastered" for row in selected_rows)
         has_mastered = any(row.get("status") == "mastered" for row in selected_rows)
-        self.mastered_button.setVisible(has_unmastered and selected_count > 1)
-        self.learning_button.setVisible(has_mastered and selected_count > 1)
+        bulk = selected_count > 1 and all(r.get("sense_count", 1) == 1 for r in selected_rows)
+        self.mastered_button.setVisible(has_unmastered and bulk)
+        self.learning_button.setVisible(has_mastered and bulk)
         self.edit_button.hide(); self.archive_button.hide(); self.restore_button.hide(); self.review_button.hide()
 
     def _toggle_select_all(self) -> None:

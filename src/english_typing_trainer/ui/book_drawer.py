@@ -1,5 +1,5 @@
 from PySide6.QtCore import Qt, Signal, QSignalBlocker, QSize
-from PySide6.QtWidgets import QFrame, QPushButton, QHBoxLayout, QLabel, QLineEdit, QListWidget, QListWidgetItem, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QFrame, QPushButton, QHBoxLayout, QLabel, QLineEdit, QListWidget, QListWidgetItem, QMenu, QToolButton, QVBoxLayout, QWidget
 
 from english_typing_trainer.ui.controls import ChoiceBox
 from english_typing_trainer.ui.book_widgets import UndoBar, mastery_button
@@ -7,7 +7,7 @@ from english_typing_trainer.ui.segmented_control import SegmentedControl
 
 
 class BookRow(QWidget):
-    def __init__(self, row, mastery):
+    def __init__(self, row, mastery, preview):
         super().__init__()
         layout = QHBoxLayout(self)
         layout.setContentsMargins(12, 4, 4, 4)
@@ -24,6 +24,21 @@ class BookRow(QWidget):
             label.setToolTip(text)
             labels.addWidget(label)
         layout.addLayout(labels, 1)
+        if row["sense_count"] > 1:
+            self.senses = QToolButton()
+            self.senses.setText(f'{row["sense_count"]} 义')
+            self.senses.setToolTip("查看各个词义")
+            self.senses.setPopupMode(QToolButton.InstantPopup)
+            menu = QMenu(self.senses)
+            for sense in row["senses"]:
+                source = next((s for s in row["selected_sources"] if sense.includes(s.context_id)), sense.sample)
+                action = menu.addAction(f"{source.pos} {source.meaning or '待补义'}   ·   {sense.status}")
+                action.setToolTip(source.text)
+                selected = row | dict(selected_sources=[source], display_word=source.form,
+                                      meaning_zh=source.meaning, selected_sense=sense)
+                action.triggered.connect(lambda checked=False, item=selected: preview.emit(item))
+            self.senses.setMenu(menu)
+            layout.addWidget(self.senses)
         self.quick = mastery_button(row, mastery)
         layout.addWidget(self.quick)
         self.quick.hide()
@@ -110,7 +125,7 @@ class BookDrawer(QFrame):
                 it = QListWidgetItem(self.list)
                 it.setSizeHint(QSize(0, 62))
                 it.setData(Qt.UserRole, row)
-                self.list.setItemWidget(it, BookRow(row, self.mastery))
+                self.list.setItemWidget(it, BookRow(row, self.mastery, self.preview))
         self.list.verticalScrollBar().setValue(pos)
         self.message.setText(f"共 {len(rows)} 个词" if rows else "这里暂时没有单词")
 

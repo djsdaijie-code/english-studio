@@ -173,7 +173,11 @@ def mastery_button(row, signal):
     button.setProperty("variant", "home-outline")
     button.setStyleSheet("QPushButton{padding:2px 5px;min-height:24px;font-size:13px;}")
     button.setFocusPolicy(Qt.NoFocus)
-    button.clicked.connect(lambda: signal.emit(row["id"], not mastered))
+    key = row["id"]
+    if row.get("sense_count", 1) > 1:
+        key = -row["selected_sense"].anchor
+        button.setToolTip(f'同步所有单词本中的这个词义 · {row["meaning_zh"]}')
+    button.clicked.connect(lambda: signal.emit(key, not mastered))
     return button
 
 

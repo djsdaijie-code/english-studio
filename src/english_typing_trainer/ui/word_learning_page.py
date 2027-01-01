@@ -132,12 +132,16 @@ class WordLearningPage(QWidget):
 
     def _toggle_mastery(self):
         if self.entry and self.state:
+            if getattr(self, "sense_id", None):
+                self.mastery_requested.emit(-self.sense_id, not self.sense_mastered)
+                return
             self.mastery_requested.emit(self.entry.id, self.state.status != "mastered")
 
     def refresh_mastery(self, state):
         if not self.entry or not state:
             return
         self.state = state
+        self.sense_id = None
         self.queue[self.queue_index] = (self.entry, self.contexts, state)
         self.mastery_button.setText("重新加入复习" if state.status == "mastered" else "已掌握")
         self.mastery_button.show()

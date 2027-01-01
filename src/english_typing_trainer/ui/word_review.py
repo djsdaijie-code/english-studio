@@ -23,6 +23,7 @@ class WordReview(QWidget):
         self.paragraph = False
         self.buttons = {}
         self.gloss_status = {}
+        self.sense_for = {}
         self.boxes = []
         self.word_gloss_boxes = {}
         self._speaker = QIcon(str(resource_root() / "icons" / "speaker.svg"))
@@ -45,7 +46,7 @@ class WordReview(QWidget):
         self.buttons.clear()
         self.paragraph = paragraph
         self.words = study_words(text, database, paragraph=paragraph, core=core, expressions=expressions,
-                                 translation=translation, book=book, source_key=source_key)
+                                 translation=translation, book=book, source_key=source_key, sense_for=self.sense_for)
         self.groups = self._group_words(translation, expressions, book)
         self.group_boxes = []
         self.setAccessibleName(text)
@@ -170,7 +171,8 @@ class WordReview(QWidget):
                     word.meaning = self.meaning_for(word.text)
                     word.context_id = context_id or word.context_id
                 word.saved = word.here = True
-                word.mastered = False
+                sense = self.sense_for.get(context_id)
+                word.mastered = bool(sense and sense.mastered)
                 word.highlight = True
         self._place(self.width())
         self.updateGeometry()
@@ -263,7 +265,8 @@ class WordReview(QWidget):
             # Reserve each starred word's own width, even inside a larger phrase.
             glosses = []
             for j, word in enumerate(words):
-                active = not self.paragraph and word.here and not word.mastered
+                active = not self.paragraph and not word.mastered and (
+                    word.here or (word.saved and word.meaning))
                 gloss = ""
                 if active:
                     status = self.gloss_status.get(lemma(word.text))

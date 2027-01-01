@@ -37,9 +37,11 @@ class StatisticsService:
         self._repository = PracticeRepository(database.connect)
 
     def study_summary(self, period, study, review_state) -> StudySummary:
+        from english_typing_trainer.database.sense_reviews import prepare_senses
         today = study.today()
         end = today + timedelta(days=1)
         db = self._database.connect()
+        prepare_senses(db)
         zone = study.fsrs.local_timezone
         if period == "week":
             first = today - timedelta(days=today.weekday())
@@ -56,7 +58,7 @@ class StatisticsService:
                 )
             """).fetchone()[0]
             first = min(today, date.fromisoformat(earliest)) if earliest else today
-            oldest = db.execute("SELECT min(reviewed_at_utc) FROM vocabulary_review_logs").fetchone()[0]
+            oldest = db.execute("SELECT min(reviewed_at_utc) FROM all_word_logs").fetchone()[0]
             if oldest:
                 first = min(first, datetime.fromisoformat(oldest).astimezone(zone).date())
             days = (today - first).days + 1
@@ -96,8 +98,8 @@ class StatisticsService:
         utc = tuple(datetime.combine(d, time.min, zone).astimezone(timezone.utc).isoformat(timespec="seconds")
                     for d in (first, end))
         words = {lemma(word) for word, in db.execute("""
-            SELECT DISTINCT e.normalized_word FROM vocabulary_review_logs l
-            JOIN vocabulary_review_cards c ON c.id=l.vocabulary_review_card_id
+            SELECT DISTINCT e.normalized_word FROM all_word_logs l
+            JOIN all_word_cards c ON c.id=l.vocabulary_review_card_id
             JOIN vocabulary_entries e ON e.id=c.vocabulary_entry_id
             WHERE l.reviewed_at_utc >= ? AND l.reviewed_at_utc < ?
               AND c.card_type IN ('meaning', 'spelling')

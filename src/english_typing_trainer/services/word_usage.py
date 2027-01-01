@@ -89,7 +89,7 @@ _VERB_GLOSSES = {"提交", "归档", "查看", "核对", "节省", "挽救", "�
 
 def _role(word, sentence, translation, offset):
     key = word.casefold()
-    if key not in _ROLES and key not in {"settings", "default", "open"}:
+    if key not in _ROLES and key not in {"settings", "default", "open", "saved", "saves", "saving"}:
         return "", ""
     match = _occurrence(word, sentence, offset)
     if not match:
@@ -100,6 +100,16 @@ def _role(word, sentence, translation, offset):
     following = re.match(r"\s+([a-z]+)", after, re.I)
     left = previous[1].lower().replace("’", "'") if previous else ""
     right = following[1].lower() if following else ""
+    if key in {"save", "saved", "saves", "saving"}:
+        obj = re.match(r"\s+(?:(?:the|a|my|our|your|their|his|her|its|some|more|this|that|much|all)\s+){0,2}(\w+)", after, re.I)
+        if obj:
+            noun = obj[1].lower()
+            if noun in {"life", "lives", "child", "children", "patient", "victim", "people"}:
+                return "v.", "挽救"
+            if noun in {"money", "cash", "time", "energy", "water", "space", "paper", "fuel", "costs"}:
+                return "v.", "节省"
+            if noun in {"file", "files", "changes", "work", "document", "draft", "settings", "photo", "image", "data"}:
+                return "v.", "保存"
     if key == "settings":
         return "n.", "设置"
     if key == "default" and right in ("setting", "settings"):
@@ -137,6 +147,12 @@ def context_usage(word, sentence, translation, *, offset=0, stored="", context_p
     paired = sentence_gloss(word, sentence, translation)
     if annotation:
         return role or part_label(word, annotation, pos), annotation
+    if role == "v." and word.casefold() in {"save", "saved", "saves", "saving"}:
+        variants = re.split(r"[、,，;；/]\s*", saved)
+        if gloss in {"节省", "挽救"} and saved in {"", "保存", "省", "救"}:
+            return role, gloss
+        if len(variants) > 1 and gloss in variants and any(v in {"节省", "挽救"} for v in variants):
+            return role, gloss
     if role:
         # Only take a translated alternative if it agrees with the selected
         # occurrence's role (e.g. "File the file" contains both meanings).

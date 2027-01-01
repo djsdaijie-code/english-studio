@@ -296,6 +296,8 @@ class FsrsReviewPage(QWidget):
             self._fallback("保留来源中的大小写和空格，先看词跟打")
         if a.stage >= 3 and not self.gloss:
             self._fallback("先看词跟打，保留原阶段")
+        if a.stage == 3 and self.books.by_id[self.current.entry.id].get("sense_count", 1) > 1 and not self.sentence:
+            self._fallback("缺少例句，先认识这个意思")
         if a.stage == 3 and len(self.gloss) > 16:
             self._fallback("释义较长，先结合原句跟打")
         if a.stage in (2,3):
@@ -389,6 +391,11 @@ class FsrsReviewPage(QWidget):
             self.meaning.show()
         if stage in (1,4):
             self._example(stage,green)
+        elif stage == 3 and self.books.by_id[self.current.entry.id].get("sense_count", 1) > 1:
+            self.meaning.setText("结合原句，选择这里的意思")
+            self._example(1, green)
+            self.translation.clear()
+            self.translation.hide()
         if choice:
             for option, value in zip(self.options,self.answers):
                 option.set_option(value)
@@ -396,7 +403,7 @@ class FsrsReviewPage(QWidget):
             self.hint.setText("按 A / B / C / D 选择")
         elif stage == 1:
             self.instruction.setText("请对照正确答案跟打" if a.wrong else "请照着单词输入")
-            self.counter.setText(f"跟打 {a.copies+1} / 3")
+            self.counter.setText(f"跟打 {a.copies+1} / {1 if a.meaning_only else 3}")
             self.input.prepare(self.word, placeholder=self.word)
         elif stage == 4:
             self.input.prepare(self.word, prefix=self.word[:1+a.hints])
@@ -528,7 +535,7 @@ class FsrsReviewPage(QWidget):
             return
         a.wrong = True
         a.copies = 0
-        self.notice = "再熟悉一下这个词，请跟打三遍"
+        self.notice = "再看看这个用法，跟打一次即可" if a.meaning_only else "再熟悉一下这个词，请跟打三遍"
         if self._save():
             self._render()
             self._play()
@@ -595,7 +602,7 @@ class FsrsReviewPage(QWidget):
             else:
                 self._wrong()
             return
-        if (a.stage == 1 or a.wrong) and a.copies < 2:
+        if (a.stage == 1 or a.wrong) and not a.meaning_only and a.copies < 2:
             a.copies += 1
             if self._save():
                 self.counter.setText(f"跟打 {a.copies+1} / 3")

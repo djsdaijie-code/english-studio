@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from english_typing_trainer.database.sense_reviews import prepare_senses
 
 from english_typing_trainer.services.context_gloss import sentence_gloss, clean_meaning
 from english_typing_trainer.services.lexicon import PHRASES, family, lemma
@@ -95,29 +96,40 @@ def resolve_meaning(word, sentence="", translation="", *, stored="", pos="", exp
             or PHRASES.get(base) or _HINTS.get(key) or _HINTS.get(base) or _BASIC.get(base, ""))
 
 
-def saved_terms(database, keys, book="", *, sentence="", source_key=""):
+def saved_terms(database, keys, book="", *, sentence="", source_key="", sense_for=None):
     lookup = sorted({form for key in keys for form in family(key)})
     saved = {}
     if database:
+        prepare_senses(database.connect())
         for pos in range(0, len(lookup), 400):
             params = lookup[pos:pos + 400]
             marks = ",".join("?" for _ in params)
             rows = database.connect().execute(f"""
-                SELECT e.normalized_word, s.status, c.contextual_meaning_zh, c.course_stable_key, c.article_id,
+                SELECT e.normalized_word, CASE WHEN m.mastered=1 THEN 'mastered'
+                       WHEN m.mastered=0 AND s.status='mastered' THEN 'learning' ELSE s.status END,
+                       c.contextual_meaning_zh, c.course_stable_key, c.article_id,
                        c.item_stable_key, c.source_sentence, c.id
                 FROM vocabulary_entries e JOIN vocabulary_learning_state s ON s.vocabulary_entry_id=e.id
                 LEFT JOIN vocabulary_contexts c ON c.vocabulary_entry_id=e.id
+                LEFT JOIN word_sense_marks m ON m.context_id=c.id
                 WHERE e.normalized_word IN ({marks}) ORDER BY c.is_manual DESC, c.updated_at DESC, c.id DESC
             """, params)
             for word, status, meaning, course, article, item, source, cid in rows:
                 key = lemma(word)
+                if sense_for and cid in sense_for:
+                    current = sense_for[cid]
+                    status = "mastered" if current.mastered else "learning"
+                    if sentence:
+                        meaning = next(s.meaning for s in current.sources if s.context_id == cid)
                 here = not book or (course and book == "course:" + course) or book == f"article:{article}"
-                # Stars belong to the book. A sense belongs to a specific sentence.
+                # The same book can contain two different uses of the word.
                 matched = item == source_key if item else " ".join((source or "").split()) == " ".join(sentence.split())
                 if sentence and (not here or not matched):
-                    meaning = ""
-                    cid = None
+                    saved.setdefault(key, ("", "", False, None))
+                    continue
                 old, gloss, present, previous = saved.get(key, (status, "", False, None))
+                if sentence and not present:
+                    old = status
                 sense = clean_meaning(meaning, word) if sentence else meaning
                 if not gloss and sense:
                     gloss = _short(sense) or sense
@@ -163,7 +175,7 @@ def inline_meaning(word, text, translation="", expressions=(), stored=""):
     }.get(key, "")
 
 
-def study_words(text, database=None, *, paragraph=False, core=(), expressions=(), translation="", book="", source_key=""):
+def study_words(text, database=None, *, paragraph=False, core=(), expressions=(), translation="", book="", source_key="", sense_for=None):
     words = []
     for chunk in re.finditer(r"\S+", text):
         matches = list(_WORD.finditer(text, chunk.start(), chunk.end()))
@@ -175,7 +187,8 @@ def study_words(text, database=None, *, paragraph=False, core=(), expressions=()
             end = matches[index + 1].start() if index + 1 < len(matches) else chunk.end()
             words.append(StudyWord(match.group(), match.start(), match.end(), text[start:end]))
     keys = {w.text.lower().replace("’", "'") for w in words if w.text}
-    saved = saved_terms(database, keys, book, sentence="" if paragraph else text, source_key=source_key)
+    saved = saved_terms(database, keys, book, sentence="" if paragraph else text,
+                        source_key=source_key, sense_for=sense_for)
     important = {part.lower() for phrase in core for part in _WORD.findall(phrase)}
     hints = {entry.get("expression", "").lower(): _short(entry.get("meaning", "")) for entry in expressions}
     ranked = {}

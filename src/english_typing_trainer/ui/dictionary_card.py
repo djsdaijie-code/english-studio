@@ -388,28 +388,40 @@ class DictionaryCard(QWidget):
         self.query.setFocus()
         self.query.selectAll()
 
+    def _active_sense(self, row):
+        if self._origin[0]:
+            matches = [s for s in row["senses"] if any(source.text == self._origin[0] for source in s.sources)]
+            if len(matches) == 1:
+                return matches[0]
+            return next((s for s in matches if any(
+                (source.text, source.translation) == self._origin for source in s.sources)), None)
+        return row["senses"][0] if row["sense_count"] == 1 else None
+
     def _sync_status(self):
         row = self._entry() if not self._active_mode else None
-        mastered = bool(row and row["status"] == "mastered")
+        sense = self._active_sense(row) if row else None
+        mastered = bool(sense and sense.mastered)
         self.membership.setVisible(bool(row))
         self.relearn.setVisible(mastered)
-        self.master_button.setVisible(bool(row and not mastered))
+        self.master_button.setVisible(bool(sense and not mastered))
         if row:
-            names = "、".join(row["books"].values())
+            names = "、".join(dict.fromkeys(s.title for s in sense.sources)) if sense else "、".join(row["books"].values())
             self.membership.setText(("已掌握 · " if mastered else "已加入") + names)
             self.membership.setToolTip(names)
-            self.save_word_button.hide()
+            self.save_word_button.setVisible(bool(self._origin[0] and not sense))
             self.drawer.select_root(row["root"])
 
     def _master(self):
         row = self._entry()
-        if row and row["status"] != "mastered":
-            self.mastery.emit(row["id"], True)
+        sense = self._active_sense(row) if row else None
+        if sense and not sense.mastered:
+            self.mastery.emit(-sense.anchor if row["sense_count"] > 1 else row["id"], True)
 
     def _relearn(self):
         row = self._entry()
-        if row:
-            self.mastery.emit(row["id"], False)
+        sense = self._active_sense(row) if row else None
+        if sense:
+            self.mastery.emit(-sense.anchor if row["sense_count"] > 1 else row["id"], False)
             self.show_save_result("已重新加入复习，原来的来源和记录都保留了。")
 
     def focus_lookup(self):
@@ -764,7 +776,8 @@ class DictionaryCard(QWidget):
             self.status.setText("已复制。")
 
     def _save_word(self):
-        if self._entry():
+        row = self._entry()
+        if row and (not self._origin[0] or self._active_sense(row)):
             self._sync_status()
             return
         if self._phrase and self._results:

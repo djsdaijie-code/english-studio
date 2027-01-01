@@ -109,6 +109,7 @@ def build_app_context(
     fsrs_review_service = FsrsReviewService(database)
     data_management_service = DataManagementService(database, paths.backups_dir, paths.logs_dir)
     course_repository = CourseRepository(courses_root)
+    fsrs_review_service.course_repository = course_repository
     course_progress_repository = CourseProgressRepository(database)
     course_progress_service = CourseProgressService(course_repository, course_progress_repository)
     course_learning_service = CourseLearningService(course_repository, course_progress_service)

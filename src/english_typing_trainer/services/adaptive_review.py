@@ -29,8 +29,12 @@ class Attempt:
     fallback: bool = False
     seed: int = 0
     card_id: int = 0
+    meaning_only: bool = False
 
     def outcome(self):
+        if self.meaning_only:
+            rating = "again" if self.wrong else "hard" if self.helped or self.fallback else "good"
+            return rating, self.level, self.streak
         if self.wrong:
             return "again", max(1, self.level - 1), 0
         if self.helped:
@@ -60,6 +64,8 @@ class AdaptiveReview:
         streak = 0
         if last and not last["rating"]:
             attempt = Attempt(**json.loads(last["attempt"]))
+            if attempt.card_id and attempt.card_id != item.card.id and (attempt.meaning_only or item.sense_review):
+                return self._new(item, day, attempt.level, attempt.streak)
             attempt.day = day
             attempt.card_id = item.card.id
             return attempt
@@ -81,7 +87,11 @@ class AdaptiveReview:
             familiar = conn.execute(f"""SELECT max(familiarity_level) FROM vocabulary_learning_state
                 WHERE vocabulary_entry_id IN ({marks})""", ids).fetchone()[0] or 0
             level = min(5, 1 + max(wins // 2, min(3, familiar)))
-        return Attempt(day, item.entry.id, level, streak, level, seed=random.getrandbits(48), card_id=item.card.id)
+        return self._new(item, day, level, streak)
+
+    def _new(self, item, day, level, streak):
+        return Attempt(day, item.entry.id, level, streak, 3 if item.sense_review else level,
+                       seed=random.getrandbits(48), card_id=item.card.id, meaning_only=item.sense_review)
 
     def save(self, attempt):
         if attempt.day != self.daily.today().isoformat():
